@@ -210,7 +210,7 @@ Common fields:
 id: cog-crawler
 version: 0.0.1
 name: Crawler Cog
-extends: worker-crawler:0.0.1
+extends: crawler:0.0.1
 frames:
   - web-research:0.0.1
 ```
