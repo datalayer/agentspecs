@@ -70,6 +70,7 @@ memory: mem0
 mcp_servers:
   - kiwi:0.0.1
   - overture:0.0.1
+  - belgium-transport:0.0.1
   - booking-com:0.0.1
   - google-maps:0.0.1
 skills:
@@ -95,6 +96,9 @@ skills:
 optional:
   mcp_servers:
     - overture:0.0.1
+    # Belgium's transport now — train, bus and tram disruptions, Brussels road
+    # events, Blue-bike stations — through the gateway (the user, 28 November 2026).
+    - belgium-transport:0.0.1
     - booking-com:0.0.1
     - google-maps:0.0.1
 # The cards the person is shown (15 November 2026): the data checked by the
