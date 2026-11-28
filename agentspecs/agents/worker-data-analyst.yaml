@@ -90,7 +90,16 @@ runtime_engine: datalayer
 identity: datalayer-acting-agent
 sandbox_variant: jupyter-server
 memory: ephemeral
-mcp_servers: []
+# Belgium's open data and transport through the gateway (the user, 28 November
+# 2026): optional, so the agent still starts without a DATALAYER_API_KEY, and
+# says it could not reach them.
+mcp_servers:
+  - belgium-open-data:0.0.1
+  - belgium-transport:0.0.1
+optional:
+  mcp_servers:
+    - belgium-open-data:0.0.1
+    - belgium-transport:0.0.1
 skills:
   - datalayer-library-publish:0.0.1
 backend_tools:

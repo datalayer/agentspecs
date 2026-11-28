@@ -1,0 +1,56 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# MCP Server Specification: Belgian transport
+# The Datalayer MCP server with its Belgian transport toolset (the user,
+# 28 November 2026): SNCB, De Lijn and TEC disruptions from the Belgian Mobility
+# Company's hub (CC BY 4.0, each operator its licensor), Brussels road events
+# (Mobiris, CC0) and Blue-bike stations, live. No key of theirs: the gateway
+# reads each feed once a minute for every caller (plans/OPEN_DATA.md).
+
+id: belgium-transport
+version: 0.0.1
+name: Belgian Transport
+description: >-
+  Belgium's transport now through the Datalayer MCP server: SNCB, De Lijn and
+  TEC disruptions, Brussels road events and Blue-bike stations, with no key
+documentation_url: https://datalayer.ai/docs/mcp/toolsets
+signup_url: https://transportdata.be/
+api_key_url: https://datalayer.ai/settings/api-keys
+setup: "Nothing to set beyond your [Datalayer API key](https://datalayer.ai/settings/api-keys) in `DATALAYER_API_KEY`. Show the operator's attribution (\"Source: SNCB/NMBS – Open Data – date\") with what you use."
+
+transport: streamable-http
+url: "https://mcp.datalayer.run/mcp?only=belgium-transport"
+headers:
+  Authorization: "Bearer ${DATALAYER_API_KEY}"
+
+enabled: true
+
+envvars:
+  - DATALAYER_API_KEY:0.0.1
+
+env: {}
+
+install:
+  type: remote
+  command: ""
+  note: "Nothing to install: Datalayer's MCP gateway with its belgium-transport toolset, reached at its URL."
+
+tags:
+  - belgium
+  - transport
+  - mobility
+  - open-data
+
+icon: "@primer/octicons-react:rocket"
+emoji: "🚆"
+
+actions:
+  checked: "2026-11-28"
+  note: >-
+    Read off the gateway's own code (datalayer-mcp-server's extensions/belgium,
+    its tool_policy): reads of public real-time feeds. Nothing here writes or sends.
+  tools:
+    transit_disruptions: read
+    traffic_events: read
+    shared_bikes_near: read

@@ -50,6 +50,14 @@ memory: ephemeral
 mcp_servers:
   - odoo:0.0.1
   - odoo-accounting:0.0.1
+  - belgium-minfin:0.0.1
+# Belgian finance through the gateway (the user, 28 November 2026: "add the mcp
+# server for minfin to the accountant"): optional, so the Accountant still
+# starts for an anonymous visitor, who has no DATALAYER_API_KEY; without it the
+# Accountant says it could not check a VAT number.
+optional:
+  mcp_servers:
+    - belgium-minfin:0.0.1
 skills:
   - accounting:0.0.1
 backend_tools:
