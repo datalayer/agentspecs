@@ -8,6 +8,16 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.2.1
+
+- The Belgian MCP servers, through the Datalayer gateway: `belgium-minfin` (a VAT number checked in VIES; MyMinfin
+  and Intervat once Datalayer's registration is granted), `belgium-open-data` (data.gov.be, transportdata.be, Statbel,
+  BeSt Address) and `belgium-transport` (SNCB, De Lijn and TEC disruptions, Brussels road events, Blue-bike), each
+  documented at <https://datalayer.ai/docs/mcp/toolsets>.
+- The Accountant brings `belgium-minfin`; the Data Analyst and the Functional Analyst open data and transport; the
+  Traveller transport — each optional, so the agent starts without a key.
+- `datalayer` classes the twelve Belgian tools of its gateway, all reads.
+
 ## 0.2.0
 
 27 November 2026.

@@ -301,9 +301,12 @@ def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
     traveller = dict(_agents())["worker-traveller"]
     # Overture Maps (19 November 2026): the gateway's open places. Optional since 22 November 2026 (the
     # gateway takes a DATALAYER_API_KEY), so that an anonymous visitor is shown the Traveller.
-    assert traveller["mcp_servers"] == ["kiwi:0.0.1", "overture:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1"]
+    # Belgian transport through the gateway, optional like Overture (28 November 2026).
+    assert traveller["mcp_servers"] == [
+        "kiwi:0.0.1", "overture:0.0.1", "belgium-transport:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1",
+    ]
     assert traveller["optional"] == {
-        "mcp_servers": ["overture:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1"],
+        "mcp_servers": ["overture:0.0.1", "belgium-transport:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1"],
     }
     assert "could not check restaurants and sights" in " ".join(traveller["system_prompt"].split())
     for skill in ("travel-planning:0.0.1", "fare-and-stay-comparison:0.0.1", "dining:0.0.1"):
