@@ -322,7 +322,7 @@ application names the UI besides its kind's plugins, as it does a header UI.
 
 ```yaml
 # agentspecs/apps/accountant-tryout.yaml (abridged)
-agent: worker-accountant:0.0.1
+agent: accountant:0.0.1
 ui:
   - plugin: chat
   - plugin: books-header
@@ -386,7 +386,7 @@ panels and the conversation share the width; when the conversation would be left
 opening one closes the other. On a phone a panel opens over the conversation.
 
 ```yaml
-# agentspecs/agents/worker-marketer.yaml (abridged)
+# agentspecs/agents/marketer.yaml (abridged)
 ui:
   - plugin: page-deck
     placement: right

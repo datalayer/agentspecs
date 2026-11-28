@@ -112,7 +112,7 @@ owner: Datalayer <info@datalayer.io>
 ### `agent`
 
 ```yaml
-agent: worker-accountant:0.0.1
+agent: accountant:0.0.1
 ```
 
 ### `connections`

@@ -90,7 +90,7 @@ def test_kagent_runs_pydantic_ai_only():
 
 def test_the_aws_steward_is_the_one_agent_on_agentcore():
     on_agentcore = [spec["id"] for _, spec in _agents() if spec["runtime_engine"] == "agentcore"]
-    assert on_agentcore == ["worker-steward-aws"]
+    assert on_agentcore == ["steward-aws"]
 
 
 def test_agentcore_runs_pydantic_ai_only():

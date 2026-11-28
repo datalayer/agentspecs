@@ -27,7 +27,7 @@ description: >-
   to review. It changes nothing in the account.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-steward-aws:0.0.1
+agent: steward-aws:0.0.1
 goal: >-
   Find where my AWS account spends more than it needs to, and recommend each
   saving with its evidence and its fix, changing nothing myself.

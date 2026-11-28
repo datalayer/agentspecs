@@ -30,9 +30,9 @@ def test_every_agents_policy_holds():
 
 #: Agents that name the exact hosts they reach instead of ``*`` (the user, 15 November 2026: the
 #: Accountant and Terra join the Steward).
-EXACT_EGRESS = {"worker-steward-aws.yaml", "worker-accountant.yaml", "worker-terra.yaml"}
+EXACT_EGRESS = {"steward-aws.yaml", "accountant.yaml", "terra.yaml"}
 #: Agents that reach the web only: any public address on 80 and 443 (the user, 15 November 2026).
-WEB_EGRESS = {"worker-marketer.yaml", "worker-shopper.yaml", "worker-traveller.yaml"}
+WEB_EGRESS = {"marketer.yaml", "shopper.yaml", "traveller.yaml"}
 
 
 def test_datalayers_catalogue_agents_reach_any_public_address():
@@ -66,10 +66,10 @@ def test_an_exact_egress_agent_names_hosts_on_443_and_no_wildcard(name):
 
 
 def test_the_accountant_reaches_its_odoo_through_the_gateway_and_terra_nasa():
-    accountant = yaml.safe_load((AGENTS_DIR / "worker-accountant.yaml").read_text())["policy"]["shield"]["egress"]
+    accountant = yaml.safe_load((AGENTS_DIR / "accountant.yaml").read_text())["policy"]["shield"]["egress"]
     assert "mcp.datalayer.run:443" in accountant
     assert not any("odoo" in entry for entry in accountant)
-    terra = yaml.safe_load((AGENTS_DIR / "worker-terra.yaml").read_text())["policy"]["shield"]["egress"]
+    terra = yaml.safe_load((AGENTS_DIR / "terra.yaml").read_text())["policy"]["shield"]["egress"]
     assert {
         "mcp.datalayer.run:443",
         "urs.earthdata.nasa.gov:443",
@@ -80,7 +80,7 @@ def test_the_accountant_reaches_its_odoo_through_the_gateway_and_terra_nasa():
 
 def test_the_steward_names_each_host_it_reaches():
     """No ``*``: AWS's endpoints its tools call, by region, and Datalayer's own."""
-    agent = yaml.safe_load((AGENTS_DIR / "worker-steward-aws.yaml").read_text())
+    agent = yaml.safe_load((AGENTS_DIR / "steward-aws.yaml").read_text())
     egress = agent["policy"]["shield"]["egress"]
     assert egress and not any("*" in entry for entry in egress), egress
     assert policies.agent_policy_problems(agent["policy"]) == []

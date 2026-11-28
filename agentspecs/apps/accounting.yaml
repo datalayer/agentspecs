@@ -28,7 +28,7 @@ description: >-
   which it only reads.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-accountant:0.0.1
+agent: accountant:0.0.1
 instructions: >-
   You answer requests for financial reports. They usually come from the Sales
   application over A2A, and you answer them from the Odoo books, which you

@@ -30,7 +30,7 @@ description: >-
   your brand's voice, reads what comes back where the network allows it,
   remembers what worked, and publishes only what you approved.
 owner: Datalayer <info@datalayer.io>
-agent: worker-marketer:0.0.1
+agent: marketer:0.0.1
 goal: >-
   Grow my audience honestly: one voice across X, Bluesky, LinkedIn and Discord, posts that
   serve a stated campaign goal, nothing published without my approval, and a

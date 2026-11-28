@@ -24,7 +24,7 @@ description: >-
   estimated monthly saving and the fix to review: a demo over findings
   recorded from an example account, reading no AWS.
 owner: Datalayer <info@datalayer.io>
-agent: worker-steward-aws:0.0.1
+agent: steward-aws:0.0.1
 instructions: >-
   This is Datalayer's public demo of the Steward. No AWS account is
   connected here: do not call aws_cost_optimization_hub,

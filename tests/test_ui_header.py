@@ -25,14 +25,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 #: Each seed agent, its public demo, and its header UI.
 HEADERS = {
-    "worker-marketer": ("marketer-tryout", "social-header"),
-    "worker-shopper": ("shopper-tryout", "shop-header"),
-    "worker-accountant": ("accountant-tryout", "books-header"),
-    "worker-traveller": ("traveller-tryout", "trip-header"),
-    "worker-terra": ("terra-tryout", "earth-header"),
-    "worker-steward-aws": ("aws-steward-tryout", "aws-header"),
-    "worker-data-analyst": ("data-analyst-tryout", "notebook-header"),
-    "worker-functional-analyst": ("functional-analyst-tryout", "analysis-header"),
+    "marketer": ("marketer-tryout", "social-header"),
+    "shopper": ("shopper-tryout", "shop-header"),
+    "accountant": ("accountant-tryout", "books-header"),
+    "traveller": ("traveller-tryout", "trip-header"),
+    "terra": ("terra-tryout", "earth-header"),
+    "steward-aws": ("aws-steward-tryout", "aws-header"),
+    "data-analyst": ("data-analyst-tryout", "notebook-header"),
+    "functional-analyst": ("functional-analyst-tryout", "analysis-header"),
 }
 
 

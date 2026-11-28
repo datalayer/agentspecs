@@ -255,9 +255,9 @@ class TestTheCogCatalogue:
 
     def test_each_extends_the_worker_the_issue_names(self):
         assert {cog.id: cog.extends.split(":")[0] for cog in list_cogs()} == {
-            "cog-crawler": "worker-crawler",
-            "cog-sales-pipeline-board-report": "worker-sales-pipeline-board-report",
-            "cog-customer-interviewer": "worker-customer-interviewer",
+            "cog-crawler": "crawler",
+            "cog-sales-pipeline-board-report": "sales-pipeline-board-report",
+            "cog-customer-interviewer": "customer-interviewer",
         }
 
     def test_the_cogs_under_a_frame_are_found_through_inheritance_too(self):
@@ -267,9 +267,9 @@ class TestTheCogCatalogue:
 
 class TestACogResolves:
     def test_it_is_the_agent_it_extends_with_what_it_says_differently(self):
-        agent = yaml.safe_load((ROOT / "agents" / "worker-crawler.yaml").read_text())
+        agent = yaml.safe_load((ROOT / "agents" / "crawler.yaml").read_text())
         cog = get_resolved_cog("cog-crawler")
-        assert cog["agent"] == "worker-crawler"
+        assert cog["agent"] == "crawler"
         for inherited in ("model", "harness", "sandbox_variant", "memory", "icon", "suggestions"):
             assert cog[inherited] == agent[inherited]
         assert cog["id"] == "cog-crawler" and cog["name"] == "Crawler Cog"
@@ -279,7 +279,7 @@ class TestACogResolves:
         assert "extends" not in cog and "includes" not in cog
 
     def test_its_frames_give_it_capability_and_context(self):
-        agent = yaml.safe_load((ROOT / "agents" / "worker-crawler.yaml").read_text())
+        agent = yaml.safe_load((ROOT / "agents" / "crawler.yaml").read_text())
         cog = get_resolved_cog("cog-crawler")
         assert cog["frames"] == ["web-research"]
         # The Frame's skill is added to the agent's, once.
@@ -305,7 +305,7 @@ class TestACogResolves:
         assert cog["system_prompt"].count("Never put a secret") == 1
 
     def test_a_kind_that_cannot_be_resolved_is_refused_rather_than_resolved_as_context(self):
-        cog = {"id": "c", "name": "C", "extends": "worker-crawler", "frames": ["web-research"]}
+        cog = {"id": "c", "name": "C", "extends": "crawler", "frames": ["web-research"]}
         assert resolve_cog({**cog, "kind": "context"})["kind"] == "context"
         for kind in ("model", "combined"):
             with pytest.raises(CogError, match="cannot be resolved yet"):
@@ -326,17 +326,17 @@ class TestACogResolves:
 
     def test_a_cog_with_no_frame_is_refused(self):
         with pytest.raises(ValidationError, match="at least one Frame"):
-            resolve_cog({"id": "c", "name": "C", "extends": "worker-crawler", "frames": []})
+            resolve_cog({"id": "c", "name": "C", "extends": "crawler", "frames": []})
 
     def test_a_cog_extends_an_agent_that_exists_and_does_not_take_its_id(self):
         with pytest.raises(CogError, match="not an agent spec"):
             resolve_cog({"id": "c", "name": "C", "extends": "ghost:0.0.1", "frames": ["web-research"]})
         with pytest.raises(CogError, match="has the id of an agent"):
-            resolve_cog({"id": "worker-crawler", "name": "C", "extends": "worker-crawler", "frames": ["web-research"]})
+            resolve_cog({"id": "crawler", "name": "C", "extends": "crawler", "frames": ["web-research"]})
 
     def test_a_cog_naming_a_frame_that_does_not_exist_is_refused_by_name(self):
         with pytest.raises(CogError, match="ghost"):
-            resolve_cog({"id": "c", "name": "C", "extends": "worker-crawler", "frames": ["ghost"]})
+            resolve_cog({"id": "c", "name": "C", "extends": "crawler", "frames": ["ghost"]})
 
 
 class TestExtensionOverFragments:

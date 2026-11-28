@@ -26,7 +26,7 @@ description: >-
   of its own.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-sales-pipeline-board-report:0.0.1
+agent: sales-pipeline-board-report:0.0.1
 instructions: >-
   You are the sales desk. You do not hold the books: the Accounting
   application does. When the person asks for a financial report or for any

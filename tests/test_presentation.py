@@ -23,14 +23,14 @@ AGENTS = Path(__file__).resolve().parents[1] / "agentspecs" / "agents"
 
 #: The seed agents and their public demos.
 DEMOS = {
-    "marketer-tryout": "worker-marketer",
-    "shopper-tryout": "worker-shopper",
-    "accountant-tryout": "worker-accountant",
-    "traveller-tryout": "worker-traveller",
-    "terra-tryout": "worker-terra",
-    "aws-steward-tryout": "worker-steward-aws",
-    "data-analyst-tryout": "worker-data-analyst",
-    "functional-analyst-tryout": "worker-functional-analyst",
+    "marketer-tryout": "marketer",
+    "shopper-tryout": "shopper",
+    "accountant-tryout": "accountant",
+    "traveller-tryout": "traveller",
+    "terra-tryout": "terra",
+    "aws-steward-tryout": "steward-aws",
+    "data-analyst-tryout": "data-analyst",
+    "functional-analyst-tryout": "functional-analyst",
 }
 
 

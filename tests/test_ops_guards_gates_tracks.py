@@ -148,7 +148,7 @@ class TestAGuardExtendsAPolicy:
         with pytest.raises(ValidationError):
             GuardSpec(**{key: value for key, value in _guard().items() if key != "extends"})
         with pytest.raises(ValidationError, match="is not a Policy of the catalogue"):
-            GuardSpec(**_guard(extends="worker-crawler:0.0.1"))
+            GuardSpec(**_guard(extends="crawler:0.0.1"))
         with pytest.raises(ValidationError, match="is not a Policy of the catalogue"):
             resolve_guard(_guard(extends="default-platform-user:0.0.1"))
         with pytest.raises(ValidationError, match="does not have"):
@@ -296,7 +296,7 @@ class TestTheComprehensiveOp:
     def test_it_uses_every_kind_of_spec(self):
         op = get_resolved_op(OP)
         assert [cog["id"] for cog in op["cogs"]] == ["cog-sales-pipeline-board-report"]
-        assert op["cogs"][0]["agent"] == "worker-sales-pipeline-board-report"
+        assert op["cogs"][0]["agent"] == "sales-pipeline-board-report"
         assert op["frames"] == ["datalayer"]
         assert op["lineage"] == ["datalayer", "sales-pipeline", "board-reporting"]
         assert all(op["guards"][stage.value] for stage in GuardStage)

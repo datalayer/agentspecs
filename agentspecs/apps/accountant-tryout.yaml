@@ -29,7 +29,7 @@ description: >-
   receivables, payments to match or a trial balance: a demo that reads
   Datalayer's demo Odoo books and changes nothing.
 owner: Datalayer <info@datalayer.io>
-agent: worker-accountant:0.0.1
+agent: accountant:0.0.1
 # The demo Odoo, through Datalayer's gateway, read only, in the demo account.
 connections:
   - server: odoo-accounting:0.0.1

@@ -34,7 +34,7 @@ description: >-
   Builds the board's sales pipeline report under the Sales Pipeline and the
   Board Reporting Frames.
 
-extends: worker-sales-pipeline-board-report:0.0.1
+extends: sales-pipeline-board-report:0.0.1
 
 frames:                     # in order: the subject, then the audience
   - sales-pipeline:0.0.1
@@ -86,9 +86,9 @@ Frames, and what was it checked against?* — is answered by the spec itself.
 
 | Id | Extends | Frames | Enabled |
 | --- | --- | --- | --- |
-| `cog-crawler` | `worker-crawler` | `web-research` | yes |
-| `cog-sales-pipeline-board-report` | `worker-sales-pipeline-board-report` | `sales-pipeline`, `board-reporting` | no |
-| `cog-customer-interviewer` | `worker-customer-interviewer` | `customer-research` | no |
+| `cog-crawler` | `crawler` | `web-research` | yes |
+| `cog-sales-pipeline-board-report` | `sales-pipeline-board-report` | `sales-pipeline`, `board-reporting` | no |
+| `cog-customer-interviewer` | `customer-interviewer` | `customer-research` | no |
 
 ## In Python
 
@@ -97,7 +97,7 @@ from agentspecs.cogs import cogs_using, get_cog, get_resolved_cog
 
 get_cog("cog-crawler").frames                 # ['web-research:0.0.1'] — as written
 cog = get_resolved_cog("cog-crawler")         # flat
-cog["agent"], cog["frames"]                   # 'worker-crawler', ['web-research']
+cog["agent"], cog["frames"]                   # 'crawler', ['web-research']
 cog["skills"]                                 # the agent's, then the Frame's
 cog["frame_context"]["lineage"]               # ['datalayer', 'web-research']
 [cog.id for cog in cogs_using("datalayer")]   # every Cog under the company Frame

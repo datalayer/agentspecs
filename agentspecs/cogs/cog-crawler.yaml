@@ -14,7 +14,7 @@ description: >-
   before it is reported.
 
 # A Cog extends an agent...
-extends: worker-crawler:0.0.1
+extends: crawler:0.0.1
 
 # ...and is equipped with Frames.
 frames:

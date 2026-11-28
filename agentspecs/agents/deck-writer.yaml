@@ -47,7 +47,7 @@ skills: []
 # mounted, and run there: each is a command of the plugin, run on the page
 # the person is looking at and saved to the decks server when the plugin was
 # given one. `decks` names that toolset (`frontend-tools/decks.yaml`) so the
-# spec says which page it sits beside — the same set `worker-pitcher` names;
+# spec says which page it sits beside — the same set `pitcher` names;
 # the handlers never come from here. See reactor.datalayer.tech/agent-tools.
 backend_tools: []
 frontend_tools:

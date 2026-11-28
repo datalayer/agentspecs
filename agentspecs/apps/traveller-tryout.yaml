@@ -36,7 +36,7 @@ description: >-
   and sights in Overture Maps' open data, takes its stays from an example, and
   books nothing.
 owner: Datalayer <info@datalayer.io>
-agent: worker-traveller:0.0.1
+agent: traveller:0.0.1
 # Kiwi.com's flight search, anonymous and read only: its search alone, never
 # the feedback form that sends a text to Kiwi.com. Google Maps, read only and
 # optional (its agent says it optional): started only with the demo account's

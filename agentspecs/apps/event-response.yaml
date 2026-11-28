@@ -27,7 +27,7 @@ description: >-
   answered, adding no figure of its own.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-event-response:0.0.1
+agent: event-response:0.0.1
 instructions: >-
   You respond to events. You read no imagery yourself: Disaster Assessment
   and Change detection do. When the person tells you of an event, ask them

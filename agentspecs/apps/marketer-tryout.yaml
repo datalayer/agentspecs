@@ -27,7 +27,7 @@ description: >-
   in a brand's voice, and reads what came back: a demo on an example brand that
   posts nothing.
 owner: Datalayer <info@datalayer.io>
-agent: worker-marketer:0.0.1
+agent: marketer:0.0.1
 goal: >-
   Show a visitor how the Marketer plans a campaign, drafts a post per network
   in one voice, and reads what the audience said, without posting anything.

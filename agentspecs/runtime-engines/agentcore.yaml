@@ -4,7 +4,7 @@
 # Runtime Engine Specification: AWS AgentCore
 #
 # What runs and hosts an agent (`runtime_engine`, on the line after
-# `harness` in an agent spec). `agents/worker-steward-aws.yaml` runs on it.
+# `harness` in an agent spec). `agents/steward-aws.yaml` runs on it.
 
 id: agentcore
 version: 0.0.1

@@ -24,7 +24,7 @@ ROOT = Path(ui.__file__).resolve().parent
 #: Each page UI: the agent that has it, its public demo, and the tools of its set.
 PAGE_UIS = {
     "page-deck": (
-        "worker-marketer",
+        "marketer",
         "marketer-tryout",
         [
             "deckCreate",
@@ -39,7 +39,7 @@ PAGE_UIS = {
         ],
     ),
     "page-sheet": (
-        "worker-accountant",
+        "accountant",
         "accountant-tryout",
         [
             "sheetCreate",
@@ -55,7 +55,7 @@ PAGE_UIS = {
     # The Functional Analyst's canvas and diagrams (the user, 19 November 2026): the tools of
     # @datalayer/reactor-excalidraw and @datalayer/reactor-mermaid, run in the page.
     "page-excalidraw": (
-        "worker-functional-analyst",
+        "functional-analyst",
         "functional-analyst-tryout",
         [
             "excalidrawInsertNode",
@@ -72,7 +72,7 @@ PAGE_UIS = {
         ],
     ),
     "page-mermaid": (
-        "worker-functional-analyst",
+        "functional-analyst",
         "functional-analyst-tryout",
         [
             "mermaidSetDiagram",
@@ -84,7 +84,7 @@ PAGE_UIS = {
         ],
     ),
     "page-react-flow": (
-        "worker-functional-analyst",
+        "functional-analyst",
         "functional-analyst-tryout",
         ["reactFlowListShapes", "reactFlowInsertShape", "reactFlowLinkShapes", "reactFlowMoveShape"],
     ),
@@ -104,7 +104,7 @@ def test_a_page_ui_is_a_ui_and_a_frontend_tool_set_of_one_id():
     # A UI that draws a backend tool's card hands no tool; an id that is no id reads no file.
     assert not ui.hands_frontend_tools("trial-balance")
     assert not ui.hands_frontend_tools("books-header")
-    assert not ui.hands_frontend_tools("../agents/worker-marketer")
+    assert not ui.hands_frontend_tools("../agents/marketer")
 
 
 @pytest.mark.parametrize("ui_id", sorted(PAGE_UIS))
@@ -189,7 +189,7 @@ def test_the_public_demo_has_it_and_builds_from_its_example_only(ui_id):
 
 
 def test_the_accountant_reads_before_it_writes_over_the_persons_cells():
-    for spec in (raw("agents", "worker-accountant")["system_prompt"], raw("apps", "accountant-tryout")["instructions"]):
+    for spec in (raw("agents", "accountant")["system_prompt"], raw("apps", "accountant-tryout")["instructions"]):
         said = " ".join(spec.split())
         assert "sheetReadRange before" in said
         assert "=SUM(" in said
@@ -197,7 +197,7 @@ def test_the_accountant_reads_before_it_writes_over_the_persons_cells():
 
 def test_the_marketer_lays_a_deck_out_in_one_or_two_calls():
     # One call a slide took a run a slide, and a message takes ten runs of page tools at most.
-    agent = " ".join(raw("agents", "worker-marketer")["system_prompt"].split())
+    agent = " ".join(raw("agents", "marketer")["system_prompt"].split())
     demo = " ".join(raw("apps", "marketer-tryout")["instructions"].split())
     assert "in one or two deckAddSlides calls" in agent
     assert "in one deckAddSlides call" in demo
@@ -207,7 +207,7 @@ def test_the_marketer_lays_a_deck_out_in_one_or_two_calls():
 
 
 def test_the_analysts_suggestions_name_the_surface_and_the_deliverable():
-    functional = raw("agents", "worker-functional-analyst")
+    functional = raw("agents", "functional-analyst")
     functional_suggestions = " ".join(item["text"] for item in functional["suggestions"])
     for surface in ("Mermaid", "React Flow", "Excalidraw"):
         assert surface in functional_suggestions
@@ -215,7 +215,7 @@ def test_the_analysts_suggestions_name_the_surface_and_the_deliverable():
     assert "Browser, API, Queue, Worker, and Database" in functional_suggestions
     assert "frontend, backend, data stores" in functional_suggestions
 
-    data = raw("agents", "worker-data-analyst")
+    data = raw("agents", "data-analyst")
     data_suggestions = " ".join(item["text"] for item in data["suggestions"])
     assert "complete exploratory Jupyter notebook" in data_suggestions
     assert "title, data overview, quality checks" in data_suggestions
@@ -229,11 +229,11 @@ def test_the_analysts_suggestions_name_the_surface_and_the_deliverable():
 
 #: Every agent and demo that builds a sheet, with the title bar's tool it sets beside it.
 SHEET_BUILDERS = {
-    ("agents", "worker-accountant"): "setBooksHeader",
+    ("agents", "accountant"): "setBooksHeader",
     ("apps", "accountant-tryout"): "setBooksHeader",
-    ("agents", "worker-data-analyst"): "notebookSetHeader",
+    ("agents", "data-analyst"): "notebookSetHeader",
     ("apps", "data-analyst-tryout"): "notebookSetHeader",
-    ("agents", "worker-steward-aws"): "setAwsHeader",
+    ("agents", "steward-aws"): "setAwsHeader",
     ("apps", "aws-steward-tryout"): "setAwsHeader",
 }
 

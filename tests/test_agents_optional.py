@@ -57,7 +57,7 @@ def test_optional_names_the_agents_own_servers_and_skills():
 
 def test_the_marketer_needs_one_network_and_neither_search_nor_the_repositories():
     agents = dict(_agents())
-    marketer = agents["worker-marketer"]["optional"]
+    marketer = agents["marketer"]["optional"]
     assert marketer["mcp_servers"] == [
         "discord:0.0.1",
         "linkedin:0.0.1",
@@ -92,8 +92,8 @@ def test_the_marketer_needs_one_network_and_neither_search_nor_the_repositories(
         ]
     ]
     # Crawling asks no key (25 November 2026): nothing of the Shopper's is optional.
-    assert "optional" not in agents["worker-shopper"]
-    assert "crawl:0.0.1" in agents["worker-shopper"]["skills"]
+    assert "optional" not in agents["shopper"]
+    assert "crawl:0.0.1" in agents["shopper"]["skills"]
 
 
 def test_the_skill_said_optional_is_the_one_reading_github():
@@ -113,7 +113,7 @@ def test_crawl_asks_no_key_and_no_agent_calls_it_optional():
     assert crawl["envvars"] == []
     assert not crawl.get("optional_env_vars")
     carrying = [name for name, agent in _agents() if "crawl:0.0.1" in (agent.get("skills") or [])]
-    assert {"worker-marketer", "worker-shopper", "worker-traveller"} <= set(carrying)
+    assert {"marketer", "shopper", "traveller"} <= set(carrying)
     for name, agent in _agents():
         assert "crawl:0.0.1" not in ((agent.get("optional") or {}).get("skills") or []), name
 
@@ -136,7 +136,7 @@ def test_every_agent_that_names_tavily_may_start_without_it():
     """
     naming = [name for name, agent in _agents() if "tavily:0.0.1" in (agent.get("mcp_servers") or [])]
     assert len(naming) == 35
-    assert {"worker-crawler", "web-researcher-codemode", "web-researcher", "web-researcher"} <= set(naming)
+    assert {"crawler", "web-researcher-codemode", "web-researcher", "web-researcher"} <= set(naming)
     for name, agent in _agents():
         if "tavily:0.0.1" in (agent.get("mcp_servers") or []):
             assert "tavily:0.0.1" in ((agent.get("optional") or {}).get("mcp_servers") or []), name
@@ -156,7 +156,7 @@ def test_linkedin_through_iam_and_its_browser_server():
     from the chat, it reads LinkedIn too. Both optional, in its one-network group.
     """
     agents = dict(_agents())
-    marketer = agents["worker-marketer"]
+    marketer = agents["marketer"]
     assert "linkedin:0.0.1" in marketer["mcp_servers"]
     assert "linkedin:0.0.1" in marketer["optional"]["mcp_servers"]
     assert "linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
@@ -197,7 +197,7 @@ def test_the_linkedin_session_cookie_says_which_cookie_to_copy():
 
 def test_the_marketer_posts_through_the_linked_accounts_and_asks_first():
     """datalayer-social (0.0.189): no pasted secret, a linked account, every post approved."""
-    marketer = dict(_agents())["worker-marketer"]
+    marketer = dict(_agents())["marketer"]
     for ref in (
         "social-accounts:0.0.1",
         "social-post-x:0.0.1",
@@ -229,13 +229,13 @@ def test_the_marketer_application_needs_one_network_as_its_agent_does():
     ]
     assert app_problems(parse_app(spec)) == []
     # Only a server its agent says optional may be.
-    spec["agent"] = "worker-shopper:0.0.1"
+    spec["agent"] = "shopper:0.0.1"
     assert any("is optional, and its agent does not start without it" in p for p in app_problems(parse_app(spec)))
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
     """15 November 2026: Bluesky read and acted on through IAM, no app password; the server stays in the catalogue."""
-    marketer = dict(_agents())["worker-marketer"]
+    marketer = dict(_agents())["marketer"]
     servers = [_base(ref) for ref in marketer["mcp_servers"]]
     assert "bluesky" not in servers
     assert "bluesky:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "apps" / "marketer.yaml").read_text())["connections"]]
@@ -258,7 +258,7 @@ def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
 
 def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budget():
     """15 November 2026: X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
-    marketer = dict(_agents())["worker-marketer"]
+    marketer = dict(_agents())["marketer"]
     assert "x" not in [_base(ref) for ref in marketer["mcp_servers"]]
     assert "x:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "apps" / "marketer.yaml").read_text())["connections"]]
     assert (ROOT / "mcp-servers" / "x.yaml").exists()
@@ -298,7 +298,7 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
 
 def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
     """The Traveller (the user, 15 November 2026): Kiwi.com anonymous, Booking.com and Google Maps the person's own."""
-    traveller = dict(_agents())["worker-traveller"]
+    traveller = dict(_agents())["traveller"]
     # Overture Maps (19 November 2026): the gateway's open places. Optional since 22 November 2026 (the
     # gateway takes a DATALAYER_API_KEY), so that an anonymous visitor is shown the Traveller.
     # Belgian transport through the gateway, optional like Overture (28 November 2026).
@@ -329,7 +329,7 @@ def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
 
 def test_the_marketer_mails_the_person_alone_through_datalayer():
     """15 November 2026: datalayer-skills' email skill, optional for the Marketer; no address, no mail credential."""
-    marketer = dict(_agents())["worker-marketer"]
+    marketer = dict(_agents())["marketer"]
     assert "datalayer-email:0.0.1" in marketer["skills"]
     assert "datalayer-email:0.0.1" in marketer["optional"]["skills"]
     spec = yaml.safe_load((ROOT / "skills" / "datalayer-email.yaml").read_text())
@@ -341,7 +341,7 @@ def test_the_marketer_mails_the_person_alone_through_datalayer():
 
 def test_the_marketer_finds_stock_pictures_when_the_person_has_a_key():
     """18 November 2026: datalayer-skills' image-stock, optional for the Marketer; no key is required, one is enough."""
-    marketer = dict(_agents())["worker-marketer"]
+    marketer = dict(_agents())["marketer"]
     assert "image-stock:0.0.1" in marketer["skills"]
     assert "image-stock:0.0.1" in marketer["optional"]["skills"]
     assert "image-stock" in marketer["system_prompt"] and "credit line" in marketer["system_prompt"]
@@ -366,4 +366,4 @@ def test_the_marketer_finds_stock_pictures_when_the_person_has_a_key():
         assert (declared["id"], declared["version"]) == (name, version)
     # Only the Marketer carries it: its firewall opens the web, the others' name their hosts.
     carriers = [name for name, agent in _agents() if "image-stock:0.0.1" in (agent.get("skills") or [])]
-    assert carriers == ["worker-marketer"]
+    assert carriers == ["marketer"]

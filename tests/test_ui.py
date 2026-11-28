@@ -349,7 +349,7 @@ def test_a_ui_says_where_it_goes_in_the_chat():
 
 #: The seed agents that bring cards to the chat. The seventh, the Data Analyst
 #: (18 November 2026), brings none yet: what it does lands in the notebook's cells.
-SEED_AGENTS = ["worker-marketer", "worker-shopper", "worker-accountant", "worker-traveller", "worker-terra", "worker-steward-aws"]
+SEED_AGENTS = ["marketer", "shopper", "accountant", "traveller", "terra", "steward-aws"]
 
 
 def _brought(agent_id):
@@ -380,14 +380,14 @@ def test_each_seed_agent_has_ui_in_the_chat_and_an_a2ui_message(agent_id):
 
 
 SEED_AGENTS_WITH_COMPOSER = {
-    "worker-marketer": "marketer-tryout",
-    "worker-shopper": "shopper-tryout",
-    "worker-accountant": "accountant-tryout",
-    "worker-traveller": "traveller-tryout",
-    "worker-terra": "terra-tryout",
-    "worker-steward-aws": "aws-steward-tryout",
-    "worker-data-analyst": "data-analyst-tryout",
-    "worker-functional-analyst": "functional-analyst-tryout",
+    "marketer": "marketer-tryout",
+    "shopper": "shopper-tryout",
+    "accountant": "accountant-tryout",
+    "traveller": "traveller-tryout",
+    "terra": "terra-tryout",
+    "steward-aws": "aws-steward-tryout",
+    "data-analyst": "data-analyst-tryout",
+    "functional-analyst": "functional-analyst-tryout",
 }
 
 

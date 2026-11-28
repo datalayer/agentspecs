@@ -52,7 +52,7 @@ One YAML per Op under `agentspecs/ops/`, named for its id.
 | | What | Which |
 | --- | --- | --- |
 | **Frames** orient the work | 3 | `datalayer` at the workflow level; `sales-pipeline` and `board-reporting` on the Cog |
-| **A Cog** performs the work | 1 | `cog-sales-pipeline-board-report`, which extends the agent `worker-sales-pipeline-board-report` |
+| **A Cog** performs the work | 1 | `cog-sales-pipeline-board-report`, which extends the agent `sales-pipeline-board-report` |
 | **Guards** verify the work | 12 | of all seven categories, at all four stages, each extending a Policy |
 | **Gates** decide | 8 | from "stop before starting" to "a person approves the release" |
 | **A Track** makes it accountable | 1 | `financial-reporting`: the full record, seven years |

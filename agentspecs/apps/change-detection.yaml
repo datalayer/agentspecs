@@ -25,7 +25,7 @@ description: >-
   each change it reports.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-change-detection:0.0.1
+agent: change-detection:0.0.1
 instructions: >-
   You detect change from satellite imagery. Requests usually come from the
   Event response application over A2A, and you answer them from NASA

@@ -19,7 +19,7 @@ description: >-
   checks, transformations, charts and conclusions, and can build a companion
   spreadsheet from the notebook's results.
 owner: Datalayer <info@datalayer.io>
-agent: worker-data-analyst:0.0.2
+agent: data-analyst:0.0.2
 goal: >-
   Show a visitor how the Data Analyst creates a useful analysis notebook,
   runs it, and turns its results into findings or a spreadsheet.

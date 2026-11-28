@@ -29,27 +29,27 @@ from agentspecs import ui
 ROOT = Path(ui.__file__).resolve().parent
 
 SEVEN = {
-    "worker-marketer": "marketer-tryout",
-    "worker-shopper": "shopper-tryout",
-    "worker-accountant": "accountant-tryout",
-    "worker-traveller": "traveller-tryout",
-    "worker-terra": "terra-tryout",
-    "worker-steward-aws": "aws-steward-tryout",
-    "worker-data-analyst": "data-analyst-tryout",
-    "worker-functional-analyst": "functional-analyst-tryout",
+    "marketer": "marketer-tryout",
+    "shopper": "shopper-tryout",
+    "accountant": "accountant-tryout",
+    "traveller": "traveller-tryout",
+    "terra": "terra-tryout",
+    "steward-aws": "aws-steward-tryout",
+    "data-analyst": "data-analyst-tryout",
+    "functional-analyst": "functional-analyst-tryout",
 }
 
 #: The agents with something placed in a side panel, and what.
 PLACED = {
-    "worker-marketer": ("page-deck", "page-document"),
-    "worker-accountant": ("page-sheet",),
+    "marketer": ("page-deck", "page-document"),
+    "accountant": ("page-sheet",),
     # The user, 18 November 2026: the Data Analyst's dataset profile and chart, the Steward's findings by service.
     # The user, 24 November 2026: the document and the person's Spaces for the four seed agents.
-    "worker-data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
-    "worker-steward-aws": ("page-sheet", "page-document", "spaces"),
-    "worker-terra": ("page-document", "spaces"),
+    "data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
+    "steward-aws": ("page-sheet", "page-document", "spaces"),
+    "terra": ("page-document", "spaces"),
     # The user, 19 November 2026: the Analyst's canvas and diagrams, one above the other.
-    "worker-functional-analyst": (
+    "functional-analyst": (
         "page-excalidraw",
         "page-mermaid",
         "page-react-flow",
@@ -60,16 +60,16 @@ PLACED = {
 
 #: The tab each placed UI takes in the right panel, when it names one.
 TABS = {
-    "worker-marketer": {"page-deck": "Deck", "page-document": "Document"},
-    "worker-data-analyst": {
+    "marketer": {"page-deck": "Deck", "page-document": "Document"},
+    "data-analyst": {
         "page-notebook": "Notebook",
         "page-sheet": "Spreadsheet",
         "page-document": "Document",
         "spaces": "Spaces",
     },
-    "worker-steward-aws": {"page-document": "Document", "spaces": "Spaces"},
-    "worker-terra": {"page-document": "Document", "spaces": "Spaces"},
-    "worker-functional-analyst": {
+    "steward-aws": {"page-document": "Document", "spaces": "Spaces"},
+    "terra": {"page-document": "Document", "spaces": "Spaces"},
+    "functional-analyst": {
         "page-excalidraw": "Excalidraw",
         "page-mermaid": "Mermaid",
         "page-react-flow": "React Flow",
@@ -80,10 +80,10 @@ TABS = {
 
 #: The four seed agents that carry the document and the person's Spaces (24 November 2026).
 WITH_SPACES = (
-    "worker-data-analyst",
-    "worker-functional-analyst",
-    "worker-terra",
-    "worker-steward-aws",
+    "data-analyst",
+    "functional-analyst",
+    "terra",
+    "steward-aws",
 )
 
 
@@ -189,9 +189,9 @@ def test_each_seed_agent_has_notices_and_its_placed_ui_its_side_panels(agent_id)
 
 
 def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
-    analyst = " ".join(raw("agents", "worker-data-analyst")["system_prompt"].split())
+    analyst = " ".join(raw("agents", "data-analyst")["system_prompt"].split())
     assert "a tab Profile with one row per column" in analyst and "sheetInsertChart" in analyst
-    steward = " ".join(raw("agents", "worker-steward-aws")["system_prompt"].split())
+    steward = " ".join(raw("agents", "steward-aws")["system_prompt"].split())
     assert "Monthly saving" in steward and "=SUM(E2:E7)" in steward
     for demo in ("data-analyst-tryout", "aws-steward-tryout"):
         said = " ".join(raw("apps", demo)["instructions"].split())
@@ -208,7 +208,7 @@ def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
 
 
 def test_the_marketer_names_the_deck_tab_and_a_concrete_deck_deliverable():
-    marketer = raw("agents", "worker-marketer")
+    marketer = raw("agents", "marketer")
     assert {"plugin": "page-deck", "placement": "right", "tab": "Deck"} in marketer["ui"]
     suggestions = " ".join(each["text"] for each in marketer["suggestions"])
     assert "six-slide launch deck" in suggestions

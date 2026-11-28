@@ -14,7 +14,7 @@ description: >-
   Board Reporting Frames: figures computed by the definitions the sales
   organization uses, written the way the board reads.
 
-extends: worker-sales-pipeline-board-report:0.0.1
+extends: sales-pipeline-board-report:0.0.1
 
 # In order: the subject, then the audience.
 frames:

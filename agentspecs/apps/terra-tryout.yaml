@@ -24,11 +24,11 @@ description: >-
   their figures show: a demo that searches the live catalogue and reads its
   figures from an example, downloading no imagery.
 owner: Datalayer <info@datalayer.io>
-# Its agent, worker-terra, since 14 November 2026: the visitors' runtime
+# Its agent, terra, since 14 November 2026: the visitors' runtime
 # runs agent-runtimes 1.6.48 with agentspecs 0.0.186, which have it; until then
-# the demo stood in on worker-change-detection. The instructions below carry
+# the demo stood in on change-detection. The instructions below carry
 # the demo.
-agent: worker-terra:0.0.1
+agent: terra:0.0.1
 # NASA Earthdata's catalogue through Datalayer's gateway: its searches, read only.
 connections:
   - server: earthdata:0.0.1

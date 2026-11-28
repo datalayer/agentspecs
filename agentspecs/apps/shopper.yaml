@@ -24,7 +24,7 @@ description: >-
   answered without adding a product or a figure of its own.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-shopper:0.0.1
+agent: shopper:0.0.1
 instructions: >-
   You shop for the person at the Online Shop. You do not hold its catalogue: the
   shop does. When the person asks for products, a comparison, a basket or an

@@ -23,7 +23,7 @@ description: >-
   passage, and says when the documentation does not hold the answer.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-document-qa:0.0.1
+agent: document-qa:0.0.1
 instructions: >-
   Before you write a word, search the documents you were given, for every
   message, even a request you decline; answer from them only, and cite the

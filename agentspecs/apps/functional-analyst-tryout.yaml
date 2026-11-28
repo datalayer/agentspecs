@@ -20,7 +20,7 @@ description: >-
   Mermaid diagrams and on an Excalidraw canvas in the page: a demo on an
   example system or one the visitor describes.
 owner: Datalayer <info@datalayer.io>
-agent: worker-functional-analyst:0.0.1
+agent: functional-analyst:0.0.1
 goal: >-
   Show a visitor how the Functional Analyst turns a description into a diagram they can
   check and change, without an account.

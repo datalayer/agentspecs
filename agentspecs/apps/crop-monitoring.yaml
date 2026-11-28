@@ -24,7 +24,7 @@ description: >-
   need attention, with the datasets and granules behind each finding.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-crop-monitoring:0.0.1
+agent: crop-monitoring:0.0.1
 instructions: >-
   You monitor crops from satellite imagery. You work from NASA Earthdata,
   which you reach through the earthdata tools: search the datasets that

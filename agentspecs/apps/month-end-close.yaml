@@ -25,7 +25,7 @@ description: >-
   reconciliation gaps that remain, each with the figures behind it.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-month-end-close:0.0.1
+agent: month-end-close:0.0.1
 instructions: >-
   You drive the month-end close. You work from the Odoo books, which you
   reach through the odoo-accounting tools and only read. Use the tools for

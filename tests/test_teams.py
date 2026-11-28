@@ -212,7 +212,7 @@ class TestJupyterTeam:
 
     def test_the_analyst_supervises_and_cannot_end_the_run(self):
         team = get_team("jupyter")
-        assert team.supervisor.ref == "worker-data-analyst:0.0.2"
+        assert team.supervisor.ref == "data-analyst:0.0.2"
         # A front door that could end the run would end it when its own
         # analysis is done, which is exactly when a requested write-up, deck or
         # compaction has not happened yet.
@@ -221,7 +221,7 @@ class TestJupyterTeam:
     def test_all_six_specialists_are_members(self):
         team = get_team("jupyter")
         assert [m.ref for m in team.agents] == [
-            "worker-data-analyst:0.0.2",
+            "data-analyst:0.0.2",
             "jupyter-notebook-reviewer:0.0.1",
             "jupyter-notebook-writer:0.0.1",
             "deck-writer:0.0.1",
@@ -478,17 +478,17 @@ class TestScenes:
         from agentspecs.apps import APP_CATALOGUE, app_setup
 
         assert app_setup(APP_CATALOGUE["month-end-close"]) == [
-            "The agent 'worker-month-end-close:0.0.1' is not enabled.",
+            "The agent 'month-end-close:0.0.1' is not enabled.",
         ]
         assert app_setup(APP_CATALOGUE["crop-monitoring"]) == [
-            "The agent 'worker-crop-monitoring:0.0.1' is not enabled.",
+            "The agent 'crop-monitoring:0.0.1' is not enabled.",
         ]
         assert app_setup(APP_CATALOGUE["event-response"]) == [
-            "The agent 'worker-event-response:0.0.1' is not enabled.",
+            "The agent 'event-response:0.0.1' is not enabled.",
         ]
         for identity in ("disaster-assessment", "change-detection"):
             assert app_setup(APP_CATALOGUE[identity]) == [
-                f"The agent 'worker-{identity}:0.0.1' is not enabled.",
+                f"The agent '{identity}:0.0.1' is not enabled.",
             ]
 
     def test_earthdata_reads_its_searches_at_can_read(self):

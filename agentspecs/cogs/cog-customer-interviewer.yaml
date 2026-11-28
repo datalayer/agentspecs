@@ -13,7 +13,7 @@ description: >-
   consent first, no leading question, and insights that each cite the
   interviewee's own words.
 
-extends: worker-customer-interviewer:0.0.1
+extends: customer-interviewer:0.0.1
 
 frames:
   - customer-research:0.0.1

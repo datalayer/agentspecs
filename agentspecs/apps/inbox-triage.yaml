@@ -23,7 +23,7 @@ description: >-
   replies, and asks before anything is sent.
 owner: Datalayer <info@datalayer.io>
 
-agent: worker-mail-triage:0.0.1
+agent: mail-triage:0.0.1
 goal: >-
   Keep my inbox sorted, draft the replies, and never send without my approval.
 instructions: >-
