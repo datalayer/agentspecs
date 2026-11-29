@@ -20,7 +20,7 @@ provider: aws-agentcore         # datalayer | poppy | aws-agentcore | oidc
 protocols: [ag-ui, a2a, mcp]    # protocols of the catalogue it speaks
 inbound:                        # how a caller proves it on the way in
   kind: jwt
-  discovery_url: https://prod1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
+  discovery_url: https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
   algorithms: [RS256]
   clients: [datalayer-platform]
 workload:

@@ -23,7 +23,7 @@ from agentspecs.identities import (
     list_identities,
 )
 
-DISCOVERY = "https://prod1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration"
+DISCOVERY = "https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration"
 AGENTS = Path(__file__).resolve().parents[1] / "agentspecs" / "agents"
 
 

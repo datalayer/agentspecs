@@ -247,8 +247,8 @@ policy:
     # egress_hosts() derives them: Cost Explorer and Cost Optimization Hub in
     # us-east-1; STS (the read role assumed) and Compute Optimizer in each
     # region the tools read — AWS's commercial regions enabled by default.
-    # Then Datalayer's own: r1.datalayer.run for the model's inference and the
-    # session's record, prod1.datalayer.run for IAM (the invocation's token
+    # Then Datalayer's own: run1.datalayer.run for the model's inference and the
+    # session's record, core1.datalayer.run for IAM (the invocation's token
     # exchanged for the inference token) and the Space its week's report is
     # written in.
     egress:
@@ -288,8 +288,8 @@ policy:
       - compute-optimizer.ap-southeast-1.amazonaws.com:443
       - sts.ap-southeast-2.amazonaws.com:443
       - compute-optimizer.ap-southeast-2.amazonaws.com:443
-      - r1.datalayer.run:443
-      - prod1.datalayer.run:443
+      - run1.datalayer.run:443
+      - core1.datalayer.run:443
       # The tokenizer file every runtime fetches (tiktoken's encodings; the
       # user, 15 November 2026).
       - openaipublic.blob.core.windows.net:443

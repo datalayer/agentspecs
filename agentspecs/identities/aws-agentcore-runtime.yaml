@@ -15,8 +15,8 @@ provider: aws-agentcore
 protocols: [ag-ui, a2a, mcp]
 inbound:
   kind: jwt
-  issuer: https://prod1.datalayer.run/api/iam/v1/oauth
-  discovery_url: https://prod1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
+  issuer: https://core1.datalayer.run/api/iam/v1/oauth
+  discovery_url: https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
   algorithms: [RS256]
   audiences: ["arn:aws:bedrock-agentcore:<region>:<account>:runtime/<runtime-id>"]
   clients: [datalayer-platform]

@@ -13,7 +13,7 @@ subject: person
 provider: datalayer
 inbound:
   kind: session
-  issuer: https://prod1.datalayer.run/api/iam/v1/oauth
+  issuer: https://core1.datalayer.run/api/iam/v1/oauth
   algorithms: [HS256]
   lifetime_seconds: 86400
 credentials:

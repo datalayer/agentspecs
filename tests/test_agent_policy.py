@@ -60,7 +60,7 @@ def test_an_exact_egress_agent_names_hosts_on_443_and_no_wildcard(name):
     egress = yaml.safe_load((AGENTS_DIR / name).read_text())["policy"]["shield"]["egress"]
     assert egress and not any("*" in entry for entry in egress), egress
     assert all(entry.endswith(":443") for entry in egress), egress
-    assert {"r1.datalayer.run:443", "prod1.datalayer.run:443"} <= set(egress)
+    assert {"run1.datalayer.run:443", "core1.datalayer.run:443"} <= set(egress)
     # The tokenizer file every runtime fetches (the user, 15 November 2026).
     assert "openaipublic.blob.core.windows.net:443" in egress
 
@@ -88,7 +88,7 @@ def test_the_steward_names_each_host_it_reaches():
     assert {"ce.us-east-1.amazonaws.com", "cost-optimization-hub.us-east-1.amazonaws.com"} <= hosts
     for region in ("us-east-1", "eu-west-1", "ap-southeast-2"):
         assert {f"sts.{region}.amazonaws.com", f"compute-optimizer.{region}.amazonaws.com"} <= hosts
-    assert {"r1.datalayer.run", "prod1.datalayer.run"} <= hosts
+    assert {"run1.datalayer.run", "core1.datalayer.run"} <= hosts
     assert all(entry.endswith(":443") for entry in egress)
 
 

@@ -8,6 +8,13 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.1
+
+- **core1 and run1**: Datalayer's planes are served at `core1.datalayer.run` (IAM, Library, Spaces) and
+  `run1.datalayer.run` (runtimes, inference, agents); `prod1.datalayer.run` and `r1.datalayer.run` are no longer
+  served. The Shield egress allowlists of the Accountant, Steward (AWS) and Terra name the new hosts, and every
+  identity's OAuth `issuer` and `discovery_url` read from `core1.datalayer.run`.
+
 ## 0.4.0
 
 - **PAP is Poppy**: the protocol `pap` is `poppy` (named Poppy), with its protocol tools; the identities `poppy-company`,
