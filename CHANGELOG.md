@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.5
+
+- Exchange Desk reads its turn through agent-runtimes' renamed module, `agent_runtimes.apps.poppy_company` (agent-runtimes 1.10.8 names its PAP files poppy).
+
 ## 0.4.4
 
 - **`null` resets, every list adds up**: an Appspec attribute said `null` (`~`) is not inherited from its agent
