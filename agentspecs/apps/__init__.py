@@ -4216,7 +4216,7 @@ def resolved_agent_of(app: AppSpec) -> Optional[Dict[str, Any]]:
     return agent
 
 
-def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> AppSpec:
+def effective_app(app: Any, agent: Optional[Mapping[str, Any]] = None) -> Any:
     """An application said over its agent: what it runs as.
 
     Every attribute the application and its agent both have under the same
@@ -4234,7 +4234,8 @@ def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> Ap
     Parameters
     ----------
     app : AppSpec
-        The application, as written.
+        The application, as written: an `AppSpec`, or a reader's own type of
+        one (agent-runtimes'), returned as that type.
     agent : Mapping, optional
         Its agent as plain data, flat; the catalogue's (`resolved_agent_of`)
         when unsaid.
@@ -4247,11 +4248,13 @@ def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> Ap
         for key, value in app.model_dump(mode="json", by_alias=True).items()
         if value is not None
     }
-    for key in app.resets:
+    for key in getattr(app, "resets", None) or []:
         written[key] = None
     merged = merge_app_onto_agent(said, written)
     update: Dict[str, Any] = {}
-    for name, field in AppSpec.model_fields.items():
+    # Its own type's fields: agentspecs' `AppSpec`, or a reader's that keeps
+    # `resets` as it does (agent-runtimes' `AppSpec`).
+    for name, field in type(app).model_fields.items():
         key = field.alias or name
         if key in said and key in merged and merged[key] != written.get(key):
             update[name] = TypeAdapter(field.annotation).validate_python(merged[key])
