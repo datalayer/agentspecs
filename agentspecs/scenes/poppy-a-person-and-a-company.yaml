@@ -8,14 +8,14 @@
 # The audience takes the person's part where the person decides.
 
 schema: agent.scene/v1
-id: pap-a-person-and-a-company
+id: poppy-a-person-and-a-company
 version: 0.0.1
 kind: scripted
 name: A Person and a Company
 description: Ada’s agent asks a shop about her order, and she signs in at the shop itself.
 tags:
 - stage
-- pap
+- poppy
 - slice-1
 emoji: 🧥
 actors:

@@ -5,8 +5,8 @@
 # a Personal Agent Protocol company (ADR-1). Reached through
 # an application's `pap.connections[]`, granted as `datalayer_connection`
 # `pap:<domain>` and admitted at the connection's level.
-id: pap
-name: Personal Agent Protocol
+id: poppy
+name: Poppy
 description: A person's agent at a company, through Datalayer's MCP gateway.
 # The connection's `server` is `<connection>:<domain>`.
 connection: pap
@@ -29,7 +29,7 @@ actions:
     unknown here, so it is taken as changing something. Confirming an operation
     does what the operation does: the terms decide at the call (`buy` when a term
     moves money, `write` otherwise); without them, everything it can do.
-    Reporting a task the company does not offer (`pap_feedback`, PAP draft 0.3
+    Reporting a task the company does not offer (`pap_feedback`, Poppy draft 0.3
     §8.3: `company`, its domain; `task`, at most 200 characters; `description`,
     at most 2000 characters and no personal data) sends a report to the company
     and is `send`: the model checks the company's excluded tasks first (an

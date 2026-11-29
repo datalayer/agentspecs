@@ -43,7 +43,7 @@ connections:
     access: read
     as: owner
 # The Online Shop, over the Personal Agent Protocol, in its owner's demo account.
-protocols: [pap]
+protocols: [poppy]
 pap:
   profile: draft-01
   connections:
@@ -134,7 +134,7 @@ instructions: >-
   miss, such as a purchase waiting for their approval or an item out of stock.
 ui:
   - plugin: chat
-  - plugin: pap-sign-in
+  - plugin: poppy-sign-in
   - plugin: shop-header
   - plugin: notices
   - plugin: composer-portal

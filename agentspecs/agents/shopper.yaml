@@ -35,7 +35,7 @@ tags:
   - shopping
   - commerce
   - shopify
-  - pap
+  - poppy
   - agent-worker
 delegable:
   - id: research.gather
@@ -58,7 +58,7 @@ mcp_servers:
 # and checkout. Its purchases are an application's `pap` and `ucp`
 # connections, granted by the person, each one approved.
 protocols:
-  - pap
+  - poppy
   - ucp
 skills:
   - crawl:0.0.1
@@ -79,12 +79,12 @@ environment_name: ai-agents-env
 icon: gift
 emoji: "🛍️"
 color: orange
-# Its own UI (15 November 2026): the PAP sign-in and a purchase approved on the
-# company's exact terms (pap_confirm), for it buys through PAP; the comparison
+# Its own UI (15 November 2026): the Poppy sign-in and a purchase approved on the
+# company's exact terms (pap_confirm), for it buys through Poppy; the comparison
 # and the basket come with the shopify server and its show tools.
 ui:
-  - plugin: pap-sign-in
-  - plugin: pap-purchase
+  - plugin: poppy-sign-in
+  - plugin: poppy-purchase
   # In the chat's title bar (18 November 2026): the basket, the budget drop-down and a purchase waiting,
   # set by the agent with its frontend tool, run in the page.
   - plugin: shop-header

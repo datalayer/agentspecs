@@ -4,12 +4,12 @@
 # Stage: a Personal Agent Protocol Stage, played in the page from its scripted
 # scene: nothing is deployed, nothing signs in anywhere.
 
-id: pap-a-person-and-a-company
+id: poppy-your-application-a-company
 version: 0.0.1
-scene: pap-a-person-and-a-company:0.0.1
+scene: poppy-your-application-a-company:0.0.1
 public: true
 tags:
   - example
   - scripted
-  - pap
-  - slice-1
+  - poppy
+  - slice-3

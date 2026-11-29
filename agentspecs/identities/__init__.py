@@ -11,8 +11,8 @@ reaches. An Identity spec describes one of them as a provider holds it:
 
 - `subject`: whose identity it is — a person, an agent, an application, an
   organization, a visitor or a service;
-- `provider`: who issues and verifies it — Datalayer IAM, the Personal Agent
-  Protocol (PAP), Amazon Bedrock AgentCore Identity, or an organization's own
+- `provider`: who issues and verifies it — Datalayer IAM, Poppy (the Personal
+  Agent Protocol), Amazon Bedrock AgentCore Identity, or an organization's own
   OpenID Connect provider;
 - `inbound`: how a caller proves it on the way in (a session, a JWT checked
   against a discovery URL, SigV4, an API key, a DPoP-bound token, an HTTP
@@ -23,10 +23,10 @@ reaches. An Identity spec describes one of them as a provider holds it:
   use, OAuth 2.0 (user federation or machine to machine) or API keys;
 - `custody`: who keeps the signing keys, and the algorithm;
 - `consent`: who consents, and who hosts the consent;
-- `pap`: for a PAP identity, its roles and what the protocol binds (a client
+- `pap`: for a Poppy identity, its roles and what the protocol binds (a client
   id per application, pairwise user ids, DPoP).
 
-An Identity refuses, as it is read: a PAP identity without its `pap` block
+An Identity refuses, as it is read: a Poppy identity without its `pap` block
 or without the `pap` protocol, and a `pap` block on another provider; an
 AgentCore JWT authorizer without a discovery URL of the form AgentCore takes,
 or with none of audiences, clients, scopes and claims; a shared-secret
@@ -69,7 +69,7 @@ class IdentityProvider(str, Enum):
     #: Datalayer IAM.
     DATALAYER = "datalayer"
     #: The Personal Agent Protocol.
-    PAP = "pap"
+    POPPY = "poppy"
     #: Amazon Bedrock AgentCore Identity.
     AWS_AGENTCORE = "aws-agentcore"
     #: An organization's own OpenID Connect provider.
@@ -237,7 +237,7 @@ class ConsentSpec(_Strict):
 
     by: ConsentBy = Field(default=ConsentBy.NONE)
     hosted_by: ConsentHost = Field(default=ConsentHost.NONE)
-    #: The consent is bound to the session that asked (`CompleteResourceTokenAuth`, PAP's sign-in).
+    #: The consent is bound to the session that asked (`CompleteResourceTokenAuth`, Poppy's sign-in).
     binding: bool = Field(default=False)
 
 
@@ -245,7 +245,7 @@ class PapSpec(_Strict):
     """What the Personal Agent Protocol binds for this identity."""
 
     roles: List[PapRole] = Field(..., min_length=1)
-    #: One PAP `client_id` per application, stable across its versions and deployments.
+    #: One Poppy `client_id` per application, stable across its versions and deployments.
     client_id_per_application: bool = Field(default=True)
     #: One random user id per (application, person, company issuer), unlinkable.
     pairwise: bool = Field(default=True)
@@ -268,7 +268,7 @@ class IdentitySpec(_Strict):
     credentials: CredentialsSpec = Field(default_factory=CredentialsSpec)
     custody: CustodySpec = Field(default_factory=CustodySpec)
     consent: ConsentSpec = Field(default_factory=ConsentSpec)
-    pap: Optional[PapSpec] = Field(default=None, description="For a PAP identity: what the protocol binds")
+    pap: Optional[PapSpec] = Field(default=None, description="For a Poppy identity: what the protocol binds")
     enabled: bool = Field(default=True)
     tags: List[str] = Field(default_factory=list)
     icon: str = Field(default="person")
@@ -284,13 +284,13 @@ class IdentitySpec(_Strict):
     @model_validator(mode="after")
     def _coherent(self) -> "IdentitySpec":
         name = self.id
-        if self.provider is IdentityProvider.PAP:
+        if self.provider is IdentityProvider.POPPY:
             if self.pap is None:
-                raise ValueError(f"identity {name!r} is a PAP identity: it says its `pap` roles")
-            if "pap" not in self.protocols:
-                raise ValueError(f"identity {name!r} is a PAP identity: it speaks the `pap` protocol")
+                raise ValueError(f"identity {name!r} is a Poppy identity: it says its `pap` roles")
+            if "poppy" not in self.protocols:
+                raise ValueError(f"identity {name!r} is a Poppy identity: it speaks the `poppy` protocol")
         elif self.pap is not None:
-            raise ValueError(f"identity {name!r} is issued by {self.provider.value}, not PAP: it has no `pap` block")
+            raise ValueError(f"identity {name!r} is issued by {self.provider.value}, not Poppy: it has no `pap` block")
         if self.provider is not IdentityProvider.DATALAYER:
             shared = SHARED_SECRET_ALGORITHMS.intersection(self.inbound.algorithms)
             if shared or self.custody.keys is KeyCustody.SHARED_SECRET:

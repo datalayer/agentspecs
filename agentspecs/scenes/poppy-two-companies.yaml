@@ -8,14 +8,14 @@
 # The audience takes the person's part where the person decides.
 
 schema: agent.scene/v1
-id: pap-two-companies
+id: poppy-two-companies
 version: 0.0.1
 kind: scripted
 name: Two Companies Together
 description: An accounting firm pays a bill at Ada’s bank, and every payment is Ada’s approval.
 tags:
 - stage
-- pap
+- poppy
 - slice-4
 emoji: 🏦
 actors:

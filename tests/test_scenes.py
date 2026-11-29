@@ -97,13 +97,13 @@ def _minimal_cast(**overrides: Any) -> Dict[str, Any]:
 DEMO_SCENES = (*HOME_SCENES, "coding-agent-behind-the-shield", "buy-from-a-shop")
 
 #: The Personal Agent Protocol's Stages, scripted.
-PAP_STAGES = ("pap-a-person-and-a-company", "pap-approve-once", "pap-your-application-a-company", "pap-two-companies")
+POPPY_STAGES = ("poppy-a-person-and-a-company", "poppy-approve-once", "poppy-your-application-a-company", "poppy-two-companies")
 #: The other protocols' Stages, scripted.
 PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-business")
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
-    assert set(SCENE_CATALOGUE) == set(DEMO_SCENES) | set(PAP_STAGES) | set(PROTOCOL_STAGES)
+    assert set(SCENE_CATALOGUE) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
     assert get_scene("sales-and-accounting:0.0.1") is SCENE_CATALOGUE["sales-and-accounting"]
     assert get_scene("no-such-scene") is None
     assert [scene.id for scene in list_scenes("earthdata")] == ["crop-monitoring", "disaster-assessment"]
@@ -541,7 +541,7 @@ def test_a_scene_of_the_catalogue_that_cannot_be_played_is_refused_when_loading(
     from agentspecs.scenes import load_scenes
 
     folder = SCENES_DIR
-    assert set(load_scenes(folder)) == set(DEMO_SCENES) | set(PAP_STAGES) | set(PROTOCOL_STAGES)
+    assert set(load_scenes(folder)) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
     with pytest.raises(SceneError, match="Visitors may watch"):
         load_scenes(_folder_with(problems_in={"deployment": {}}))
 
@@ -672,13 +672,13 @@ def test_a_scripted_scene_names_its_actors_and_writes_its_lines_and_stages_no_te
 
 
 def test_the_pap_stages_are_scripted_from_the_sdks_demo_companies() -> None:
-    for scene_id in PAP_STAGES:
+    for scene_id in POPPY_STAGES:
         scene = SCENE_CATALOGUE[scene_id]
-        assert scene.kind is SceneKind.SCRIPTED and "pap" in scene.tags, scene_id
+        assert scene.kind is SceneKind.SCRIPTED and "poppy" in scene.tags, scene_id
         assert scene.lines and scene.live, scene_id
         # The person decides somewhere on each: a turn waits for them.
         assert any(line.turn for line in scene.lines), scene_id
-    assert [scene.id for scene in list_scenes("pap")] == sorted(PAP_STAGES)
+    assert [scene.id for scene in list_scenes("poppy")] == sorted(POPPY_STAGES)
 
 
 def test_the_protocol_stages_are_scripted_from_the_test_counterparts() -> None:

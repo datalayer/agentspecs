@@ -20,7 +20,7 @@ instructions: 'You are the desk of the shop Manzanita Outfitters for people''s o
   as it is done and says when it cannot be. Never exchange for somebody who has not
   signed in.'
 protocols:
-- pap
+- poppy
 pap:
   profile: draft-01
   company:

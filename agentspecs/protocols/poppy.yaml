@@ -4,9 +4,9 @@
 # An agent protocol Datalayer targets. `status` says it as
 # it stands: `shipped` when agent-runtimes implements it today, `planned`
 # otherwise — an application cannot ship speaking a planned one.
-id: pap
+id: poppy
 version: 0.0.1
-name: Personal Agent Protocol
+name: Poppy
 description: >-
   A person's agent working with a company for them — signed out, then signed in at the company, its changes confirmed by the person — and an application being a company personal agents reach.
 publisher: Sierra, Meta
@@ -21,6 +21,6 @@ packages:
   python: ["personal-agent-protocol"]
   typescript: ["@datalayer/personal-agent-protocol"]
 # Its tools' action classes, under protocol-tools/ (agentspecs.actions).
-protocol_tools: ["pap"]
+protocol_tools: ["poppy"]
 # The Appspec block it is configured by: refused unless `protocols` lists it.
 appspec_block: pap

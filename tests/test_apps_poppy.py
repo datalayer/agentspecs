@@ -11,7 +11,7 @@ import yaml
 import agentspecs.apps
 from agentspecs.apps import PAP_PROFILES, AppPap, parse_app
 
-BASE = {**yaml.safe_load((Path(agentspecs.apps.__file__).parent / "web-research.yaml").read_text()), "protocols": ["pap"]}
+BASE = {**yaml.safe_load((Path(agentspecs.apps.__file__).parent / "web-research.yaml").read_text()), "protocols": ["poppy"]}
 
 CONNECTION = {
     "id": "orders",
@@ -25,7 +25,7 @@ CONNECTION = {
 }
 
 
-#: A company's scopes (PAP draft 0.3 §4.4): each with what it allows, and its hints when the Maker gives them.
+#: A company's scopes (Poppy draft 0.3 §4.4): each with what it allows, and its hints when the Maker gives them.
 READ = {"name": "orders:read", "description": "Read your orders", "changes": "none", "personal_data": True}
 WRITE = {"name": "orders:write", "description": "Exchange an order you approved"}
 
@@ -151,7 +151,7 @@ def company_app(company: dict, *x_paps: dict):  # type: ignore[no-untyped-def]
 
 
 def test_a_company_may_turn_sign_in_off_for_personal_agents_and_then_answers_signed_out() -> None:
-    """`auth.disabled` (PAP 0.3 as published §3.2): off by default; on, the company answers
+    """`auth.disabled` (Poppy 0.3 as published §3.2): off by default; on, the company answers
     personal agents signed out only, so one admitting nobody signed out is refused."""
     assert app(company={"enabled": True}).pap.company.sign_in_disabled is False
     off = app(company={"enabled": True, "scopes": [READ], "sign_in_disabled": True})
@@ -163,7 +163,7 @@ def test_a_company_may_turn_sign_in_off_for_personal_agents_and_then_answers_sig
 
 
 def test_a_company_may_publish_its_public_skills_to_personal_agents() -> None:
-    """PAP 0.3 §9.4: off by default; on, the application names skills to publish; which of
+    """Poppy 0.3 §9.4: off by default; on, the application names skills to publish; which of
     them are public and secret-free is the platform's to say at Ship."""
     assert app(company={"enabled": True}).pap.company.publish_skills is False
     spec = parse_app({**BASE, "skills": ["accounting"], "pap": {"profile": "draft-01", "company": {"enabled": True, "publish_skills": True}}})
@@ -175,7 +175,7 @@ def test_a_company_may_publish_its_public_skills_to_personal_agents() -> None:
 
 
 def test_a_companys_website_says_whether_it_gives_full_access_or_asks_agents_not_to_browse() -> None:
-    """PAP draft 0.4 §6: `web_unscoped` (`web.unscoped`) needs the website; `web_disabled`
+    """Poppy draft 0.4 §6: `web_unscoped` (`web.unscoped`) needs the website; `web_disabled`
     (`web.disabled`) lists no website and offers the company's agent or API; both off by default."""
     plain = app(company={"enabled": True}).pap.company
     assert (plain.web_unscoped, plain.web_disabled) == (False, False)

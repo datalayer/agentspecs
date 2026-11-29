@@ -52,16 +52,16 @@ class TestCatalogue:
             "datalayer-service-agent",
             "datalayer-visitor",
             "organization-oidc",
-            "pap-company",
-            "pap-person",
-            "pap-personal-agent",
+            "poppy-company",
+            "poppy-person",
+            "poppy-personal-agent",
             "web-bot-auth-agent",
         ]
         assert {identity.provider for identity in IDENTITY_CATALOGUE.values()} == set(IdentityProvider)
 
     def test_found_by_id_and_by_version(self):
-        assert get_identity("pap-company").name == "PAP company"
-        assert get_identity("pap-company:0.0.1").id == "pap-company"
+        assert get_identity("poppy-company").name == "Poppy company"
+        assert get_identity("poppy-company:0.0.1").id == "poppy-company"
         assert get_identity("nobody") is None
 
     def test_listed_by_provider_and_subject(self):
@@ -82,10 +82,10 @@ class TestCatalogue:
         assert runtime.consent.binding and runtime.consent.hosted_by.value == "datalayer"
 
     def test_pap_binds_pairwise_dpop_and_a_client_per_application(self):
-        agent = get_identity("pap-personal-agent")
+        agent = get_identity("poppy-personal-agent")
         assert agent.pap.pairwise and agent.pap.dpop and agent.pap.client_id_per_application
         assert agent.custody.keys.value == "vault-transit" and agent.custody.algorithm == "ES256"
-        assert get_identity("pap-person").pap.client_id_per_application is False
+        assert get_identity("poppy-person").pap.client_id_per_application is False
 
     def test_every_agent_says_who_it_acts_as_and_names_an_identity_of_the_catalogue(self):
         # Every agent has an identity (the user, 9 November 2026: "we need identity for all agents").
@@ -110,9 +110,9 @@ class TestRefusals:
 
     def test_a_pap_identity_says_its_roles_and_speaks_pap(self):
         with pytest.raises(ValidationError, match="says its `pap` roles"):
-            IdentitySpec(id="p", name="P", subject="application", provider="pap", protocols=["pap"])
-        with pytest.raises(ValidationError, match="speaks the `pap` protocol"):
-            IdentitySpec(id="p", name="P", subject="application", provider="pap", pap={"roles": ["company"]})
+            IdentitySpec(id="p", name="P", subject="application", provider="poppy", protocols=["poppy"])
+        with pytest.raises(ValidationError, match="speaks the `poppy` protocol"):
+            IdentitySpec(id="p", name="P", subject="application", provider="poppy", pap={"roles": ["company"]})
 
     def test_a_pap_block_belongs_to_a_pap_identity(self):
         with pytest.raises(ValidationError, match="no `pap` block"):

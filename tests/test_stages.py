@@ -37,11 +37,11 @@ class TestCatalogue:
             "disaster-assessment",
             "month-end-close",
             "pact-a-personal-agent-at-a-business",
-            "pap-a-person-and-a-company",
-            "pap-approve-once",
-            "pap-two-companies",
-            "pap-your-application-a-company",
             "pong",
+            "poppy-a-person-and-a-company",
+            "poppy-approve-once",
+            "poppy-two-companies",
+            "poppy-your-application-a-company",
             "sales-and-accounting",
             "ucp-a-purchase-approved",
         ]
@@ -114,7 +114,7 @@ class TestRefusals:
         with pytest.raises(StageError, match="who is not on the stage"):
             check_stage(StageSpec(**_stage(deployments={"nobody": "demo-nobody"})))
         with pytest.raises(StageError, match="scripted scene"):
-            check_stage(StageSpec(**_stage(scene="pap-approve-once", deployments={"ada": "demo-ada"})))
+            check_stage(StageSpec(**_stage(scene="poppy-approve-once", deployments={"ada": "demo-ada"})))
         with pytest.raises(StageError, match="the one application on it"):
             check_stage(StageSpec(**_stage(scene="", app="accounting", deployments={"sales": "demo-sales"})))
 

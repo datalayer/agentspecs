@@ -7,7 +7,7 @@
 # catalogue is a snapshot bundled beside this file (online-shop/catalog.json) —
 # 24 products, their texts from DummyJSON, their photos from Shopify's Burst
 # (Burst Some Rights Reserved) served from images.datalayer.io — read by its
-# tools (the online-shop-* backend tools), never from the network. Its one PAP
+# tools (the online-shop-* backend tools), never from the network. Its one Poppy
 # operation, placing an order, is a test order: nothing is charged, nothing
 # ships, nothing is kept.
 
@@ -55,7 +55,7 @@ instructions: >-
   the catalogue does not hold (a delivery date, a discount, a product you do
   not have), say the shop does not have it.
 protocols:
-  - pap
+  - poppy
 pap:
   profile: draft-01
   company:
@@ -73,7 +73,7 @@ pap:
       - name: orders:write
         description: Place a test order you approved — nothing is charged and nothing ships; asked only when you say to order; without it, the shop quotes a basket but places nothing
         # reversible, not none: placing an order is the company's one operation, and a company's
-        # operations need a scope that changes something (the PAP SDK's write_scopes).
+        # operations need a scope that changes something (the Poppy SDK's write_scopes).
         changes: reversible
         personal_data: false
     excluded_tasks:
@@ -135,7 +135,7 @@ tags:
 icon: package
 emoji: "🛍️"
 # What it answers when called: an MCP tool, a REST endpoint and, for placing
-# an order, a PAP operation — each answered by the agent from its tools.
+# an order, a Poppy operation — each answered by the agent from its tools.
 openapi:
   openapi: 3.1.0
   info:

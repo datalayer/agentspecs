@@ -929,7 +929,7 @@ EXAMPLES = {
     "functional-analyst-tryout": AppKind.CHAT,
 }
 
-#: Each of the SDK's seven recorded PAP journeys (agent-runtimes' trace examples) and the example it became.
+#: Each of the SDK's seven recorded Poppy journeys (agent-runtimes' trace examples) and the example it became.
 PAP_JOURNEYS = {
     "order-tracker": "account-tokens",
     "shop-concierge": "conversation-control",
@@ -946,7 +946,7 @@ PAP_JOURNEYS_LIVE = {"order-desk", "order-tracker", "returns-desk", "shop-concie
 
 
 def test_the_seven_pap_journeys_are_examples_saying_they_are_recorded() -> None:
-    """Decided 2026-10-13: each recorded PAP trace is a Studio example, off until run live."""
+    """Decided 2026-10-13: each recorded Poppy trace is a Studio example, off until run live."""
     journeys = {**PAP_JOURNEYS, "order-desk": "user-with-a-company"}
     assert sorted(journeys.values()) == [
         "account-tokens", "conversation-control", "conversation-streaming", "mediated-sign-in",
@@ -954,7 +954,7 @@ def test_the_seven_pap_journeys_are_examples_saying_they_are_recorded() -> None:
     ]
     for identity, trace in journeys.items():
         found = APP_CATALOGUE[identity]
-        assert found.protocols == ["pap"] and found.pap is not None, identity
+        assert found.protocols == ["poppy"] and found.pap is not None, identity
         # account-tokens is said in a Maker's words: a token is a builder's word.
         said = "of a sign-in kept for each person" if trace == "account-tokens" else trace
         assert any(f"recorded journey {said}" in line for line in found.tests.verified.recorded), identity
@@ -2226,7 +2226,7 @@ def test_the_reference_says_every_field_and_is_the_one_in_the_docs() -> None:
             document.pop("agent")
         if key in ("pap", "pact", "a2a"):
             # A block configuring a protocol is read with its protocol listed.
-            document["protocols"] = [key]
+            document["protocols"] = [{"pap": "poppy"}.get(key, key)]
         parse_app(document)
     if REFERENCE_PATH.exists():
         assert REFERENCE_PATH.read_text() == page, "run `python -m agentspecs.apps`"

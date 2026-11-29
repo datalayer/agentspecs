@@ -36,7 +36,7 @@ tools:
     does: [read]
 
 # The protocols it speaks: its `pap` block is refused unless listed here.
-protocols: [pap]
+protocols: [poppy]
 
 pap:
   profile: draft-01
@@ -79,7 +79,7 @@ rules:
 # with the renderer it is exposed through outside Datalayer's page, when it is.
 ui:
   - plugin: chat
-  - plugin: pap-sign-in
+  - plugin: poppy-sign-in
 
 interface:
   layout: chat

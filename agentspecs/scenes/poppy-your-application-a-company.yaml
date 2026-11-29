@@ -8,14 +8,14 @@
 # The audience takes the person's part where the person decides.
 
 schema: agent.scene/v1
-id: pap-your-application-a-company
+id: poppy-your-application-a-company
 version: 0.0.1
 kind: scripted
 name: Your Application, a Company
 description: An application built in the Studio answers people’s own agents as a company does.
 tags:
 - stage
-- pap
+- poppy
 - slice-3
 emoji: 🏪
 actors:

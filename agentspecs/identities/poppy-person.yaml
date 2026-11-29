@@ -1,16 +1,16 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A person acting for themselves under PAP, with no application between.
-id: pap-person
+# A person acting for themselves under Poppy, with no application between.
+id: poppy-person
 version: 0.0.1
-name: PAP person, for themselves
+name: Poppy person, for themselves
 description: >-
   A person who connects their own account at a company, with no application acting
   for them: the tenant is the person, pairwise and DPoP-bound as an application is.
 subject: person
-provider: pap
-protocols: [pap]
+provider: poppy
+protocols: [poppy]
 inbound:
   kind: dpop
   algorithms: [ES256]
@@ -26,6 +26,6 @@ consent:
 pap:
   roles: [personal-agent]
   client_id_per_application: false
-tags: [pap, person]
+tags: [poppy, person]
 icon: person
 emoji: "🧑‍💼"

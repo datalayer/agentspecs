@@ -229,7 +229,7 @@ def ui_for(
     if A2UI_OUTPUT in outputs:
         drawn.append({"plugin": "a2ui-surface", "renderer": "a2ui"})
     if signs_in:
-        drawn.append({"plugin": "pap-sign-in"})
+        drawn.append({"plugin": "poppy-sign-in"})
     if Layout(layout or DEFAULT_LAYOUTS[kind]) is not Layout.CHAT:
         drawn += [{"plugin": "page-layout"}, {"plugin": "app-page"}, {"plugin": "canvas-blocks"}]
     if own_components:
@@ -312,7 +312,7 @@ def pap_profile_problem(value: object) -> Optional[str]:
 
 
 class PapInterface(str, Enum):
-    """How a Personal Agent Protocol company is reached (PAP §3.1)."""
+    """How a Personal Agent Protocol company is reached (Poppy §3.1)."""
 
     AGENT = "agent"
     OPENAPI = "openapi"
@@ -475,7 +475,7 @@ class AppPapOperation(_Strict):
 
 
 class PapScopeChanges(str, Enum):
-    """The most consequential thing a scope lets an agent do (PAP draft 0.3 §4.4)."""
+    """The most consequential thing a scope lets an agent do (Poppy draft 0.3 §4.4)."""
 
     NONE = "none"
     REVERSIBLE = "reversible"
@@ -483,7 +483,7 @@ class PapScopeChanges(str, Enum):
 
 
 class AppPapCompanyScope(_Strict):
-    """A scope the company offers: its name, what it allows, and its hints (PAP draft 0.3 §4.4).
+    """A scope the company offers: its name, what it allows, and its hints (Poppy draft 0.3 §4.4).
 
     The description is published in `auth.scopes`; the hints, when given, in
     `auth.scope_hints`. Without them the hints are derived from the Rules
@@ -514,7 +514,7 @@ class AppPapCompanyScope(_Strict):
 
 
 class PapReferenceType(str, Enum):
-    """Where an alternative points (PAP draft 0.3 §8.2)."""
+    """Where an alternative points (Poppy draft 0.3 §8.2)."""
 
     OPENAPI = "openapi"
     MCP = "mcp"
@@ -553,7 +553,7 @@ class AppPapReference(_Strict):
 
 
 class AppPapAlternative(_Strict):
-    """Another way to do an excluded task (PAP draft 0.3 §8.2): instructions, references, or both."""
+    """Another way to do an excluded task (Poppy draft 0.3 §8.2): instructions, references, or both."""
 
     instructions: Optional[str] = Field(
         default=None, description="What the person or their agent can do instead, at most 2000 characters"
@@ -575,7 +575,7 @@ class AppPapAlternative(_Strict):
 
 
 class AppPapExcludedTask(_Strict):
-    """A task the company chose not to offer through the protocol (PAP draft 0.3 §8.1)."""
+    """A task the company chose not to offer through the protocol (Poppy draft 0.3 §8.1)."""
 
     task: str = Field(description="The task, as a person says it, at most 200 characters")
     alternative: Optional[AppPapAlternative] = Field(default=None, description="Another way to do it")
@@ -591,9 +591,9 @@ class AppPapExcludedTask(_Strict):
 class AppPapCompany(_Strict):
     """The application is a company personal agents work with.
 
-    Published at PAP 0.3 as published: the application's `avatar` is served to personal agents
+    Published at Poppy 0.3 as published: the application's `avatar` is served to personal agents
     as the company's logo (`organization.logo_uri`), and `sign_in_disabled` turns sign-in off
-    for them (`auth.disabled`), the company then answering them signed out only. At PAP draft 0.4
+    for them (`auth.disabled`), the company then answering them signed out only. At Poppy draft 0.4
     its website says two things of itself (§6): `web_unscoped`, a browser signed in for the person
     has everything the account can do there (`web.unscoped`), and `web_disabled`, personal agents
     are asked to use its agent and APIs rather than its website (`web.disabled`). The protocol
@@ -613,7 +613,7 @@ class AppPapCompany(_Strict):
         default=False,
         description=(
             "Whether a browser signed in for the person on its website has everything the account can do "
-            "there, not only what the person approved (`web.unscoped`, PAP draft 0.4 §6): the person is told so "
+            "there, not only what the person approved (`web.unscoped`, Poppy draft 0.4 §6): the person is told so "
             "when they sign in. Needs the `web` interface"
         ),
     )
@@ -621,7 +621,7 @@ class AppPapCompany(_Strict):
         default=False,
         description=(
             "Whether it asks personal agents not to use its website, but its agent and APIs (`web.disabled`, "
-            "PAP draft 0.4 §6): a preference, not enforced. It then lists no `web` interface, and offers "
+            "Poppy draft 0.4 §6): a preference, not enforced. It then lists no `web` interface, and offers "
             "`agent` or `openapi`"
         ),
     )
@@ -629,7 +629,7 @@ class AppPapCompany(_Strict):
         default=False,
         description=(
             "Whether it publishes the application's skills to personal agents as a `skill_index` "
-            "(PAP 0.3 §9.4, the pinned Agent Skills revision): only the skills whose SKILL.md says "
+            "(Poppy 0.3 §9.4, the pinned Agent Skills revision): only the skills whose SKILL.md says "
             "it is public and that need no secret are listed, Company content granting no access"
         ),
     )
@@ -637,7 +637,7 @@ class AppPapCompany(_Strict):
         default_factory=lambda: [PapInterface.AGENT],
         description=(
             "How personal agents reach it: `agent`, `openapi`, `mcp`, and `web` — its pages, "
-            "a browser joining the person's Session through the one-time-code form (PAP draft 0.3 §6)"
+            "a browser joining the person's Session through the one-time-code form (Poppy draft 0.3 §6)"
         ),
     )
     scopes: List[AppPapCompanyScope] = Field(
@@ -3498,7 +3498,7 @@ def _x_pap(document: Optional[Mapping[str, Any]]) -> List[Tuple[str, Dict[str, A
     return [(operation.operation_id, operation.pap) for operation in openapi_operations(document) if operation.pap]
 
 
-#: What an operation's `x-pap` says: the PAP operation, and the scope it needs.
+#: What an operation's `x-pap` says: the Poppy operation, and the scope it needs.
 X_PAP_KEYS = frozenset({"action", "tool", "summary", "scope"})
 
 
@@ -3522,7 +3522,7 @@ def pap_operations(document: Optional[Mapping[str, Any]]) -> List[AppPapOperatio
 
 
 def operation_scope(document: Optional[Mapping[str, Any]], action: str) -> Optional[str]:
-    """The scope the PAP operation ``action`` of ``document`` needs, when its ``x-pap`` names one."""
+    """The scope the Poppy operation ``action`` of ``document`` needs, when its ``x-pap`` names one."""
     for _, pap in _x_pap(document):
         if pap.get("action") == action:
             return pap.get("scope")

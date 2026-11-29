@@ -12,7 +12,7 @@ application may not list a planned one, and its `pap`, `pact`, `signed_fetch` an
 | [Agent2Agent](https://a2a-protocol.org) | `a2a` | transport | Google, now the Linux Foundation | 1.0 | shipped | Other agents, each at its address with its Agent Card | `a2a` |
 | [Model Context Protocol](https://modelcontextprotocol.io/specification) | `mcp` | transport | Anthropic | 2026-07-28 (Python), 2025-11-25 (TypeScript) | shipped | Tools, resources and prompts served by MCP servers |  |
 | [Personal Agent Consent & Trust](https://openpactprotocol.org) | `pact` | consent | Decagon, Instinct | 1.0 | shipped | Businesses' agents, asked for a person with their delegation | `pact` |
-| [Personal Agent Protocol](https://personalagentprotocol.org) | `pap` | consent | Sierra, Meta | draft 1.0 | shipped | Companies, as a person's agent there, or being one | `pap` |
+| [Poppy](https://personalagentprotocol.org) | `poppy` | consent | Sierra, Meta | draft 1.0 | shipped | Companies, as a person's agent there, or being one | `pap` |
 | [Trusted Agent Protocol](https://developer.visa.com/capabilities/trusted-agent-protocol/trusted-agent-protocol-specifications) | `tap` | identity | Visa | draft (Merchant Specifications, read 2026-10-13) | shipped | Merchants that recognise an agent by its signature |  |
 | [Web Bot Auth](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) | `web-bot-auth` | identity | Cloudflare (IETF draft) | draft-ietf-webbotauth-httpsig-protocol-00 | shipped | Websites, which can tell the application's requests from someone pretending | `signed_fetch` |
 | [Agentic Commerce Protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | `acp` | commerce | OpenAI, Stripe | 2026-04-17 | shipped | Sellers, to check out with a delegated payment |  |
@@ -72,14 +72,14 @@ A personal agent asking a business's agent over A2A, first as itself, then for a
 - TypeScript: `@datalayer/agent-runtimes`
 - Its tools' action classes: `protocol-tools/pact.yaml`
 
-### Personal Agent Protocol (`pap`)
+### Poppy (`poppy`)
 
 A person's agent working with a company for them — signed out, then signed in at the company, its changes confirmed by the person — and an application being a company personal agents reach.
 
 - Roles: `personal-agent`, `company`
 - Python: `personal-agent-protocol`
 - TypeScript: `@datalayer/personal-agent-protocol`
-- Its tools' action classes: `protocol-tools/pap.yaml`
+- Its tools' action classes: `protocol-tools/poppy.yaml`
 
 ### Trusted Agent Protocol (`tap`)
 

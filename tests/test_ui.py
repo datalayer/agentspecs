@@ -48,7 +48,7 @@ def test_a_renderer_is_not_a_ui():
 
 def test_a_ui_spec_is_a_reactor_plugin_named_for_its_file():
     catalogue = ui.UI_CATALOGUE
-    assert {"chat", "notebook", "document", "a2ui-surface", "app-page", "app-rules", "pap-sign-in", "page-layout"} <= set(
+    assert {"chat", "notebook", "document", "a2ui-surface", "app-page", "app-rules", "poppy-sign-in", "page-layout"} <= set(
         catalogue
     )
     folders = [spec.folder for spec in catalogue.values()]
@@ -256,7 +256,7 @@ def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow
 
 
 def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with():
-    """What each catalogue application lists in `ui` is what its kind, layout, outputs, PAP and components mount.
+    """What each catalogue application lists in `ui` is what its kind, layout, outputs, Poppy and components mount.
 
     The mapping is `ui_of` (`ui_for` on the spec's facts): agent-runtimes' `uiFor` is held to the same
     cases (`agent_runtimes/tests/fixtures/app_ui.json`), and seeds a new blank application with it.

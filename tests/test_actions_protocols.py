@@ -21,7 +21,7 @@ READ, WRITE, BUY, SEND = ActionClass.READ, ActionClass.WRITE, ActionClass.BUY, A
 
 def test_every_protocol_spec_is_sound_and_its_prefix_its_own():
     specs = protocol_tool_specs()
-    assert sorted(specs) == ["agentic-commerce", "pact", "pap", "signed-fetch", "ucp"]
+    assert sorted(specs) == ["agentic-commerce", "pact", "poppy", "signed-fetch", "ucp"]
     assert [problem for spec in specs.values() for problem in protocol_tools_problems(spec)] == []
     prefixes = [spec["connection"] for spec in specs.values()]
     assert sorted(prefixes) == ["acp", "pact", "pap", "signed-fetch", "ucp"]
@@ -71,13 +71,13 @@ def test_unknown_is_unclassed_and_so_the_most_restricted(server, tool):
 
 
 def test_a_protocol_is_named_by_its_connection_prefix_and_a_domain():
-    assert protocol_of_connection("pap:manzanita.example")["id"] == "pap"
+    assert protocol_of_connection("pap:manzanita.example")["id"] == "poppy"
     assert protocol_of_connection("acp:outfitters.example")["id"] == "agentic-commerce"
     assert protocol_of_connection("pap") is None
     assert protocol_of_connection("pap:") is None
     assert protocol_of_connection("google-workspace") is None
-    assert protocol_tool_classes("pap", "pap_confirm") == (WRITE, BUY)
-    assert "pap_confirm" in protocol_tool_names("pap")
+    assert protocol_tool_classes("poppy", "pap_confirm") == (WRITE, BUY)
+    assert "pap_confirm" in protocol_tool_names("poppy")
     assert protocol_tool_names("nope") == ()
 
 

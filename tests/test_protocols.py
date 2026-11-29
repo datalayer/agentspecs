@@ -22,11 +22,11 @@ def test_the_catalogue_holds_the_protocols_the_plan_targets_as_they_stand():
     catalogue = protocols.PROTOCOL_CATALOGUE
     # UCP and ACP in applications at test merchants only (decided 2026-10-13); TAP too, a draft
     # profile signing their purchases there (decided 2026-10-14). No protocol is planned any more.
-    shipped = {"mcp", "a2a", "a2ui", "ag-ui", "pap", "pact", "web-bot-auth", "ucp", "acp", "tap"}
+    shipped = {"mcp", "a2a", "a2ui", "ag-ui", "poppy", "pact", "web-bot-auth", "ucp", "acp", "tap"}
     assert set(catalogue) == shipped
     assert {p for p, spec in catalogue.items() if spec.status.value == "shipped"} == shipped
     assert {p.id: p.appspec_block.value for p in catalogue.values() if p.appspec_block} == {
-        "pap": "pap",
+        "poppy": "pap",
         "pact": "pact",
         "a2a": "a2a",
         "web-bot-auth": "signed_fetch",
@@ -48,7 +48,7 @@ def test_each_protocol_says_the_roles_a_runtime_takes_in_it():
         "ag-ui": ["server", "client"],
         "mcp": ["client", "server"],
         "pact": ["personal-agent", "provider"],
-        "pap": ["personal-agent", "company"],
+        "poppy": ["personal-agent", "company"],
         "tap": ["signer", "verifier"],
         "ucp": ["shopper"],
         "web-bot-auth": ["signer", "verifier", "directory"],
@@ -69,7 +69,7 @@ def test_each_protocol_says_the_roles_a_runtime_takes_in_it():
     ],
 )
 def test_a_spec_refuses(change, why):
-    good = yaml.safe_load((ROOT / "protocols" / "pap.yaml").read_text())
+    good = yaml.safe_load((ROOT / "protocols" / "poppy.yaml").read_text())
     with pytest.raises(ValidationError, match=why):
         protocols.ProtocolSpec.model_validate({**good, **change})
 
@@ -81,19 +81,19 @@ def test_an_agent_lists_only_protocols_of_the_catalogue():
 
 
 BASE = {"id": "shop", "name": "Shop", "kind": "chat", "agent": "a"}
-PAP = {"profile": "draft-01", "connections": [{"id": "orders", "company": "manzanita.example"}]}
+POPPY = {"profile": "draft-01", "connections": [{"id": "orders", "company": "manzanita.example"}]}
 
 
 def test_an_application_lists_what_it_speaks():
-    assert AppSpec.model_validate({**BASE, "protocols": ["mcp", "pap"], "pap": PAP}).protocols == ["mcp", "pap"]
-    assert APP_CATALOGUE["order-desk"].protocols == ["pap"]
+    assert AppSpec.model_validate({**BASE, "protocols": ["mcp", "poppy"], "pap": POPPY}).protocols == ["mcp", "poppy"]
+    assert APP_CATALOGUE["order-desk"].protocols == ["poppy"]
     assert APP_CATALOGUE["travel-desk"].protocols == ["pact"]
 
 
 @pytest.mark.parametrize(
     "spec,why",
     [
-        ({"pap": PAP}, "add 'pap' to `protocols`"),
+        ({"pap": POPPY}, "add 'poppy' to `protocols`"),
         ({"pact": {"connections": [{"id": "air", "brand": "air.example", "audience": "https://p.example/a2a"}]}},
          "add 'pact' to `protocols`"),
         ({"a2a": {"extensions": [{"uri": "https://ext.example/v1"}]}}, "add 'a2a' to `protocols`"),

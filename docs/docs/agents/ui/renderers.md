@@ -17,7 +17,7 @@ cannot use it yet.
 | --- | --- | --- | --- |
 | [A2UI](https://a2ui.org/) | `a2ui` | yes | `a2ui-surface`, `a2ui-view`, `app-components`, `app-elements`, `app-page`, `aws-savings`, `bank-reconciliation`, `bluesky-post-preview`, `earth-index`, `earth-scenes`, `linkedin-post-preview`, `product-comparison`, `public-library`, `shopping-basket`, `stripe-checkout`, `trip-options`, `x-post-preview` |
 | [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) | `mcp-apps` | no | `app-page` |
-| [MCP UI](https://mcpui.dev/) | `mcp-ui` | no | `pap-sign-in` |
+| [MCP UI](https://mcpui.dev/) | `mcp-ui` | no | `poppy-sign-in` |
 
 ## Each renderer
 

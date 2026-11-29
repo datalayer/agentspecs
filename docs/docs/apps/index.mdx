@@ -111,7 +111,7 @@ deployment:
 | `context` | The [Frames](../frames) it works under: the catalogue's, or its organization's own (`org-…`). |
 | `contents` | The documents and datasets it answers from. |
 | `connections` | What it reaches. See below. |
-| `protocols` | The agent protocols it speaks, ids of the [protocols catalogue](../agents/protocols): `pap`, `pact`, `ucp`, `acp`, `web-bot-auth`… A `pap`, `pact`, `commerce` or `signed_fetch` block needs its protocol listed here. |
+| `protocols` | The agent protocols it speaks, ids of the [protocols catalogue](../agents/protocols): `poppy`, `pact`, `ucp`, `acp`, `web-bot-auth`… A `pap`, `pact`, `commerce` or `signed_fetch` block needs its protocol listed here. |
 | `pap`, `pact`, `commerce`, `signed_fetch`, `pair` | Companies, businesses, merchants and websites it works with over those protocols, or is itself. See *Companies and businesses, over agent protocols* below. |
 | `openapi` | What it answers when called, as an OpenAPI 3.1 document: its MCP tools, its REST endpoints and its Personal Agent Protocol operations all come from it. Without it, the application answers one operation, `ask`. See *What it answers when called* below. |
 | `a2a` | The `extensions` its A2A Agent Card advertises beside the runtime's own, each a `uri`, a `description`, `required` and public `params`. |
@@ -218,7 +218,7 @@ and `pact` toolsets reach it, with the application's own keys held by
 Datalayer.
 
 ```yaml
-protocols: [pap, pact]
+protocols: [poppy, pact]
 
 pap:
   # The Personal Agent Protocol profile it is written for: one Datalayer speaks,
@@ -537,7 +537,7 @@ What it lists is what its kind, its layout and its blocks put on its page:
 | --- | --- |
 | has a conversation (every kind but `decision`) | `chat` — with it come its header, its composer, the views' footer, the models, the subagents' activity and what its code opens |
 | answers with `application/json+a2ui` in `interface.outputs` | `a2ui-surface`, through `a2ui`: the cards are A2UI surfaces, also an artifact over A2A |
-| signs people in at companies (`pap.connections`) | `pap-sign-in` |
+| signs people in at companies (`pap.connections`) | `poppy-sign-in` |
 | has a page (`layout: page` or `split`, a chat, a widget or a worker) | `page-layout`, `app-page` and `canvas-blocks` |
 | is a `decision` | `app-page` alone: its page is drawn by where it runs, without a conversation |
 | has components of its own (`interface.custom_components`) | `app-components` |
@@ -556,7 +556,7 @@ The table is one function, `agentspecs.apps.ui_for` (`ui_of` reads it off a
 spec), and agent-runtimes' `uiFor` is the same: both are held to one table of
 cases. A new blank application starts with its kind's — `agent apps init` and
 the Studio's *Start blank* write them in its `ui` — and lists more as its
-layout, outputs, PAP and components grow.
+layout, outputs, Poppy and components grow.
 
 ## Its avatar
 
@@ -1118,7 +1118,7 @@ any connection, a protocol's or a catalogue server's, so a rule decides a
 protocol's tool with no code of that protocol:
 
 ```yaml
-# protocol-tools/pap.yaml
+# protocol-tools/poppy.yaml
 connection: pap
 actions:
   checked: "2026-10-12"

@@ -8,14 +8,14 @@
 # The audience takes the person's part where the person decides.
 
 schema: agent.scene/v1
-id: pap-approve-once
+id: poppy-approve-once
 version: 0.0.1
 kind: scripted
 name: A Change, Approved Once
 description: The shop proposes an exchange; Ada approves its exact terms, and it is done once.
 tags:
 - stage
-- pap
+- poppy
 - slice-2
 emoji: 🔁
 actors:
