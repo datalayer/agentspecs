@@ -59,7 +59,7 @@ app = Application.from_spec(
             "not signed in."
         ),
         # The protocols it speaks: its `pap` block is refused unless listed here.
-        "protocols": ["pap"],
+        "protocols": ["poppy"],
         "pap": {"profile": "draft-01"},
         # Its interface: the Reactor plugins of agentspecs/ui it is drawn with.
         "ui": [{"plugin": "chat"}],
