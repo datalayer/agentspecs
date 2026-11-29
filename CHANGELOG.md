@@ -8,7 +8,7 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
-## Unreleased
+## 0.4.4
 
 - **`null` resets, every list adds up**: an Appspec attribute said `null` (`~`) is not inherited from its agent
   (`AppSpec.resets`, written back as `null` by `dump_app`), while one left out is; an empty list adds nothing. An
