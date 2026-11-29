@@ -138,6 +138,10 @@ instructions: >-
   miss, such as options ready to compare or a fare that changed.
 # The map (trip-map) is not listed: the overture server and show_trip_map bring it
 # while they are in use, as kiwi brings trip-options.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it, the user, 29 November 2026).
+memory: null
+
 ui:
   - plugin: chat
   - plugin: trip-header

@@ -61,10 +61,15 @@ The rules both mechanisms obey.
 
 | Field kind | Rule |
 | --- | --- |
-| Scalars (`model`, `sandbox_variant`, `icon`, `memory`) | the child wins |
-| Lists (`tools`, `skills`, `mcp_servers`, `frontend_tools`, `tags`, `suggestions`) | **append**, deduplicated by id — a version suffix does not make an entry different |
+| Scalars (`model`, `sandbox_variant`, `icon`, `memory`) | the child wins; an empty text keeps the parent's |
+| Lists — every one (`ui`, `backend_tools`, `skills`, `mcp_servers`, `frontend_tools`, `tags`, `suggestions`…) | **append**: the parent's entries, then the child's, each once — a text entry known by its id (a version suffix does not make it different), an object by its `id`, `plugin`, `name`, `tool` or `server`; the child's entry for the same one replaces the parent's in its place. An empty list adds nothing |
+| Mappings (`policy`, `optional`…) | merged key by key, by the same rules |
 | Keyed collections (`frontend_render_tools`) | merged entry by entry, on `tool` |
 | `system_prompt` | replaced; `system_prompt_prepend` / `system_prompt_append` layer onto the parent's |
+| Any field said `null` (`~`) | **reset**: what the parent said is removed, not inherited |
+
+The same rules resolve an application over the agent it names: see
+[Said over its agent](../apps#said-over-its-agent).
 
 Lists append because the common case is "the parent's tools plus mine". Two
 markers cover the cases where that is wrong:
@@ -82,7 +87,14 @@ backend_tools:
 ```
 
 `!remove` is what a least-privilege specialist needs: an agent that may read and
-edit a notebook but must never delete from it.
+edit a notebook but must never delete from it. The markers work in every list,
+`ui` included (`- "!remove notices"`). To drop a whole field the parent set,
+say it `null`:
+
+```yaml
+memory: null      # the parent's memory is not inherited
+ui: ~             # nor its UI plugins
+```
 
 ## Inspecting the result
 

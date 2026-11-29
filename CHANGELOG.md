@@ -10,6 +10,12 @@ Each version names the boxes it carries, as its commits say them, and links the 
 
 ## Unreleased
 
+- **`null` resets, every list adds up**: an Appspec attribute said `null` (`~`) is not inherited from its agent
+  (`AppSpec.resets`, written back as `null` by `dump_app`), while one left out is; an empty list adds nothing. An
+  application inherits its agent's `memory`, `goal`, `description` and `presentation` when it says none, and adds to
+  its `tags` and `protocols`; the four public demos whose agent remembers say `memory: null`. Agent `extends`, Cogs
+  and fragments follow the same rule: every list is cumulative (`ui` included, `!replace` and `!remove x` kept),
+  mappings merge, an empty text inherits, `null` resets (`compose.merge_spec`).
 - **An application said over its agent** (`docs/apps`, *Said over its agent*): what an Appspec and the agent it
   names both say under the same name is cumulative — a list the agent's entries and then the application's, each
   once (a reference known without its version, an object by its `id`, `plugin`, `name`, `tool` or `server`, the

@@ -163,10 +163,18 @@ have under the same name is resolved by one rule:
 - **A scalar is the application's**, the agent's when the application says
   nothing (an empty text).
 - **An attribute only one of them has** is kept as it says it.
+- **`null` resets.** An attribute the application says `null` (YAML `null` or
+  `~`) is not inherited: what its agent says of it is removed, and the
+  application has the attribute's default. Left out is not the same as `null`:
+  left out inherits. An empty list (`[]`) adds nothing — it keeps its agent's
+  list; only `null` empties it.
 
 So an application's `ui` adds to its agent's UI plugins, and its `skills`,
-`backend_tools`, `tags` and `protocols` to its agent's; its `model` is its
-own, else its agent's. *Deck Maker* names the Deck Writer, which lists no
+`backend_tools`, `tags` and `protocols` to its agent's; its `model`,
+`memory`, `goal`, `description` and `presentation` are its own, else its
+agent's. A decision is said over its agent the same way. Its agent's
+`notifications` are not carried over: they name an agent's addresses, where
+an application's name the channels its approvals reach a person on. *Deck Maker* names the Deck Writer, which lists no
 UI plugin of its own; with `ui: [{plugin: chat}]`, it is drawn with `chat`.
 An application whose agent lists `books-header` and `page-sheet` is drawn
 with both and then with what it lists itself, each once:
@@ -197,6 +205,14 @@ ui:
   - plugin: chat
   - plugin: a2ui-surface
     renderer: a2ui
+```
+
+A public demo whose agent remembers says it remembers nothing of its
+visitors:
+
+```yaml
+# apps/marketer-tryout.yaml (its agent, marketer, says memory: mem0)
+memory: null
 ```
 
 What an application reaches is still only what it names: `connections`

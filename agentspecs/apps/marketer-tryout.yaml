@@ -83,6 +83,10 @@ instructions: >-
   results report; read the blocks before revising them and keep their stable
   IDs for later edits. Open the right panel on Document when the visitor asks
   to review the written deliverable.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it, the user, 29 November 2026).
+memory: null
+
 ui:
   - plugin: chat
   - plugin: social-header

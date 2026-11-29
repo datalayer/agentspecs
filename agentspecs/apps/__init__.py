@@ -3676,6 +3676,28 @@ class AppSpec(_Strict):
             "Nothing is presented when unsaid"
         ),
     )
+    resets: SkipJsonSchema[List[str]] = Field(
+        default_factory=list,
+        exclude=True,
+        description=(
+            "The attributes it says `null` (YAML `null`, `~`): what its agent says of them is reset, not "
+            "inherited (`effective_app`). Read from the document, written back as `null` (`dump_app`)"
+        ),
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _resets_from_nulls(cls, data: Any) -> Any:
+        # An attribute said `null` is kept apart from one left out: it resets
+        # its agent's, and is otherwise at its default.
+        if not isinstance(data, Mapping):
+            return data
+        nulls = [key for key, value in data.items() if value is None and key != "resets"]
+        if not nulls:
+            return data
+        kept = {key: value for key, value in data.items() if value is not None}
+        kept["resets"] = sorted({*(data.get("resets") or []), *nulls})
+        return kept
 
     @field_validator("presentation")
     @classmethod
@@ -4201,9 +4223,13 @@ def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> Ap
     name is `merge_app_onto_agent`: its `ui` is its agent's UI plugins and
     then its own, each once; its `skills`, `backend_tools`, `tags` and
     `protocols` its agent's and then its own; a scalar its own, its agent's
-    when it says nothing (`model`, `goal`, `description`). What only its agent
-    has (`frontend_tools`, `mcp_servers`…) is not an application's attribute,
-    and stays its agent's. The application as written is unchanged.
+    when it is an empty text (`description`, `presentation`, `goal`,
+    `memory`, `model`). An attribute it says `null` (`resets`) is not
+    inherited: it stays at its default. What only its agent has
+    (`frontend_tools`, `mcp_servers`…) is not an application's attribute, and
+    stays its agent's. Its agent's `notifications` name addresses, not the
+    channels an application's approvals reach a person on, and are not
+    carried over. The application as written is unchanged.
 
     Parameters
     ----------
@@ -4216,12 +4242,18 @@ def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> Ap
     said = dict(agent) if agent is not None else resolved_agent_of(app)
     if not said:
         return app
-    written = app.model_dump(mode="json", by_alias=True)
+    written = {
+        key: value
+        for key, value in app.model_dump(mode="json", by_alias=True).items()
+        if value is not None
+    }
+    for key in app.resets:
+        written[key] = None
     merged = merge_app_onto_agent(said, written)
     update: Dict[str, Any] = {}
     for name, field in AppSpec.model_fields.items():
         key = field.alias or name
-        if key in said and merged.get(key) != written.get(key):
+        if key in said and key in merged and merged[key] != written.get(key):
             update[name] = TypeAdapter(field.annotation).validate_python(merged[key])
     return app.model_copy(update=update) if update else app
 
@@ -4618,6 +4650,13 @@ def dump_app(app: AppSpec) -> Dict[str, Any]:
     for scenario in (data.get("decision") or {}).get("scenarios") or []:
         if "weights" in scenario:
             scenario["weights"] = _sorted(scenario["weights"])
+    if app.resets:
+        # Said `null`, written `null`, where the spec declares it.
+        order = [field.alias or name for name, field in AppSpec.model_fields.items()]
+        data = {
+            key: (None if key in app.resets else data[key])
+            for key in sorted({*data, *app.resets}, key=lambda key: order.index(key) if key in order else len(order))
+        }
     return {"schema": app.schema_, **{key: value for key, value in data.items() if key != "schema"}}
 
 

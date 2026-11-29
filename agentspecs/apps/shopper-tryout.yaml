@@ -132,6 +132,10 @@ instructions: >-
   page, reaches nothing and changes nothing, and it is one of the tools you use
   here. Use a notice at most once in a turn, for what the visitor should not
   miss, such as a purchase waiting for their approval or an item out of stock.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it, the user, 29 November 2026).
+memory: null
+
 ui:
   - plugin: chat
   - plugin: poppy-sign-in

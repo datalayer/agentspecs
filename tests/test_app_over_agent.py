@@ -22,7 +22,7 @@ from agentspecs.apps import (
     parse_app,
     resolved_agent_of,
 )
-from agentspecs.compose import merge_app_onto_agent, merge_onto
+from agentspecs.compose import merge_app_onto_agent, merge_onto, merge_spec, resolve_spec
 
 
 def _plugins(spec: Dict[str, Any]) -> list:
@@ -106,7 +106,7 @@ def test_mappings_merge_by_the_same_rule() -> None:
 
 def test_scalars_are_the_applications_unless_it_says_nothing() -> None:
     agent = {"id": "deck-writer", "name": "Deck Writer", "model": "bedrock:a", "goal": "Decks", "enabled": False}
-    app = {"id": "deck-maker", "name": "Deck Maker", "model": "", "goal": None, "enabled": True}
+    app = {"id": "deck-maker", "name": "Deck Maker", "model": "", "goal": "  ", "enabled": True}
     merged = merge_app_onto_agent(agent, app)
     assert merged["id"] == "deck-maker"
     assert merged["name"] == "Deck Maker"
@@ -208,3 +208,91 @@ def test_the_same_object_is_known_whatever_the_order_of_its_keys() -> None:
     agent = {"suggestions": [{"text": "Present it", "emoji": "🎬"}]}
     app = {"suggestions": [{"emoji": "🎬", "text": "Present it"}]}
     assert merge_app_onto_agent(agent, app)["suggestions"] == [{"emoji": "🎬", "text": "Present it"}]
+
+
+def test_null_resets_what_the_agent_says() -> None:
+    agent = {"memory": "mem0", "ui": [{"plugin": "books-header"}], "policy": {"shield": {"egress": ["*"]}, "kept": True}}
+    app = {"memory": None, "ui": None, "policy": {"shield": None}}
+    assert merge_app_onto_agent(agent, app) == {"policy": {"kept": True}}
+
+
+def test_an_empty_list_adds_nothing() -> None:
+    agent = {"ui": [{"plugin": "books-header"}], "skills": ["crawl:0.0.1"]}
+    app = {"ui": [], "skills": []}
+    assert merge_app_onto_agent(agent, app) == agent
+
+
+def test_an_appspec_keeps_null_apart_from_unsaid() -> None:
+    app = parse_app({"id": "m", "name": "M", "kind": "chat", "agent": "marketer:0.0.1", "memory": None, "ui": None})
+    assert app.resets == ["memory", "ui"]
+    assert app.memory == "" and app.ui == []
+    # Written back as it was said.
+    from agentspecs.apps import dump_app
+
+    assert dump_app(app)["memory"] is None and dump_app(app)["ui"] is None
+    assert parse_app(dump_app(app)).resets == ["memory", "ui"]
+    effective = effective_app(app)
+    assert effective.memory == "" and effective.ui == []
+    unsaid = effective_app(parse_app({"id": "m", "name": "M", "kind": "chat", "agent": "marketer:0.0.1"}))
+    assert unsaid.memory == "mem0" and unsaid.ui
+
+
+def test_memory_tags_protocols_and_empty_texts_are_inherited() -> None:
+    app = get_app("shopper")
+    agent = resolved_agent_of(app)
+    assert app is not None and agent is not None
+    effective = effective_app(app)
+    assert app.memory == "" and effective.memory == agent["memory"] == "mem0"
+    assert effective.protocols[: len(agent["protocols"])] == agent["protocols"]
+    assert set(app.tags) <= set(effective.tags) and set(agent["tags"]) <= set(effective.tags)
+    deck = get_app("deck-maker")
+    assert deck is not None and deck.presentation == ""
+    writer = resolved_agent_of(deck)
+    assert writer is not None
+    assert effective_app(deck).presentation == (writer.get("presentation") or "").strip()
+
+
+def test_a_public_demo_resets_its_agents_memory() -> None:
+    for identity in ("marketer-tryout", "shopper-tryout", "terra-tryout", "traveller-tryout"):
+        app = get_app(identity)
+        assert app is not None and "memory" in app.resets, identity
+        assert effective_app(app).memory == "", identity
+
+
+def test_a_decision_is_said_over_its_agent_too() -> None:
+    app = get_app("data-quality")
+    agent = resolved_agent_of(app)
+    assert app is not None and agent is not None and app.kind.value == "decision"
+    assert [c.plugin for c in effective_app(app).ui] == [c["plugin"] for c in agent["ui"]] + ["app-page"]
+
+
+def test_a_childs_lists_add_up_ui_included() -> None:
+    parent = {"id": "p", "ui": [{"plugin": "books-header"}, {"plugin": "page-sheet", "tab": "Sheet"}], "skills": ["crawl:0.0.1"]}
+    child = {"id": "c", "extends": "p", "ui": [{"plugin": "page-sheet", "placement": "left"}, {"plugin": "notices"}], "skills": ["pdf:0.0.1"]}
+    resolved = resolve_spec(child, {"p": parent, "c": child}, {})
+    assert resolved["ui"] == [{"plugin": "books-header"}, {"plugin": "page-sheet", "placement": "left"}, {"plugin": "notices"}]
+    assert resolved["skills"] == ["crawl:0.0.1", "pdf:0.0.1"]
+
+
+def test_a_childs_markers_still_replace_and_remove() -> None:
+    parent = {"ui": [{"plugin": "books-header"}, {"plugin": "notices"}], "tags": ["a", "b"]}
+    assert merge_spec(parent, {"ui": ["!remove notices"]})["ui"] == [{"plugin": "books-header"}]
+    assert merge_spec(parent, {"ui": ["!replace", {"plugin": "chat"}]})["ui"] == [{"plugin": "chat"}]
+    assert merge_spec(parent, {"tags": ["!remove a", "c"]})["tags"] == ["b", "c"]
+
+
+def test_a_child_resets_with_null_and_merges_mappings() -> None:
+    parent = {"memory": "mem0", "ui": [{"plugin": "x"}], "policy": {"shield": {"egress": ["a.com"]}, "kept": True}, "description": "Parent"}
+    merged = merge_spec(parent, {"memory": None, "ui": None, "policy": {"shield": {"egress": ["b.com"]}}, "description": ""})
+    assert "memory" not in merged and "ui" not in merged
+    assert merged["policy"] == {"shield": {"egress": ["a.com", "b.com"]}, "kept": True}
+    assert merged["description"] == "Parent"
+
+
+def test_a_cog_adds_its_ui_to_its_agents() -> None:
+    from agentspecs.cogs import get_resolved_cog
+
+    cog = get_resolved_cog("cog-customer-interviewer")
+    assert cog is not None
+    plugins = [choice["plugin"] for choice in cog.get("ui") or []]
+    assert len(plugins) == len(set(plugins))

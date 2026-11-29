@@ -89,6 +89,10 @@ instructions: >-
   tab of its own and spacesSaveItem saves it back to its space. They run in the
   visitor's page with their own sign-in; signed out, they say so. Save only
   when the visitor asks for it.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it, the user, 29 November 2026).
+memory: null
+
 ui:
   - plugin: chat
   - plugin: earth-header
