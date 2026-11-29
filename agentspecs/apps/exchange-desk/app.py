@@ -29,7 +29,7 @@ from typing import Any
 
 import httpx
 from agent_runtimes.apps import Application
-from agent_runtimes.apps.pap_company import current_pap_turn
+from agent_runtimes.apps.poppy_company import current_poppy_turn
 
 #: The hosted Manzanita's back office: where its exchanges are done.
 MANZANITA_EXCHANGES = "https://manzanita.examples.datalayer.run/back-office/exchanges"
@@ -164,7 +164,7 @@ app.as_company(
 async def exchange_order(order_id: str, size: str) -> dict[str, Any]:
     """Exchanges an order for another size, once the person approved it."""
 
-    turn = current_pap_turn()
+    turn = current_poppy_turn()
     # Done once per confirmed operation: its ticket is Manzanita's idempotency
     # key. Approved in the Studio instead (its rule), each call is one exchange.
     key = turn.ticket if turn is not None and turn.ticket else f"studio-{uuid.uuid4().hex}"
