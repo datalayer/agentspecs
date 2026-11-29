@@ -29,8 +29,9 @@ def test_every_agents_policy_holds():
 
 
 #: Agents that name the exact hosts they reach instead of ``*`` (the user, 15 November 2026: the
-#: Accountant and Terra join the Steward).
-EXACT_EGRESS = {"steward-aws.yaml", "accountant.yaml", "terra.yaml"}
+#: Accountant and Terra join the Steward; the Belgian Federal Assistant, 29 November 2026, reads
+#: every Belgian source through the gateway).
+EXACT_EGRESS = {"steward-aws.yaml", "accountant.yaml", "terra.yaml", "belgian-federal.yaml"}
 #: Agents that reach the web only: any public address on 80 and 443 (the user, 15 November 2026).
 WEB_EGRESS = {"marketer.yaml", "shopper.yaml", "traveller.yaml"}
 

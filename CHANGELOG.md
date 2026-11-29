@@ -10,6 +10,13 @@ Each version names the boxes it carries, as its commits say them, and links the 
 
 ## Unreleased
 
+- **The Belgian Federal Assistant** (`belgian-federal`, listed): companies and VAT numbers (VIES), official
+  addresses, Statbel, data.gov.be and the regional portals, transport now, and the tax files checked before they
+  are filed, through `belgium-minfin`, `belgium-open-data`, `belgium-transport` and `belgium-regional-data` (each
+  optional), with ten suggestions, one per case, and an exact Shield egress (the gateway, run1, core1). Its
+  frontend tool set `belgian-federal` (`listOrganizations`, `pickOrganization`, `showBelgianServices`) and its UI
+  `belgian-federal`: the person's organizations with their enterprise number, the company picker proposing the
+  one with a valid number, the services by task, the company chosen in the chat's title bar.
 - **belgium-tax checks**: `datalayer.yaml` and `belgium-minfin` class the three new checks as reads —
   `intervat_validate_listing` (the annual customer listing, the intra-Community statement),
   `intervat_validate_declaration` (the special declaration, EU VAT refund, prorata adjustment, new means of

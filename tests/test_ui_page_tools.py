@@ -100,6 +100,8 @@ def test_a_page_ui_is_a_ui_and_a_frontend_tool_set_of_one_id():
     assert sorted(i for i in ui.UI_CATALOGUE if ui.hands_frontend_tools(i)) == sorted(
         [*PAGE_UIS, "notices", "side-panels"]
         + ["page-document", "public-library", "spaces"]
+        # The Belgian Federal Assistant's organizations, company picker and services (29 November 2026).
+        + ["belgian-federal"]
     )
     # A UI that draws a backend tool's card hands no tool; an id that is no id reads no file.
     assert not ui.hands_frontend_tools("trial-balance")

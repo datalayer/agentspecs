@@ -1,0 +1,46 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# UI Specification: Belgian federal services — the Reactor plugin `@datalayer/agent-plugin-belgian-federal`.
+#
+# A message UI (29 November 2026): it hands the chat's agent the frontend
+# tools of agentspecs/frontend-tools/belgian-federal.yaml, run in the page,
+# and draws each call where it lands in the conversation — the person's
+# organizations with their enterprise number (KBO/BCE) and its state, the
+# picker that proposes the one with a valid number and sends the person's
+# choice back as their next turn, and the Belgian services grouped by task.
+# The company chosen shows in the chat's title bar.
+
+id: "belgian-federal"
+version: 0.0.1
+name: Belgian federal services
+description: >-
+  Your organizations with their Belgian enterprise number, a picker that proposes the one with a valid number, and what the Belgian tools do by task; the company chosen in the chat's title bar.
+emoji: "🇧🇪"
+octicon: organization
+plugin: "@datalayer/agent-plugin-belgian-federal"
+folder: "belgian-federal"
+# Its implementation: `import { BelgianFederalPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/belgian-federal"`
+# is the plugin, whose manifest says what this spec says.
+implementation:
+  package: "@datalayer/agent-runtimes"
+  module: "lib/apps/plugins/belgian-federal"
+  export: "BelgianFederalPlugin"
+  kind: plugin
+# Its Contributions: the Slots it fills, the Contribution Points it
+# contributes to, the Commands it adds (the composer's `/` commands by name).
+contributions:
+  slots:
+  - "agent.chatHeader"
+  points:
+  - "agent.chat.extras"
+  - "reactor.ui.renderer"
+  - "reactor.ui.toolBinding"
+  commands: []
+# The Contribution Points it offers to other plugins.
+contribution_points: []
+# The UI renderers (agentspecs/ui-renderers) it may be exposed through.
+renderers: []
+# Where in the chat it goes, its default first (agentspecs 0.0.197).
+placements:
+- message

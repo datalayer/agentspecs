@@ -26,6 +26,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `aws-savings-badge` (Savings found) | `@datalayer/agent-plugin-aws-savings-badge` | — | — | none of its own |
 | `bank-reconciliation` (Bank reconciliation) | `@datalayer/agent-plugin-bank-reconciliation` | `a2ui` | — | none of its own |
 | `basket-total` (Basket total) | `@datalayer/agent-plugin-basket-total` | — | — | none of its own |
+| `belgian-federal` (Belgian federal services) | `@datalayer/agent-plugin-belgian-federal` | — | — | none of its own |
 | `bluesky-post-preview` (Bluesky post preview) | `@datalayer/agent-plugin-bluesky-post-preview` | `a2ui` | — | none of its own |
 | `books-header` (Books header) | `@datalayer/agent-plugin-books-header` | — | — | none of its own |
 | `browser-session` (Browser sessions) | `@datalayer/agent-plugin-browser-session` | — | — | none of its own |

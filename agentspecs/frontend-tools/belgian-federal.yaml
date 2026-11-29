@@ -1,0 +1,42 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Frontend tool set: Belgian federal services (29 November 2026).
+#
+# Run in the page, with the signed-in person's own session:
+#
+# - `listOrganizations` lists the person's organizations on Datalayer, each
+#   with its Business ID (the Belgian enterprise number, KBO/BCE) read from
+#   IAM, and whether that number is set, valid or fails its check;
+# - `pickOrganization` shows the person a picker with the organization whose
+#   enterprise number is valid proposed first; the person's choice comes back
+#   as their next turn (the organization's uid, handle, name and number).
+#   With no valid number, it shows where an owner adds one (the
+#   organization's settings, its Business ID card);
+# - `showBelgianServices` shows what the Belgian tools do, grouped by task,
+#   and which need the company's Business ID.
+#
+# Nothing is changed: the tools read IAM and draw. Their handlers come from
+# agent-runtimes' `belgian-federal` UI plugin (src/apps/plugins/belgian-federal).
+# An agent that names this set names the `belgian-federal` UI too. A visitor
+# who is not signed in is told to sign in to choose a company; the services
+# panel needs no sign-in.
+
+id: belgian-federal
+version: 0.0.1
+name: Belgian federal services
+description: List the person's organizations with their Belgian enterprise number, let them pick the company the agent acts for (a valid number proposed first), and show what the Belgian tools do; run in the page.
+tags:
+  - frontend
+  - belgium
+  - organizations
+  - business-id
+enabled: true
+
+toolset:
+  - listOrganizations
+  - pickOrganization
+  - showBelgianServices
+
+icon: "@primer/octicons-react:organization"
+emoji: "🇧🇪"
