@@ -4,20 +4,23 @@
 # MCP Server Specification: Belgian transport
 # The Datalayer MCP server with its Belgian transport toolset (the user,
 # 28 November 2026): SNCB, De Lijn and TEC disruptions from the Belgian Mobility
-# Company's hub (CC BY 4.0, each operator its licensor), Brussels road events
-# (Mobiris, CC0) and Blue-bike stations, live. No key of theirs: the gateway
-# reads each feed once a minute for every caller (plans/OPEN_DATA.md).
+# Company's hub (CC BY 4.0, each operator its licensor), road events in Brussels
+# (Mobiris, CC0) and Flanders (Verkeerscentrum, CC BY 4.0), shared bikes and
+# scooters from the open GBFS feeds (Blue-bike, Donkey Republic, Dott, Voi, Bird),
+# car parks (Q-Park and Interparking on transportdata.be, Ghent's free places),
+# live. No key of theirs: the gateway reads each feed once a minute for every caller.
 
 id: belgium-transport
 version: 0.0.1
 name: Belgian Transport
 description: >-
   Belgium's transport now through the Datalayer MCP server: SNCB, De Lijn and
-  TEC disruptions, Brussels road events and Blue-bike stations, with no key
+  TEC disruptions, road events in Brussels and Flanders, shared bikes and
+  scooters, car parks and Ghent's free places, with no key
 documentation_url: https://datalayer.ai/docs/mcp/toolsets
 signup_url: https://transportdata.be/
 api_key_url: https://datalayer.ai/settings/api-keys
-setup: "Nothing to set beyond your [Datalayer API key](https://datalayer.ai/settings/api-keys) in `DATALAYER_API_KEY`. Show the operator's attribution (\"Source: SNCB/NMBS – Open Data – date\") with what you use."
+setup: "Nothing to set beyond your [Datalayer API key](https://datalayer.ai/settings/api-keys) in `DATALAYER_API_KEY`. Show each answer's attribution (\"Source: SNCB/NMBS – Open Data – date\", Verkeerscentrum Vlaanderen) and licence with what you use; Q-Park's parking data is ODbL (share-alike)."
 
 transport: streamable-http
 url: "https://mcp.datalayer.run/mcp?only=belgium-transport"
@@ -46,7 +49,7 @@ icon: "@primer/octicons-react:rocket"
 emoji: "🚆"
 
 actions:
-  checked: "2026-11-28"
+  checked: "2026-11-29"
   note: >-
     Read off the gateway's own code (datalayer-mcp-server's extensions/belgium,
     its tool_policy): reads of public real-time feeds. Nothing here writes or sends.
@@ -54,3 +57,5 @@ actions:
     transit_disruptions: read
     traffic_events: read
     shared_bikes_near: read
+    shared_mobility_near: read
+    parking_availability: read

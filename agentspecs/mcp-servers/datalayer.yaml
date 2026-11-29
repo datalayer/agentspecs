@@ -105,6 +105,16 @@ actions:
     transit_disruptions: read
     traffic_events: read
     shared_bikes_near: read
+    # belgium-open-data's statistics, belgium-transport's shared mobility and car parks,
+    # belgium-regional-data's Opendatasoft portals: reads of public files and feeds (29 November 2026).
+    open_data_stats: read
+    shared_mobility_near: read
+    parking_availability: read
+    regional_data_search: read
+    regional_data_query: read
+    # belgium-tax: a VAT return the caller gives, checked against Intervat's published schemas on
+    # the server; nothing filed or sent (29 November 2026).
+    intervat_validate_return: read
     odoo_get_context: read
     odoo_get_account: read
     odoo_get_settings: read

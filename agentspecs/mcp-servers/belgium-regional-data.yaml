@@ -1,0 +1,58 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# MCP Server Specification: Belgian regional open data
+# The Datalayer MCP server with its belgium-regional-data toolset (the user,
+# 29 November 2026): the Opendatasoft portals of Wallonia and Brussels (ODWB),
+# Infrabel and the City of Brussels, their catalogues searched and their
+# datasets queried with ODSQL on the portal (filters, groups, orders), so an
+# agent counts and sums there rather than downloading the file. No key of
+# theirs; each dataset keeps its own licence.
+
+id: belgium-regional-data
+version: 0.0.1
+name: Belgian Regional Open Data
+description: >-
+  Belgium's regional open data through the Datalayer MCP server: search and
+  query the ODWB (Wallonia and Brussels), Infrabel and City of Brussels portals,
+  rows filtered and grouped on the portal, with no key
+documentation_url: https://datalayer.ai/docs/mcp/toolsets
+signup_url: https://www.odwb.be/
+api_key_url: https://datalayer.ai/settings/api-keys
+setup: "Nothing to set beyond your [Datalayer API key](https://datalayer.ai/settings/api-keys) in `DATALAYER_API_KEY`. Each dataset keeps its own licence and publisher: show them with what you use."
+
+transport: streamable-http
+url: "https://mcp.datalayer.run/mcp?only=belgium-regional-data"
+headers:
+  Authorization: "Bearer ${DATALAYER_API_KEY}"
+
+enabled: true
+
+envvars:
+  - DATALAYER_API_KEY:0.0.1
+
+env: {}
+
+install:
+  type: remote
+  command: ""
+  note: "Nothing to install: Datalayer's MCP gateway with its belgium-regional-data toolset, reached at its URL."
+
+tags:
+  - belgium
+  - open-data
+  - datasets
+
+icon: "@primer/octicons-react:database"
+emoji: "🇧🇪"
+
+actions:
+  checked: "2026-11-29"
+  note: >-
+    Read off the gateway's own code (datalayer-mcp-server's extensions/belgium,
+    its tool_policy): reads of public portals' catalogues and rows. Nothing here
+    writes or sends.
+  tools:
+    regional_data_search: read
+    # Rows of one dataset, filtered, grouped and ordered by the portal (ODSQL), at most 100.
+    regional_data_query: read

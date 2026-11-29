@@ -6,16 +6,17 @@
 # 28 November 2026: "the mcp server for open data and transport to the data
 # analyst and functional analyst"): the federal catalogue data.gov.be (the
 # regions' datasets included) and the transport access point transportdata.be,
-# searched and read, their files previewed; Statbel's published statistics;
-# Belgium's official addresses (BeSt). No key of theirs (plans/OPEN_DATA.md).
+# searched and read, their files previewed and summarised; Statbel's published statistics;
+# Belgium's official addresses (BeSt). No key of theirs.
 
 id: belgium-open-data
 version: 0.0.1
 name: Belgian Open Data
 description: >-
   Belgium's open data through the Datalayer MCP server: search data.gov.be and
-  transportdata.be, read a dataset and preview its files, Statbel's statistics
-  and the official addresses, with no key
+  transportdata.be, read a dataset, preview its files (CSV, XLSX, Parquet, JSON,
+  GeoJSON) and summarise them, Statbel's statistics and the official addresses,
+  with no key
 documentation_url: https://datalayer.ai/docs/mcp/toolsets
 signup_url: https://data.gov.be/en
 api_key_url: https://datalayer.ai/settings/api-keys
@@ -48,7 +49,7 @@ icon: "@primer/octicons-react:database"
 emoji: "🇧🇪"
 
 actions:
-  checked: "2026-11-28"
+  checked: "2026-11-29"
   note: >-
     Read off the gateway's own code (datalayer-mcp-server's extensions/belgium,
     its tool_policy): reads of public catalogues, files, statistics and address
@@ -58,6 +59,8 @@ actions:
     open_data_get: read
     # A file's columns and first rows, at most 5 MB read, public HTTPS hosts only.
     open_data_preview: read
+    # Each column's statistics computed on the server, the same 5 MB cap and hosts as the preview.
+    open_data_stats: read
     statbel_find_views: read
     statbel_get_view: read
     best_search_addresses: read
