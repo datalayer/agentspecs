@@ -27,6 +27,7 @@ here so that the package that documents the rules also applies them.
 
 from __future__ import annotations
 
+import json
 from typing import Any, Iterable, Optional
 
 #: How deep an inheritance chain may go before it stops being readable.
@@ -286,7 +287,7 @@ def _identity(entry: Any) -> Any:
         for key in IDENTITY_KEYS:
             if entry.get(key) not in (None, ""):
                 return (key, _key_of(str(entry[key])))
-    return ("value", repr(entry))
+    return ("value", json.dumps(entry, sort_keys=True, default=str))
 
 
 def _unsaid(value: Any) -> bool:

@@ -202,3 +202,9 @@ def test_every_application_of_the_catalogue_is_said_over_its_agent() -> None:
         assert len(plugins) == len(set(plugins)), identity
         assert plugins[: len(agent.get("ui") or [])] == [choice["plugin"] for choice in agent.get("ui") or []], identity
         assert effective.id == app.id and effective.kind == app.kind, identity
+
+
+def test_the_same_object_is_known_whatever_the_order_of_its_keys() -> None:
+    agent = {"suggestions": [{"text": "Present it", "emoji": "🎬"}]}
+    app = {"suggestions": [{"emoji": "🎬", "text": "Present it"}]}
+    assert merge_app_onto_agent(agent, app)["suggestions"] == [{"emoji": "🎬", "text": "Present it"}]
