@@ -22,6 +22,10 @@ Each version names the boxes it carries, as its commits say them, and links the 
   `intervat_validate_declaration` (the special declaration, EU VAT refund, prorata adjustment, new means of
   transport) and `ac4_validate_declaration` (an AC4 excise declaration); nothing is filed or sent.
 
+## 0.4.3
+
+- **The Belgian Federal Assistant** (`belgian-federal`): companies, tax checks, open data and transport in Belgium, through the belgium-minfin, belgium-open-data, belgium-transport and belgium-regional-data MCP servers; its frontend tools list your organizations and pick the one with a valid Business ID (enterprise number); ten suggestions, one per case.
+
 ## 0.4.2
 
 - **The belgium-tax checks**: `intervat_validate_listing` (annual customer listing, intra-Community statement), `intervat_validate_declaration` (special declaration, EU VAT refund, prorata, new vehicles) and `ac4_validate_declaration` (excise declarations) classed as reads in `datalayer.yaml`, listed on `belgium-minfin`.
