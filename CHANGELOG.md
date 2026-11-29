@@ -8,6 +8,13 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## Unreleased
+
+- **belgium-tax checks**: `datalayer.yaml` and `belgium-minfin` class the three new checks as reads —
+  `intervat_validate_listing` (the annual customer listing, the intra-Community statement),
+  `intervat_validate_declaration` (the special declaration, EU VAT refund, prorata adjustment, new means of
+  transport) and `ac4_validate_declaration` (an AC4 excise declaration); nothing is filed or sent.
+
 ## 0.4.1
 
 - **core1 and run1**: Datalayer's planes are served at `core1.datalayer.run` (IAM, Library, Spaces) and

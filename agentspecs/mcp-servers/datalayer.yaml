@@ -115,6 +115,11 @@ actions:
     # belgium-tax: a VAT return the caller gives, checked against Intervat's published schemas on
     # the server; nothing filed or sent (29 November 2026).
     intervat_validate_return: read
+    # belgium-tax: the VAT listings, Intervat's other declarations and an AC4 excise declaration,
+    # the caller's file checked against FPS Finance's published schemas on the server; nothing filed or sent.
+    intervat_validate_listing: read
+    intervat_validate_declaration: read
+    ac4_validate_declaration: read
     odoo_get_context: read
     odoo_get_account: read
     odoo_get_settings: read
