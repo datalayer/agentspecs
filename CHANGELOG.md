@@ -8,6 +8,15 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.3.0
+
+- **Agents by their plain names**: the `worker-` prefix is gone from every agent spec's file and id
+  (`worker-accountant` is `accountant`, `workers-ai-analyst` is `ai-analyst`), every reference in apps, teams, scenes
+  and stages with it. `worker-approved-automation` is folded into `approved-automation`, its newer twin. No alias:
+  a spec naming an old id no longer resolves.
+- Change Detection takes 16384 output tokens; Crop Monitoring says the four steps of its crop-vigour scene, the chart
+  among them.
+
 ## 0.2.1
 
 - The Belgian MCP servers, through the Datalayer gateway: `belgium-minfin` (a VAT number checked in VIES; MyMinfin
