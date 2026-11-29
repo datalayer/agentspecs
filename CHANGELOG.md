@@ -8,6 +8,18 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.0
+
+- **PAP is Poppy**: the protocol `pap` is `poppy` (named Poppy), with its protocol tools; the identities `poppy-company`,
+  `poppy-person` and `poppy-personal-agent` (provider `poppy`); the stages and scenes `poppy-…`; the UI plugins
+  `poppy-sign-in` and `poppy-purchase`; the tag `poppy`. The Appspec's `pap:` block, `x-pap` and the `pap:<domain>`
+  connections keep their names. No alias: a spec listing `pap` under `protocols` is refused.
+- **Belgian MCP servers**: `belgium-regional-data` (ODWB, Infrabel and City of Brussels, Opendatasoft queries), optional
+  on the Data Analyst and the Functional Analyst; `belgium-minfin` adds the `belgium-tax` toolset
+  (`intervat_validate_return`); the open data and transport servers list their new tools, and `datalayer.yaml`
+  classes them all (`open_data_stats`, `shared_mobility_near`, `parking_availability`, `regional_data_search`,
+  `regional_data_query`, `intervat_validate_return`).
+
 ## 0.3.0
 
 - **Agents by their plain names**: the `worker-` prefix is gone from every agent spec's file and id
