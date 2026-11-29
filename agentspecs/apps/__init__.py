@@ -50,7 +50,7 @@ from pathlib import Path
 from typing import Annotated, Any, Dict, List, Literal, Mapping, Optional, Sequence, Tuple, Union, get_args
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, ValidationError, field_validator, model_validator
 from pydantic.json_schema import SkipJsonSchema
 
 from ..actions import (
@@ -63,6 +63,7 @@ from ..actions import (
     server_tool_conditions,
     split_ref,
 )
+from ..compose import merge_app_onto_agent, resolve_spec
 from ..presentation import PRESENTATION_MAX, presentation_problems
 from ..ui import UiChoice, ui_choices_problems
 
@@ -3581,7 +3582,9 @@ class AppSpec(_Strict):
     ui: List[UiChoice] = Field(
         default_factory=list,
         description=(
-            "Its UI plugins, each `{plugin, renderer}`: a plugin of `agentspecs/ui`, each once, "
+            "Its UI plugins, added to its agent's: its agent's `ui` first, then these, each plugin once, "
+            "an entry here replacing its agent's for the same plugin. "
+            "Each `{plugin, renderer}`: a plugin of `agentspecs/ui`, each once, "
             "and the renderer of `agentspecs/ui-renderers` it is exposed through, when it is — one the plugin "
             "may be exposed through, and one that is not enabled only while the application is not offered. "
             "Its chat has the Composer button (`composer-portal`) in its toolbar besides, listed or not, unless "
@@ -4168,6 +4171,59 @@ def _agent_of(app: AppSpec) -> Optional[Dict[str, Any]]:
     """The agent or the Cog an application names, as plain data, or None."""
     identity = _id_of(app.agent)
     return _catalogue("cogs").get(identity) or _catalogue("agents").get(identity)
+
+
+def resolved_agent_of(app: AppSpec) -> Optional[Dict[str, Any]]:
+    """The agent or the Cog an application names, flat, as plain data, or None.
+
+    A Cog resolved over the agent it extends (`resolve_cog`), an agent over
+    what it `extends` and `includes` (`resolve_spec`): what the agent is,
+    before the application says anything over it (`effective_app`).
+    """
+    from ..cogs import get_resolved_cog  # noqa: PLC0415
+
+    identity = _id_of(app.agent) if app.agent else ""
+    if not identity:
+        return None
+    cog = get_resolved_cog(identity)
+    if cog is not None:
+        return cog
+    agent = _catalogue("agents").get(identity)
+    if agent is not None and (agent.get("extends") or agent.get("includes")):
+        return resolve_spec(agent, _catalogue("agents"), _catalogue("fragments"))
+    return agent
+
+
+def effective_app(app: AppSpec, agent: Optional[Mapping[str, Any]] = None) -> AppSpec:
+    """An application said over its agent: what it runs as.
+
+    Every attribute the application and its agent both have under the same
+    name is `merge_app_onto_agent`: its `ui` is its agent's UI plugins and
+    then its own, each once; its `skills`, `backend_tools`, `tags` and
+    `protocols` its agent's and then its own; a scalar its own, its agent's
+    when it says nothing (`model`, `goal`, `description`). What only its agent
+    has (`frontend_tools`, `mcp_servers`…) is not an application's attribute,
+    and stays its agent's. The application as written is unchanged.
+
+    Parameters
+    ----------
+    app : AppSpec
+        The application, as written.
+    agent : Mapping, optional
+        Its agent as plain data, flat; the catalogue's (`resolved_agent_of`)
+        when unsaid.
+    """
+    said = dict(agent) if agent is not None else resolved_agent_of(app)
+    if not said:
+        return app
+    written = app.model_dump(mode="json", by_alias=True)
+    merged = merge_app_onto_agent(said, written)
+    update: Dict[str, Any] = {}
+    for name, field in AppSpec.model_fields.items():
+        key = field.alias or name
+        if key in said and merged.get(key) != written.get(key):
+            update[name] = TypeAdapter(field.annotation).validate_python(merged[key])
+    return app.model_copy(update=update) if update else app
 
 
 def component_named(name: str) -> Optional[Dict[str, Any]]:

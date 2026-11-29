@@ -10,6 +10,13 @@ Each version names the boxes it carries, as its commits say them, and links the 
 
 ## Unreleased
 
+- **An application said over its agent** (`docs/apps`, *Said over its agent*): what an Appspec and the agent it
+  names both say under the same name is cumulative — a list the agent's entries and then the application's, each
+  once (a reference known without its version, an object by its `id`, `plugin`, `name`, `tool` or `server`, the
+  application's replacing the agent's in place), a mapping merged by the same rule, a scalar the application's,
+  the agent's when it says nothing. An application's `ui` adds to its agent's UI plugins. One function,
+  `compose.merge_app_onto_agent`; `apps.effective_app` applies it over `apps.resolved_agent_of` (a Cog, or an
+  agent that extends, resolved first).
 - **The Belgian Federal Assistant** (`belgian-federal`, listed): companies and VAT numbers (VIES), official
   addresses, Statbel, data.gov.be and the regional portals, transport now, and the tax files checked before they
   are filed, through `belgium-minfin`, `belgium-open-data`, `belgium-transport` and `belgium-regional-data` (each

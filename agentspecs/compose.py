@@ -271,6 +271,80 @@ def _list_directives(
     return replaced, removed
 
 
+#: What names an object in a list, the first of these it has: an application's
+#: version of an object its agent's list has under the same name replaces it.
+IDENTITY_KEYS = ("id", "plugin", "name", "tool", "server")
+
+
+def _identity(entry: Any) -> Any:
+    """What an entry of a list is known by: its reference without its version
+    (`crawl` for `crawl:0.0.1`), the first of `IDENTITY_KEYS` an object has,
+    else the entry itself."""
+    if isinstance(entry, str):
+        return ("ref", _key_of(entry))
+    if isinstance(entry, dict):
+        for key in IDENTITY_KEYS:
+            if entry.get(key) not in (None, ""):
+                return (key, _key_of(str(entry[key])))
+    return ("value", repr(entry))
+
+
+def _unsaid(value: Any) -> bool:
+    """A value that says nothing: none, or an empty text."""
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def merge_onto(base: Any, over: Any) -> Any:
+    """One value said over another: what an application says over its agent.
+
+    Lists are cumulative: the base's entries first, then the other's, each
+    once — the other's version of an entry known by the same identity
+    (`_identity`) replacing the base's, whole, in its place. Mappings merge key by key
+    with the same rule; a key only one of them has is kept. Anything else —
+    a scalar, or two values of different shapes — is the other's, unless the
+    other says nothing (`None`, an empty text), when the base's is kept.
+    """
+    if isinstance(base, list) and isinstance(over, list):
+        merged: list[Any] = []
+        where: dict[Any, int] = {}
+        for entry in base:
+            identity = _identity(entry)
+            if identity in where:
+                continue
+            where[identity] = len(merged)
+            merged.append(entry)
+        for entry in over:
+            identity = _identity(entry)
+            if identity in where:
+                merged[where[identity]] = entry
+            else:
+                where[identity] = len(merged)
+                merged.append(entry)
+        return merged
+    if isinstance(base, dict) and isinstance(over, dict):
+        result = dict(base)
+        for key, value in over.items():
+            result[key] = merge_onto(base[key], value) if key in base else value
+        return result
+    return base if _unsaid(over) else over
+
+
+def merge_app_onto_agent(agent: dict[str, Any], app: dict[str, Any]) -> dict[str, Any]:
+    """What an application is, said over the agent it names (`agent:`).
+
+    Every attribute both say under the same name is `merge_onto` the agent's:
+    the agent's `ui` plugins and then the application's, its skills and
+    backend tools and the application's, its tags and the application's;
+    their mappings merged; the application's scalar over the agent's. An
+    attribute only one of them says is kept as it says it. agent-runtimes'
+    `mergeAppOntoAgent` (`src/apps/apps/appspec.ts`) is the same function:
+    both are held to `agent_runtimes/tests/fixtures/app_over_agent.json`.
+    """
+    merged = merge_onto(dict(agent), dict(app))
+    assert isinstance(merged, dict)
+    return merged
+
+
 def resolve_all(
     specs: Iterable[dict[str, Any]],
     fragments: Iterable[dict[str, Any]] = (),

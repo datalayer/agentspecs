@@ -118,7 +118,7 @@ deployment:
 | `rules` | When it acts alone, and when it asks. See below. |
 | `permissions` | What else it may reach: `spaces` (a Space, `read` or `write`) and its `computer` — `browse`, `files`, `shell`, each off unless said, and a `repository` lent to it, checked out as its workspace (see *A repository lent to its computer* below). Nothing, unless said. |
 | `interface` | What the user sees. See *Its interface* and the sections after it. |
-| `ui` | The parts of its interface: the Reactor plugins of [`ui`](../agents/ui) it is drawn with, each `{plugin, renderer}` — `renderer` one of [`ui-renderers`](../agents/ui/renderers) the plugin may be exposed through, when it is. |
+| `ui` | The parts of its interface: the Reactor plugins of [`ui`](../agents/ui) it is drawn with besides its agent's, each `{plugin, renderer}` — `renderer` one of [`ui-renderers`](../agents/ui/renderers) the plugin may be exposed through, when it is. See *Said over its agent* below. |
 | `tests` | How it is verified: `cases` in plain words, an `evalset`, `ready_at` — the share that has to pass — and `verified`, what was tried. See *Tests, and what was verified* below. |
 | `record` | What is kept of what it did (`include`), for how long (`keep_for`), and whether its conversations may be used to suggest tests (`suggest_tests`). See *What is kept* below. |
 | `checks` | Optional: `guards`, `gates` and a `track` of the catalogue, and `code`, the checks written in its code. |
@@ -147,6 +147,62 @@ The `interface` block:
 
 A key the spec does not know is refused, by name: a typing mistake does not
 become a setting that is silently ignored.
+
+## Said over its agent
+
+An application names the agent that does its work (`agent:`), and what it
+says is **said over that agent**, not in its place. Every attribute the two
+have under the same name is resolved by one rule:
+
+- **A list is cumulative**: the agent's entries first, then the
+  application's, each once. A text entry is known by its reference without
+  its version (`crawl` for `crawl:0.0.1`), an object by its `id`, `plugin`,
+  `name`, `tool` or `server`, the first it has: the application's entry for
+  the same one replaces the agent's, whole, where the agent's stood.
+- **A mapping is merged** key by key, by the same rule.
+- **A scalar is the application's**, the agent's when the application says
+  nothing (an empty text).
+- **An attribute only one of them has** is kept as it says it.
+
+So an application's `ui` adds to its agent's UI plugins, and its `skills`,
+`backend_tools`, `tags` and `protocols` to its agent's; its `model` is its
+own, else its agent's. *Deck Maker* names the Deck Writer, which lists no
+UI plugin of its own; with `ui: [{plugin: chat}]`, it is drawn with `chat`.
+An application whose agent lists `books-header` and `page-sheet` is drawn
+with both and then with what it lists itself, each once:
+
+```yaml
+# agents/accountant.yaml, its agent (in part)
+ui:
+  - plugin: books-header
+  - plugin: page-sheet
+    placement: right
+```
+
+```yaml
+# apps/accounting.yaml
+agent: accountant:0.0.1
+ui:
+  - plugin: chat
+  - plugin: a2ui-surface
+    renderer: a2ui
+```
+
+```yaml
+# What it is drawn with (in part: its agent’s side-panels, notices… follow page-sheet)
+ui:
+  - plugin: books-header
+  - plugin: page-sheet
+    placement: right
+  - plugin: chat
+  - plugin: a2ui-surface
+    renderer: a2ui
+```
+
+What an application reaches is still only what it names: `connections`
+are an application's own attribute — its agent's `mcp_servers` are not
+carried over. agentspecs' `effective_app` (`merge_app_onto_agent`) and
+agent-runtimes' `mergeAppOntoAgent` apply the rule, the same in both.
 
 ## Identity and permissions
 
