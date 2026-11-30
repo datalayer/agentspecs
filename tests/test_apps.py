@@ -1053,8 +1053,12 @@ def test_accounting_only_reads_the_books_and_asks_before_anything_that_would_cha
     assert {rule.action: rule.behaviour for rule in found.rules} == {
         "Read the books": Behaviour.DO_IT,
         "Change the books": Behaviour.ASK_FIRST,
+        "Send a customer a reminder": Behaviour.ASK_FIRST,
     }
-    assert "Never write to Odoo" in found.instructions
+    # Asked to act, it shows the action as a choice to approve and does not do
+    # it (the payment-reminders beat of sales-and-accounting).
+    assert "You never act yourself" in found.instructions
+    assert "choice to approve" in found.instructions
     # Every tool that reads is done alone; none that writes is reached at all.
     behaviours = tool_behaviours(found)
     assert behaviours
