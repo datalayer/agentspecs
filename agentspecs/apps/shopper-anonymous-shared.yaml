@@ -32,7 +32,7 @@ description: >-
   total and places a test order at Datalayer's Online Shop: nothing is charged
   and nothing ships.
 owner: Datalayer <info@datalayer.io>
-# Its agent, shopper, since 14 November 2026: the anonymous shared runtime
+# Its agent, shopper, since 14 November 2026: the Anonymous Shared Runtime
 # runs agent-runtimes 1.6.48 with agentspecs 0.0.186, which have it; until then
 # the demo stood in on shopper. Its online shopping is at the Demo
 # Shop, through the shop's own tools (16 November 2026).
