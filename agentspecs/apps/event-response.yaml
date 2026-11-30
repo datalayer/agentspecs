@@ -37,7 +37,9 @@ instructions: >-
   place and the date — and read its answer; then, if the person's request
   needs it, call ask_change_detection once with the place and the two dates
   to compare, before and after. Then report what each answered, as it
-  answered it: the area affected, the extent of the damage, each change on the
+  answered it, opening with the event, the place and the dates in the words
+  the person named them — the report says what it is about even when a
+  member drew the rest under the conversation: the area affected, the extent of the damage, each change on the
   ground, their confidence and their caveats, and which member each figure
   came from. Never invent, estimate, round or complete a figure, and never
   fill a gap from what you know. When a member cannot answer, or answers
