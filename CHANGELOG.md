@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.8
+
+- The eight seed agents a signed-out visitor tries are **anonymous shared** applications: `apps/<agent>-anonymous-shared.yaml`, each `id` equal to its address (`marketer-anonymous-shared`, `shopper-anonymous-shared`, `accountant-anonymous-shared`, `traveller-anonymous-shared`, `terra-anonymous-shared`, `aws-steward-anonymous-shared`, `data-analyst-anonymous-shared`, `functional-analyst-anonymous-shared`); the `*-tryout` ids are gone. Their comments say the anonymous shared runtime and the platform account (`datalayer-platform`).
+
 ## 0.4.7
 
 - The Code Explainer looks with its read, list, glob and grep tools rather than the shell. Event Response opens its report with the event, the place and the dates in the person's words.
