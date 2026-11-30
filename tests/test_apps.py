@@ -2666,12 +2666,12 @@ def test_a_lent_repository_is_a_public_url_at_one_commit() -> None:
 
 #: What each home page demo connects to (the user, 19 November 2026: "the demo agents should
 #: try to start mcp server as much as possible"): a server that needs no key, or the gateway's
-#: toolset the demo account's own key reaches on the visitors' runtime, read only and in its
+#: toolset the platform account's own key reaches on the anonymous shared runtime, read only and in its
 #: owner's account. Left out, a server that needs a person's own account or a key the demo
 #: account does not hold: the Marketer's Discord (a bot in a server of the person's) and LinkedIn
 #: (the person's session); the Traveller's Booking.com (a partner's keys); the Steward and the
 #: Data Analyst name no server, nor does the Analyst, whose tools all run in the page. The Traveller's Google Maps is optional: started only
-#: with the billed GOOGLE_MAPS_API_KEY among the demo account's secrets (the user, 19 November 2026).
+#: with the billed GOOGLE_MAPS_API_KEY among the platform account's secrets (the user, 19 November 2026).
 DEMO_CONNECTIONS = {
     "shopper-anonymous-shared": ["shopify:0.0.1"],
     "accountant-anonymous-shared": ["odoo-accounting:0.0.1"],
@@ -2689,7 +2689,7 @@ def test_the_demos_connect_to_every_server_they_can_and_only_read() -> None:
         found = APP_CATALOGUE[identity]
         assert [c.server for c in found.connections] == servers, identity
         for connection in found.connections:
-            # A visitor only reads, in the demo account (`as: owner`), never in a person's name.
+            # A visitor only reads, in the platform account (`as: owner`), never in a person's name.
             assert connection.access is Access.READ, identity
             assert connection.acts_as is ActsAs.OWNER, identity
         # Every tool a demo reaches reads; none that acts is reached at all.

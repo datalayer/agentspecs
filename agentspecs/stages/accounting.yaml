@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Stage: one application on stage, Accounting, at the demo account's
+# Stage: one application on stage, Accounting, at the platform account's
 # deployment — a Stage made from an application rather than a scene.
 
 id: accounting

@@ -3,13 +3,13 @@
 
 # Application: Terra's public demo, deployed by the datalayer-platform account at
 # /apps/terra-anonymous-shared and embedded in the home page's Terra segment, where a
-# visitor without an account talks to it on the visitors' runtime.
+# visitor without an account talks to it on the anonymous shared runtime.
 #
 # The real Terra searches NASA Earthdata through the Earthdata MCP server and
 # analyses the granules in a notebook. This one searches NASA's catalogue too
 # (0.0.7; the user, 19 November 2026: "the demo agents should try to start mcp
 # server as much as possible"): the gateway's earthdata toolset, its two
-# searches, read only, reached on the visitors' runtime with the demo account's
+# searches, read only, reached on the anonymous shared runtime with the platform account's
 # own key (agent-runtimes' battle_books). It downloads nothing and runs no
 # notebook there, so the figures it reasons over (NDVI, NDWI, temperature)
 # are those of the example scene catalogue written below, which it says is one.
@@ -24,7 +24,7 @@ description: >-
   their figures show: a demo that searches the live catalogue and reads its
   figures from an example, downloading no imagery.
 owner: Datalayer <info@datalayer.io>
-# Its agent, terra, since 14 November 2026: the visitors' runtime
+# Its agent, terra, since 14 November 2026: the anonymous shared runtime
 # runs agent-runtimes 1.6.48 with agentspecs 0.0.186, which have it; until then
 # the demo stood in on change-detection. The instructions below carry
 # the demo.

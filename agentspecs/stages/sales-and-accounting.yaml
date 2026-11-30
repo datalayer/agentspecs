@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Stage: Sales & Accounting, the scene kept running under the demo account:
+# Stage: Sales & Accounting, the scene always-on under the platform account:
 # Accounting answers from its deployment; Sales plays in the browser.
 
 id: sales-and-accounting

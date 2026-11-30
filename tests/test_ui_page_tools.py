@@ -253,7 +253,7 @@ def test_every_sheet_builder_is_listed():
 
 @pytest.mark.parametrize("where", sorted(SHEET_BUILDERS), ids=lambda where: where[1])
 def test_a_sheet_is_built_a_step_a_response(where):
-    # The user, 19 November 2026: on the visitors' runtime the Accountant's demo made one page call
+    # The user, 19 November 2026: on the anonymous shared runtime the Accountant's demo made one page call
     # a response (the sheet, a range, a format, the panel, the header) and one sheet took more
     # rounds than a message has. A step's calls go together in one response; edits stay single.
     folder, name = where

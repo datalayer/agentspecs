@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Stage: Month-end Close, kept running under the demo account.
+# Stage: Month-end Close, always-on under the platform account.
 
 id: month-end-close
 version: 0.0.1

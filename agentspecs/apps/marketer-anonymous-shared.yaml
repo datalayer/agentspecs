@@ -3,7 +3,7 @@
 
 # Application: the Marketer's public demo, deployed by the datalayer-platform
 # account at /apps/marketer-anonymous-shared and embedded in the home page's Marketer
-# segment, where a visitor without an account talks to it on the visitors'
+# segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
 # The catalogue's Marketer (agentspecs apps/marketer.yaml) acts through its
@@ -15,7 +15,7 @@
 # Its agent needs one network at least (optional.at_least_one); an application
 # follows that rule through its own connections (0.0.189), and this one, which
 # connects to none, needs none — nor a linked X, Bluesky or LinkedIn account, whose
-# posting tools have no social token on the visitors' runtime.
+# posting tools have no social token on the anonymous shared runtime.
 
 schema: agent.app/v1
 id: marketer-anonymous-shared

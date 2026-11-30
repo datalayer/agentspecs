@@ -13,8 +13,8 @@ Applications and Battles. A Stage says:
   `id:version`;
 - where its members play on Datalayer: `deployments`, each member of the
   scene (or the application itself) to the slug of the deployment that
-  answers for it — the demo account's, for the Stages Datalayer keeps
-  running; nothing for a scripted scene, which plays in the page, and
+  answers for it — the platform account's, for the always-on Stages
+  Datalayer declares; nothing for a scripted scene, which plays in the page, and
   nothing for a Battle, which plays on the visitor's own key;
 - whether it has a page of its own that needs no account: `public`.
 

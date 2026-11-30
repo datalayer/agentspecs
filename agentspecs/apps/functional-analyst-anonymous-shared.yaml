@@ -3,7 +3,7 @@
 
 # Application: the Functional Analyst's public demo, deployed by the datalayer-platform
 # account at /apps/functional-analyst-anonymous-shared and drawn in the landing's Functional Analyst tab, where
-# a visitor without an account talks to it on the visitors' runtime.
+# a visitor without an account talks to it on the anonymous shared runtime.
 #
 # The Functional Analyst's tools all run in the visitor's page — Mermaid diagrams checked
 # by Mermaid's parser, an Excalidraw canvas — so the demo is the agent itself:

@@ -4,7 +4,7 @@
 # Application: the Steward's public demo, deployed by the datalayer-platform
 # account at /apps/aws-steward-anonymous-shared and embedded in the home page's Cloud
 # Steward segment, where a visitor without an account talks to it on the
-# visitors' runtime.
+# anonymous shared runtime.
 #
 # Cloud Steward (agentspecs apps/aws-steward-agent.yaml) is a
 # worker that runs in an organization's own Amazon Bedrock AgentCore and

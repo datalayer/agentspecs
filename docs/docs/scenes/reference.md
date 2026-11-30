@@ -271,7 +271,7 @@ rehearsal:
       tennis products, a quote of 63.97 USD summed by the tool, a test order charging
       nothing.'
     unverified:
-    - 'Not played yet: the Online Shop must be kept always on under the demo account
+    - 'Not played yet: the Online Shop must be always-on under the platform account
       (online-shop) for the Shopper to reach it.'
 ```
 

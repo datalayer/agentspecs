@@ -3,7 +3,7 @@
 
 # Application: the Traveller's public demo, deployed by the datalayer-platform
 # account at /apps/traveller-anonymous-shared and embedded in the home page's Traveller
-# segment, where a visitor without an account talks to it on the visitors'
+# segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
 # The real Traveller searches Kiwi.com's flights, Booking.com's stays (with the
@@ -15,7 +15,7 @@
 # account does not hold: the stays, restaurants and sights are the example
 # written below, which it says is one. Google Maps is optional (the user, 19
 # November 2026): read only, in its owner's account, with the billed
-# GOOGLE_MAPS_API_KEY among the demo account's own secrets, which the visitors'
+# GOOGLE_MAPS_API_KEY among the platform account's own secrets, which the anonymous shared
 # runtime reads for that account's deployment alone; without it the Traveller
 # runs with Kiwi.com alone and says nothing of Maps. It books nothing.
 #
@@ -39,7 +39,7 @@ owner: Datalayer <info@datalayer.io>
 agent: traveller:0.0.1
 # Kiwi.com's flight search, anonymous and read only: its search alone, never
 # the feedback form that sends a text to Kiwi.com. Google Maps, read only and
-# optional (its agent says it optional): started only with the demo account's
+# optional (its agent says it optional): started only with the platform account's
 # own GOOGLE_MAPS_API_KEY secret, off without it. Overture Maps' open places,
 # read only through the gateway in its owner's account, optional too (22
 # November 2026, so that a visitor is shown the Traveller whatever the gateway

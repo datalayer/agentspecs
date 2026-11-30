@@ -6,7 +6,7 @@
 # Shopper, in their browser. The Shopper asks the Online Shop, on a runtime,
 # for products, a quote and a test order, and hands over what the shop
 # answers. The shop's member id is its application's (online-shop), as the
-# demo account's kept deployment names it. The shop answers from its own catalogue and charges nothing.
+# platform account's always-on deployment names it. The shop answers from its own catalogue and charges nothing.
 
 id: buy-from-a-shop
 version: 0.0.1

@@ -304,7 +304,7 @@ rehearsal:
   recording:
     path: disaster-assessment/recording.json
     taken: "2026-10-29"
-    note: "Rehearsed on Datalayer, under the demo account."
+    note: "Rehearsed on Datalayer, under the platform account."
   verified:
     live: []
     recorded: []
