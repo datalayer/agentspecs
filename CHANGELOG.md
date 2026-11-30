@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.6
+
+- Accounting, asked to act (post, reconcile, send reminders), shows what it concerns as a choice to approve and never says it was done; a rule that asks first before a customer reminder. Crop Monitoring never says it downloaded, opened or saved a granule.
+
 ## 0.4.5
 
 - Exchange Desk reads its turn through agent-runtimes' renamed module, `agent_runtimes.apps.poppy_company` (agent-runtimes 1.10.8 names its PAP files poppy).
