@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.4.7
+
+- The Code Explainer looks with its read, list, glob and grep tools rather than the shell. Event Response opens its report with the event, the place and the dates in the person's words.
+
 ## 0.4.6
 
 - Accounting, asked to act (post, reconcile, send reminders), shows what it concerns as a choice to approve and never says it was done; a rule that asks first before a customer reminder. Crop Monitoring never says it downloaded, opened or saved a granule.
