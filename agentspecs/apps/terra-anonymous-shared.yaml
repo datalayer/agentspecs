@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: Terra's public demo, deployed by the datalayer-demo account at
-# /apps/terra-tryout and embedded in the home page's Terra segment, where a
+# Application: Terra's public demo, deployed by the datalayer-platform account at
+# /apps/terra-anonymous-shared and embedded in the home page's Terra segment, where a
 # visitor without an account talks to it on the visitors' runtime.
 #
 # The real Terra searches NASA Earthdata through the Earthdata MCP server and
@@ -15,7 +15,7 @@
 # are those of the example scene catalogue written below, which it says is one.
 
 schema: agent.app/v1
-id: terra-tryout
+id: terra-anonymous-shared
 version: 0.0.9
 name: Terra
 kind: chat

@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: the Accountant's public demo, deployed by the datalayer-demo
-# account at /apps/accountant-tryout and embedded in the home page's Accountant
+# Application: the Accountant's public demo, deployed by the datalayer-platform
+# account at /apps/accountant-anonymous-shared and embedded in the home page's Accountant
 # segment, where a visitor without an account talks to it on the visitors'
 # runtime.
 #
@@ -20,7 +20,7 @@
 # deleted.
 
 schema: agent.app/v1
-id: accountant-tryout
+id: accountant-anonymous-shared
 version: 0.0.9
 name: Accountant
 kind: chat

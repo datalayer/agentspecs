@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: the Marketer's public demo, deployed by the datalayer-demo
-# account at /apps/marketer-tryout and embedded in the home page's Marketer
+# Application: the Marketer's public demo, deployed by the datalayer-platform
+# account at /apps/marketer-anonymous-shared and embedded in the home page's Marketer
 # segment, where a visitor without an account talks to it on the visitors'
 # runtime.
 #
@@ -18,7 +18,7 @@
 # posting tools have no social token on the visitors' runtime.
 
 schema: agent.app/v1
-id: marketer-tryout
+id: marketer-anonymous-shared
 version: 0.0.8
 name: Marketer
 kind: chat

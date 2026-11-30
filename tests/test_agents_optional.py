@@ -166,7 +166,7 @@ def test_linkedin_through_iam_and_its_browser_server():
     for ref in ("social-post-linkedin:0.0.1", "social-comment-linkedin:0.0.1"):
         assert ref in marketer["backend_tools"] and ref in marketer["optional"]["backend_tools"]
     assert "social-post-linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
-    for app in ("marketer", "marketer-tryout"):
+    for app in ("marketer", "marketer-anonymous-shared"):
         spec = yaml.safe_load((ROOT / "apps" / f"{app}.yaml").read_text())
         assert "linkedin:0.0.1" not in [c.get("server") for c in spec.get("connections") or []]
         assert "LinkedIn" in spec["description"], app

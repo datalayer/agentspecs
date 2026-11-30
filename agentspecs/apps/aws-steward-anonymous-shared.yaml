@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: the Steward's public demo, deployed by the datalayer-demo
-# account at /apps/aws-steward-tryout and embedded in the home page's Cloud
+# Application: the Steward's public demo, deployed by the datalayer-platform
+# account at /apps/aws-steward-anonymous-shared and embedded in the home page's Cloud
 # Steward segment, where a visitor without an account talks to it on the
 # visitors' runtime.
 #
@@ -15,7 +15,7 @@
 # example account, written below, which it says are an example.
 
 schema: agent.app/v1
-id: aws-steward-tryout
+id: aws-steward-anonymous-shared
 version: 0.0.12
 name: Cloud Steward
 kind: chat

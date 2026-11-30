@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Application: the Data Analyst's public demo, deployed by the
-# datalayer-demo account at /apps/data-analyst-tryout and drawn in the
+# datalayer-platform account at /apps/data-analyst-anonymous-shared and drawn in the
 # landing's Data Analyst tab, where a visitor without an account talks
 # to it on the visitors' runtime.
 #
@@ -10,7 +10,7 @@
 # the agent: a visitor sees the cells being created and run, beside the chat.
 
 schema: agent.app/v1
-id: data-analyst-tryout
+id: data-analyst-anonymous-shared
 version: 0.0.8
 name: Data Analyst
 kind: chat

@@ -29,14 +29,14 @@ from agentspecs import ui
 ROOT = Path(ui.__file__).resolve().parent
 
 SEVEN = {
-    "marketer": "marketer-tryout",
-    "shopper": "shopper-tryout",
-    "accountant": "accountant-tryout",
-    "traveller": "traveller-tryout",
-    "terra": "terra-tryout",
-    "steward-aws": "aws-steward-tryout",
-    "data-analyst": "data-analyst-tryout",
-    "functional-analyst": "functional-analyst-tryout",
+    "marketer": "marketer-anonymous-shared",
+    "shopper": "shopper-anonymous-shared",
+    "accountant": "accountant-anonymous-shared",
+    "traveller": "traveller-anonymous-shared",
+    "terra": "terra-anonymous-shared",
+    "steward-aws": "aws-steward-anonymous-shared",
+    "data-analyst": "data-analyst-anonymous-shared",
+    "functional-analyst": "functional-analyst-anonymous-shared",
 }
 
 #: The agents with something placed in a side panel, and what.
@@ -193,12 +193,12 @@ def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
     assert "a tab Profile with one row per column" in analyst and "sheetInsertChart" in analyst
     steward = " ".join(raw("agents", "steward-aws")["system_prompt"].split())
     assert "Monthly saving" in steward and "=SUM(E2:E7)" in steward
-    for demo in ("data-analyst-tryout", "aws-steward-tryout"):
+    for demo in ("data-analyst-anonymous-shared", "aws-steward-anonymous-shared"):
         said = " ".join(raw("apps", demo)["instructions"].split())
         assert "sheetCreate" in said and "they too are tools you use here" in said
         assert "only" in said
     # The Analyst's demo now opens the live notebook and uses its cell tools.
-    analyst_demo = raw("apps", "data-analyst-tryout")
+    analyst_demo = raw("apps", "data-analyst-anonymous-shared")
     # Since e9fb357 the notebook is a tab of the right panel, beside the conversation.
     assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo["ui"]
     assert analyst_demo["interface"]["layout"] == "chat"

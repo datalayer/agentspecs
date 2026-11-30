@@ -23,14 +23,14 @@ AGENTS = Path(__file__).resolve().parents[1] / "agentspecs" / "agents"
 
 #: The seed agents and their public demos.
 DEMOS = {
-    "marketer-tryout": "marketer",
-    "shopper-tryout": "shopper",
-    "accountant-tryout": "accountant",
-    "traveller-tryout": "traveller",
-    "terra-tryout": "terra",
-    "aws-steward-tryout": "steward-aws",
-    "data-analyst-tryout": "data-analyst",
-    "functional-analyst-tryout": "functional-analyst",
+    "marketer-anonymous-shared": "marketer",
+    "shopper-anonymous-shared": "shopper",
+    "accountant-anonymous-shared": "accountant",
+    "traveller-anonymous-shared": "traveller",
+    "terra-anonymous-shared": "terra",
+    "aws-steward-anonymous-shared": "steward-aws",
+    "data-analyst-anonymous-shared": "data-analyst",
+    "functional-analyst-anonymous-shared": "functional-analyst",
 }
 
 
@@ -38,7 +38,7 @@ def agent(agent_id: str) -> dict:
     return yaml.safe_load((AGENTS / f"{agent_id}.yaml").read_text())
 
 
-def raw(app_id: str = "marketer-tryout") -> dict:
+def raw(app_id: str = "marketer-anonymous-shared") -> dict:
     return yaml.safe_load((AGENTS.parent / "apps" / f"{app_id}.yaml").read_text())
 
 

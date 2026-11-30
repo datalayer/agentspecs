@@ -253,7 +253,7 @@ def test_memory_tags_protocols_and_empty_texts_are_inherited() -> None:
 
 
 def test_a_public_demo_resets_its_agents_memory() -> None:
-    for identity in ("marketer-tryout", "shopper-tryout", "terra-tryout", "traveller-tryout"):
+    for identity in ("marketer-anonymous-shared", "shopper-anonymous-shared", "terra-anonymous-shared", "traveller-anonymous-shared"):
         app = get_app(identity)
         assert app is not None and "memory" in app.resets, identity
         assert effective_app(app).memory == "", identity

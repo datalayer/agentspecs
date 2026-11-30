@@ -74,7 +74,7 @@ schema: agent.app/v1
 ### `id`
 
 ```yaml
-id: accountant-tryout
+id: accountant-anonymous-shared
 ```
 
 ### `version`

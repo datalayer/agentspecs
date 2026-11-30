@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: the Functional Analyst's public demo, deployed by the datalayer-demo
-# account at /apps/functional-analyst-tryout and drawn in the landing's Functional Analyst tab, where
+# Application: the Functional Analyst's public demo, deployed by the datalayer-platform
+# account at /apps/functional-analyst-anonymous-shared and drawn in the landing's Functional Analyst tab, where
 # a visitor without an account talks to it on the visitors' runtime.
 #
 # The Functional Analyst's tools all run in the visitor's page — Mermaid diagrams checked
@@ -11,7 +11,7 @@
 # draw when the visitor has none.
 
 schema: agent.app/v1
-id: functional-analyst-tryout
+id: functional-analyst-anonymous-shared
 version: 0.0.3
 name: Functional Analyst
 kind: chat

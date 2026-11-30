@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Application: the Shopper's public demo, deployed by the datalayer-demo
-# account at /apps/shopper-tryout and embedded in the home page's Shopper
+# Application: the Shopper's public demo, deployed by the datalayer-platform
+# account at /apps/shopper-anonymous-shared and embedded in the home page's Shopper
 # segment, where a visitor without an account talks to it on the visitors'
 # runtime.
 #
@@ -10,7 +10,7 @@
 # person's Personal Agent Protocol and UCP connections, each purchase
 # approved. This one shops at Datalayer's Online Shop (online-shop.agent.datalayer.ai)
 # over the Personal Agent Protocol, in one shared demo account: its connection
-# is its owner's (`as: owner`, datalayer-demo signed in once as "Demo visitor"),
+# is its owner's (`as: owner`, datalayer-platform signed in once as "Demo visitor"),
 # reading the catalogue and placing test orders, nothing more. A visitor's
 # Shopper reaches that one company with that one connection; the owner lets
 # the gateway approve its test orders as the agent (the deployment's
@@ -23,7 +23,7 @@
 # real products from Shopify stores found and compared, never bought here.
 
 schema: agent.app/v1
-id: shopper-tryout
+id: shopper-anonymous-shared
 version: 0.0.13
 name: Shopper
 kind: chat
