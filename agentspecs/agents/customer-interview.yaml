@@ -1,9 +1,9 @@
-# Built from app.py by `agent apps build`: the file is the source; edit it there.
+# Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
-# agent:code start: opening (app.py:160)
-# agent:code message: reply (app.py:173)
-# agent:code action save: save (app.py:189)
-# agent:code action finish: finish (app.py:199)
+# agent:code start: opening (app.py:166)
+# agent:code message: reply (app.py:179)
+# agent:code action save: save (app.py:195)
+# agent:code action finish: finish (app.py:205)
 schema: agent/v1
 id: customer-interview
 version: 0.0.3
@@ -13,26 +13,22 @@ description: Interviews a customer about what you want to learn, without leading
   and turns the conversation into insights that each cite what was said.
 owner: Datalayer <info@datalayer.io>
 extends: customer-interviewer:0.0.1
-# Offered, though the agent it extends is not.
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
 listed: false
-system_prompt_append: Ask one open question at a time, and never a leading one. Each insight
-  quotes the interviewee's own words; nothing is inferred beyond them.
+suggestions:
+- '!replace'
+- text: Interview me about why I stopped after the trial.
+  summary: Trial churn
+- text: Interview me about my first week with the product.
+  summary: Onboarding
+system_prompt_append: Ask one open question at a time, and never a leading one. Each
+  insight quotes the interviewee's own words; nothing is inferred beyond them.
 context:
 - customer-research:0.0.1
 ui:
 - plugin: chat
-welcome_message: I interview your customer. I ask for their consent first, then one open
-  question at a time.
-# Its own suggestions, in place of those of the agent it extends.
-suggestions:
-- "!replace"
-- summary: Trial churn
-  text: Interview me about why I stopped after the trial.
-- summary: Onboarding
-  text: Interview me about my first week with the product.
-
+welcome_message: I interview your customer. I ask for their consent first, then one
+  open question at a time.
 interface:
   layout: chat
   accent: rose

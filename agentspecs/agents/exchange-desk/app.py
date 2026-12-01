@@ -16,8 +16,8 @@ hosted Manzanita, the test shop at ``manzanita.examples.datalayer.run``
 order, ``ord_7Hk2``, keyed by the confirmed operation's ticket, so a retry
 is never a second exchange. Fake data, reset when Manzanita restarts.
 
-Its Appspec, ``exchange-desk.yaml`` beside this folder, is what
-``agent apps build`` writes from this file; agent-runtimes' tests build it
+Its agent spec, ``exchange-desk.yaml`` beside this folder, is what
+``agent specs build`` writes from this file; agent-runtimes' tests build it
 again and compare, so that the two never drift.
 
 What was verified, and how, is said in its spec (``tests.verified``), on its
@@ -28,13 +28,13 @@ import uuid
 from typing import Any
 
 import httpx
-from agent_runtimes.apps import Application
-from agent_runtimes.apps.poppy_company import current_poppy_turn
+from agent_runtimes.agents import Agent
+from agent_runtimes.agents.poppy_company import current_poppy_turn
 
 #: The hosted Manzanita's back office: where its exchanges are done.
 MANZANITA_EXCHANGES = "https://manzanita.examples.datalayer.run/back-office/exchanges"
 
-app = Application.from_spec(
+app = Agent.from_spec(
     {
         "schema": "agent/v1",
         "id": "exchange-desk",
@@ -48,6 +48,9 @@ app = Application.from_spec(
         ),
         "owner": "Datalayer <info@datalayer.io>",
         "extends": "crawler:0.0.1",
+        # What it reaches is what it names, not what the agent it extends reaches.
+        "mcp_servers": ["!replace"],
+        # The Frames it works under, which the Cog it extended carried before.
         "context": ["web-research:0.0.1"],
         "system_prompt_append": (
             "You are the desk of the shop Manzanita Outfitters for people's own "

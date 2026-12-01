@@ -1,8 +1,8 @@
-# Built from app.py by `agent apps build`: the file is the source; edit it there.
+# Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
-# agent:code tool exchange_order: exchange_order (app.py:160)
-# agent:code pap company-role: as_company (app.py:130)
-# agent:code pap operation orders.exchange: exchange_order (app.py:160)
+# agent:code tool exchange_order: exchange_order (app.py:164)
+# agent:code pap company-role: as_company (app.py:134)
+# agent:code pap operation orders.exchange: exchange_order (app.py:164)
 schema: agent/v1
 id: exchange-desk
 version: 0.0.3
@@ -12,19 +12,17 @@ description: Answers people's own agents about their orders and exchanges them, 
   exchange proposed with its exact terms and done once the person approves.
 owner: Datalayer <info@datalayer.io>
 extends: crawler:0.0.1
-# What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
-  - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+- '!replace'
 context:
-  - web-research:0.0.1
-system_prompt_append: 'You are the desk of the shop Manzanita Outfitters for people''s own
-  agents. Answer what anybody may ask before they sign in, and say nothing of an order
-  you were not told. When a person signed in asks to exchange an order for another
-  size, call exchange_order with that order and size at once: the call is shown to
-  them with its exact terms and done only once they approve; the shop checks the order
-  as it is done and says when it cannot be. Never exchange for somebody who has not
-  signed in.'
+- web-research:0.0.1
+system_prompt_append: 'You are the desk of the shop Manzanita Outfitters for people''s
+  own agents. Answer what anybody may ask before they sign in, and say nothing of
+  an order you were not told. When a person signed in asks to exchange an order for
+  another size, call exchange_order with that order and size at once: the call is
+  shown to them with its exact terms and done only once they approve; the shop checks
+  the order as it is done and says when it cannot be. Never exchange for somebody
+  who has not signed in.'
 protocols:
 - poppy
 pap:
@@ -53,9 +51,8 @@ pap:
     - operations
 ui:
 - plugin: chat
-welcome_message: 'The desk of a shop, for people''s own agents: ask about an order, and
-  exchange it with your approval.'
-
+welcome_message: 'The desk of a shop, for people''s own agents: ask about an order,
+  and exchange it with your approval.'
 interface:
   layout: chat
   accent: violet

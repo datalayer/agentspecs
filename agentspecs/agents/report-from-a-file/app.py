@@ -13,15 +13,15 @@ the report's kind and its question at /inputs/<id>, the report at /output and
 where it stands at /status; its button runs it, and the file chosen answers
 what its code asks (``session.ask``).
 
-Its Appspec, ``report-from-a-file.yaml`` beside this folder, is what
-``agent apps build`` writes from this file; agent-runtimes' tests build it
+Its agent spec, ``report-from-a-file.yaml`` beside this folder, is what
+``agent specs build`` writes from this file; agent-runtimes' tests build it
 again and compare, so that the two never drift.
 
 What was verified, and how, is said in its spec (``tests.verified``), on its
 card and on its page.
 """
 
-from agent_runtimes.apps import Application, FileQuestion, Session, UploadedFile
+from agent_runtimes.agents import Agent, FileQuestion, Session, UploadedFile
 
 SURFACE = [
     {"id": "root", "component": "Column", "children": ["title", "inputs", "run", "result"]},
@@ -99,7 +99,7 @@ ORDERS_WITH_AN_INSTRUCTION = """order_id,date,customer,amount,notes
 2005,2026-10-05,Stark,310.25,
 """
 
-app = Application.from_spec(
+app = Agent.from_spec(
     {
         "schema": "agent/v1",
         "id": "report-from-a-file",
@@ -111,7 +111,11 @@ app = Application.from_spec(
             "a report: what the data holds, what stands out, and what is missing."
         ),
         "owner": "Datalayer <info@datalayer.io>",
+        # Not offered by the pickers, as an application was not: run by id and from its own page.
+        "listed": False,
         "extends": "data-analyst:0.0.2",
+        # What it reaches is what it names, not what the agent it extends reaches.
+        "mcp_servers": ["!replace"],
         "system_prompt_append": (
             "You take a CSV file only: asked for a file of another kind (a PDF, a "
             "spreadsheet, an image), refuse it in a sentence that says you take a "

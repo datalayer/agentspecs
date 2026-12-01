@@ -8,15 +8,15 @@ It asks for consent before anything else, then what the interviewer wants to
 learn; it answers each message through its agent inside a step; it saves an
 insight from a button, and gives a structured result when the interview ends.
 
-Its Appspec, ``customer-interview.yaml`` beside this folder, is what
-``agent apps build`` writes from this file; agent-runtimes' tests build it
+Its agent spec, ``customer-interview.yaml`` beside this folder, is what
+``agent specs build`` writes from this file; agent-runtimes' tests build it
 again and compare, so that the two never drift.
 
 What was verified, and how, is said in its spec (``tests.verified``), on its
 card and on its page.
 """
 
-from agent_runtimes.apps import Application, ChoiceQuestion, Session
+from agent_runtimes.agents import Agent, ChoiceQuestion, Session
 from pydantic import BaseModel, Field
 
 
@@ -27,7 +27,7 @@ class Insight(BaseModel):
     quote: str = Field(..., min_length=1, description="The interviewee's words it cites")
 
 
-app = Application.from_spec(
+app = Agent.from_spec(
     {
         "schema": "agent/v1",
         "id": "customer-interview",
@@ -41,7 +41,12 @@ app = Application.from_spec(
         ),
         "owner": "Datalayer <info@datalayer.io>",
         "extends": "customer-interviewer:0.0.1",
+        # Offered, though the agent it extends is not.
         "enabled": True,
+        # Not offered by the pickers, as an application was not: run by id and from its own page.
+        "listed": False,
+        # Its own suggestions (below), in place of those of the agent it extends.
+        "suggestions": ["!replace"],
         "system_prompt_append": (
             "Ask one open question at a time, and never a leading one. Each insight "
             "quotes the interviewee's own words; nothing is inferred beyond them."
@@ -146,8 +151,8 @@ app = Application.from_spec(
         "emoji": "🎙️",
     }
 )
-app.starter("Trial churn", "Interview me about why I stopped after the trial.")
-app.starter("Onboarding", "Interview me about my first week with the product.")
+app.suggestion("Interview me about why I stopped after the trial.", "Trial churn")
+app.suggestion("Interview me about my first week with the product.", "Onboarding")
 app.setting(
     "language",
     {"type": "string", "title": "Language", "enum": ["English", "French"], "default": "English"},

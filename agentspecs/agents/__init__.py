@@ -1736,7 +1736,7 @@ CUSTOM_SOURCE = re.compile(r"(?:https://[A-Za-z0-9.-]+(?::\d+)?|http://(?:localh
 
 #: A custom component's module as a file of the agent's folder:
 #: its path in the folder, a `.js` or `.mjs` file inside it — no
-#: absolute path, no `..`. Packaged with the agent (`agent apps
+#: absolute path, no `..`. Packaged with the agent (`agent specs
 #: package`), it is served by the server its package is installed beside.
 CUSTOM_FILE = re.compile(r"(?:\./)?(?:[A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\.m?js")
 
