@@ -17,6 +17,7 @@
 schema: agent/v1
 id: sales
 version: 0.0.3
+example: true
 name: Sales
 kind: chat
 description: >-

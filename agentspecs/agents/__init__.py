@@ -4206,6 +4206,10 @@ class AgentSpec(_Strict):
         default="",
         description="Why it is not offered today, in a sentence its page shows: said only when `enabled` is false",
     )
+    example: bool = Field(
+        default=False,
+        description="Whether it is one of the examples the Studio lists to start from",
+    )
     tags: List[str] = Field(default_factory=list)
     icon: str = Field(default="", description="Icon identifier, an Octicon's name")
     emoji: str = Field(

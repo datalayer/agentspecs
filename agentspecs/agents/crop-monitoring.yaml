@@ -43,6 +43,7 @@ delegable:
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 model_additionals:

@@ -10,6 +10,7 @@
 schema: agent/v1
 id: decide
 version: 0.0.2
+example: true
 name: Decide
 kind: chat
 description: >-

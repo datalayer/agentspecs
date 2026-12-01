@@ -20,6 +20,7 @@ extends: spreadsheet-analyst:0.0.1
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 system_prompt_append: >-
   You make spreadsheets. Given a brief, fill the sheet with your tools and
   nothing else: `sheetWriteRange` writes a block of rows from a top-left

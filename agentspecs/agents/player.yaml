@@ -20,6 +20,7 @@ extends: arena-player:0.0.1
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 system_prompt_append: >-
   You are a player at an arena, against another player. Use the arena's
   tools and nothing else. Call `arenaWatch` once at the start: the arena

@@ -45,6 +45,8 @@ app = Agent.from_spec(
         "enabled": True,
         # Not offered by the pickers, as an application was not: run by id and from its own page.
         "listed": False,
+        # One of the examples the Studio lists to start from.
+        "example": True,
         # Its own suggestions (below), in place of those of the agent it extends.
         "suggestions": ["!replace"],
         "system_prompt_append": (

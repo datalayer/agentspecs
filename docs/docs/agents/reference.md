@@ -97,6 +97,7 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `enabled` | true or false | Whether it is offered today | `true` |
 | `listed` | true or false | Whether the pickers offer it: an enabled agent that is not listed runs by id, without being offered | `true` |
 | `unavailable_because` | text | Why it is not offered today, in a sentence its page shows: said only when `enabled` is false | empty |
+| `example` | true or false | Whether it is one of the examples the Studio lists to start from | `false` |
 | `tags` | list of text |  | — |
 | `icon` | text | Icon identifier, an Octicon's name | empty |
 | `emoji` | text | Its face: one emoji, shown wherever the agent appears | `"👀"` |
@@ -157,6 +158,12 @@ owner: Datalayer <info@datalayer.io>
 
 ```yaml
 listed: false
+```
+
+### `example`
+
+```yaml
+example: true
 ```
 
 ### `extends`

@@ -129,6 +129,7 @@ deployment:
     visibility: private
 
 enabled: false
+example: true
 unavailable_because: >-
   It is one of the Personal Agent Protocol's recorded journeys written as an
   agent, and it has not run in the Studio against a company yet.

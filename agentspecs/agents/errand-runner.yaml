@@ -14,6 +14,7 @@
 schema: agent/v1
 id: errand-runner
 version: 0.0.2
+example: true
 name: Errand Runner
 kind: chat
 description: >-

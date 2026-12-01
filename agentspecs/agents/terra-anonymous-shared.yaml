@@ -25,6 +25,7 @@ description: >-
 owner: Datalayer <info@datalayer.io>
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 # Its agent is terra. The instructions below carry the demo.
 extends: terra:0.0.1
 # NASA Earthdata's catalogue through Datalayer's gateway: its searches, read only.

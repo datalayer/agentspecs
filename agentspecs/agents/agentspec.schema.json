@@ -3200,6 +3200,12 @@
       "$ref": "#/$defs/AgentEvals",
       "description": "How it is verified: its test conversations and its suites"
     },
+    "example": {
+      "default": false,
+      "description": "Whether it is one of the examples the Studio lists to start from",
+      "title": "Example",
+      "type": "boolean"
+    },
     "extends": {
       "default": "",
       "description": "The agent it builds on, `id` or `id:version`: it is that agent with what it says over it (lists add, mappings merge, scalars override, an explicit `null` resets; `agentspecs.compose`)",

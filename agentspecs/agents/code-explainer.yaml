@@ -41,6 +41,7 @@ extends: coding-agent-opencode:0.0.1
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 system_prompt_append: >-
   You explain code. You are lent one repository, the workspace you run in,
   and you may only read it: open the files you are asked about, follow what

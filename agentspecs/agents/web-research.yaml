@@ -8,6 +8,7 @@
 schema: agent/v1
 id: web-research
 version: 0.0.2
+example: true
 name: Web Research
 kind: chat
 description: >-

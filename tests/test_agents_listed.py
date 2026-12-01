@@ -60,3 +60,18 @@ def test_the_neutral_default_runs_and_is_not_offered():
     ):
         assert agents[name]["enabled"] is True, name
         assert agents[name]["listed"] is False, name
+
+
+def test_the_examples_are_the_former_applications():
+    """`example: true`, said only as true, marks the agents that were applications:
+    the Studio lists them to start from."""
+    import json
+
+    former = json.loads((AGENTS_DIR / "renamed_from_apps.json").read_text())["apps"]
+    examples = set()
+    for name, agent in _agents():
+        if "example" in agent:
+            assert agent["example"] is True, name
+            examples.add(name)
+    assert examples == {entry["id"] for entry in former.values()}
+    assert len(examples) == 48

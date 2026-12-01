@@ -19,6 +19,7 @@ description: >-
 owner: Datalayer <info@datalayer.io>
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 
 extends: data-analyst:0.0.2
 # What it reaches is what it names, not what the agent it extends reaches.

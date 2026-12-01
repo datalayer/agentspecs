@@ -16,6 +16,7 @@
 schema: agent/v1
 id: guest-desk
 version: 0.0.2
+example: true
 name: Guest Desk
 kind: chat
 description: >-

@@ -64,6 +64,9 @@ Whether agent is active (default: `true`). An agent naming an agent that is not 
 ### `listed` (boolean)
 Whether the pickers offer an enabled agent (default: `true`): the new agent page, the chats, the assign menu and `agent`'s local and cloud pickers. Say it only as `listed: false`, on an enabled agent that runs by id, as the default of blank agents and quick launches, and for the agents that name it, without being offered: `chat-agent`, the neutral default, is one. The pickers offer the agents that are enabled and listed, the seven seed agents.
 
+### `example` (boolean)
+Whether the agent is one of the examples the Studio lists to start from (default: `false`). Say it only as `example: true`.
+
 ### `mcp_servers` (list of strings)
 MCP server references. Prefer `id:version` format.
 ```yaml
@@ -403,6 +406,7 @@ Commonly used fields:
 
 - `enabled`
 - `listed`
+- `example`
 - `optional`
 - `harness`
 - `runtime_engine` (`datalayer` or `kagent`, on the line after `harness`)

@@ -20,6 +20,7 @@ extends: deck-writer:0.0.1
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 system_prompt_append: >-
   You make presentations. Given a brief, build the deck with your tools and
   nothing else: `deckSetTitle` once, for the title and a subtitle; then

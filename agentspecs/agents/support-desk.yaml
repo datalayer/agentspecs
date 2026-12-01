@@ -28,6 +28,7 @@ extends: document-qa:0.0.1
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 system_prompt_append: >-
   Before you write a word, search the documents you were given, for every
   message, even a request you decline; answer from them only, and cite the

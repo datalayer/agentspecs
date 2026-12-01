@@ -113,6 +113,8 @@ app = Agent.from_spec(
         },
         "deployment": {"hosted": {"visibility": "private"}},
         "enabled": True,
+        # One of the examples the Studio lists to start from.
+        "example": True,
         "tags": ["example", "companies", "python"],
         "emoji": "🏪",
     }

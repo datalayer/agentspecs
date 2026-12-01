@@ -35,6 +35,7 @@ description: >-
 owner: Datalayer <info@datalayer.io>
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 extends: traveller:0.0.1
 # Kiwi.com's flight search, anonymous and read only: its search alone, never
 # the feedback form that sends a text to Kiwi.com. Google Maps, read only and

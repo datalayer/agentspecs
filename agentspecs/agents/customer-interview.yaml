@@ -1,9 +1,9 @@
 # Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
-# agent:code start: opening (app.py:165)
-# agent:code message: reply (app.py:178)
-# agent:code action save: save (app.py:194)
-# agent:code action finish: finish (app.py:204)
+# agent:code start: opening (app.py:167)
+# agent:code message: reply (app.py:180)
+# agent:code action save: save (app.py:196)
+# agent:code action finish: finish (app.py:206)
 schema: agent/v1
 id: customer-interview
 version: 0.0.3
@@ -15,6 +15,7 @@ owner: Datalayer <info@datalayer.io>
 extends: customer-interviewer:0.0.1
 enabled: true
 listed: false
+example: true
 suggestions:
 - '!replace'
 - text: Interview me about why I stopped after the trial.

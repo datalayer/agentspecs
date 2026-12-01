@@ -99,6 +99,7 @@ deployment:
     visibility: private
 
 enabled: true
+example: true
 
 tags:
   - example

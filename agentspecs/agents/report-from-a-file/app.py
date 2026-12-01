@@ -113,6 +113,8 @@ app = Agent.from_spec(
         "owner": "Datalayer <info@datalayer.io>",
         # Not offered by the pickers, as an application was not: run by id and from its own page.
         "listed": False,
+        # One of the examples the Studio lists to start from.
+        "example": True,
         "extends": "data-analyst:0.0.2",
         # What it reaches is what it names, not what the agent it extends reaches.
         "mcp_servers": ["!replace"],

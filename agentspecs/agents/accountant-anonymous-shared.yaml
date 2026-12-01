@@ -29,6 +29,7 @@ description: >-
 owner: Datalayer <info@datalayer.io>
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 extends: accountant:0.0.1
 # The demo Odoo, through Datalayer's gateway, read only, in the platform account.
 # What it reaches is what it names, not what the agent it extends reaches.

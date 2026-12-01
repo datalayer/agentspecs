@@ -86,6 +86,7 @@ record:
 enabled: true
 # Not offered by the pickers: run by id and from its own page.
 listed: false
+example: true
 tags:
   - example
   - shopping
