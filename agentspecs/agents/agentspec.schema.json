@@ -2990,7 +2990,7 @@
   "$id": "https://agentspecs.datalayer.tech/schemas/agent/v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Specification for an agent (`schema: agent/v1`): what an application and an agent\nsaid, as one spec. The field mapping from the two former specs is the module's.",
+  "description": "Specification for an agent (`schema: agent/v1`).",
   "properties": {
     "a2a": {
       "$ref": "#/$defs/AgentA2A",

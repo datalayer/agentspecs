@@ -143,16 +143,11 @@ In practice, specs in this repository should always declare `version` explicitly
 
 One spec, the **Agentspec** (`schema: agent/v1`), for an agent and everything
 a person meets of it: a `chat` (the default `kind`), a `widget`, a `decision` and
-a `worker`. The application spec (`agent.app/v1`) and the Cogs are gone: what
-an application said, an agent says, and what an application said over its agent
-(`agent: <id>:<version>`), an agent says over the agent it `extends` — lists
-add, mappings merge, scalars override, an explicit `null` resets,
-`system_prompt_append` follows the parent's prompt. A Cog was an agent equipped
-with Frames: an agent names its Frames under `context`. A document in a former
-shape is refused, saying what to write instead; the field mapping is in the
-module's docstring and the [Agentspec page](https://agentspecs.datalayer.tech/agents/agentspec).
-`agents/renamed_from_apps.json` (`renamed_ids()`) says what each former
-application and Cog id is now.
+a `worker`. What an agent says over the agent it `extends` composes with it —
+lists add, mappings merge, scalars override, an explicit `null` resets,
+`system_prompt_append` follows the parent's prompt. An agent names its Frames
+under `context`. A field the spec does not have is refused; see the
+[Agentspec page](https://agentspecs.datalayer.tech/agents/agentspec).
 
 Common fields:
 

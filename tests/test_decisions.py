@@ -104,9 +104,3 @@ def test_every_shipped_agent_keeps_the_rule():
             deciders.append(agent["id"])
     assert "chat-agent" in deciders and "decide" in deciders
 
-
-def test_a_decisions_field_is_refused_with_its_name_now():
-    from agentspecs.agents import AgentError, parse_agent
-
-    with pytest.raises(AgentError, match="`decisions` is `decider` now"):
-        parse_agent({"id": "a", "name": "A", "decisions": "jev:0.0.1"})

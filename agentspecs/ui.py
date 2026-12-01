@@ -487,17 +487,6 @@ class UiSpec(BaseModel):
         description="The UI plugins it stands in for: a chat that has it leaves them out",
     )
 
-    @model_validator(mode="before")
-    @classmethod
-    def _not_a_renderer(cls, data: Any) -> Any:
-        """The old shape — a renderer listed as a UI — is refused, not read."""
-        if isinstance(data, Mapping) and "plugin" not in data and ("docs_url" in data or "enabled" in data):
-            raise ValueError(
-                f"{data.get('id')!r} is a UI renderer, not a UI: a UI spec is a Reactor plugin, "
-                "and renderers are specs of `ui-renderers`"
-            )
-        return data
-
     @field_validator("id")
     @classmethod
     def _an_id(cls, value: str) -> str:

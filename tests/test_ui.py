@@ -26,8 +26,8 @@ from agentspecs.agents import AgentSpec
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 
-#: The agents that were applications: those the checks below hold to their interface.
-FORMER_APPS = {target["id"] for target in __import__("agentspecs.agents", fromlist=["renamed_ids"]).renamed_ids()["apps"].values()}
+#: The agents that say an interface: those the checks below hold to it.
+WITH_INTERFACE = {identity for identity, spec in __import__("agentspecs.agents", fromlist=["AGENT_CATALOGUE"]).AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
 
 
 
@@ -184,13 +184,6 @@ def test_a_ui_spec_refuses(change, why):
         ui.UiSpec.model_validate({**good, **change})
 
 
-def test_the_old_shape_of_a_ui_spec_is_refused():
-    """A renderer written as a UI spec, as `ui/a2ui.yaml` was, is not read."""
-    old = _yaml("ui-renderers", "a2ui")
-    with pytest.raises(ValidationError, match="is a UI renderer, not a UI"):
-        ui.UiSpec.model_validate(old)
-
-
 @pytest.mark.parametrize(
     "change,why",
     [
@@ -214,14 +207,6 @@ def test_an_agent_names_ui_plugins_with_their_renderer():
         named += 1
         assert ui.ui_choices_problems(spec["ui"], to_ship=False) == [], path.name
     assert named > 0
-
-
-def test_the_old_names_are_gone():
-    """`ui-plugins` is `ui`: no spec says the old field, no folder keeps the old name."""
-    assert not (ROOT / "ui-plugins").exists()
-    for path in sorted([*(ROOT / "agents").rglob("*.yaml"), *(ROOT / "cogs").rglob("*.yaml")]):
-        spec = yaml.safe_load(path.read_text()) or {}
-        assert "ui_plugin" not in spec, f"{path.name}: `ui_plugin` is now `ui`"
 
 
 def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
@@ -268,7 +253,7 @@ def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with()
     """
     from agentspecs.agents import load_agents, ui_of
 
-    apps = {i: a for i, a in load_agents().items() if i in FORMER_APPS}
+    apps = {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}
     assert apps
     for identity, agent in apps.items():
         # A header UI is the agent's own addition (its agent's title bar), not its kind's;
@@ -433,7 +418,7 @@ def test_every_application_has_the_composer_unless_it_leaves_it_out():
     with pytest.raises(ValidationError):
         AgentSpec.model_validate({**base, "interface": {"composer_portal_disabled": "maybe"}})
     # The catalogue's agents all have it today: none leaves it out.
-    assert not [agent.id for agent in {i: a for i, a in load_agents().items() if i in FORMER_APPS}.values() if agent.interface.composer_portal_disabled]
+    assert not [agent.id for agent in {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}.values() if agent.interface.composer_portal_disabled]
 
 
 def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
@@ -471,6 +456,6 @@ def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
     with pytest.raises(ValidationError):
         AgentSpec.model_validate({**base, "interface": {"plugin_manager_disabled": "maybe"}})
     # None of the catalogue's agents lists it or leaves it out today: each has it by default.
-    for agent in {i: a for i, a in load_agents().items() if i in FORMER_APPS}.values():
+    for agent in {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}.values():
         assert not agent.interface.plugin_manager_disabled, agent.id
         assert PLUGIN_MANAGER not in [choice.plugin for choice in agent.ui], agent.id

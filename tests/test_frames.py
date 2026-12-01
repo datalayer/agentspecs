@@ -228,12 +228,9 @@ class TestFramesCompose:
 
 
 class TestAgentsUnderFrames:
-    """What a Cog was — an agent equipped with Frames — an agent says itself, under `context`."""
+    """An agent equipped with Frames says them itself, under `context`."""
 
-    def test_there_is_no_cog_catalogue(self):
-        assert not (ROOT / "cogs").exists()
-
-    def test_each_former_cog_is_the_agent_it_extended(self):
+    def test_each_cog_id_of_the_migration_map_is_an_agent_with_its_frames(self):
         cogs = renamed_ids()["cogs"]
         assert {cog: target["id"] for cog, target in cogs.items()} == {
             "cog-crawler": "crawler",
@@ -247,8 +244,6 @@ class TestAgentsUnderFrames:
 
     def test_what_extended_a_cog_extends_its_agent_under_its_frames(self):
         cogs = renamed_ids()["cogs"]
-        for agent in AGENT_CATALOGUE.values():
-            assert not agent.extends.startswith("cog-"), agent.id
         for identity in ("bookkeeping-desk", "web-research", "travel-desk"):
             agent = get_agent(identity)
             assert agent.extends == "crawler:0.0.1" and "web-research:0.0.1" in agent.context, identity
@@ -387,21 +382,13 @@ class TestOrganizationFrames:
         assert "gone" not in frames_with_organization({"gone": _VERSION}, owner="Acme")
 
 
-def test_the_old_tools_field_is_refused():
-    """`tools` is `backend_tools` now, beside `frontend_tools`: an old spec says so and stops."""
+def test_a_field_a_frame_does_not_have_is_refused():
+    """A Frame says only its own fields: anything else stops it."""
     import pytest
 
-    from agentspecs.compose import CompositionError, resolve_spec
     from agentspecs.frames import FrameSpec
 
-    with pytest.raises(CompositionError, match="backend_tools"):
-        resolve_spec({"id": "old", "tools": ["runtime-echo:0.0.1"]}, {}, {})
-    # An included fragment that still says `tools` is refused as well, before it is merged.
-    with pytest.raises(CompositionError, match="Fragment 'old-fragment:0.0.1' says `tools`.*backend_tools"):
-        resolve_spec(
-            {"id": "new", "includes": ["old-fragment:0.0.1"]},
-            {},
-            {"old-fragment": {"id": "old-fragment", "version": "0.0.1", "tools": ["runtime-echo:0.0.1"]}},
+    with pytest.raises(ValueError, match="colour"):
+        FrameSpec.model_validate(
+            {"id": "f", "name": "F", "scope": "organization", "owner": "Acme", "colour": "red"}
         )
-    with pytest.raises(ValueError, match="backend_tools"):
-        FrameSpec.model_validate({"id": "old", "tools": ["runtime-echo:0.0.1"]})

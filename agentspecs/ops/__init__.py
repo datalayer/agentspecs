@@ -32,7 +32,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ..colors import check_color
 from ..frames import FrameError, compose_frames
@@ -96,6 +96,8 @@ class OpGuards(BaseModel):
 class OpSpec(BaseModel):
     """Specification for an Op, as it is written."""
 
+    model_config = ConfigDict(extra="forbid")
+
     id: str = Field(..., description="Unique Op identifier")
     version: str = Field(default="0.0.1", description="Op spec version")
     name: str = Field(..., description="Display name")
@@ -103,7 +105,7 @@ class OpSpec(BaseModel):
     owner: str = Field(..., description="The person or the group accountable for the outcome")
     goal: str = Field(default="", description="What a run is asked to achieve")
     agents: List[str] = Field(
-        ..., description="The agents that do the work, `id` or `id:version` (Cogs, before)"
+        ..., description="The agents that do the work, `id` or `id:version`"
     )
     frames: List[str] = Field(
         default_factory=list,
@@ -139,13 +141,6 @@ class OpSpec(BaseModel):
         if not owner.strip():
             raise ValueError("an Op names its owner: somebody is accountable for the outcome")
         return owner
-
-    @model_validator(mode="before")
-    @classmethod
-    def _names_agents(cls, data: Any) -> Any:
-        if isinstance(data, dict) and "cogs" in data:
-            raise ValueError("an Op names `agents` now: a Cog was an agent equipped with Frames (its `context`)")
-        return data
 
     @field_validator("agents")
     @classmethod

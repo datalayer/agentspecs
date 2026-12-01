@@ -9,14 +9,9 @@ An agent is what a person uses and relies on: a model, a prompt, tools and
 skills, with an interface, rules, tests and a place to run. Its spec is the
 **Agentspec** (`schema: agent/v1`).
 
-There used to be two specs: the agent's, and the application's
-(`agent.app/v1`), an agent with an interface, said over its agent with
-`agent: <id>:<version>`. They are one now: what an application said, an agent
-says, and what an application said over its agent, an agent says over the
-agent it `extends` (see *Said over what it extends*). The Cogs are gone too: a
-Cog was an agent equipped with [Frames](../frames), which an agent names itself
-under `context`. A document written as `agent.app/v1`, or with a field either
-former spec named otherwise, is refused, saying what to write instead.
+What an agent says over the agent it `extends` composes with it (see *Said over
+what it extends*), and it names the [Frames](../frames) it works under in
+`context`. A field the spec does not have is refused.
 
 There are four kinds, and one spec for all four:
 
@@ -232,42 +227,6 @@ memory: null
 
 `agentspecs.agents.resolve_agent` gives an agent flat, over what it extends;
 it is what an agent is checked as (`agent_problems`) and runs as.
-
-### From the application and agent specs
-
-Where the two former specs said one thing under two names, one name is kept,
-and the other is refused, naming it:
-
-| Application (`agent.app/v1`) | Agent (before) | Agent (`agent/v1`) |
-| --- | --- | --- |
-| `agent: <id>:<version>` | `extends` | `extends` |
-| `instructions` | `system_prompt` | `system_prompt_append` over what it extends; `system_prompt` otherwise |
-| `interface.starters` (`label`, `message`, `category`) | `suggestions` (`text`, `summary`) | `suggestions` (`text`, `summary`, `category`, `emoji`, `icon`) |
-| `interface.welcome` | `welcome_message` | `welcome_message` |
-| `interface.voice` | `voice` | `voice` |
-| `connections` (`server`, `access`, `as`, `only`) | `mcp_servers` (references) | `mcp_servers`: a reference (read, the builder's account, every tool), or `{server, access, as, only}` |
-| `connections[].optional` | `optional.mcp_servers` | `optional.mcp_servers`, said once for the agent |
-| `tools` (written in its code) | `frontend_tools` (run on the page) | `code_tools`; `frontend_tools` unchanged |
-| `triggers` (a list) | `trigger` (one) | `triggers` (a list) |
-| `decision` (what it decides) | `decisions` (the decisions spec it asks: Jev) | `decision`; `decider` |
-| `tests` (`ready_at`, `cases`, `verified`) | `evals` (suites: `name`, `category`, `task_count`) | `evals` (`ready_at`, `cases`, `verified`, `suites`) |
-| `notifications` (channels an approval reaches) | `notifications` (`email`, `slack` addresses) | `notifications`; `notification_addresses` |
-| `protocols` (spoken to the world) | `protocol` (how a page reaches it) | `protocols`; `transport` |
-| `team` | — | gone: a team is a [team spec](../agent-teams) |
-| `kind` (required) | — | `kind`, `chat` when unsaid |
-| `enabled: false` needs `unavailable_because` | — | `unavailable_because` optional, said only when not enabled |
-| — (a Cog: `extends` an agent, `frames`) | — | an agent that `extends` the Cog's agent, the Cog's Frames under `context` |
-
-A team member or supervisor names an agent whole with `agent:` (`app:`,
-before), a Stage puts one `agent` on stage (`app`), a Battle's contestant is
-one `agent` (`app`), a scene's inline cast member is one `agent` (`app`), and
-an Op names its `agents` (`cogs`). The former ids are in
-`agentspecs/agents/renamed_from_apps.json` (`agentspecs.agents.renamed_ids()`):
-five applications that had their agent's id were folded into it
-(`change-detection`, `crop-monitoring`, `disaster-assessment`,
-`event-response`, `month-end-close`), the `shopper` application is
-`shop-at-online-shop` and the `marketer` application `marketer-campaigns`;
-each Cog is the agent it extended, its Frames now its dependents' `context`.
 
 ## Identity and permissions
 
@@ -1579,9 +1538,9 @@ kept_record(agent.record.keep_for, agent.record.include, agent.checks.track)
 
 ## What is refused
 
-- A document of a former spec (`schema: agent.app/v1`), or a field either former spec named otherwise (`agent`, `instructions`, `connections`, `tools`, `tests`, `trigger`, `protocol`, `decisions`, `team`, `interface.starters`, `interface.welcome`, `interface.voice`), said with its name now.
+- A `schema` other than `agent/v1`, or a field the spec does not have.
 - `system_prompt_append` or `system_prompt_prepend` in an agent that extends none.
-- An `extends` the catalogue does not have (a former Cog id among them).
+- An `extends` the catalogue does not have.
 - A `decision` agent with no `decision`; any other kind with one.
 - A `worker` with no `goal` or no `triggers`.
 - Two connections to the same server; two rules on the same class or tool.
@@ -1595,7 +1554,7 @@ kept_record(agent.record.keep_for, agent.record.include, agent.checks.track)
 - An output that is not a media type, or that the outputs catalogue does not give; one named twice; outputs that do not start with words (`text/plain` or `text/markdown`).
 - A component the catalog does not have; a Form whose schema is not an object of named fields, or that requires a field it does not ask.
 - A repository lent at a branch or a short sha, or at a URL that is not `https://`.
-- An avatar no enabled plugin contributes; `interface.assistant` or `interface.character`, said with their new name.
+- An avatar no enabled plugin contributes.
 - `audio` kept longer than 30 days, or by a public deployment.
 
 What an agent names that is merely **not enabled** — an agent, a server —
@@ -1619,8 +1578,7 @@ behind the code.
 ## The catalogue
 
 The catalogue holds every agent under `agentspecs/agents/`, one file each; the
-ones with an interface, rules and tests below were applications before (48 of
-them: `renamed_from_apps.json` says what each is now). Three are written in Python (*Customer Interview*, *Report
+ones with an interface, rules and tests below are the examples. Three are written in Python (*Customer Interview*, *Report
 from a File*, and *Exchange Desk*, whose `exchange_order` exchanges at the
 hosted test shop Manzanita): their `app.py` sits in a folder named for the
 example (`agents/customer-interview/app.py`), and their spec is the one `agent

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from agentspecs.agents import renamed_ids, AGENT_CATALOGUE, AgentError, json_schema, parse_agent
+from agentspecs.agents import AGENT_CATALOGUE, AgentError, json_schema, parse_agent
 from agentspecs.presentation import (
     PRESENTATION_MAX,
     TAGLINE_MAX,
@@ -33,10 +33,8 @@ DEMOS = {
     "functional-analyst-anonymous-shared": "functional-analyst",
 }
 
-#: The agents that were applications (`renamed_from_apps.json`): those with an interface,
-#: rules and tests, the examples this file holds to account.
-FORMER_APPS = {target["id"] for target in renamed_ids()["apps"].values()}
-APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if identity in FORMER_APPS}
+#: The agents that say an interface, with rules and tests: the examples this file holds to account.
+APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
 
 
 

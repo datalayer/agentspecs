@@ -81,8 +81,6 @@ def check_decisions(spec: DecisionsSpec) -> DecisionsSpec:
     model = get_model(spec.model)
     if model is None:
         raise DecisionsError(f"decisions {spec.id!r} asks {spec.model!r}, which is not in the models catalogue")
-    if model.id != spec.model:
-        raise DecisionsError(f"decisions {spec.id!r} asks {spec.model!r}, an older id of {model.id!r}: name the model by its id")
     if "decisions" not in model.capabilities:
         raise DecisionsError(f"decisions {spec.id!r} asks {spec.model!r}, which answers no typed decisions")
     return spec

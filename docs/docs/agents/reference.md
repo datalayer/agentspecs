@@ -105,31 +105,6 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `banner` | text | Its banner, by name, from the set people choose theirs from on their profile. The one its id seeds when unsaid | empty |
 | `presentation` | text | What it is, as one Markdown document, for a page that presents it beside its conversation (a panel a host adds to the agent): a paragraph, a bullet list of what it does, a note wholly in emphasis, and a paragraph of links for its actions, the main one in bold. Its name and its emoji are the heading above it; raw HTML and headings are refused. Nothing is presented when unsaid | empty |
 
-## From the application and agent specs
-
-The application spec is retired: an application is an agent. A document written as `schema: agent.app/v1` is refused, and so is a field of either former spec that has another name now:
-
-| Field | Now |
-| --- | --- |
-| `agent` | `agent` is `extends` now: the agent it builds on, `id` or `id:version` |
-| `instructions` | `instructions` is `system_prompt_append` now, said over the agent it extends (`system_prompt` when it extends none) |
-| `connections` | `connections` are `mcp_servers` now: each a ref, or `{server, access, as, only}` |
-| `tools` | `tools` is not a field: the catalogue's tools are `backend_tools`, the page's `frontend_tools`, and the tools of its own code `code_tools` |
-| `tests` | `tests` are `evals` now: `ready_at`, `cases`, `verified` and `suites` |
-| `trigger` | `trigger` is `triggers` now, a list |
-| `protocol` | `protocol` is `transport` now: how a page reaches it (`vercel-ai`, `ag-ui`, `a2a`, `acp`) |
-| `decisions` | `decisions` is `decider` now: the decisions spec it asks (`jev:0.0.1`) |
-| `team` | an agent is one agent: a team of them is a team spec (`agentspecs.teams`) |
-| `ui_plugin` | `ui_plugin` is `ui`: one of agentspecs/ui |
-| `uiPlugin` | `uiPlugin` is `ui`: one of agentspecs/ui |
-| `ui_extension` | `ui_extension` is `ui`: one of agentspecs/ui |
-| `uiExtension` | `uiExtension` is `ui`: one of agentspecs/ui |
-| `interface.starters` | `interface.starters` are `suggestions` now, each `{text, summary, category}` |
-| `interface.welcome` | `interface.welcome` is `welcome_message` now |
-| `interface.voice` | `interface.voice` is `voice` now |
-| `notifications` (addresses) | `notification_addresses`; `notifications` names the channels an approval reaches a person on |
-| `connections[].optional` | `optional.mcp_servers`, said once for the agent |
-
 ## Examples
 
 Each from an agent of the catalogue, as its file writes it.

@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 import yaml
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 #: How deep a chain of `extends` may go: the limit agent specs have.
 MAX_EXTENDS_DEPTH = 3
@@ -135,6 +135,8 @@ class FramePrompt(BaseModel):
 class FrameSpec(BaseModel):
     """Specification for a Frame."""
 
+    model_config = ConfigDict(extra="forbid")
+
     id: str = Field(..., description="Unique Frame identifier")
     version: str = Field(default="0.0.1", description="Frame spec version")
     name: str = Field(..., description="Display name")
@@ -209,15 +211,6 @@ class FrameSpec(BaseModel):
         default_factory=list,
         description="The business process the work follows, step by step",
     )
-
-    @model_validator(mode="before")
-    @classmethod
-    def _says_backend_tools(cls, data: Any) -> Any:
-        if isinstance(data, dict) and "tools" in data:
-            raise ValueError(
-                "a Frame says `backend_tools`, not `tools`: the tools that run on the runtime"
-            )
-        return data
 
     @field_validator("owner")
     @classmethod

@@ -53,7 +53,3 @@ def test_a_wrong_voice_is_refused_in_a_sentence(block, said):
         _desk(block)
     assert said in str(raised.value)
 
-
-def test_a_voice_under_interface_is_refused_with_its_name_now():
-    with pytest.raises(AgentError, match=r"`interface.voice` is `voice` now"):
-        parse_agent({"id": "desk", "name": "Desk", "interface": {"voice": {"enabled": True}}})

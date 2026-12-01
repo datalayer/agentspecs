@@ -106,22 +106,6 @@ def test_a_price_names_both_sides_and_is_never_negative():
         ModelPricing(input_usd_per_million=float("inf"), output_usd_per_million=0)
 
 
-def test_an_older_id_still_resolves():
-    """The six chat models were `cloudflare:<vendor>/<model>` before 0.0.9 named their
-    route: the ids are kept as aliases, so `get_model` and the enum still answer them."""
-    from agentspecs.models import AIModels
-
-    spec = get_model("cloudflare:openai/gpt-oss-120b")
-    assert spec is not None and spec.id == "cloudflare:wrk/openai/gpt-oss-120b"
-    assert AIModels.CLOUDFLARE_OPENAI_GPT_OSS_120B.value == "cloudflare:openai/gpt-oss-120b"
-    assert AIModels.CLOUDFLARE_WRK_OPENAI_GPT_OSS_120B.value == "cloudflare:wrk/openai/gpt-oss-120b"
-    assert all(
-        len(m.aliases) == 1
-        for m in AI_MODEL_CATALOGUE
-        if m.provider == "cloudflare" and "typesafe" not in m.id
-    )
-
-
 def test_retention_and_route_logging_are_told_apart():
     """Jev keeps nothing; the gateway in front of it keeps request logs. The two
     flavours say so separately, so a route for sensitive data is chosen on both."""
@@ -277,23 +261,6 @@ def test_the_default_is_the_latest_sonnet_on_bedrock_and_the_former_one_stays_of
     assert latest.pricing.output_usd_per_million == 11.0
     former = get_model("bedrock:us.anthropic.claude-sonnet-4-6")
     assert former.available is True and former.default is False
-
-
-def test_a_retired_model_is_out_of_the_catalogue_and_names_its_successor():
-    """No spec, no alias: a retired id is refused, and its successor is a model the catalogue has."""
-    from agentspecs.models import RETIRED_MODELS, retired_successor
-
-    assert set(RETIRED_MODELS) == {
-        "bedrock:us.anthropic.claude-opus-4-20250514-v1:0",
-        "bedrock:us.anthropic.claude-sonnet-4-20250514-v1:0",
-    }
-    for retired, successor in RETIRED_MODELS.items():
-        assert get_model(retired) is None, retired
-        assert retired_successor(retired) == successor
-        assert get_model(successor) is not None, successor
-        assert successor not in RETIRED_MODELS
-    assert retired_successor("bedrock:us.anthropic.claude-sonnet-4-6") is None
-    assert retired_successor("") is None
 
 
 def test_fable_5_on_bedrock_is_known_and_not_offered():

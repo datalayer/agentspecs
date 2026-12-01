@@ -10,15 +10,9 @@ skills, with an interface, rules, tests and a place to run. Four kinds — a
 needed), a **decision** (alternatives ranked on criteria) and a **worker** (a
 goal, triggers, an activity feed) — and one spec for all four.
 
-There used to be two specs: the agent's (read by agent-runtimes) and the
-application's (``agent.app/v1``, an agent with an interface, named over its
-agent with ``agent: <id>:<version>``). They are one now, and the application
-is gone: what an application said, an agent says, and what an application said
-over its agent, an agent says over the agent it ``extends``
+What an agent says over the agent it ``extends`` composes with it
 (:mod:`agentspecs.compose`): lists add, mappings merge, scalars override, an
-explicit ``null`` resets. The Cogs are gone too: a Cog was an agent equipped
-with Frames, which an agent says itself under ``context``. A document written
-as ``agent.app/v1`` is refused, naming the migration.
+explicit ``null`` resets. The Frames it works under are its ``context``.
 
 What it says:
 
@@ -50,33 +44,6 @@ What it says:
 A rule is written in a person's words (``action``) and applies to what a tool
 does (``applies_to``): a class of action — see :mod:`agentspecs.actions` — or
 named tools. The words are read by people; the classes are what is enforced.
-
-Where the two specs said one thing under two names, one name is kept
-(:data:`RENAMED_FIELDS` refuses the other, naming it):
-
-==============================  =====================================  ==========================================
-Application (``agent.app/v1``)  Agent (before)                         Agent (``agent/v1``)
-==============================  =====================================  ==========================================
-``agent: <id>:<version>``       ``extends``                            ``extends``
-``instructions``                ``system_prompt``                      ``system_prompt_append`` over what it
-                                                                       extends; ``system_prompt`` otherwise
-``interface.starters``          ``suggestions``                        ``suggestions`` (``text``, ``summary``,
-(``label``, ``message``)        (``text``, ``summary``)                ``category``)
-``interface.welcome``           ``welcome_message``                    ``welcome_message``
-``connections``                 ``mcp_servers`` (refs)                 ``mcp_servers``: a ref, or ``{server,
-                                                                       access, as, only}``
-``connections[].optional``      ``optional.mcp_servers``               ``optional.mcp_servers``
-``tools`` (its code's)          ``frontend_tools`` (the page's)        ``code_tools``; ``frontend_tools`` kept
-``triggers`` (a list)           ``trigger`` (one)                      ``triggers`` (a list)
-``decision`` (what it decides)  ``decisions`` (who decides: Jev)       ``decision``; ``decider``
-``tests``                       ``evals`` (suites)                     ``evals`` (its cases, and ``suites``)
-``interface.voice``             ``voice``                              ``voice``
-``notifications`` (channels)    ``notifications`` (addresses)          ``notifications``;
-                                                                       ``notification_addresses``
-``protocols`` (spoken)          ``protocol`` (how a page reaches it)   ``protocols``; ``transport``
-``team``                        —                                      gone: a team is a team spec
-``kind`` (required)             —                                      ``kind``, ``chat`` when unsaid
-==============================  =====================================  ==========================================
 """
 
 from __future__ import annotations
@@ -112,48 +79,6 @@ AGENT_SCHEMA = "agent/v1"
 
 #: Every version of the spec this package reads.
 KNOWN_SCHEMAS = (AGENT_SCHEMA,)
-
-#: Versions it no longer reads, each with what to do about it.
-RETIRED_SCHEMAS = {
-    "agent.app/v1": (
-        "the application spec is retired: an application is an agent now. Write it as `schema: agent/v1`, "
-        "`agent:` as `extends:`, `instructions` as `system_prompt_append`, `connections` as `mcp_servers`, "
-        "`tools` as `code_tools`, `tests` as `evals`, `interface.starters` as `suggestions` "
-        "(`label` as `summary`, `message` as `text`), `interface.welcome` as `welcome_message` and "
-        "`interface.voice` as `voice` (the field mapping of the agents reference)"
-    ),
-}
-
-#: Fields an agent no longer says, each with its name now. Read before anything else,
-#: so that a document of either former spec is told what it says now.
-RENAMED_FIELDS = {
-    "agent": "`agent` is `extends` now: the agent it builds on, `id` or `id:version`",
-    "instructions": (
-        "`instructions` is `system_prompt_append` now, said over the agent it extends "
-        "(`system_prompt` when it extends none)"
-    ),
-    "connections": "`connections` are `mcp_servers` now: each a ref, or `{server, access, as, only}`",
-    "tools": (
-        "`tools` is not a field: the catalogue's tools are `backend_tools`, the page's `frontend_tools`, "
-        "and the tools of its own code `code_tools`"
-    ),
-    "tests": "`tests` are `evals` now: `ready_at`, `cases`, `verified` and `suites`",
-    "trigger": "`trigger` is `triggers` now, a list",
-    "protocol": "`protocol` is `transport` now: how a page reaches it (`vercel-ai`, `ag-ui`, `a2a`, `acp`)",
-    "decisions": "`decisions` is `decider` now: the decisions spec it asks (`jev:0.0.1`)",
-    "team": "an agent is one agent: a team of them is a team spec (`agentspecs.teams`)",
-    "ui_plugin": "`ui_plugin` is `ui`: one of agentspecs/ui",
-    "uiPlugin": "`uiPlugin` is `ui`: one of agentspecs/ui",
-    "ui_extension": "`ui_extension` is `ui`: one of agentspecs/ui",
-    "uiExtension": "`uiExtension` is `ui`: one of agentspecs/ui",
-}
-
-#: Keys of `interface` an agent says at its top level now.
-RENAMED_INTERFACE_FIELDS = {
-    "starters": "`interface.starters` are `suggestions` now, each `{text, summary, category}`",
-    "welcome": "`interface.welcome` is `welcome_message` now",
-    "voice": "`interface.voice` is `voice` now",
-}
 
 #: How an avatar or a banner is named: as its drawing is, ``AstronautIcon``.
 DRAWING_NAME = r"[A-Z][A-Za-z0-9]{0,63}"
@@ -368,10 +293,6 @@ class AgentConnection(_Strict):
     def _from_a_ref(cls, data: Any) -> Any:
         if isinstance(data, str):
             return {"server": data}
-        if isinstance(data, Mapping) and "optional" in data:
-            raise ValueError(
-                "an MCP server is optional for the agent as a whole: name it under `optional.mcp_servers`"
-            )
         return data
 
     @property
@@ -2321,15 +2242,6 @@ class Model3DAvatar(_Strict):
         return url
 
 
-#: What the avatar was called before, and what an agent says at its top level
-#: now: refused, each with its new name.
-_RENAMED_INTERFACE_KEYS = {
-    "assistant": "`interface.assistant` is now `interface.avatar`: rename the key, its value is the same",
-    "character": "`interface.character` is now `interface.avatar`: rename the key, its value is the same",
-    **RENAMED_INTERFACE_FIELDS,
-}
-
-
 def translated_suggestion(item: AgentSuggestion, words: AgentTranslation) -> AgentSuggestion:
     """A suggestion as a translation says it, else in its own words."""
     said = words.suggestions.get(item.label)
@@ -2344,15 +2256,6 @@ def translated_suggestion(item: AgentSuggestion, words: AgentTranslation) -> Age
 
 class AgentInterface(_Strict):
     """What the user sees, beside its welcome message, its suggestions and its voice."""
-
-    @model_validator(mode="before")
-    @classmethod
-    def _refuses_the_character(cls, data: Any) -> Any:
-        if isinstance(data, Mapping):
-            for key, said in _RENAMED_INTERFACE_KEYS.items():
-                if key in data:
-                    raise ValueError(said)
-        return data
 
     layout: Optional[Layout] = Field(default=None, description="`chat`, `page` or `split`; the kind's own when unsaid")
     accent: Optional[Accent] = Field(
@@ -3268,15 +3171,6 @@ class HostedDeployment(_Strict):
         ),
     )
 
-    @model_validator(mode="before")
-    @classmethod
-    def _refuses_the_character(cls, data: Any) -> Any:
-        if isinstance(data, Mapping) and "character_alone" in data:
-            raise ValueError(
-                "`deployment.hosted.character_alone` is now `deployment.hosted.avatar_alone`: rename the key"
-            )
-        return data
-
     @field_validator("slug")
     @classmethod
     def _is_a_slug(cls, slug: str) -> str:
@@ -3643,8 +3537,7 @@ class AgentOptional(_Strict):
 
 
 class AgentSpec(_Strict):
-    """Specification for an agent (`schema: agent/v1`): what an application and an agent
-    said, as one spec. The field mapping from the two former specs is the module's."""
+    """Specification for an agent (`schema: agent/v1`)."""
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True, protected_namespaces=())
 
@@ -3964,18 +3857,6 @@ class AgentSpec(_Strict):
         # what the agent it extends says, and is otherwise at its default.
         if not isinstance(data, Mapping):
             return data
-        # A former spec's document is told what it says now, before anything else.
-        retired = RETIRED_SCHEMAS.get(str(data.get("schema") or ""))
-        if retired is not None:
-            raise ValueError(f"`schema: {data['schema']}` is not read: {retired}")
-        renamed = [said for key, said in RENAMED_FIELDS.items() if key in data]
-        if isinstance(data.get("notifications"), Mapping):
-            renamed.append(
-                "`notifications` as addresses are `notification_addresses` now; `notifications` "
-                "names the channels an approval reaches a person on"
-            )
-        if renamed:
-            raise ValueError("; ".join(renamed))
         directives = {
             key: [entry for entry in value if _is_directive(entry)]
             for key, value in data.items()
@@ -5029,14 +4910,12 @@ def schema_text() -> str:
     return json.dumps(json_schema(), indent=2, sort_keys=True) + "\n"
 
 
-#: The ids of the retired application and Cog catalogues and the agent each is now.
+#: The id map agent_runtimes.migrations reads (`renamed_ids`).
 RENAMED_IDS_PATH = Path(__file__).parent / "renamed_from_apps.json"
 
 
 def renamed_ids() -> Dict[str, Dict[str, Dict[str, Any]]]:
-    """What a stored spec's former ids are now: `apps` (each former application id, its
-    agent `id` and `version`) and `cogs` (each former Cog id, the agent it extended and the
-    Frames it carried, a dependent's `context` now)."""
+    """The id map of `renamed_from_apps.json`, `apps` and `cogs`, for agent_runtimes.migrations only."""
     data = json.loads(RENAMED_IDS_PATH.read_text())
     return {"apps": data["apps"], "cogs": data["cogs"]}
 
@@ -5165,13 +5044,10 @@ __all__ = [
     "PLUGIN_MANAGER",
     "press_problems",
     "RecordItem",
-    "RENAMED_FIELDS",
     "RENAMED_IDS_PATH",
     "renamed_ids",
-    "RENAMED_INTERFACE_FIELDS",
     "resolve_agent",
     "retention_days",
-    "RETIRED_SCHEMAS",
     "SAMPLE_FILE",
     "SCHEMA_PATH",
     "schema_text",

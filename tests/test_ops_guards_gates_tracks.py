@@ -355,7 +355,7 @@ class TestAnOpIsNotCompleteWithoutItsValidation:
             ({"guards": {"preflight": ["permission-guard"]}}, "names no post-run Guard"),
             ({"owner": ""}, "names its owner"),
             ({"agents": []}, "at least one agent"),
-            ({"cogs": ["sales-pipeline-board-report"]}, "an Op names `agents` now"),
+            ({"colour": "red"}, "colour"),
         ],
     )
     def test_an_op_missing_part_of_its_contract_is_refused(self, changes, said):

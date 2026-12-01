@@ -12,7 +12,6 @@ of the agent's own servers or skills; a group (`at_least_one`) names optional en
 
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent / "agentspecs"
@@ -223,7 +222,7 @@ def test_the_marketer_posts_through_the_linked_accounts_and_asks_first():
 
 
 def test_the_marketer_campaigns_needs_one_network_as_its_parent_does():
-    from agentspecs.agents import AgentError, agent_problems, parse_agent, resolve_agent
+    from agentspecs.agents import agent_problems, parse_agent, resolve_agent
 
     spec = yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())
     # It reaches Discord alone, and starts without it as its parent does (`optional`, inherited).
@@ -234,10 +233,6 @@ def test_the_marketer_campaigns_needs_one_network_as_its_parent_does():
     flat = resolve_agent(agent)
     assert [c.server for c in flat.mcp_servers] == ["discord:0.0.1"]
     assert "discord:0.0.1" in flat.optional.mcp_servers and flat.optional.at_least_one
-    # Whether it starts without a server is said once for the agent, not on the server.
-    spec["mcp_servers"][1]["optional"] = True
-    with pytest.raises(AgentError, match="optional.mcp_servers"):
-        parse_agent(spec)
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():

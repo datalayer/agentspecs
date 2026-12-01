@@ -6,9 +6,8 @@
 
 Every field, what it means in a sentence, its default, and an example taken
 from the agents of the catalogue — so that the reference cannot drift from
-what the spec accepts, nor show an example the spec would refuse; and the
-mapping of the fields of the two specs it replaces (the module's
-``RENAMED_FIELDS``). ``python -m agentspecs.agents`` writes it beside the schema.
+what the spec accepts, nor show an example the spec would refuse.
+``python -m agentspecs.agents`` writes it beside the schema.
 """
 
 from __future__ import annotations
@@ -187,30 +186,6 @@ def _table(properties: Mapping[str, Any], required: List[str]) -> List[str]:
     return lines
 
 
-def _mapping() -> List[str]:
-    """The fields of the two former specs, the application's and the agent's, and their names now."""
-    from agentspecs.agents import RENAMED_FIELDS, RENAMED_INTERFACE_FIELDS, RETIRED_SCHEMAS
-
-    lines = [
-        "## From the application and agent specs",
-        "",
-        "The application spec is retired: an application is an agent. A document written as "
-        + ", ".join(f"`schema: {schema}`" for schema in RETIRED_SCHEMAS)
-        + " is refused, and so is a field of either former spec that has another name now:",
-        "",
-        "| Field | Now |",
-        "| --- | --- |",
-    ]
-    lines += [f"| `{field}` | {_cell(said)} |" for field, said in RENAMED_FIELDS.items()]
-    lines += [f"| `interface.{field}` | {_cell(said)} |" for field, said in RENAMED_INTERFACE_FIELDS.items()]
-    lines += [
-        "| `notifications` (addresses) | `notification_addresses`; `notifications` names the channels "
-        "an approval reaches a person on |",
-        "| `connections[].optional` | `optional.mcp_servers`, said once for the agent |",
-    ]
-    return lines
-
-
 def reference_markdown(schema: Optional[Mapping[str, Any]] = None) -> str:
     """The reference page, as Markdown."""
     from agentspecs.agents import AGENT_SCHEMA, json_schema
@@ -233,8 +208,6 @@ def reference_markdown(schema: Optional[Mapping[str, Any]] = None) -> str:
         "## The agent",
         "",
         *_table(schema.get("properties") or {}, list(schema.get("required") or [])),
-        "",
-        *_mapping(),
         "",
         "## Examples",
         "",

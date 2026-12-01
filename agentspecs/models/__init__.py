@@ -10,7 +10,7 @@ model definitions from YAML specifications.
 
 from enum import Enum
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 import yaml
 from pydantic import BaseModel, Field
@@ -77,7 +77,6 @@ class AIModel(BaseModel):
     context_window: Optional[int] = Field(default=None, description="The tokens a request may carry, input and output together")
     zero_data_retention: Optional[bool] = Field(default=None, description="Whether the model's provider keeps nothing of a request once it is answered. Says nothing of the route: see request_logging")
     request_logging: Optional[str] = Field(default=None, description="Where the route keeps a log of the requests it carries: 'none', or 'gateway' (AI Gateway's request logs)")
-    aliases: List[str] = Field(default_factory=list, description="Older ids this spec answers to, kept so a consumer that named the model before its id moved still finds it (get_model, the AIModels enum)")
     pricing: Optional[ModelPricing] = Field(default=None, description="The provider's list price per million tokens, when a service meters by it")
 
 
@@ -134,10 +133,6 @@ def _build_enum() -> type:
     for spec in specs:
         # Convert id to enum name: "anthropic:claude-sonnet-4-5-20250514" -> "ANTHROPIC_CLAUDE_SONNET_4_5"
         members[_enum_name(spec.id)] = spec.id
-        # An older id keeps its member, with the older value: what a consumer
-        # named before the id moved still means what it meant.
-        for alias in spec.aliases:
-            members.setdefault(_enum_name(alias), alias)
     return Enum("AIModels", members, type=str)
 
 
@@ -166,37 +161,9 @@ def get_model(model_id: str) -> Optional[AIModel]:
         The AIModel specification, or None if not found.
     """
     for model in AI_MODEL_CATALOGUE:
-        if model.id == model_id or model_id in model.aliases:
+        if model.id == model_id:
             return model
     return None
-
-
-#: The models a provider retired, each with the model of the catalogue that
-#: takes its place. A retired model is out of the catalogue — no spec, no enum
-#: member, no alias: an id that silently became another model would bill and
-#: behave as that other model without anybody having chosen it. A consumer
-#: that meets one (a saved spec, an old request) refuses it and names the
-#: successor (:func:`retired_successor`).
-#:
-#: Bedrock, 25 November 2026: Claude Opus 4 and Claude Sonnet 4 answer
-#: ``ResourceNotFoundException`` — "This model version has reached the end of
-#: its life".
-RETIRED_MODELS: Dict[str, str] = {
-    "bedrock:us.anthropic.claude-opus-4-20250514-v1:0": "bedrock:us.anthropic.claude-opus-5",
-    "bedrock:us.anthropic.claude-sonnet-4-20250514-v1:0": "bedrock:us.anthropic.claude-sonnet-5-5",
-}
-
-
-def retired_successor(model_id: str) -> Optional[str]:
-    """The catalogue model that takes the place of a retired one.
-
-    Args:
-        model_id: A model identifier, as a spec or a request names it.
-
-    Returns:
-        The successor's id when the model was retired by its provider, else None.
-    """
-    return RETIRED_MODELS.get((model_id or "").strip())
 
 
 def get_default_model() -> Optional[AIModel]:

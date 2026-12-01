@@ -36,7 +36,7 @@ One YAML per Op under `agentspecs/ops/`, named for its id.
 | `id`, `version`, `name`, `description` | As on every spec. |
 | `owner` | The person or the group accountable for the outcome. Required. |
 | `goal` | What a run is asked to achieve. |
-| `agents` | The agents that do the work. Required, at least one. (`cogs`, before, is refused.) |
+| `agents` | The agents that do the work. Required, at least one. |
 | `frames` | Frames applied at the workflow level, beyond what the agents carry. |
 | `supervisor` | What coordinates the agents: a `model` and its `instructions`. Required. |
 | `guards` | The Guards, by stage: `preflight`, `in_flight`, `post_run`, `continuous`. At least one post-run Guard. |

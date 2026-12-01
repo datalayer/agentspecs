@@ -20,7 +20,6 @@ import pytest
 
 from agentspecs.agents import (
     AgentError,
-    agent_problems,
     dump_agent,
     get_agent,
     load_agents,
@@ -199,7 +198,7 @@ def test_its_own_suggestions_replace_its_parents() -> None:
     assert dump_agent(written)["suggestions"][0] == "!replace"
 
 
-def test_a_former_cog_is_the_agent_it_extended_with_its_frames() -> None:
+def test_an_agent_extends_another_under_its_own_frames() -> None:
     written = get_agent("bookkeeping-desk")
     assert written is not None and written.extends == "crawler:0.0.1"
     assert "web-research:0.0.1" in written.context
@@ -207,12 +206,6 @@ def test_a_former_cog_is_the_agent_it_extended_with_its_frames() -> None:
     assert parent is not None and parent["id"] == "crawler"
     assert resolve_agent(written).skills[: len(parent["skills"])] == parent["skills"]
 
-
-def test_a_cog_is_no_parent() -> None:
-    agent = parse_agent({"id": "t", "name": "T", "extends": "cog-crawler:0.0.1"})
-    assert agent_problems(agent) == ["There is no agent named 'cog-crawler:0.0.1' for it to extend."]
-    with pytest.raises(AgentError, match="Parent spec 'cog-crawler:0.0.1' is not defined"):
-        resolve_agent(agent)
 
 
 def test_an_agent_that_extends_nothing_is_itself() -> None:

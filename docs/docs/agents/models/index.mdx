@@ -107,10 +107,6 @@ A model whose price is not published for the way it is reached — Alibaba Model
 price depends on the region and the prompt's length; a local Ollama model — carries no `pricing`,
 and a service that meters by it records the call as not priced, never as free.
 
-### `aliases` (list of strings)
-Older ids the spec answers to, kept when an id has to move so `get_model` and the
-`AIModels` enum still serve what a consumer named.
-
 ### `required_env_vars` (list of strings)
 Environment variables that must be set for the model to be available. The system checks these at runtime to determine model availability.
 ```yaml
@@ -188,15 +184,6 @@ Required env vars: `ANTHROPIC_API_KEY`
 | **Titan Text Embeddings V2** | `bedrock:amazon.titan-embed-text-v2:0` | embeddings, 1024, 512 or 256 dimensions |
 
 Required env vars: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`
-
-A model its provider retired is taken out of the catalogue, with no alias: an id that
-silently became another model would bill and behave as that other model without anybody
-having chosen it. `RETIRED_MODELS` (`agentspecs.models`) names the successor of each, and
-`retired_successor(model_id)` reads it, so a service that meets a retired id in a saved
-spec refuses it in a sentence that says which model to use. Bedrock retired Claude Opus 4
-(`bedrock:us.anthropic.claude-opus-4-20250514-v1:0`, successor Claude Opus 5) and Claude
-Sonnet 4 (`bedrock:us.anthropic.claude-sonnet-4-20250514-v1:0`, successor Claude Sonnet
-5.5); both left the catalogue on 25 November 2026.
 
 ### Alibaba Cloud Model Studio
 
@@ -279,10 +266,6 @@ million input and output tokens); `context_window` and `zero_data_retention` say
 | **Kimi K2.6** | `cloudflare:wrk/moonshotai/kimi-k2.6` | workers-ai | 262k context, tool calling; credits |
 | **Jev (AI Gateway)** | `cloudflare:gtw/typesafe/jev` | ai-gateway | typed decisions; 32k context; ZDR at Typesafe, logged at the gateway; credits |
 | **Jev (Workers AI)** | `cloudflare:wrk/typesafe/jev` | workers-ai | the same at Workers AI's own endpoint; ZDR, unlogged |
-
-The six chat models were `cloudflare:<vendor>/<model>` before 0.0.9; each keeps that id in
-`aliases`, so `get_model("cloudflare:openai/gpt-oss-120b")` still answers and the `AIModels`
-enum keeps `CLOUDFLARE_OPENAI_GPT_OSS_120B` beside `CLOUDFLARE_WRK_OPENAI_GPT_OSS_120B`.
 
 The catalogue moves: `scripts/check-cloudflare-models.py` in agent-runtimes holds the
 `cloudflare-wrk-*` specs to what the account's listing serves, and names the served

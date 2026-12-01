@@ -42,7 +42,6 @@ from agentspecs.actions import (
     tool_specs,
 )
 from agentspecs.agents import (
-    renamed_ids,
     resolve_agent,
     AGENT_CATALOGUE,
     AGENT_SCHEMA,
@@ -82,10 +81,9 @@ from agentspecs.agents import (
 
 AGENTS_DIR = pathlib.Path(__file__).parent.parent / "agentspecs" / "agents"
 
-#: The agents that were applications (`renamed_from_apps.json`): those with an interface,
-#: rules and tests, the examples this file holds to account.
-FORMER_APPS = {target["id"] for target in renamed_ids()["apps"].values()}
-APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if identity in FORMER_APPS}
+#: The agents that say an interface, with rules and tests: the examples this file holds to account.
+APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
+WITH_INTERFACE = set(APPS)
 
 
 def agent(**changes: object) -> AgentSpec:
@@ -370,7 +368,7 @@ def test_the_catalogue_has_one_application_of_each_kind() -> None:
     assert get_agent("web-research") is AGENT_CATALOGUE["web-research"]
     assert get_agent("web-research:0.0.1") is AGENT_CATALOGUE["web-research"]
     assert get_agent("nope") is None
-    assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in FORMER_APPS] == ["aws-steward-agent", "inbox-triage", "pipeline-report"]
+    assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in WITH_INTERFACE] == ["aws-steward-agent", "inbox-triage", "pipeline-report"]
 
 
 def test_every_application_resolves_its_references() -> None:
@@ -539,12 +537,6 @@ def test_its_address_shows_only_its_avatar_when_said() -> None:
     assert alone.deployment.hosted.avatar_alone is True
     assert dump_agent(alone)["deployment"]["hosted"]["avatar_alone"] is True
     assert "avatar_alone" not in dump_agent(agent(deployment={"hosted": {"slug": "desk"}}))["deployment"]["hosted"]
-
-
-def test_the_old_character_alone_key_is_refused_with_its_new_name() -> None:
-    """The character is now the avatar: the old key is refused, never read as the new one."""
-    with pytest.raises(AgentError, match="`deployment.hosted.character_alone` is now `deployment.hosted.avatar_alone`"):
-        agent(deployment={"hosted": {"slug": "desk", "character_alone": True}})
 
 
 def test_the_host_page_passes_values_and_offers_functions_each_decided_by_a_rule() -> None:
@@ -1196,13 +1188,6 @@ def test_an_avatar_is_a_3d_model_its_default_or_one_at_an_address() -> None:
         agent(interface={"avatar": {"kind": "model3d", "scale": 2}})
 
 
-def test_the_old_assistant_and_character_keys_are_refused_with_the_new_name() -> None:
-    """The character is now the avatar (fail fast): no alias, the old key said in one sentence."""
-    for old in ("assistant", "character"):
-        with pytest.raises(AgentError, match=f"`interface.{old}` is now `interface.avatar`"):
-            agent(interface={old: "wizard"})
-
-
 def test_an_application_says_how_its_balloon_shows_the_conversation() -> None:
     """The whole history, or only what it says or does now; the page's own when unsaid."""
     plain = agent()
@@ -1473,9 +1458,6 @@ def test_an_agent_offers_several_profiles_each_with_its_own_suggestions() -> Non
     with pytest.raises(ValueError, match="no profile 'buyer'"):
         ui.profile_choice("buyer")
     assert any("'sales'" in problem and "'no-such-model'" in problem for problem in agent_problems(said))
-    # A starter of the application spec is refused, saying what it is now.
-    with pytest.raises(AgentError, match="suggestions.0.text is missing"):
-        agent(suggestions=[{"label": "Refund", "message": "I want a refund."}])
     one = {"id": "a", "label": "A"}
     for wrong in (
         [one],
@@ -1665,20 +1647,7 @@ def test_an_application_is_translated_in_its_spec() -> None:
 @pytest.mark.parametrize(
     ("changes", "says"),
     [
-        ({"schema": "agent.app/v1"}, "`schema: agent.app/v1` is not read: the application spec is retired"),
-        ({"agent": "crawler:0.0.1"}, "`agent` is `extends` now"),
-        ({"instructions": "Be brief."}, "`instructions` is `system_prompt_append` now"),
-        ({"connections": [{"server": "tavily"}]}, "`connections` are `mcp_servers` now"),
-        ({"tools": []}, "the tools of its own code `code_tools`"),
-        ({"tests": {}}, "`tests` are `evals` now"),
-        ({"trigger": {"type": "schedule", "cron": "0 8 * * *"}}, "`trigger` is `triggers` now"),
-        ({"protocol": "vercel-ai"}, "`protocol` is `transport` now"),
-        ({"team": "jupyter"}, "a team of them is a team spec"),
-        ({"notifications": {"email": "a@b.c"}}, "`notification_addresses` now"),
-        ({"interface": {"welcome": "Hi"}}, "`interface.welcome` is `welcome_message` now"),
-        ({"interface": {"starters": []}}, "`interface.starters` are `suggestions` now"),
         ({"extends": "", "system_prompt_append": "And more."}, "said over the agent it extends"),
-        ({"mcp_servers": [{"server": "tavily", "optional": True}]}, "`optional.mcp_servers`"),
         ({"colour": "red"}, "colour is not a field of the spec"),
         ({"schema": "agent.app/v9"}, "written in 'agent.app/v9'"),
         ({"id": "Desk Top"}, "cannot use 'Desk Top' as an id"),
