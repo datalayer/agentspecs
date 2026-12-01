@@ -75,7 +75,7 @@ goal: >-
   Detect potential environmental compliance issues from EO data and produce traceable evidence-backed reports.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

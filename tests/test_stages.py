@@ -46,7 +46,7 @@ class TestCatalogue:
             "ucp-a-purchase-approved",
         ]
         assert {stage.kind for stage in list_stages()} == set(StageKind)
-        assert [stage.id for stage in list_stages(StageKind.APP)] == ["accounting"]
+        assert [stage.id for stage in list_stages(StageKind.AGENT)] == ["accounting"]
         assert [stage.id for stage in list_stages(StageKind.BATTLE)] == ["pong"]
 
     def test_the_demo_stages_are_public_and_deployed_the_scripted_ones_public_and_not(self):
@@ -86,7 +86,7 @@ class TestRefusals:
     @pytest.mark.parametrize(
         "changes, says",
         [
-            ({"app": "accounting:0.0.2"}, "one thing on stage"),
+            ({"agent": "accounting:0.0.2"}, "one thing on stage"),
             ({"scene": "", "deployments": {}}, "not nothing"),
             ({"scene": "", "battle": "pong:0.0.1"}, "names no deployments"),
             ({"id": "A Stage"}, "a slug"),
@@ -106,7 +106,7 @@ class TestRefusals:
         with pytest.raises(StageError, match="the catalogue has version"):
             check_stage(StageSpec(**_stage(scene="sales-and-accounting:9.9.9")))
         with pytest.raises(StageError, match="not in the catalogue"):
-            check_stage(StageSpec(**_stage(scene="", app="nobody")))
+            check_stage(StageSpec(**_stage(scene="", agent="nobody")))
         with pytest.raises(StageError, match="not in the catalogue"):
             check_stage(StageSpec(**_stage(scene="", deployments={}, battle="nobody")))
 
@@ -115,8 +115,8 @@ class TestRefusals:
             check_stage(StageSpec(**_stage(deployments={"nobody": "demo-nobody"})))
         with pytest.raises(StageError, match="scripted scene"):
             check_stage(StageSpec(**_stage(scene="poppy-approve-once", deployments={"ada": "demo-ada"})))
-        with pytest.raises(StageError, match="the one application on it"):
-            check_stage(StageSpec(**_stage(scene="", app="accounting", deployments={"sales": "demo-sales"})))
+        with pytest.raises(StageError, match="the one agent on it"):
+            check_stage(StageSpec(**_stage(scene="", agent="accounting", deployments={"sales": "demo-sales"})))
 
     def test_resolved_from_what_it_stages_unless_it_says(self):
         stage = resolve_stage(StageSpec(**_stage()))

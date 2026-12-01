@@ -46,8 +46,8 @@ people who could not reach it. A reply is not a forward.
 **What it sends says who wrote it**. A tool that puts words in
 front of other people outside Datalayer — a mail, a message — writes them as
 the account its connection acts as, so the words alone do not say that an
-application wrote them, nor for whom. Such a tool says which of its arguments
-carries those words (``signs``), and an application's runtime closes that
+agent wrote them, nor for whom. Such a tool says which of its arguments
+carries those words (``signs``), and an agent's runtime closes that
 argument with its byline — *Written by 📬 Inbox Triage, for Ana Lopez.* —
 before the call is made, or asked of the person:
 
@@ -319,7 +319,7 @@ def _server_entry(server: Mapping[str, Any], tool_name: str) -> Tuple[Classes, T
 
 def server_tool_signs(server: Mapping[str, Any], tool_name: str) -> str:
     """The argument of a server's tool that carries what it sends, which is
-    signed with the application's byline; ``""`` when it says none.
+    signed with the agent's byline; ``""`` when it says none.
     """
     value = _server_value(server, tool_name)
     if not isinstance(value, Mapping) or "signs" not in value:

@@ -75,7 +75,7 @@ goal: >-
   Research travel options and build a personalized itinerary, comparing sources and prices.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

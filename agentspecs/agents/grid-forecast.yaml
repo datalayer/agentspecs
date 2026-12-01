@@ -74,7 +74,7 @@ goal: >-
   Produce demand and price forecasts for grid operations with clear assumptions and confidence.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

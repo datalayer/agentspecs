@@ -4,8 +4,8 @@
 
 """Track specifications.
 
-A *Track* is the durable record of an Op or a Cog execution: what happened,
-under which context, which Cogs were invoked, which Guards ran, which Gates
+A *Track* is the durable record of an Op or an agent execution: what happened,
+under which context, which agents were invoked, which Guards ran, which Gates
 were passed or failed, what sources were consulted, who approved, and what
 was produced. The idea, and the words, are the Intelligence Hub whitepaper's
 (section 5.3).
@@ -15,7 +15,7 @@ how long it is **retained**, and who may **read** it. It is a policy for
 evidence, which an Op names so that what is kept is decided before the Op
 runs rather than after something went wrong.
 
-Unlike Frames, Cogs, Ops and Guards, a Track is not exchanged: it stays under
+Unlike Frames, agents, Ops and Guards, a Track is not exchanged: it stays under
 the governance boundary of the Hub that produced it. Evidence is not for sale.
 """
 
@@ -40,7 +40,7 @@ class TrackItem(str, Enum):
 
     OP = "op"
     FRAMES_USED = "frames_used"
-    COGS_INVOKED = "cogs_invoked"
+    AGENTS_INVOKED = "agents_invoked"
     INPUT_DATA = "input_data"
     SOURCE_DOCUMENTS = "source_documents"
     MODEL_VERSIONS = "model_versions"

@@ -65,7 +65,7 @@ goal: >-
   Construct clean datasets and research factors, respecting point-in-time correctness.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

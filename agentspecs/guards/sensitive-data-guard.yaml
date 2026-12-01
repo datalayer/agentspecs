@@ -10,7 +10,7 @@ id: sensitive-data-guard
 version: 0.0.1
 name: Sensitive Data Guard
 description: >-
-  Detects credentials and personal data in what a Cog is about to send
+  Detects credentials and personal data in what an agent is about to send
   out, and in the final output.
 
 # A Guard extends a Policy: the rules it verifies, and runs within.

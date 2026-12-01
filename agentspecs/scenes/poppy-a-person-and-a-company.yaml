@@ -26,7 +26,7 @@ actors:
 - id: agent
   name: Her agent
   face: 🤖
-  is: an application on Datalayer, working for Ada
+  is: an agent on Datalayer, working for Ada
 - id: manzanita
   name: Manzanita Outfitters
   face: 🧥
@@ -96,5 +96,5 @@ lines:
     - - Read
       - Order ord_7Hk2
   how: Ada sees it under In your name, and ends it there with Disconnect.
-live: Connecting an application to a company is built in the Studio (its Connections card); signing in
+live: Connecting an agent to a company is built in the Studio (its Connections card); signing in
   at a company through Datalayer waits for the services to be shipped.

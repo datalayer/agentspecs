@@ -1,0 +1,226 @@
+{
+  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the five that shared an id with an agent were folded into it, a version over both). `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
+  "apps": {
+    "accountant-anonymous-shared": {
+      "id": "accountant-anonymous-shared",
+      "version": "0.0.9"
+    },
+    "accounting": {
+      "id": "accounting",
+      "version": "0.0.2"
+    },
+    "aws-steward-agent": {
+      "id": "aws-steward-agent",
+      "version": "0.0.1"
+    },
+    "aws-steward-anonymous-shared": {
+      "id": "aws-steward-anonymous-shared",
+      "version": "0.0.12"
+    },
+    "bookkeeping-desk": {
+      "id": "bookkeeping-desk",
+      "version": "0.0.3"
+    },
+    "change-detection": {
+      "id": "change-detection",
+      "version": "0.0.3",
+      "folded": true
+    },
+    "code-explainer": {
+      "id": "code-explainer",
+      "version": "0.0.1"
+    },
+    "crop-monitoring": {
+      "id": "crop-monitoring",
+      "version": "0.0.3",
+      "folded": true
+    },
+    "customer-interview": {
+      "id": "customer-interview",
+      "version": "0.0.3"
+    },
+    "data-analyst-anonymous-shared": {
+      "id": "data-analyst-anonymous-shared",
+      "version": "0.0.8"
+    },
+    "data-quality": {
+      "id": "data-quality",
+      "version": "0.0.3"
+    },
+    "decide": {
+      "id": "decide",
+      "version": "0.0.2"
+    },
+    "deck-maker": {
+      "id": "deck-maker",
+      "version": "0.0.1"
+    },
+    "disaster-assessment": {
+      "id": "disaster-assessment",
+      "version": "0.0.3",
+      "folded": true
+    },
+    "errand-runner": {
+      "id": "errand-runner",
+      "version": "0.0.2"
+    },
+    "event-response": {
+      "id": "event-response",
+      "version": "0.0.4",
+      "folded": true
+    },
+    "exchange-desk": {
+      "id": "exchange-desk",
+      "version": "0.0.3"
+    },
+    "functional-analyst-anonymous-shared": {
+      "id": "functional-analyst-anonymous-shared",
+      "version": "0.0.3"
+    },
+    "guest-desk": {
+      "id": "guest-desk",
+      "version": "0.0.2"
+    },
+    "inbox-triage": {
+      "id": "inbox-triage",
+      "version": "0.0.2"
+    },
+    "live-shop-chat": {
+      "id": "live-shop-chat",
+      "version": "0.0.2"
+    },
+    "marketer": {
+      "id": "marketer-campaigns",
+      "version": "0.0.1"
+    },
+    "marketer-anonymous-shared": {
+      "id": "marketer-anonymous-shared",
+      "version": "0.0.8"
+    },
+    "model-choice": {
+      "id": "model-choice",
+      "version": "0.0.3"
+    },
+    "month-end-close": {
+      "id": "month-end-close",
+      "version": "0.0.3",
+      "folded": true
+    },
+    "online-shop": {
+      "id": "online-shop",
+      "version": "0.0.1"
+    },
+    "order-desk": {
+      "id": "order-desk",
+      "version": "0.0.2"
+    },
+    "order-tracker": {
+      "id": "order-tracker",
+      "version": "0.0.2"
+    },
+    "pipeline-report": {
+      "id": "pipeline-report",
+      "version": "0.0.2"
+    },
+    "player": {
+      "id": "player",
+      "version": "0.0.1"
+    },
+    "quote-calculator": {
+      "id": "quote-calculator",
+      "version": "0.0.6"
+    },
+    "report-from-a-file": {
+      "id": "report-from-a-file",
+      "version": "0.0.5"
+    },
+    "returns-desk": {
+      "id": "returns-desk",
+      "version": "0.0.2"
+    },
+    "sales": {
+      "id": "sales",
+      "version": "0.0.3"
+    },
+    "sheet-maker": {
+      "id": "sheet-maker",
+      "version": "0.0.1"
+    },
+    "ship-or-fix": {
+      "id": "ship-or-fix",
+      "version": "0.0.3"
+    },
+    "shop-concierge": {
+      "id": "shop-concierge",
+      "version": "0.0.2"
+    },
+    "shopper": {
+      "id": "shop-at-online-shop",
+      "version": "0.0.2"
+    },
+    "shopper-anonymous-shared": {
+      "id": "shopper-anonymous-shared",
+      "version": "0.0.13"
+    },
+    "shopping-desk": {
+      "id": "shopping-desk",
+      "version": "0.0.2"
+    },
+    "sign-in-desk": {
+      "id": "sign-in-desk",
+      "version": "0.0.2"
+    },
+    "signed-reader": {
+      "id": "signed-reader",
+      "version": "0.0.2"
+    },
+    "supplier-comparison": {
+      "id": "supplier-comparison",
+      "version": "0.0.3"
+    },
+    "support-desk": {
+      "id": "support-desk",
+      "version": "0.0.5"
+    },
+    "terra-anonymous-shared": {
+      "id": "terra-anonymous-shared",
+      "version": "0.0.9"
+    },
+    "travel-desk": {
+      "id": "travel-desk",
+      "version": "0.0.2"
+    },
+    "traveller-anonymous-shared": {
+      "id": "traveller-anonymous-shared",
+      "version": "0.0.9"
+    },
+    "web-research": {
+      "id": "web-research",
+      "version": "0.0.2"
+    }
+  },
+  "cogs": {
+    "cog-crawler": {
+      "id": "crawler",
+      "version": "0.0.1",
+      "frames": [
+        "web-research:0.0.1"
+      ]
+    },
+    "cog-customer-interviewer": {
+      "id": "customer-interviewer",
+      "version": "0.0.1",
+      "frames": [
+        "customer-research:0.0.1"
+      ]
+    },
+    "cog-sales-pipeline-board-report": {
+      "id": "sales-pipeline-board-report",
+      "version": "0.0.1",
+      "frames": [
+        "sales-pipeline:0.0.1",
+        "board-reporting:0.0.1"
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Guard Specification: Report Quality Guard
-# After a run: a Cog reads a report against the sources it was written
+# After a run: an agent reads a report against the sources it was written
 # from and scores it, between 0 and 1, for completeness and grounding. The
 # measure a challenge's referee decides on.
 

@@ -3,11 +3,11 @@
 # Protocols
 
 The agent protocols Datalayer targets, one spec each under `agentspecs/protocols/`.
-An agent spec or an application lists the ones it speaks in `protocols`; an
-application may not list a planned one, and its `pap`, `pact`, `signed_fetch` and
+An agent lists the ones it speaks in `protocols`; an
+agent may not list a planned one, and its `pap`, `pact`, `signed_fetch` and
 `a2a` blocks are refused unless their protocol is listed.
 
-| Protocol | Id | Layer | Publisher | Version implemented | Status | Connects to | Appspec block |
+| Protocol | Id | Layer | Publisher | Version implemented | Status | Connects to | Agentspec block |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Agent2Agent](https://a2a-protocol.org) | `a2a` | transport | Google, now the Linux Foundation | 1.0 | shipped | Other agents, each at its address with its Agent Card | `a2a` |
 | [Model Context Protocol](https://modelcontextprotocol.io/specification) | `mcp` | transport | Anthropic | 2026-07-28 (Python), 2025-11-25 (TypeScript) | shipped | Tools, resources and prompts served by MCP servers |  |

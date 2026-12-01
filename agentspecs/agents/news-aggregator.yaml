@@ -111,20 +111,20 @@ goal: >-
   surfacing the most important developments in a concise summary.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration — run every morning
-trigger:
-  type: schedule
-  cron: "0 7 * * *"
-  description: Every day at 7:00 AM UTC
-  prompt: >-
-    Search for the latest news on {{topics}} from {{sources}}, tracking
-    {{companies}} across {{industries}}. Filter out noise, rank developments by
-    importance, and produce a {{tone}} daily briefing with sources cited.
+triggers:
+  - type: schedule
+    cron: "0 7 * * *"
+    description: Every day at 7:00 AM UTC
+    prompt: >-
+      Search for the latest news on {{topics}} from {{sources}}, tracking
+      {{companies}} across {{industries}}. Filter out noise, rank developments by
+      importance, and produce a {{tone}} daily briefing with sources cited.
 
 # Model configuration
 model_config:

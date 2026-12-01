@@ -28,7 +28,7 @@ arena: invaders
 contestants:
   - id: left
     name: Left
-    app: player:0.0.1
+    agent: player:0.0.1
     runs_in: browser
     color: blue
   # Red is played by Jev, the typed-decision model (the user, 10 November
@@ -37,7 +37,7 @@ contestants:
   # its face.
   - id: right
     name: Right
-    app: player:0.0.1
+    agent: player:0.0.1
     runs_in: browser
     color: red
     decision_model: "cloudflare:wrk/typesafe/jev"

@@ -5,12 +5,12 @@ title: Outputs
 
 # Output Specifications
 
-An output spec is a format an agent's or an application's results may be
+An output spec is a format an agent's or an agent's results may be
 delivered in — a notebook, a CSV file, components drawn under the answer — and
 the media types it comes as. The catalogue is `agentspecs/outputs/`, one YAML
-per format, and its media types are what an application may name under
+per format, and its media types are what an agent may name under
 `interface.outputs` (`output_media_types()`; see
-[Applications](../../apps#outputs)).
+[Agentspec](../agentspec#outputs)).
 
 ## Fields
 
@@ -44,7 +44,7 @@ mime_types:
 
 | Output | Media types | Enabled | What it is |
 | --- | --- | --- | --- |
-| `components` | `application/json+a2ui` | no | Deliver results as components of the catalog drawn under the answer: the sources as cards that open, a comparison as a table, a series as a chart, a choice as buttons that answer the application. Over A2A, one A2UI surface per artifact (`application/json+a2ui`, A2UI's media type). |
+| `components` | `application/json+a2ui` | no | Deliver results as components of the catalog drawn under the answer: the sources as cards that open, a comparison as a table, a series as a chart, a choice as buttons that answer the agent. Over A2A, one A2UI surface per artifact (`application/json+a2ui`, A2UI's media type). |
 | `csv` | `text/csv` | yes | Deliver results as a CSV file for easy import into spreadsheets, data pipelines, or other analysis tools. |
 | `dashboard` | `text/html`, `application/json` | no | Deliver results as an interactive dashboard with charts, tables, and filter controls rendered in the browser. |
 | `database` | `application/sql`, `application/json` | no | Write results back to a SQL or NoSQL store, where the rest of the business already reads from rather than into a file somebody must find. |
@@ -55,7 +55,7 @@ mime_types:
 | `spreadsheet` | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | no | Deliver results as an Excel spreadsheet with formatted tables, charts, and multiple sheets for structured analysis. |
 | `webhook` | `application/json`, `text/plain` | no | Push results to any HTTP endpoint as they are produced, so a run can hand its answer straight to whatever is waiting for it. |
 
-An application's answers start in words (`text/plain` or `text/markdown`), and
+An agent's answers start in words (`text/plain` or `text/markdown`), and
 may also come in the media types it names; served over A2A, they are its
 Agent Card's output modes. How an answer's blocks are drawn in a chat — a
 table, a chart, a spreadsheet drawn by Datalayer Cells — is shown by the

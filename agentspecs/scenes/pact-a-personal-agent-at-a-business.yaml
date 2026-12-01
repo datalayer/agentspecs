@@ -27,7 +27,7 @@ actors:
 - id: agent
   name: Travel Desk
   face: 🤖
-  is: an application on Datalayer, working for Ada
+  is: an agent on Datalayer, working for Ada
 - id: air
   name: Example Air Support
   face: 🛫
@@ -50,11 +50,11 @@ lines:
       - With a code, on the airline’s page
     - - It may ask
       - See your bookings and their status · Change the date of a booking
-  how: The application reads the card the business publishes for agents, at its own domain.
+  how: The agent reads the card the business publishes for agents, at its own domain.
 - from: agent
   to: air
   says: Asks the airline’s agent about Ada’s bookings, as Travel Desk.
-  how: Each request says which application asks, signed by Datalayer; nobody is signed in yet.
+  how: Each request says which agent asks, signed by Datalayer; nobody is signed in yet.
 - from: air
   to: agent
   says: “Happy to help. Please sign in so I can see your bookings.”
@@ -74,7 +74,7 @@ lines:
 - from: ada
   to: air
   says: Signs in on the airline’s page and allows “See your bookings and their status” only.
-  how: The airline gives Travel Desk a permission of its own, for Ada and for this application only;
+  how: The airline gives Travel Desk a permission of its own, for Ada and for this agent only;
     Datalayer keeps it, out of the agent’s reach.
 - from: air
   to: agent

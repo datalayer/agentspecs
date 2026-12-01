@@ -69,17 +69,17 @@ goal: >-
   in JSON format.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: event
-  event: document_uploaded
-  description: Triggered when a new document is uploaded to the workspace
-  prompt: "Handle the 'document_uploaded' event and execute the workflow end-to-end."
+triggers:
+  - type: event
+    event: document_uploaded
+    description: Triggered when a new document is uploaded to the workspace
+    prompt: "Handle the 'document_uploaded' event and execute the workflow end-to-end."
 
 # Model configuration
 model_config:
@@ -122,18 +122,19 @@ guardrails:
 
 # Evals
 evals:
-  - name: Summarization Accuracy
-    category: reasoning
-    task_count: 350
-  - name: Key Finding Extraction
-    category: reasoning
-    task_count: 280
-  - name: Action Item Detection
-    category: coding
-    task_count: 200
+  suites:
+    - name: Summarization Accuracy
+      category: reasoning
+      task_count: 350
+    - name: Key Finding Extraction
+      category: reasoning
+      task_count: 280
+    - name: Action Item Detection
+      category: coding
+      task_count: 200
 
 # Notifications
-notifications:
+notification_addresses:
   slack: "#document-summaries"
   email: "team@acme.com"
 

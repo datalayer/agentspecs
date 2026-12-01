@@ -74,7 +74,7 @@ goal: >-
   Compare expected vs actual generation, weather-adjust performance, and investigate underperformance.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

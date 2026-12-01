@@ -59,10 +59,10 @@ tags:
 ```
 
 ### `enabled` (boolean)
-Whether agent is active (default: `true`). An application naming an agent that is not enabled has it to set up.
+Whether agent is active (default: `true`). An agent naming an agent that is not enabled has it to set up.
 
 ### `listed` (boolean)
-Whether the pickers offer an enabled agent (default: `true`): the new agent page, the chats, the assign menu and `agent`'s local and cloud pickers. Say it only as `listed: false`, on an enabled agent that runs by id, as the default of blank applications and quick launches, and for the applications that name it, without being offered: `chat-agent`, the neutral default, is one. The pickers offer the agents that are enabled and listed, the seven seed agents.
+Whether the pickers offer an enabled agent (default: `true`): the new agent page, the chats, the assign menu and `agent`'s local and cloud pickers. Say it only as `listed: false`, on an enabled agent that runs by id, as the default of blank agents and quick launches, and for the agents that name it, without being offered: `chat-agent`, the neutral default, is one. The pickers offer the agents that are enabled and listed, the seven seed agents.
 
 ### `mcp_servers` (list of strings)
 MCP server references. Prefer `id:version` format.
@@ -136,9 +136,9 @@ guardrails:
 
 Before a priced tool runs, agent-runtimes estimates what it may cost — a read billed per result at the most results it may return, the guardrail lowering the tool's `limit` to `most` — and refuses the call, in a sentence the agent says ("This agent's X budget for today is used up; it resets at …"), when it would pass the person's budget for the day or the month, or the platform's for the month. After the call it counts what the API returned (the answer's `counted_by` field). A post whose text carries a link is priced in `with_url`. The day and the month are UTC's. The counters live in the runtime's protocol-state store, which on Kubernetes is the agent-memories PostgreSQL every runtime shares: a person's outlive their runtime, the platform's is one for all.
 
-LinkedIn (0.0.190) lets Datalayer's application post and comment as the member and read the member's profile, nothing more: reading the member's posts, the comments and reactions on them, or a company page needs LinkedIn's Community Management API, which Datalayer has not been granted. So there is no tool that reads LinkedIn, `social-comment-linkedin` comments under a post the person names by its address, and the Marketer says it cannot read a LinkedIn post's numbers. The catalogue's `linkedin` MCP server, which needs a signed-in browser session, stays out of the Marketer.
+LinkedIn (0.0.190) lets Datalayer's agent post and comment as the member and read the member's profile, nothing more: reading the member's posts, the comments and reactions on them, or a company page needs LinkedIn's Community Management API, which Datalayer has not been granted. So there is no tool that reads LinkedIn, `social-comment-linkedin` comments under a post the person names by its address, and the Marketer says it cannot read a LinkedIn post's numbers. The catalogue's `linkedin` MCP server, which needs a signed-in browser session, stays out of the Marketer.
 
-An application follows its agent's groups through its own connections: a connection may say `optional: true` when its agent says that server optional, and a group of the agent's applies to the application only when the application connects to one of its servers — with the group's linked accounts beside them. The `marketer` application needs one network at least, as its agent does; `marketer-anonymous-shared`, which connects to none, needs none.
+An agent follows its agent's groups through its own connections: a connection may say `optional: true` when its agent says that server optional, and a group of the agent's applies to the agent only when the agent connects to one of its servers — with the group's linked accounts beside them. The `marketer` agent needs one network at least, as its agent does; `marketer-anonymous-shared`, which connects to none, needs none.
 
 ### `environment_name` (string)
 Runtime environment name (default: `"ai-agents"`)
@@ -195,7 +195,7 @@ catalogue says it; a spec without one, or naming another, is refused in a senten
   `steward-aws`, the Cloud Steward.
 
 The spec's engine is a default: a launch may name another, on Datalayer's
-"Where it runs" when an agent is launched or an application deployed, and the
+"Where it runs" when an agent is launched or an agent deployed, and the
 platform checks it as it checks the spec's (`kagent` and `agentcore` take
 `pydantic-ai` only, and `agentcore` an organization with its AWS connection).
 
@@ -278,7 +278,7 @@ tagline: Plans, drafts, reads the replies
 ```
 
 ### `presentation` (string, optional)
-What the agent is, as one Markdown document, for a page that presents it: a paragraph, a bullet list of what it does, and a paragraph of links for where to read more. Its `name` and `emoji` are the heading above it, so it has none of its own; raw HTML and headings are refused. The few blocks a page draws in a way of its own (a check mark before each item of a list, a note in emphasis, links as buttons) are described under [Applications › Its presentation](../apps#its-presentation). A public demo of the agent, an application, repeats its paragraph and list word for word.
+What the agent is, as one Markdown document, for a page that presents it: a paragraph, a bullet list of what it does, and a paragraph of links for where to read more. Its `name` and `emoji` are the heading above it, so it has none of its own; raw HTML and headings are refused. The few blocks a page draws in a way of its own (a check mark before each item of a list, a note in emphasis, links as buttons) are described under [Agentspec › Its presentation](./agentspec#its-presentation). A public demo of the agent, an agent that extends it, repeats its paragraph and list word for word.
 ```yaml
 presentation: |
   Finds products on Shopify stores, compares prices, variants and sellers,
@@ -287,7 +287,7 @@ presentation: |
   - Searches products across Shopify stores
   - Builds the basket and shows its total
 
-  [How a personal agent acts for you](/docs/applications/personal-agent-protocol)
+  [How a personal agent acts for you](/docs/agents/personal-agent-protocol)
 ```
 
 ### `system_prompt` (string)
@@ -326,7 +326,7 @@ Jupyter notebook path to show on agent creation (optional)
 Lexical document path to show on agent creation (optional)
 
 ### `voice` (mapping, optional)
-Its voice, for an agent that is not an application: whether a person may talk to it and whether its answers are heard. The same fields an application says under `interface.voice`, read the same way, and off unless `enabled` is said.
+Its voice: whether a person may talk to it and whether its answers are heard (an application said it under `interface.voice`, before), off unless `enabled` is said.
 ```yaml
 voice:
   enabled: true            # off unless said

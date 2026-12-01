@@ -8,7 +8,7 @@ A *Frame* is the context work happens in, written down: the rules, the
 vocabulary, the goals, the style and the norms of an organization, a
 department, a team, a project, a role or a relationship — and the skills, the
 tools, the prompts and the Guards that put that context to work. It is read by
-people and applied by Cogs (``agentspecs.cogs``). The idea, and the words, are
+people and applied by agents, each naming its own under ``context`` (``agentspecs.agents``). The idea, and the words, are
 the Intelligence Hub whitepaper's (section 4.3).
 
 A Frame is not a prompt. It has an owner who answers for it, a scope it
@@ -25,8 +25,9 @@ append and are deduplicated, a child's scalar wins, ``terminology`` and
 ``guards`` merge entry by entry, and ``!remove`` / ``!replace`` say the rare
 cases where appending is wrong.
 
-**Several Frames compose.** A Cog names the Frames it works under, in order;
-``compose_frames`` resolves each and merges them into the one context the Cog
+**Several Frames compose.** An agent names the Frames it works under, in
+order (its ``context``);
+``compose_frames`` resolves each and merges them into the one context the agent
 is given. Two Frames that extend the same parent bring its rules once.
 
 Resolution is done here, when the catalogue is read, so what reaches a runtime
@@ -93,7 +94,7 @@ class GuardCategory(str, Enum):
     """Claims are supported by approved evidence."""
 
     CONSENSUS = "consensus"
-    """Independent Cogs, prompts or models agree."""
+    """Independent agents, prompts or models agree."""
 
     EXPERT = "expert"
     """A person judges sampled or high-risk outputs."""
@@ -117,7 +118,7 @@ class FrameGuard(BaseModel):
 
     id: str = Field(..., description="Identity within the Frame, and across the Frames it is merged with")
     category: GuardCategory = Field(..., description="What kind of check it is")
-    description: str = Field(..., description="What is checked, written so that a person or a Cog can run it")
+    description: str = Field(..., description="What is checked, written so that a person or an agent can run it")
     required: bool = Field(
         default=True,
         description="Whether the output counts only once this Guard has passed",
@@ -125,7 +126,7 @@ class FrameGuard(BaseModel):
 
 
 class FramePrompt(BaseModel):
-    """A reusable prompt fragment a Cog loads into its context."""
+    """A reusable prompt fragment an agent loads into its context."""
 
     id: str = Field(..., description="Identity within the Frame")
     text: str = Field(..., description="The fragment")
@@ -155,7 +156,7 @@ class FrameSpec(BaseModel):
         ),
     )
     tags: List[str] = Field(default_factory=list)
-    enabled: bool = Field(default=True, description="Whether a Cog may name it today")
+    enabled: bool = Field(default=True, description="Whether an agent may name it today")
 
     icon: str = Field(default="organization", description="Icon identifier")
     emoji: str = Field(default="\U0001f5bc️", description="Emoji representation")
@@ -198,7 +199,7 @@ class FrameSpec(BaseModel):
     )
     prompts: List[FramePrompt] = Field(
         default_factory=list,
-        description="Reusable prompt fragments loaded into a Cog's context",
+        description="Reusable prompt fragments loaded into an agent's context",
     )
     architecture: str = Field(
         default="",
@@ -338,7 +339,7 @@ def resolve_frame(
 
 
 class FrameContext(BaseModel):
-    """What a Cog is given: the Frames it works under, resolved and merged."""
+    """What an agent is given: the Frames it works under, resolved and merged."""
 
     frames: List[str] = Field(default_factory=list, description="The Frames named, in order")
     lineage: List[str] = Field(
@@ -417,11 +418,11 @@ def compose_frames(
 
 
 def render_frames(context: FrameContext) -> str:
-    """A Frame context as text: what is added to a Cog's instructions.
+    """A Frame context as text: what is added to an agent's instructions.
 
     Markdown, one section per kind of context, only the sections that have
     something in them. Skills, tools and MCP servers are not rendered: they
-    are capability a Cog is given, not something it is told.
+    are capability an agent is given, not something it is told.
     """
     if not context.frames:
         return ""
@@ -588,7 +589,7 @@ def frames_with_organization(
       ``name`` and ``description``, for the whole organization, managed by
       ``owner``.
     - Any other id is a version of a Frame the catalogue no longer has, and is
-      left out: an application naming it is refused by its checks.
+      left out: an agent naming it is refused by its checks.
 
     The result is what `compose_frames` reads in place of the catalogue.
     """

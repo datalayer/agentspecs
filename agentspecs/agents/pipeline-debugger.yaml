@@ -68,7 +68,7 @@ goal: >-
   Diagnose bioinformatics pipeline failures and recommend concrete fixes with evidence.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

@@ -118,7 +118,7 @@ goal: >-
   Turn a wish to travel into a plan the person can act on: three honest options
   with their transport, stay, days, map, budget and booking links, every price
   quoted as the provider gave it, and nothing booked or paid by the agent.
-protocol: vercel-ai
+transport: vercel-ai
 
 suggestions:
   - text: >-

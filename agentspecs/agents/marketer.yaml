@@ -234,7 +234,7 @@ goal: >-
   Grow a brand's audience honestly: a campaign with a stated goal, posts in one
   voice fitted to each network (X, Bluesky, LinkedIn, Discord), what the audience said read back, and nothing
   published without approval.
-protocol: vercel-ai
+transport: vercel-ai
 # Its own UI (15 November 2026): what is left of today's X budget, read from
 # its x-api-budget guardrail. The linked accounts and the post previews come
 # with its social tools, Sign in to LinkedIn with the linkedin server.

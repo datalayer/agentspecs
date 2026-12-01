@@ -9,9 +9,9 @@ Datalayer's own page: A2UI, MCP Apps, MCP UI. One YAML per renderer under
 ``ui-renderers/``: its id, its name, what it does, its own documentation, and
 whether it is ``enabled`` today.
 
-A renderer is not an interface: the interface of an application is made of
+A renderer is not an interface: the interface of an agent is made of
 its UI plugins (``ui/``, :mod:`agentspecs.ui`), and each plugin says the
-renderers it may be exposed through. An application names its UI plugins and,
+renderers it may be exposed through. An agent names its UI plugins and,
 per plugin, the renderer.
 
 ``python -m agentspecs.ui_renderers`` writes the JSON Schema beside the specs
@@ -45,12 +45,12 @@ class UiRendererSpec(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    id: str = Field(description="Its id, the file's name: what a UI plugin's `renderers` and an application's `renderer` say")
+    id: str = Field(description="Its id, the file's name: what a UI plugin's `renderers` and an agent's `renderer` say")
     version: str = Field(description="The version of this spec")
     name: str = Field(min_length=1, description="Its name")
     description: str = Field(min_length=1, description="What it does, in a sentence or two")
     docs_url: str = Field(description="Its own documentation, https")
-    enabled: bool = Field(description="Whether an application may be exposed through it today")
+    enabled: bool = Field(description="Whether an agent may be exposed through it today")
 
     @field_validator("id")
     @classmethod
@@ -122,8 +122,8 @@ def reference_text() -> str:
         "",
         "How a UI plugin's interface reaches a host that is not Datalayer's own page, one spec each",
         "under `agentspecs/ui-renderers/`. A renderer is not an interface: a [UI plugin](./index.mdx)",
-        "says the renderers it may be exposed through, and an application names, per UI plugin, the",
-        "one it uses. A renderer that is not enabled is listed, and an application that is offered",
+        "says the renderers it may be exposed through, and an agent names, per UI plugin, the",
+        "one it uses. A renderer that is not enabled is listed, and an agent that is offered",
         "cannot use it yet.",
         "",
         "| Renderer | Id | Enabled | The UI plugins it can carry |",

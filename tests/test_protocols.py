@@ -13,19 +13,19 @@ import yaml
 from pydantic import ValidationError
 
 from agentspecs import protocols
-from agentspecs.apps import APP_CATALOGUE, AppSpec
+from agentspecs.agents import AGENT_CATALOGUE, AgentSpec
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 
 def test_the_catalogue_holds_the_protocols_the_plan_targets_as_they_stand():
     catalogue = protocols.PROTOCOL_CATALOGUE
-    # UCP and ACP in applications at test merchants only (decided 2026-10-13); TAP too, a draft
+    # UCP and ACP in agents at test merchants only (decided 2026-10-13); TAP too, a draft
     # profile signing their purchases there (decided 2026-10-14). No protocol is planned any more.
     shipped = {"mcp", "a2a", "a2ui", "ag-ui", "poppy", "pact", "web-bot-auth", "ucp", "acp", "tap"}
     assert set(catalogue) == shipped
     assert {p for p, spec in catalogue.items() if spec.status.value == "shipped"} == shipped
-    assert {p.id: p.appspec_block.value for p in catalogue.values() if p.appspec_block} == {
+    assert {p.id: p.agentspec_block.value for p in catalogue.values() if p.agentspec_block} == {
         "poppy": "pap",
         "pact": "pact",
         "a2a": "a2a",
@@ -80,14 +80,14 @@ def test_an_agent_lists_only_protocols_of_the_catalogue():
         assert protocols.protocols_problems(list(spec.get("protocols") or []), to_ship=False) == [], path.name
 
 
-BASE = {"id": "shop", "name": "Shop", "kind": "chat", "agent": "a"}
+BASE = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}
 POPPY = {"profile": "draft-01", "connections": [{"id": "orders", "company": "manzanita.example"}]}
 
 
 def test_an_application_lists_what_it_speaks():
-    assert AppSpec.model_validate({**BASE, "protocols": ["mcp", "poppy"], "pap": POPPY}).protocols == ["mcp", "poppy"]
-    assert APP_CATALOGUE["order-desk"].protocols == ["poppy"]
-    assert APP_CATALOGUE["travel-desk"].protocols == ["pact"]
+    assert AgentSpec.model_validate({**BASE, "protocols": ["mcp", "poppy"], "pap": POPPY}).protocols == ["mcp", "poppy"]
+    assert AGENT_CATALOGUE["order-desk"].protocols == ["poppy"]
+    assert AGENT_CATALOGUE["travel-desk"].protocols == ["pact"]
 
 
 @pytest.mark.parametrize(
@@ -103,11 +103,11 @@ def test_an_application_lists_what_it_speaks():
 )
 def test_an_application_is_refused(spec, why):
     with pytest.raises(ValidationError, match=why):
-        AppSpec.model_validate({**BASE, **spec})
+        AgentSpec.model_validate({**BASE, **spec})
 
 
 def test_an_application_speaks_tap_now_it_is_shipped():
-    assert AppSpec.model_validate({**BASE, "protocols": ["ucp", "tap"]}).protocols == ["ucp", "tap"]
+    assert AgentSpec.model_validate({**BASE, "protocols": ["ucp", "tap"]}).protocols == ["ucp", "tap"]
 
 
 @pytest.fixture
@@ -121,12 +121,12 @@ def planned_tap(monkeypatch):
 
 def test_a_planned_protocol_is_refused_to_an_application_offered(planned_tap):
     with pytest.raises(ValidationError, match="planned, not shipped"):
-        AppSpec.model_validate({**BASE, "protocols": ["tap"]})
+        AgentSpec.model_validate({**BASE, "protocols": ["tap"]})
 
 
 def test_a_planned_protocol_is_listed_only_while_the_application_is_not_offered(planned_tap):
     off = {**BASE, "protocols": ["tap"], "enabled": False, "unavailable_because": "Card networks wait on TAP."}
-    assert AppSpec.model_validate(off).protocols == ["tap"]
+    assert AgentSpec.model_validate(off).protocols == ["tap"]
 
 
 @pytest.mark.parametrize("roles", [["Client"], ["client", "client"], ["has space"], [], ["client\n"]])

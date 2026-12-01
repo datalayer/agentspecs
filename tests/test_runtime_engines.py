@@ -31,7 +31,9 @@ AGENTS = pathlib.Path(__file__).resolve().parent.parent / "agentspecs" / "agents
 
 
 def _agents() -> list[tuple[pathlib.Path, dict]]:
-    return [(path, yaml.safe_load(path.read_text())) for path in sorted(AGENTS.glob("*.yaml"))]
+    """Every agent that extends none: one that extends another runs on the engine it extends."""
+    specs = [(path, yaml.safe_load(path.read_text())) for path in sorted(AGENTS.glob("*.yaml"))]
+    return [(path, spec) for path, spec in specs if not spec.get("extends")]
 
 
 def test_the_engines_are_datalayer_kagent_and_agentcore():
@@ -47,7 +49,7 @@ def test_every_agent_names_a_known_engine():
 
 
 def test_every_agent_says_it_on_the_line_after_its_harness():
-    for path in sorted(AGENTS.glob("*.yaml")):
+    for path, _ in _agents():
         lines = path.read_text().splitlines()
         harness = [i for i, line in enumerate(lines) if line.startswith("harness:")]
         assert len(harness) == 1, path.name

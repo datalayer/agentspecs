@@ -21,6 +21,6 @@ packages:
   typescript: ["@datalayer/agent-runtimes", "web-bot-auth"]
 # Its tools' action classes, under protocol-tools/ (agentspecs.actions).
 protocol_tools: ["signed-fetch"]
-# The Appspec block it is configured by: refused unless `protocols` lists it.
+# The Agentspec block it is configured by: refused unless `protocols` lists it.
 # A signed fetch reads a page at a site it names.
-appspec_block: signed_fetch
+agentspec_block: signed_fetch

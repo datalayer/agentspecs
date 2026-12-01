@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Disaster Assessment
-# A scene of three applications over A2A. A person tells
+# A scene of three agents over A2A. A person tells
 # Event response, in their browser, of a live event. Event response asks
 # Disaster Assessment for the area affected and the damage, and Change
 # detection for what changed on the ground — each on a runtime, each reading
@@ -37,7 +37,7 @@ execution_mode: supervisor
 # is told: it is the scene's supervisor and its front door.
 supervisor:
   name: Event response
-  app: event-response:0.0.3
+  agent: event-response:0.0.4
   can_terminate: true
 entry: event-response
 routing_instructions: >-
@@ -67,7 +67,7 @@ validation:
 
 agents:
   - id: event-response
-    app: event-response:0.0.3
+    agent: event-response:0.0.4
     role: initiator
     runs_in: browser
     goal: >-
@@ -79,14 +79,14 @@ agents:
       - member: change-detection
         over: a2a
   - id: disaster-assessment
-    app: disaster-assessment:0.0.2
+    agent: disaster-assessment:0.0.3
     role: contributor
     runs_in: runtime
     goal: >-
       Estimate the area the event affected and the extent of the damage from
       the imagery before and after it, over A2A.
   - id: change-detection
-    app: change-detection:0.0.2
+    agent: change-detection:0.0.3
     role: contributor
     runs_in: runtime
     goal: >-

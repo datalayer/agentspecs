@@ -47,11 +47,10 @@ def test_listed_is_a_boolean_said_only_to_keep_an_enabled_agent_out():
 
 
 def test_the_pickers_offer_the_seed_agents():
-    offered = {
-        name
-        for name, agent in _agents()
-        if agent.get("enabled", True) is True and agent.get("listed", True) is True
-    }
+    from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
+
+    # Flat over what each extends: one that extends an unlisted agent is unlisted too.
+    offered = {name for name, agent in AGENT_CATALOGUE.items() if resolve_agent(agent).offered}
     assert offered == LISTED
 
 

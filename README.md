@@ -22,20 +22,18 @@ The YAML files in [agentspecs/agentspecs](agentspecs) are compiled into Python a
 
 ```text
 agentspecs/
-├── agents/           # Agentspecs
+├── agents/           # Agentspecs (schema: agent/v1): an agent, with its interface, rules and tests
 ├── teams/            # Team orchestration specs
-├── frames/           # Frame specs: owned, scoped context a Cog works under
-├── cogs/             # Cog specs: an agent, equipped with Frames
+├── frames/           # Frame specs: owned, scoped context an agent works under
 ├── harnesses/        # Harness specs: an agent program driven over ACP, and its register
 ├── runtime-engines/  # Runtime engine specs: what runs and hosts an agent (Datalayer, Kagent, AWS AgentCore)
-├── ops/              # Op specs: Cogs, orchestrated, with a validation strategy
+├── ops/              # Op specs: agents, orchestrated, with a validation strategy
 ├── guards/           # Guard specs: a check, extending a Policy
 ├── gates/            # Gate specs: what happens on what the Guards found
 ├── tracks/           # Track specs: the evidence kept, and for how long
 ├── battles/          # Battle specs: scenes composed against each other, a clock, a referee
 ├── identities/       # Identity specs: who acts, issued by whom, proven how
-├── stages/           # Stage specs: a scene, an app or a Battle on stage, and where it plays
-├── apps/             # Application specs (Appspec): a chat, a widget, a decision, a worker
+├── stages/           # Stage specs: a scene, an agent or a Battle on stage, and where it plays
 ├── fragments/        # Capability fragments an agent includes
 ├── mcp-servers/      # MCP server specs
 ├── skills/           # Skill specs
@@ -58,10 +56,9 @@ agentspecs/
 
 Current YAML file counts:
 
-- Agents: 179
+- Agents: 219
 - Teams: 11
 - Frames: 6
-- Cogs: 3
 - Ops: 1
 - Guards: 13
 - Gates: 8
@@ -69,7 +66,6 @@ Current YAML file counts:
 - Battles: 5
 - Stages: 13
 - Identities: 12
-- Applications: 37
 - Fragments: 1
 - MCP servers: 19
 - Skills: 20
@@ -145,18 +141,42 @@ In practice, specs in this repository should always declare `version` explicitly
 
 ### Agents (`agentspecs/agents`)
 
-Defines agent behavior and runtime defaults.
+One spec, the **Agentspec** (`schema: agent/v1`), for an agent and everything
+a person meets of it: a `chat` (the default `kind`), a `widget`, a `decision` and
+a `worker`. The application spec (`agent.app/v1`) and the Cogs are gone: what
+an application said, an agent says, and what an application said over its agent
+(`agent: <id>:<version>`), an agent says over the agent it `extends` — lists
+add, mappings merge, scalars override, an explicit `null` resets,
+`system_prompt_append` follows the parent's prompt. A Cog was an agent equipped
+with Frames: an agent names its Frames under `context`. A document in a former
+shape is refused, saying what to write instead; the field mapping is in the
+module's docstring and the [Agentspec page](https://agentspecs.datalayer.tech/agents/agentspec).
+`agents/renamed_from_apps.json` (`renamed_ids()`) says what each former
+application and Cog id is now.
 
 Common fields:
 
-- `id`, `version`, `name`, `description`, `enabled`
-- `model`, `sandbox_variant`, `memory`, `decisions`
-- `mcp_servers`, `skills`, `backend_tools`, `frontend_tools`
-- `environment_name`
-- `icon`, `emoji`, `color`
-- `suggestions`, `welcome_message`, `welcome_notebook`, `welcome_document`
-- `system_prompt`, `system_prompt_codemode_addons`
-- Optional workflow fields such as `goal`, `trigger`, `guardrails`, `evals`, `output`, `notifications`, `advanced`
+- `schema`, `id`, `version`, `name`, `kind`, `description`, `enabled`, `listed`
+- `extends`, `includes`, `system_prompt`, `system_prompt_append`, `model`, `goal`
+- `mcp_servers` (a ref, or `{server, access, as, only}`), `skills`, `backend_tools`, `frontend_tools`, `code_tools`, `optional`
+- `welcome_message`, `suggestions`, `voice`, `interface`, `ui`, `protocols`, `transport`
+- `rules`, `evals`, `record`, `checks`, `deployment`, `triggers`, `decision`, `decider`
+- `harness`, `runtime_engine`, `sandbox_variant`, `identity`, `policy`, `codemode`, hooks
+- `icon`, `emoji`, `color`, `avatar`, `banner`, `presentation`
+
+A rule is written in a person's words and enforced on what a tool does:
+`applies_to` is an **action class** — `read`, `write`, `send`, `buy`, `delete`,
+`publish` — or named tools, and `behaviour` is `do_it`, `if_asked`, `ask_first`
+or `leave_to_me`. Every tool of `tools/` carries its class (`action:`), and
+every MCP server says the class of each tool it serves (`actions:`); a tool
+nobody classed is unknown, and unknown is the most restricted.
+
+```python
+from agentspecs.agents import behaviour_for, get_agent, resolve_agent
+
+triage = resolve_agent(get_agent("inbox-triage"))   # flat, over the agent it extends
+behaviour_for(triage, "google-workspace.send_gmail_message")   # ask_first
+```
 
 ### Teams (`agentspecs/teams`)
 
@@ -191,35 +211,6 @@ from agentspecs.frames import compose_frames, render_frames
 
 context = compose_frames(["sales-pipeline", "board-reporting"])
 print(render_frames(context))
-```
-
-### Cogs (`agentspecs/cogs`)
-
-Defines an AI worker you can hold to account: a Cog **extends an agent spec**
-and is **equipped with Frames**.
-
-Common fields:
-
-- `id`, `version`, `name`, `description`, `enabled`
-- `extends` (the agent spec, versioned) — required
-- `frames` (the Frames it works under, in order, versioned) — required
-- `kind` (`context`, `model`, `combined`)
-- any agent field, overriding or appending to the agent's
-
-```yaml
-id: cog-crawler
-version: 0.0.1
-name: Crawler Cog
-extends: crawler:0.0.1
-frames:
-  - web-research:0.0.1
-```
-
-```python
-from agentspecs.cogs import get_resolved_cog
-
-cog = get_resolved_cog("cog-crawler")   # the agent, the Cog's changes and its Frames, flat
-cog["frame_context"]["guards"]          # what its output answers to
 ```
 
 ### Harnesses (`agentspecs/harnesses`)
@@ -274,10 +265,10 @@ print(agent_runtime_engine_problems({"id": "a", "harness": "codex", "runtime_eng
 ### Ops, Guards, Gates and Tracks
 
 The execution and accountability model of the whitepaper: *Frames guide the
-work. Cogs perform the work. Ops orchestrate the work. Guards verify the work.
+work. Agents perform the work. Ops orchestrate the work. Guards verify the work.
 Gates decide whether the work proceeds. Tracks make the work accountable.*
 
-- **Ops** (`agentspecs/ops`): `owner`, `cogs`, `frames`, `supervisor`, and a
+- **Ops** (`agentspecs/ops`): `owner`, `agents`, `frames`, `supervisor`, and a
   validation strategy — `guards` by stage (`preflight`, `in_flight`, `post_run`,
   `continuous`), `gates`, `track`. An Op without one is refused.
 - **Guards** (`agentspecs/guards`): **a Guard `extends` a Policy** — the
@@ -293,19 +284,19 @@ Gates decide whether the work proceeds. Tracks make the work accountable.*
 - **Battles** (`agentspecs/battles`): scenes composed against each other —
   a `variant` (`race`, `game`, `challenge`), a `goal` said to every
   contestant, a `clock_seconds`, two or more `contestants` (a `scene` of the
-  catalogue played whole, or an `app`), a `referee` (`first_done`, `score`
+  catalogue played whole, or an `agent`), a `referee` (`first_done`, `score`
   or the Guard that `measure`s), and for a game its `arena` (`pong`,
   `invaders`). A referee that does not decide as its variant does is refused.
 
 - **Stages** (`agentspecs/stages`): something of the catalogue put on stage
-  and where it plays — exactly one of a `scene` played whole, an `app` or a
+  and where it plays — exactly one of a `scene` played whole, an `agent` or a
   `battle`; `deployments`, each member on a runtime to the slug of the
   deployment that answers for it (none for a scripted scene or a Battle);
   `public`, whether it has a page that needs no account. Its name, face and
   description are what it stages says unless it says otherwise.
 
 `ops/op-sales-pipeline-board-report.yaml` is the comprehensive example: one
-Cog with its Frames, twelve Guards of all seven categories at all four stages,
+agent under three Frames, twelve Guards of all seven categories at all four stages,
 eight Gates and a seven-year Track.
 
 ```python
@@ -314,28 +305,6 @@ from agentspecs.ops import get_resolved_op
 op = get_resolved_op("op-sales-pipeline-board-report")
 op["guards"]["post_run"]     # each Guard, naming the Policy it extends
 op["gates"], op["track"]
-```
-
-### Applications (`agentspecs/apps`)
-
-An application is what a person uses: an agent with an interface, rules, tests
-and a place to run. One spec — the **Appspec**, `schema: agent.app/v1` — for a
-`chat`, a `widget`, a `decision` and a `worker`. It stands alone: `agent`,
-`connections`, `rules`, `interface`, `tests`, `record` and `deployment` in
-plain fields; Guards, Gates and a Track optional, under `checks`.
-
-A rule is written in a person's words and enforced on what a tool does:
-`applies_to` is an **action class** — `read`, `write`, `send`, `buy`, `delete`,
-`publish` — or named tools, and `behaviour` is `do_it`, `if_asked`, `ask_first`
-or `leave_to_me`. Every tool of `tools/` carries its class (`action:`), and
-every MCP server says the class of each tool it serves (`actions:`); a tool
-nobody classed is unknown, and unknown is the most restricted.
-
-```python
-from agentspecs.apps import behaviour_for, get_app
-
-triage = get_app("inbox-triage")
-behaviour_for(triage, "google-workspace.send_gmail_message")   # ask_first
 ```
 
 ### MCP Servers (`agentspecs/mcp-servers`)
@@ -429,8 +398,7 @@ Common fields:
 
 A spec is built out of other specs rather than copied from them: `extends`
 (one parent, at most three deep, cycles refused) and `includes` (fragments).
-An agent extends an agent, a Frame extends a Frame, a Cog extends an agent,
-and a Guard extends a Policy. Lists append and are deduplicated, a child's scalar wins, and
+An agent extends an agent, a Frame extends a Frame, and a Guard extends a Policy. Lists append and are deduplicated, a child's scalar wins, and
 `!remove` / `!replace` cover the rest. The rules are in
 [the documentation](https://agentspecs.datalayer.tech/modularity/) and applied
 by `agentspecs.compose`.

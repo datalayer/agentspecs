@@ -42,7 +42,7 @@ class GateAction(str, Enum):
     """The work waits for a revision."""
 
     RETRY = "retry"
-    """The step is run again, possibly by another Cog."""
+    """The step is run again, possibly by another agent."""
 
     ADDITIONAL_VALIDATION = "additional_validation"
     """More Guards are run before deciding."""

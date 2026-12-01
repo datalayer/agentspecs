@@ -20,9 +20,13 @@ Resolution happens when a catalogue is generated, so what is generated stays
 flat, a runtime keeps no inheritance logic, and the result of a merge is
 visible in a diff. The rules are documented under `docs/modularity`.
 
-This is the mechanism a Cog uses to extend an agent (`agentspecs.cogs`). It
-lived only in agent-runtimes' code generation before agentspecs 0.0.12; it is
-here so that the package that documents the rules also applies them.
+This is the mechanism an agent uses to extend an agent
+(`agentspecs.agents.resolve_agent`): what an application said over its agent
+(`agent: <id>:<version>`) before the two specs were one, and what a Cog said
+over the agent it extended before Cogs were agents too, an agent says over
+the one it `extends`. It lived only in
+agent-runtimes' code generation before agentspecs 0.0.12; it is here so that
+the package that documents the rules also applies them.
 """
 
 from __future__ import annotations
@@ -109,8 +113,7 @@ def merge_keyed(parent: list[Any], child: list[Any], key: str) -> list[Any]:
 
 
 def merge_spec(parent: dict[str, Any], child: dict[str, Any]) -> dict[str, Any]:
-    """Merge a child spec onto its parent, by the rule an application is said
-    over its agent (`merge_onto`): a list cumulative (`merge_lists`, its
+    """Merge a child spec onto its parent (`merge_onto`): a list cumulative (`merge_lists`, its
     markers honoured), a mapping merged, a scalar the child's unless it is an
     empty text, and an explicit `null` resetting what the parent said."""
     merged = dict(parent)
@@ -272,21 +275,23 @@ def _list_directives(
     return replaced, removed
 
 
-#: What names an object in a list, the first of these it has: an application's
-#: version of an object its agent's list has under the same name replaces it.
+#: What names an object in a list, the first of these it has: a child's version
+#: of an object its parent's list has under the same name replaces it.
 IDENTITY_KEYS = ("id", "plugin", "name", "tool", "server")
 
 
 def _identity(entry: Any) -> Any:
     """What an entry of a list is known by: its reference without its version
     (`crawl` for `crawl:0.0.1`), the first of `IDENTITY_KEYS` an object has,
-    else the entry itself."""
+    else the entry itself. A ref and an object naming the same thing are the
+    same entry: `tavily:0.0.1` and `{server: tavily:0.0.1, access: read}` in
+    `mcp_servers`, the object written over the ref replacing it."""
     if isinstance(entry, str):
         return ("ref", _key_of(entry))
     if isinstance(entry, dict):
         for key in IDENTITY_KEYS:
             if entry.get(key) not in (None, ""):
-                return (key, _key_of(str(entry[key])))
+                return ("ref", _key_of(str(entry[key])))
     return ("value", json.dumps(entry, sort_keys=True, default=str))
 
 
@@ -297,7 +302,7 @@ def _unsaid(value: Any) -> bool:
 
 
 def merge_onto(base: Any, over: Any) -> Any:
-    """One value said over another: what an application says over its agent.
+    """One value said over another: what an agent says over the one it extends.
 
     Lists are cumulative: the base's entries first, then the other's, each
     once — the other's version of an entry known by the same identity
@@ -335,23 +340,6 @@ def merge_onto(base: Any, over: Any) -> Any:
                 result[key] = merge_onto(base[key], value) if key in base else value
         return result
     return base if _unsaid(over) else over
-
-
-def merge_app_onto_agent(agent: dict[str, Any], app: dict[str, Any]) -> dict[str, Any]:
-    """What an application is, said over the agent it names (`agent:`).
-
-    Every attribute both say under the same name is `merge_onto` the agent's:
-    the agent's `ui` plugins and then the application's, its skills and
-    backend tools and the application's, its tags and the application's;
-    their mappings merged; the application's scalar over the agent's, unless
-    it is an empty text. An attribute only one of them says is kept as it says
-    it; one the application says `null` is reset — the agent's removed. agent-runtimes'
-    `mergeAppOntoAgent` (`src/apps/apps/appspec.ts`) is the same function:
-    both are held to `agent_runtimes/tests/fixtures/app_over_agent.json`.
-    """
-    merged = merge_onto(dict(agent), dict(app))
-    assert isinstance(merged, dict)
-    return merged
 
 
 def resolve_all(

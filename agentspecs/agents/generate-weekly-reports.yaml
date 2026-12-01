@@ -68,17 +68,17 @@ goal: >-
   trend analysis, and the top 3 actionable takeaways for leadership.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 6 * * 1"
-  description: Every Monday at 6:00 AM UTC
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 6 * * 1"
+    description: Every Monday at 6:00 AM UTC
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Model configuration
 model_config:
@@ -127,12 +127,13 @@ guardrails:
 
 # Evals
 evals:
-  - name: Report Completeness
-    category: coding
-    task_count: 100
-  - name: Data Accuracy
-    category: reasoning
-    task_count: 250
+  suites:
+    - name: Report Completeness
+      category: coding
+      task_count: 100
+    - name: Data Accuracy
+      category: reasoning
+      task_count: 250
 
 # Codemode
 codemode:
@@ -156,7 +157,7 @@ advanced:
 authorization_policy: ""
 
 # Notifications
-notifications:
+notification_addresses:
   email: robert.w@company.com
   slack: "#weekly-reports"
 

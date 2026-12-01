@@ -311,7 +311,7 @@ same bearer.
 | Server | URL | Tools |
 | --- | --- | --- |
 | `odoo` | `https://mcp.datalayer.run/mcp?only=odoo` | 13: the session's context, account, settings and companies, the default company, models and fields, searches, reads, grouped aggregates, and creating, updating and deleting records of any model |
-| `odoo-accounting` | `https://mcp.datalayer.run/mcp?only=odoo-accounting` | 73: invoices and vendor bills, journal entries, accounts and journals, trial balance and general ledger, partners and their ledgers, aged balances, taxes, assets, reconciliations, bank lines and feeds, exchange rates, lock dates, documents (UBL import, attachments, the Documents application), recoding and deferring a bill, vendor payments, tax returns and the Belgian VAT close |
+| `odoo-accounting` | `https://mcp.datalayer.run/mcp?only=odoo-accounting` | 73: invoices and vendor bills, journal entries, accounts and journals, trial balance and general ledger, partners and their ledgers, aged balances, taxes, assets, reconciliations, bank lines and feeds, exchange rates, lock dates, documents (UBL import, attachments, the Documents agent), recoding and deferring a bill, vendor payments, tax returns and the Belgian VAT close |
 
 The two share no tool. Each spec lists exactly the tools the gateway registers
 for its toolset, each classed as `datalayer` classes it, with the gateway's own
@@ -320,7 +320,7 @@ description of the tool above it.
 `only=` asks for that toolset alone (and the gateway's always-on tools), where
 the compact `?odoo` adds the toolset to the notebook surface `datalayer`
 serves: an agent given several of these servers never sees one tool twice, and
-an application's connection to the server is what the gateway checks the
+an agent's connection to the server is what the gateway checks the
 session against. The gateway reaches Odoo with the `DATALAYER_ODOO_URL` and
 `DATALAYER_ODOO_API_KEY` (and `DATALAYER_ODOO_DATABASE` where the host does
 not name one) kept in the person's Datalayer environment; the runtime holds
@@ -365,7 +365,7 @@ only `DATALAYER_API_KEY`. Odoo's own access rights apply to that key.
 | `odoo_accounting_partner_ledger` | read | Balance per partner and account on the receivable and payable accounts: debit, credit, balance and what is still open. |
 | `odoo_accounting_aged_balance` | read | The open receivable or payable items per partner, by how many days past their maturity they are. |
 | `odoo_accounting_list_taxes` | read | List the taxes of the company: kind (sale, purchase), computation, rate and group. |
-| `odoo_accounting_list_assets` | read | List the fixed assets with their values, method and state; refuses clearly when the Assets application is not installed. |
+| `odoo_accounting_list_assets` | read | List the fixed assets with their values, method and state; refuses clearly when the Assets agent is not installed. |
 | `odoo_accounting_get_asset` | read | Read one fixed asset and its depreciation board: every planned or posted depreciation entry with its date and amount. |
 | `odoo_accounting_reconcile_lines` | write | Reconcile posted journal items of one receivable or payable account by hand. |
 | `odoo_accounting_unreconcile_lines` | write | Undo the reconciliations, partial or full, that journal items take part in, leaving the entries themselves in place. |
@@ -407,8 +407,8 @@ only `DATALAYER_API_KEY`. Odoo's own access rights apply to that key.
 | `odoo_accounting_update_vendor_payment` | write | Correct a draft vendor payment before it is executed — net a credit note against a bill, fix its amount or memo. |
 | `odoo_accounting_cancel_vendor_payment` | write | Cancel a draft vendor payment that must not be executed — the bill was paid otherwise (by card, by direct debit). |
 | `odoo_accounting_get_attachment` | read | Read one attached document's content, base64, to check what a bill or receipt says. |
-| `odoo_accounting_list_documents` | read | List files of the Documents application — the bills and receipts waiting in a folder — newest first, without their content. |
-| `odoo_accounting_attach_existing_document` | write | Attach a file already in the Documents application to a bill or entry, instead of uploading it again. |
+| `odoo_accounting_list_documents` | read | List files of the Documents agent — the bills and receipts waiting in a folder — newest first, without their content. |
+| `odoo_accounting_attach_existing_document` | write | Attach a file already in the Documents agent to a bill or entry, instead of uploading it again. |
 | `odoo_accounting_get_tax_settings` | read | Read how the company files its tax returns: how often, the VAT number, the return journal, the tax lock date, and the return types of its country. |
 | `odoo_accounting_set_tax_periodicity` | write | Set how often the company files its tax return — monthly or quarterly, as the tax office registered it. |
 | `odoo_accounting_list_tax_returns` | read | List the company's returns by deadline — VAT periods, listings, advance payments, the annual closing — with their state and what is left to check. |

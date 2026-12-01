@@ -64,7 +64,7 @@ goal: >-
   Extract and code supplier invoices, match them to POs and receipts, and prepare them for approval.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

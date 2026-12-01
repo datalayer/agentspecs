@@ -96,7 +96,7 @@ goal: >-
   patterns, and produces a structured set of actionable insights.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
@@ -152,7 +152,6 @@ welcome_notebook: null
 welcome_document: null
 
 # No trigger — this is an interactive chat agent
-trigger: null
 
 policy:
   shield:

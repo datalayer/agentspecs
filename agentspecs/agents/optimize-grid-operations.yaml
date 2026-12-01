@@ -67,22 +67,23 @@ goal: >-
   renewable and conventional sources to reduce unplanned downtime by 50%.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Anomaly Detection Accuracy
-    category: coding
-    task_count: 600
-  - name: Failure Prediction Lead Time
-    category: reasoning
-    task_count: 300
-  - name: Grid Stability Score
-    category: coding
-    task_count: 200
+  suites:
+    - name: Anomaly Detection Accuracy
+      category: coding
+      task_count: 600
+    - name: Failure Prediction Lead Time
+      category: reasoning
+      task_count: 300
+    - name: Grid Stability Score
+      category: coding
+      task_count: 200
 
 # Codemode
 codemode:
@@ -103,11 +104,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "*/5 * * * *"
-  description: Every 5 minutes for real-time grid monitoring and optimization
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "*/5 * * * *"
+    description: Every 5 minutes for real-time grid monitoring and optimization
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Output configuration
 output:
@@ -147,7 +148,7 @@ guardrails:
       per_month: "15M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: grid-ops@company.com
   slack: "#grid-operations"
 

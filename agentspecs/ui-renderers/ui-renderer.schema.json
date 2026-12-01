@@ -16,12 +16,12 @@
       "type": "string"
     },
     "enabled": {
-      "description": "Whether an application may be exposed through it today",
+      "description": "Whether an agent may be exposed through it today",
       "title": "Enabled",
       "type": "boolean"
     },
     "id": {
-      "description": "Its id, the file's name: what a UI plugin's `renderers` and an application's `renderer` say",
+      "description": "Its id, the file's name: what a UI plugin's `renderers` and an agent's `renderer` say",
       "title": "Id",
       "type": "string"
     },

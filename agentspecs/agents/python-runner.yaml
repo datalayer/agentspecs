@@ -78,7 +78,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

@@ -10,7 +10,7 @@ vocabulary, the goals, the style and the norms of an organization, a
 department, a team, a project, a role or a relationship — and the skills, the
 tools, the prompts and the Guards that put that context to work.
 
-It is read by people and applied by [Cogs](../cogs). The idea, and the words,
+It is read by people and applied by agents, each naming its own under `context`. The idea, and the words,
 are those of the
 [Intelligence Hub whitepaper](https://github.com/openteams-ai/inthub-whitepaper/blob/main/whitepaper.md)
 (section 4.3).
@@ -54,7 +54,7 @@ guards:
 | `scope` | What the Frame applies to: `organization`, `department`, `team`, `project`, `role` or `relationship`. Required. |
 | `owner` | The person or the group that manages the Frame and answers for it. Required: a Frame nobody owns is refused. |
 | `extends` | The parent Frame, `id` or `id:version`. Empty for a Frame that stands alone. |
-| `enabled` | Whether a Cog may name it today. |
+| `enabled` | Whether an agent may name it today. |
 | `rules` | What is and is not acceptable within the scope. |
 | `terminology` | The words, names and definitions of the scope, by term. |
 | `goals` | What success looks like. |
@@ -62,8 +62,8 @@ guards:
 | `norms` | The expectations about how work gets done. |
 | `process` | The business process the work follows, step by step. |
 | `architecture` | The software and system context that orients the work. |
-| `prompts` | Reusable prompt fragments (`id`, `text`) loaded into a Cog's context. |
-| `skills`, `backend_tools`, `mcp_servers` | Capability the work depends on: references into those catalogues. A Cog under the Frame is given them. |
+| `prompts` | Reusable prompt fragments (`id`, `text`) loaded into an agent's context. |
+| `skills`, `backend_tools`, `mcp_servers` | Capability the work depends on: references into those catalogues. An agent under the Frame is given them. |
 | `guards` | The checks the output of work done under the Frame has to pass. |
 
 ## Guards
@@ -84,7 +84,7 @@ guards:
 | --- | --- |
 | `algorithmic` | An output against a deterministic rule or a known result. |
 | `source-grounding` | Claims are supported by approved evidence. |
-| `consensus` | Independent Cogs, prompts or models agree. |
+| `consensus` | Independent agents, prompts or models agree. |
 | `expert` | A person judges sampled or high-risk outputs. |
 | `policy-safety` | The work stays inside what is allowed. |
 | `regression-drift` | An update has not changed behavior unacceptably. |
@@ -111,7 +111,7 @@ a resolved Frame carries its `lineage`.
 
 ## Composition
 
-Several Frames apply to one piece of work. A Cog names them in order — the
+Several Frames apply to one piece of work. An agent names them in order (its `context`) — the
 subject, then the audience:
 
 ```yaml
@@ -171,8 +171,8 @@ print(render_frames(compose_frames(["board-reporting", "org-house-style"], frame
 ## In Datalayer
 
 Datalayer's Studio shows a Frame as a **Context**. Each card on its Context page
-is a Frame, and a [field-by-field map](https://datalayer.ai/docs/applications/context#contexts-are-frames)
-says where each field appears. Together with the documents an application answers
+is a Frame, and a [field-by-field map](https://datalayer.ai/docs/agents/context#contexts-are-frames)
+says where each field appears. Together with the documents an agent answers
 from, this is what other products call *knowledge*.
 
 ## In Python
@@ -185,7 +185,7 @@ frame.lineage                                     # ['datalayer'] — computed, 
 context = compose_frames(["sales-pipeline", "board-reporting"])
 context.lineage                                   # ['datalayer', 'sales-pipeline', 'board-reporting']
 [guard.id for guard in context.guards]            # every Guard the output answers to
-print(render_frames(context))                     # what is added to a Cog's instructions
+print(render_frames(context))                     # what is added to an agent's instructions
 ```
 
 `FRAME_CATALOGUE`, `get_frame` and `list_frames` give the Frames as they are

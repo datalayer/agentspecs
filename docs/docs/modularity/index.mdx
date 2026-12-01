@@ -36,7 +36,7 @@ inherit that subagent list — and `@NotebookCompactor` could delegate to
 declares subagents. There is then no cycle for a depth cap to catch.
 
 Extension is also how a [Frame](../frames) inherits from its parent, how a
-[Cog](../cogs) is built on an agent and how a [Guard](../guards) names the
+[agent](../agents/agentspec) is built on an agent and how a [Guard](../guards) names the
 [Policy](../policies) it verifies.
 
 ## Resolved before anything runs
@@ -68,8 +68,8 @@ The rules both mechanisms obey.
 | `system_prompt` | replaced; `system_prompt_prepend` / `system_prompt_append` layer onto the parent's |
 | Any field said `null` (`~`) | **reset**: what the parent said is removed, not inherited |
 
-The same rules resolve an application over the agent it names: see
-[Said over its agent](../apps#said-over-its-agent).
+They are the rules an agent is said over the agent it extends by: see
+[Said over what it extends](../agents/agentspec#said-over-what-it-extends).
 
 Lists append because the common case is "the parent's tools plus mine". Two
 markers cover the cases where that is wrong:

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Sales and Accounting
-# Two applications working as a team over A2A. A person talks to Sales, in
+# Two agents working as a team over A2A. A person talks to Sales, in
 # their browser. Sales asks Accounting, on a runtime, for the report, and
 # hands over what Accounting answers. Accounting reads the Odoo books and
 # changes nothing.
@@ -12,7 +12,7 @@ version: 0.0.2
 name: Sales and Accounting
 description: >-
   A sales desk in the browser that gets financial reports from an accounting
-  application on a runtime, over A2A. Sales takes the request and reports the
+  agent on a runtime, over A2A. Sales takes the request and reports the
   answer; Accounting reads the Odoo books and answers.
 tags:
   - example
@@ -32,7 +32,7 @@ execution_mode: supervisor
 # the team's supervisor and its front door.
 supervisor:
   name: Sales
-  app: sales:0.0.3
+  agent: sales:0.0.3
   can_terminate: true
 entry: sales
 routing_instructions: >-
@@ -58,7 +58,7 @@ validation:
 
 agents:
   - id: sales
-    app: sales:0.0.3
+    agent: sales:0.0.3
     role: initiator
     runs_in: browser
     goal: >-
@@ -68,7 +68,7 @@ agents:
       - member: accounting
         over: a2a
   - id: accounting
-    app: accounting:0.0.2
+    agent: accounting:0.0.2
     role: contributor
     runs_in: runtime
     goal: >-

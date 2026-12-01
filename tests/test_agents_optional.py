@@ -12,6 +12,7 @@ of the agent's own servers or skills; a group (`at_least_one`) names optional en
 
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent / "agentspecs"
@@ -135,7 +136,8 @@ def test_every_agent_that_names_tavily_may_start_without_it():
     is there, left out without it or on an engine whose sandbox holds no secret.
     """
     naming = [name for name, agent in _agents() if "tavily:0.0.1" in (agent.get("mcp_servers") or [])]
-    assert len(naming) == 35
+    # 31: the five agents that folded their application reach what it named, tavily not among it.
+    assert len(naming) == 31
     assert {"crawler", "web-researcher-codemode", "web-researcher", "web-researcher"} <= set(naming)
     for name, agent in _agents():
         if "tavily:0.0.1" in (agent.get("mcp_servers") or []):
@@ -166,10 +168,10 @@ def test_linkedin_through_iam_and_its_browser_server():
     for ref in ("social-post-linkedin:0.0.1", "social-comment-linkedin:0.0.1"):
         assert ref in marketer["backend_tools"] and ref in marketer["optional"]["backend_tools"]
     assert "social-post-linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
-    for app in ("marketer", "marketer-anonymous-shared"):
-        spec = yaml.safe_load((ROOT / "apps" / f"{app}.yaml").read_text())
-        assert "linkedin:0.0.1" not in [c.get("server") for c in spec.get("connections") or []]
-        assert "LinkedIn" in spec["description"], app
+    for agent in ("marketer-campaigns", "marketer-anonymous-shared"):
+        spec = yaml.safe_load((ROOT / "agents" / f"{agent}.yaml").read_text())
+        assert "linkedin:0.0.1" not in [c.get("server") for c in spec.get("mcp_servers") or [] if isinstance(c, dict)]
+        assert "LinkedIn" in spec["description"], agent
     linkedin = yaml.safe_load((ROOT / "mcp-servers" / "linkedin.yaml").read_text())
     assert linkedin["envvars"] == []
     assert "Sign in to LinkedIn" in linkedin["setup"]
@@ -220,25 +222,30 @@ def test_the_marketer_posts_through_the_linked_accounts_and_asks_first():
     assert accounts["action"] == "read" and "linked_accounts" not in accounts
 
 
-def test_the_marketer_application_needs_one_network_as_its_agent_does():
-    from agentspecs.apps import app_problems, parse_app
+def test_the_marketer_campaigns_needs_one_network_as_its_parent_does():
+    from agentspecs.agents import AgentError, agent_problems, parse_agent, resolve_agent
 
-    spec = yaml.safe_load((ROOT / "apps" / "marketer.yaml").read_text())
-    assert [(c["server"], c.get("optional")) for c in spec["connections"]] == [
-        ("discord:0.0.1", True),
-    ]
-    assert app_problems(parse_app(spec)) == []
-    # Only a server its agent says optional may be.
-    spec["agent"] = "shopper:0.0.1"
-    assert any("is optional, and its agent does not start without it" in p for p in app_problems(parse_app(spec)))
+    spec = yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())
+    # It reaches Discord alone, and starts without it as its parent does (`optional`, inherited).
+    assert spec["mcp_servers"][0] == "!replace"
+    assert [c["server"] for c in spec["mcp_servers"][1:]] == ["discord:0.0.1"]
+    agent = parse_agent(spec)
+    assert agent_problems(agent) == []
+    flat = resolve_agent(agent)
+    assert [c.server for c in flat.mcp_servers] == ["discord:0.0.1"]
+    assert "discord:0.0.1" in flat.optional.mcp_servers and flat.optional.at_least_one
+    # Whether it starts without a server is said once for the agent, not on the server.
+    spec["mcp_servers"][1]["optional"] = True
+    with pytest.raises(AgentError, match="optional.mcp_servers"):
+        parse_agent(spec)
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
-    """15 November 2026: Bluesky read and acted on through IAM, no app password; the server stays in the catalogue."""
+    """15 November 2026: Bluesky read and acted on through IAM, no agent password; the server stays in the catalogue."""
     marketer = dict(_agents())["marketer"]
     servers = [_base(ref) for ref in marketer["mcp_servers"]]
     assert "bluesky" not in servers
-    assert "bluesky:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "apps" / "marketer.yaml").read_text())["connections"]]
+    assert "bluesky:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())["mcp_servers"] if isinstance(c, dict)]
     assert (ROOT / "mcp-servers" / "bluesky.yaml").exists()
     for tool, action, approval in (
         ("social-read-bluesky", "read", "auto"),
@@ -260,7 +267,7 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
     """15 November 2026: X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
     marketer = dict(_agents())["marketer"]
     assert "x" not in [_base(ref) for ref in marketer["mcp_servers"]]
-    assert "x:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "apps" / "marketer.yaml").read_text())["connections"]]
+    assert "x:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())["mcp_servers"] if isinstance(c, dict)]
     assert (ROOT / "mcp-servers" / "x.yaml").exists()
     for tool, action, approval in (
         ("social-read-x", "read", "auto"),

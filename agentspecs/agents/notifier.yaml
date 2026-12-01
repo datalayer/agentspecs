@@ -36,7 +36,7 @@ backend_tools: []
 
 # The channels the agent notifies through; the example's panel turns email
 # and Slack on and gives them their targets.
-notifications:
+notification_addresses:
   in-app:
     enabled: true
   email:
@@ -86,7 +86,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

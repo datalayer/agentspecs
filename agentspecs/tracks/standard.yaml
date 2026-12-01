@@ -16,7 +16,7 @@ retain_for: 1_years
 include:
   - op
   - frames_used
-  - cogs_invoked
+  - agents_invoked
   - model_versions
   - guard_results
   - gate_decisions

@@ -92,17 +92,17 @@ def test_the_three_kinds_and_the_four_displays_are_all_shown_by_a_seed_agent():
 def test_each_seed_agent_and_its_demo_name_their_header_and_say_when_to_set_it(agent_id):
     demo_id, plugin = HEADERS[agent_id]
     tool = _said_as(ui.UI_CATALOGUE[plugin].header.tool)
-    agent, demo = _yaml("agents", agent_id), _yaml("apps", demo_id)
+    agent, demo = _yaml("agents", agent_id), _yaml("agents", demo_id)
     assert {"plugin": plugin} in agent["ui"], agent_id
     assert {"plugin": plugin} in demo["ui"], demo_id
     assert ui.ui_choices_problems(agent["ui"], to_ship=False) == []
     assert ui.ui_choices_problems(demo["ui"], to_ship=True) == []
     # The model is told the tool by name, in the agent's instructions and in the demo's.
     assert tool in agent["system_prompt"], agent_id
-    assert tool in demo["instructions"], demo_id
+    assert tool in demo["system_prompt_append"], demo_id
     # Every item the tool is said to set is one of the header's.
     settable = {item.id for item in ui.UI_CATALOGUE[plugin].header.settable()}
-    assert any(item in demo["instructions"] for item in settable), demo_id
+    assert any(item in demo["system_prompt_append"] for item in settable), demo_id
 
 
 def test_a_header_stands_in_for_the_chip_it_replaces():

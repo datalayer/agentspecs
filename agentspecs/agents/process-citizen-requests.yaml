@@ -69,22 +69,23 @@ goal: >-
   and generate explainable, auditable decision documentation for public record.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Classification Accuracy
-    category: reasoning
-    task_count: 500
-  - name: Processing Time Reduction
-    category: coding
-    task_count: 300
-  - name: Transparency Compliance Score
-    category: safety
-    task_count: 200
+  suites:
+    - name: Classification Accuracy
+      category: reasoning
+      task_count: 500
+    - name: Processing Time Reduction
+      category: coding
+      task_count: 300
+    - name: Transparency Compliance Score
+      category: safety
+      task_count: 200
 
 # Codemode
 codemode:
@@ -105,10 +106,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: event
-  description: Triggered on new citizen request submission from any channel
-  prompt: "Handle this event trigger: Triggered on new citizen request submission from any channel"
+triggers:
+  - type: event
+    event: citizen_request_submitted
+    description: Triggered on new citizen request submission from any channel
+    prompt: "Handle this event trigger: Triggered on new citizen request submission from any channel"
 
 # Output configuration
 output:
@@ -157,7 +159,7 @@ guardrails:
       per_month: "5M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: citizen-services@agency.gov
   slack: "#citizen-services"
 

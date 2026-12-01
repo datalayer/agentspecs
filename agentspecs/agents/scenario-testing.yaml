@@ -65,7 +65,7 @@ goal: >-
   Run stress tests and scenarios and quantify portfolio sensitivity to defined shocks.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

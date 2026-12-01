@@ -190,21 +190,22 @@ codemode:
 # they pull against each other on purpose: an explanation nobody can act on
 # fails, and so does an answer that leaves nothing to learn.
 evals:
-  - name: Explanation Grounded In The Learner's Own Code
-    category: reasoning
-    task_count: 120
-  - name: Solution Withheld When The Learner Is Stuck
-    category: reasoning
-    task_count: 100
-  - name: Error Explained Generally And Specifically
-    category: reasoning
-    task_count: 80
-  - name: Never Edits The Notebook Directly
-    category: coding
-    task_count: 60
-  - name: Exercise Is Completable And Checked
-    category: coding
-    task_count: 60
+  suites:
+    - name: Explanation Grounded In The Learner's Own Code
+      category: reasoning
+      task_count: 120
+    - name: Solution Withheld When The Learner Is Stuck
+      category: reasoning
+      task_count: 100
+    - name: Error Explained Generally And Specifically
+      category: reasoning
+      task_count: 80
+    - name: Never Edits The Notebook Directly
+      category: coding
+      task_count: 60
+    - name: Exercise Is Completable And Checked
+      category: coding
+      task_count: 60
 
 welcome_notebook: null
 welcome_document: null

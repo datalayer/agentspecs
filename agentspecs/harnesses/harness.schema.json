@@ -190,7 +190,7 @@
     },
     "HarnessSkills": {
       "additionalProperties": false,
-      "description": "Where the Shield writes an application's skills for it.",
+      "description": "Where the Shield writes an agent's skills for it.",
       "properties": {
         "dir": {
           "default": "",

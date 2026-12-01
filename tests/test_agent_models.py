@@ -23,8 +23,11 @@ AI_INFERENCE_CHAT_MODELS = {
 
 
 def _agents():
+    """Every agent that extends none: one that extends another inherits what is checked here."""
     for path in sorted(AGENTS_DIR.glob("*.yaml")):
-        yield path.name, yaml.safe_load(path.read_text()) or {}
+        spec = yaml.safe_load(path.read_text()) or {}
+        if not spec.get("extends"):
+            yield path.name, spec
 
 
 def test_an_additional_model_is_a_chat_model_of_the_catalogue():

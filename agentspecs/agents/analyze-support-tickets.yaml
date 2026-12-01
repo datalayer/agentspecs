@@ -69,19 +69,20 @@ goal: >-
   recommendations with escalation paths for critical issues.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Triage Accuracy
-    category: reasoning
-    task_count: 400
-  - name: Pattern Detection
-    category: coding
-    task_count: 200
+  suites:
+    - name: Triage Accuracy
+      category: reasoning
+      task_count: 400
+    - name: Pattern Detection
+      category: coding
+      task_count: 200
 
 # Codemode
 codemode:
@@ -100,11 +101,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 */2 * * *"
-  description: Every 2 hours
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 */2 * * *"
+    description: Every 2 hours
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Output configuration
 output:
@@ -132,7 +133,7 @@ guardrails:
       per_month: "4M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: patricia.j@company.com
   slack: "#support-analysis"
 

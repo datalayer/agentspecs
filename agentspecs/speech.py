@@ -6,7 +6,7 @@
 
 Three kinds of YAML, beside the other catalogues:
 
-- ``agentspecs/voices/*.yaml`` — the voices an application may speak with:
+- ``agentspecs/voices/*.yaml`` — the voices an agent may speak with:
   the engine and the model that speak it, the engine's own name for it, the
   languages it speaks (BCP 47), where it may run, the licence of its weights
   and of the data it was trained on, and the attribution to show;
@@ -169,7 +169,7 @@ class SpeechModel(_Strict):
 
 
 class Voice(_Strict):
-    """A voice an application may speak with."""
+    """A voice an agent may speak with."""
 
     id: str
     version: str = "0.0.1"
@@ -397,7 +397,7 @@ def get_voice(voice_id: str) -> Optional[Voice]:
 
 
 def voice_problems(voice_id: str, language: str = "") -> List[str]:
-    """What is wrong with a voice an application names, in sentences; empty when nothing is."""
+    """What is wrong with a voice an agent names, in sentences; empty when nothing is."""
     voice = get_voice(voice_id)
     if voice is None:
         return [f"There is no voice named {voice_id!r} in the voice catalogue."]

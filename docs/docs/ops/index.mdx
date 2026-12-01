@@ -12,15 +12,15 @@ word, are those of the [Intelligence Hub whitepaper](https://github.com/openteam
 
 An Op composes what the catalogue already has, by reference:
 
-- **[Cogs](../cogs)** do the work, each carrying its own Frames;
+- **[agents](../agents/agentspec)** do the work, each carrying its own Frames (its `context`);
 - **[Frames](../frames)** applied at the workflow level orient the Op as a whole;
-- a **supervisor** coordinates the Cogs;
+- a **supervisor** coordinates the agents;
 - and a **validation strategy** says how the work is verified: the
   **[Guards](../guards)** run at each stage of its life, the
   **[Gates](../gates)** that decide whether it proceeds, and the
   **[Track](../tracks)** kept as evidence.
 
-> Frames guide the work. Cogs perform the work. Ops orchestrate the work.
+> Frames guide the work. Agents perform the work. Ops orchestrate the work.
 > Guards verify the work. Gates decide whether the work proceeds. Tracks make
 > the work accountable.
 
@@ -36,9 +36,9 @@ One YAML per Op under `agentspecs/ops/`, named for its id.
 | `id`, `version`, `name`, `description` | As on every spec. |
 | `owner` | The person or the group accountable for the outcome. Required. |
 | `goal` | What a run is asked to achieve. |
-| `cogs` | The Cogs that do the work. Required, at least one. |
-| `frames` | Frames applied at the workflow level, beyond what the Cogs carry. |
-| `supervisor` | What coordinates the Cogs: a `model` and its `instructions`. Required. |
+| `agents` | The agents that do the work. Required, at least one. (`cogs`, before, is refused.) |
+| `frames` | Frames applied at the workflow level, beyond what the agents carry. |
+| `supervisor` | What coordinates the agents: a `model` and its `instructions`. Required. |
 | `guards` | The Guards, by stage: `preflight`, `in_flight`, `post_run`, `continuous`. At least one post-run Guard. |
 | `gates` | The Gates that decide whether the work proceeds, in the order they are met. At least one. |
 | `track` | The Track kept as evidence. Required. |
@@ -47,12 +47,12 @@ One YAML per Op under `agentspecs/ops/`, named for its id.
 
 ## A comprehensive example
 
-`op-sales-pipeline-board-report` puts everything around one Cog.
+`op-sales-pipeline-board-report` puts everything around one agent.
 
 | | What | Which |
 | --- | --- | --- |
-| **Frames** orient the work | 3 | `datalayer` at the workflow level; `sales-pipeline` and `board-reporting` on the Cog |
-| **A Cog** performs the work | 1 | `cog-sales-pipeline-board-report`, which extends the agent `sales-pipeline-board-report` |
+| **Frames** orient the work | 3 | `datalayer`, `sales-pipeline` and `board-reporting`, at the workflow level |
+| **An agent** performs the work | 1 | `sales-pipeline-board-report` |
 | **Guards** verify the work | 12 | of all seven categories, at all four stages, each extending a Policy |
 | **Gates** decide | 8 | from "stop before starting" to "a person approves the release" |
 | **A Track** makes it accountable | 1 | `financial-reporting`: the full record, seven years |
@@ -64,16 +64,18 @@ version: 0.0.1
 name: Sales Pipeline Board Report
 owner: Datalayer Finance <info@datalayer.io>
 
-cogs:
-  - cog-sales-pipeline-board-report:0.0.1
+agents:
+  - sales-pipeline-board-report:0.0.1
 
 frames:
+  - sales-pipeline:0.0.1
+  - board-reporting:0.0.1
   - datalayer:0.0.1
 
 supervisor:
   model: "bedrock:us.anthropic.claude-sonnet-5-5"
   instructions: >-
-    Run the Cog on the pipeline data of the period. Never release the report
+    Run the agent on the pipeline data of the period. Never release the report
     yourself: it leaves through the release approval Gate.
 
 guards:
@@ -111,7 +113,7 @@ track: financial-reporting:0.0.1
 A run, read through it: the three pre-flight Guards check that the Frames are
 there, that whoever launched the Op may run it and that the pipeline data is an
 authorized source — otherwise the first Gate stops the Op before any work. The
-Cog computes the figures in its sandbox under its two Frames while three
+agent computes the figures in its sandbox under its two Frames while three
 Guards watch its tool calls, what it sends out and how sure it is. The output
 is validated against its schema, each figure is traced to its computation, the
 key figures are recomputed by an independent path, and Finance reviews it. The
@@ -127,8 +129,8 @@ auditor need without a second lookup:
 
 | Field | Meaning |
 | --- | --- |
-| `cogs` | Each Cog's id, the agent it extends, its Frames and its kind. |
-| `frames`, `lineage` | The workflow-level Frames, and every Frame that orients the Op: those and the ones its Cogs carry. |
+| `agents` | Each agent's id, the agent it extends, and its Frames (its `context`). |
+| `frames`, `lineage` | The workflow-level Frames, and every Frame that orients the Op: those and the ones its agents carry. |
 | `guards` | By stage, each Guard resolved, naming the Policy it extends. |
 | `frame_guards` | The checks the Frames themselves declare. |
 | `gates` | Each Gate, with the signals it reads. |
@@ -136,11 +138,11 @@ auditor need without a second lookup:
 
 ## What is refused
 
-- An Op with no owner, no Cog, no post-run Guard, no Gate or no Track.
-- A Cog, a Frame, a Guard, a Gate or a Track that does not exist; a Guard, a
+- An Op with no owner, no agent, no post-run Guard, no Gate or no Track.
+- An agent, a Frame, a Guard, a Gate or a Track that does not exist; a Guard, a
   Gate or a Track that is not enabled.
-- An enabled Op naming a Cog that is not: an Op that is offered has workers
-  that are. A draft Op may name a draft Cog.
+- An enabled Op naming an agent that is not: an Op that is offered has workers
+  that are. A draft Op may name a draft agent.
 - Gates listed out of the order of the stages.
 - A Guard named at a stage it does not run at.
 - A Gate that reads a Guard the Op does not run, or that decides at a stage

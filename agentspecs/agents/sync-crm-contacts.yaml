@@ -70,7 +70,7 @@ goal: >-
   sync summary reports with notifications.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
@@ -94,12 +94,13 @@ guardrails:
 
 # Evals
 evals:
-  - name: Data Quality
-    category: coding
-    task_count: 300
-  - name: Deduplication Accuracy
-    category: reasoning
-    task_count: 150
+  suites:
+    - name: Data Quality
+      category: coding
+      task_count: 300
+    - name: Deduplication Accuracy
+      category: reasoning
+      task_count: 150
 
 # Codemode
 codemode:
@@ -118,12 +119,12 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 2 * * *"
-  description: >
-    Daily at 02:00 — sync CRM contacts across all sources during off-peak hours.
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 2 * * *"
+    description: >
+      Daily at 02:00 — sync CRM contacts across all sources during off-peak hours.
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Output configuration
 output:
@@ -134,7 +135,7 @@ output:
   storage: /outputs/crm-sync/
 
 # Notifications
-notifications:
+notification_addresses:
   email: jennifer.c@company.com
   slack: "#crm-sync"
 

@@ -32,7 +32,7 @@ delegable:
   - id: document.author
 
 enabled: false
-protocol: vercel-ai
+transport: vercel-ai
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 harness: vercel-ai
 runtime_engine: datalayer
@@ -184,7 +184,6 @@ system_prompt: |
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

@@ -5,8 +5,8 @@ title: Tracks
 
 # Tracks
 
-A Track is the durable record of an [Op](../ops) or a [Cog](../cogs)
-execution: what happened, under which context, which Cogs were invoked, which
+A Track is the durable record of an [Op](../ops) or an
+agent execution: what happened, under which context, which agents were invoked, which
 [Guards](../guards) ran, which [Gates](../gates) were passed or failed, what
 sources were consulted, who approved, and what was produced. The idea, and the
 word, are those of the [Intelligence Hub whitepaper](https://github.com/openteams-ai/inthub-whitepaper/blob/main/whitepaper.md) (section 5.3).
@@ -26,7 +26,7 @@ retain_for: 1_years
 include:
   - op
   - frames_used
-  - cogs_invoked
+  - agents_invoked
   - model_versions
   - guard_results
   - gate_decisions
@@ -57,7 +57,7 @@ exchangeable: false
 
 ## What a record may include
 
-`op`, `frames_used`, `cogs_invoked`, `input_data`, `source_documents`,
+`op`, `frames_used`, `agents_invoked`, `input_data`, `source_documents`,
 `model_versions`, `configuration`, `guard_results`, `gate_decisions`,
 `human_approvals`, `human_edits`, `final_output`, `actions_taken`,
 `timestamps`, `user_identity`, `permissions`, `environment`, `memory_links`.

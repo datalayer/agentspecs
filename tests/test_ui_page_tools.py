@@ -157,6 +157,9 @@ def test_the_agent_names_the_set_and_the_ui_together_and_is_told_when_to_use_the
 def test_only_the_agents_that_name_a_page_ui_name_its_set():
     for path in sorted((ROOT / "agents").glob("*.yaml")):
         agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if agent.get("extends"):
+            # Its sets are those of the agent it extends: its UI plugins are said over them.
+            continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
         for ui_id in PAGE_UIS:
@@ -166,8 +169,8 @@ def test_only_the_agents_that_name_a_page_ui_name_its_set():
 @pytest.mark.parametrize("ui_id", sorted(PAGE_UIS))
 def test_the_public_demo_has_it_and_builds_from_its_example_only(ui_id):
     agent_id, demo_id, tools = PAGE_UIS[ui_id]
-    demo = raw("apps", demo_id)
-    assert demo["agent"].split(":")[0] == agent_id
+    demo = raw("agents", demo_id)
+    assert demo["extends"].split(":")[0] == agent_id
     expected = {"plugin": ui_id, "placement": "right"}
     if ui_id in ("page-deck", "page-excalidraw", "page-mermaid", "page-react-flow"):
         expected["tab"] = {
@@ -177,7 +180,7 @@ def test_the_public_demo_has_it_and_builds_from_its_example_only(ui_id):
             "page-react-flow": "React Flow",
         }[ui_id]
     assert expected in demo["ui"]
-    said = " ".join(demo["instructions"].split())
+    said = " ".join(demo["system_prompt_append"].split())
     for tool in tools:
         if tool != "deckSetTitle":
             assert tool in said, f"{demo_id} does not name {tool}"
@@ -191,7 +194,7 @@ def test_the_public_demo_has_it_and_builds_from_its_example_only(ui_id):
 
 
 def test_the_accountant_reads_before_it_writes_over_the_persons_cells():
-    for spec in (raw("agents", "accountant")["system_prompt"], raw("apps", "accountant-anonymous-shared")["instructions"]):
+    for spec in (raw("agents", "accountant")["system_prompt"], raw("agents", "accountant-anonymous-shared")["system_prompt_append"]):
         said = " ".join(spec.split())
         assert "sheetReadRange before" in said
         assert "=SUM(" in said
@@ -200,7 +203,7 @@ def test_the_accountant_reads_before_it_writes_over_the_persons_cells():
 def test_the_marketer_lays_a_deck_out_in_one_or_two_calls():
     # One call a slide took a run a slide, and a message takes ten runs of page tools at most.
     agent = " ".join(raw("agents", "marketer")["system_prompt"].split())
-    demo = " ".join(raw("apps", "marketer-anonymous-shared")["instructions"].split())
+    demo = " ".join(raw("agents", "marketer-anonymous-shared")["system_prompt_append"].split())
     assert "in one or two deckAddSlides calls" in agent
     assert "in one deckAddSlides call" in demo
     for said in (agent, demo):
@@ -232,17 +235,17 @@ def test_the_analysts_suggestions_name_the_surface_and_the_deliverable():
 #: Every agent and demo that builds a sheet, with the title bar's tool it sets beside it.
 SHEET_BUILDERS = {
     ("agents", "accountant"): "setBooksHeader",
-    ("apps", "accountant-anonymous-shared"): "setBooksHeader",
+    ("agents", "accountant-anonymous-shared"): "setBooksHeader",
     ("agents", "data-analyst"): "notebookSetHeader",
-    ("apps", "data-analyst-anonymous-shared"): "notebookSetHeader",
+    ("agents", "data-analyst-anonymous-shared"): "notebookSetHeader",
     ("agents", "steward-aws"): "setAwsHeader",
-    ("apps", "aws-steward-anonymous-shared"): "setAwsHeader",
+    ("agents", "aws-steward-anonymous-shared"): "setAwsHeader",
 }
 
 
 def test_every_sheet_builder_is_listed():
     found = set()
-    for folder in ("agents", "apps"):
+    for folder in ("agents",):
         for path in sorted((ROOT / folder).glob("*.yaml")):
             spec = yaml.safe_load(path.read_text(encoding="utf-8"))
             plugins = {each["plugin"] for each in spec.get("ui") or [] if isinstance(each, dict)}
@@ -258,7 +261,7 @@ def test_a_sheet_is_built_a_step_a_response(where):
     # rounds than a message has. A step's calls go together in one response; edits stay single.
     folder, name = where
     spec = raw(folder, name)
-    said = " ".join((spec.get("system_prompt") or spec["instructions"]).split())
+    said = " ".join((spec.get("system_prompt") or spec["system_prompt_append"]).split())
     header = SHEET_BUILDERS[where]
     assert "Build the sheet in as few responses as you can" in said, name
     assert "making all the calls of a step together in one response" in said, name

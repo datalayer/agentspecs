@@ -76,7 +76,7 @@ goal: >-
   Cleanse and validate exposure data and geocoding, and report remaining data-quality gaps.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

@@ -21,7 +21,7 @@ retain_for: 10_years
 include:
   - op
   - frames_used
-  - cogs_invoked
+  - agents_invoked
   - input_data
   - source_documents
   - model_versions

@@ -5,7 +5,7 @@
 """The scene spec reference, generated from its JSON Schema.
 
 Every field, what it means in a sentence, its default, and an example taken
-from the scenes of the catalogue — the Appspec's reference, for scenes.
+from the scenes of the catalogue — the Agentspec's reference, for scenes.
 ``python -m agentspecs.scenes`` writes it beside the schema.
 """
 
@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional
 
 import yaml
 
-from ..apps.reference import _cell, _table
+from ..agents.reference import _cell, _table
 
 #: Where the page is kept in the documentation site, when the checkout has one.
 REFERENCE_PATH = Path(__file__).resolve().parents[2] / "docs" / "docs" / "scenes" / "reference.md"

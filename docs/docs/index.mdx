@@ -47,10 +47,6 @@ the vocabulary, the goals and the style of an organization, a team or a role,
 and the Guards an output has to pass. Owned, scoped, versioned, inherited and
 composed.
 
-**[Cogs](./cogs)** — AI workers you can hold to account. A Cog extends an agent
-and is equipped with Frames: the same agent, oriented by the context of the
-people it works for, and answerable to their Guards.
-
 **[Harnesses](./harnesses)** — an agent program driven over the Agent Client
 Protocol: Claude Code, Codex, OpenCode, pi, Gemini CLI, goose, OpenHands, or any
 agent a framework exposes over ACP. How it is launched, what it needs, what it
@@ -61,7 +57,7 @@ Datalayer, Kagent or AWS AgentCore. An agent spec names one beside its harness,
 and an engine refuses a harness it does not run.
 
 **[Ops](./ops)** — the orchestrated, supervised workflow a person launches: the
-Cogs that do the work and the validation strategy that says how it is
+agents that do the work and the validation strategy that says how it is
 verified. An Op is not complete without one.
 
 **[Guards](./guards)**, **[Gates](./gates)** and **[Tracks](./tracks)** — the
@@ -69,10 +65,10 @@ accountability plane. Guards check, and each extends a [Policy](./policies):
 the rules it verifies. Gates decide what happens on what the Guards found. Tracks say
 what evidence is kept, and for how long.
 
-**[Applications](./apps)** — what a person uses and relies on: an agent with an
-interface, rules, tests and a place to run. One spec, the Appspec
-(`schema: agent.app/v1`), for a chat, a widget, a decision and an always-on
-worker; rules written in a person's words and enforced on what each tool does,
+**[The Agentspec](./agents/agentspec)** — what a person uses and relies on: an
+agent, with an interface, rules, tests and a place to run. One spec
+(`schema: agent/v1`, which the application spec and the Cogs became), for a
+chat, a widget, a decision and an always-on worker; rules written in a person's words and enforced on what each tool does,
 what was verified said in sentences, and — for a coding agent — a repository
 lent to its computer at one commit.
 
@@ -82,17 +78,17 @@ on, the audience, the rehearsal and its recording, and where it plays. The team
 says who; the scene says what happens.
 
 **[Battles](./battles)** — scenes composed against each other: two or more
-contestants, each a scene played whole or one application, the same goal at the
+contestants, each a scene played whole or one agent, the same goal at the
 same instant under one clock, and a referee — a race decided by the first done,
 a game by its arena's score, a challenge by a Guard's measure.
 
 **[Stages](./stages)** — something of the catalogue put on stage, and where it
-plays: a scene played whole, one application or a Battle, each member on a
+plays: a scene played whole, one agent or a Battle, each member on a
 runtime at the deployment that answers for it, and whether anyone may watch
 without an account.
 
 **[Identities](./identities)** — who is acting when an agent acts: a person, an
-agent, an application, an organization, a visitor or a service, under Datalayer
+agent, an organization, a visitor or a service, under Datalayer
 IAM, the Personal Agent Protocol, Amazon Bedrock AgentCore Identity or an
 organization's OIDC provider; how each proves it and where its credentials are kept.
 
@@ -105,7 +101,7 @@ session is exported to and imported from.
 than copied from them. Extension (`extends`) for "the same agent, adjusted",
 composition (`includes`) for "this bundle, wherever needed". It sits beside the
 others because it applies to all of them: a team member, an agent, a Frame, a
-Cog and a Guard are built by the same rules.
+and a Guard are built by the same rules.
 
 ## Key Properties
 
@@ -132,10 +128,8 @@ Generated catalogs are keyed by unversioned id only (e.g. `tavily`). The `get_*`
 ```
 agentspecs/
 ├── agents/
-├── apps/
 ├── backend-tools/
 ├── benchmarks/
-├── cogs/
 ├── decisions/
 ├── env-vars/
 ├── evals/

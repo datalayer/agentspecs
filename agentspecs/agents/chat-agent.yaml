@@ -21,7 +21,7 @@ tags:
 
 # Enabled, out of the pickers (the user, 14 November 2026): /agents/new, the chats, the
 # assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
-# Runnable by id, and an application naming it runs with nothing to set up.
+# Runnable by id, and an agent naming it runs with nothing to set up.
 enabled: true
 listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
@@ -41,7 +41,7 @@ memory: ephemeral
 
 # How it decides: the capability brings the `decide` backend tool, asked of
 # this spec's model.
-decisions: jev:0.0.1
+decider: jev:0.0.1
 
 # No MCP servers
 mcp_servers: []
@@ -107,7 +107,6 @@ welcome_notebook: null
 welcome_document: null
 
 # No trigger — this is an interactive chat agent
-trigger: null
 
 policy:
   shield:

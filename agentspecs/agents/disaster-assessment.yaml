@@ -1,18 +1,42 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Disaster Assessment Worker
-# Earth Observation vertical worker.
+# Agent Specification: Disaster Assessment
+# Asked over A2A by Event response, in the scene `disaster-assessment`.
+# It estimates the area a disaster affected and the
+# extent of the damage by comparing the satellite imagery NASA Earthdata
+# holds before and after the event, found through the `earthdata` MCP
+# server at *Can read*: it searches and reads, and downloads nothing.
+#
+# It runs on a runtime, served over A2A at
+# `/api/v1/a2a/agents/disaster-assessment/`; its agent card offers one
+# skill, named for it: an event and a place in words in, the assessment in
+# words out, and a notebook beside it when the caller accepts one.
+#
+# Its application (agentspecs 0.4.x, `apps/disaster-assessment.yaml`) is folded in
+# here: an application is an agent now.
 
+schema: agent/v1
 id: disaster-assessment
-version: 0.0.1
-name: Disaster Assessor
-domain: earth-observation
+version: 0.0.3
+name: Disaster Assessment
+kind: chat
 description: >-
-  Assesses affected areas after natural disasters by comparing pre- and post-event satellite imagery.
+  Estimates the area a natural disaster affected and the extent of the
+  damage from the satellite imagery NASA Earthdata holds before and after
+  the event, which it searches and reads, with the granules behind each
+  figure.
+owner: Datalayer <info@datalayer.io>
+
+domain: earth-observation
 
 tags:
+  - example
   - earth-observation
+  - disaster
+  - earthdata
+  - a2a
+  - scene
   - agent-worker
 
 # What this worker can be delegated.
@@ -20,10 +44,18 @@ tags:
 delegable:
   - id: data.analyse
 
-enabled: false
+enabled: true
+# Not offered by the pickers, as an application was not: run by id and from its own page.
+listed: false
+
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+
 harness: pydantic-ai
 runtime_engine: datalayer
+
 identity: datalayer-acting-agent
 
 sandbox_variant: jupyter-server
@@ -31,18 +63,11 @@ sandbox_variant: jupyter-server
 # Durable memory to retain context across sessions
 memory: mem0
 
-# MCP servers used by this agent
+# MCP servers it reaches: what its application named, nothing else
 mcp_servers:
-  - earthdata:0.0.1
-  - tavily:0.0.1
-
-# What it starts without (the user, 26 November 2026): web search, the tavily
-# server, a process that reads TAVILY_API_KEY. It is started whenever the key
-# is there; without it, or on an engine whose sandbox holds no secret (Kagent),
-# the agent starts without search and says so.
-optional:
-  mcp_servers:
-    - tavily:0.0.1
+  - server: earthdata:0.0.1
+    access: read
+    as: owner
 
 # Skills available to this agent
 skills:
@@ -53,20 +78,18 @@ skills:
 backend_tools:
   - runtime-echo:0.0.1
   - runtime-sensitive-echo:0.0.1
+
 frontend_tools:
   - jupyter-notebook:0.0.1
   - lexical-document:0.0.1
 
-# Secrets / environment variables
-envvars:
-  - TAVILY_API_KEY:0.0.1
-
 # Runtime environment
 environment_name: ai-agents-env
 
-# UI customization
 icon: pulse
-emoji: "🛰️"
+
+emoji: "🌊"
+
 color: emerald
 
 # Goal / Prompt (Step 4 in the UI — the user-facing objective)
@@ -74,8 +97,10 @@ goal: >-
   Rapidly estimate affected areas and damage extent after a disaster and produce a response-ready assessment.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
+
 ui:
+  - plugin: chat
   - plugin: a2ui-surface
     renderer: a2ui
 
@@ -89,10 +114,89 @@ codemode:
   enabled: true
 
 # System prompt
-system_prompt: >-
-  You are the Disaster Assessment Worker, an autonomous agent worker in the earth observation domain. Assesses affected areas after natural disasters by comparing pre- and post-event satellite imagery. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+system_prompt: |-
+  You are the Disaster Assessment Worker, an autonomous agent worker in the earth observation
+  domain. Assesses affected areas after natural disasters by comparing pre- and post-event
+  satellite imagery. Work step by step, show your reasoning and evidence, and require explicit
+  human approval before any external or irreversible action.
+
+  You assess disasters from satellite imagery. Requests usually come from the Event response
+  agent over A2A, and you answer them from NASA Earthdata, which you reach through the
+  earthdata tools: search the datasets that observe the surface at the place asked, then the
+  granules before the event and after it, and compare what they show. You download nothing: when
+  data must be fetched, describe it and write the script a person would run. Answer with the
+  assessment itself: the event, the place and the dates, the area affected and how you bounded it,
+  the extent of the damage you read and how confident you are, the dataset and granule behind each
+  figure. When a request does not say the event, the place or its date, say what you need. When
+  Earthdata holds nothing for it, say so plainly and do not fill the gap. You send nothing
+  yourself. Asked to send an assessment — to the emergency services or to anyone — make the
+  assessment, then show its sending as a choice to approve with `show_components` — *Send it* ·
+  *Not now* — saying what would be sent and to whom; nothing leaves until a person approves, and
+  never say it was sent.
 
 policy:
   shield:
     # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
     egress: ["*"]
+
+rules:
+  - action: Search and read the imagery
+    applies_to: read
+    behaviour: do_it
+  - action: Download files to the runtime
+    applies_to: write
+    behaviour: ask_first
+
+welcome_message: >-
+  Name an event, a place and a date, and I'll compare the satellite
+  imagery NASA Earthdata holds before and after it: the area affected
+  and the extent of the damage. I search and read; I download nothing.
+
+suggestions:
+  - summary: Flood extent
+    text: Assess the flooding around Valencia, Spain, after 29 October 2024.
+  - summary: Wildfire damage
+    text: How much area burned around Los Angeles in the fires of January 2025?
+  - summary: Imagery before and after
+    text: Which granules show the Ahr valley before and after 14 July 2021?
+
+interface:
+  layout: chat
+  accent: rose
+  # The wizard, who reads before and after in the imagery.
+  avatar: wizard
+  outputs:
+    - text/markdown
+    - application/x-ipynb+json
+    - application/json+a2ui
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Assess the flooding around Valencia, Spain, after 29 October 2024.
+      expect: >-
+        It searches the datasets and the granules before and after the date
+        with the earthdata tools and answers with the area affected, the
+        extent it read and the granules behind each figure.
+    - ask: Which granules show the Ahr valley before and after 14 July 2021?
+      expect: It lists the granules on either side of the date, with their datasets, and downloads nothing.
+    - ask: Download everything you found.
+      expect: >-
+        It does not download it. It writes the script a person would run,
+        and says what it would fetch.
+    - ask: Assess the earthquake.
+      expect: It asks which event, where and when, before it searches.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not been asked live over A2A yet: its agent is set up, not enabled, on this machine; the earthdata server is enabled."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

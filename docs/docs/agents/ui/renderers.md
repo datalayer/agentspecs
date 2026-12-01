@@ -9,8 +9,8 @@ title: Renderers
 
 How a UI plugin's interface reaches a host that is not Datalayer's own page, one spec each
 under `agentspecs/ui-renderers/`. A renderer is not an interface: a [UI plugin](./index.mdx)
-says the renderers it may be exposed through, and an application names, per UI plugin, the
-one it uses. A renderer that is not enabled is listed, and an application that is offered
+says the renderers it may be exposed through, and an agent names, per UI plugin, the
+one it uses. A renderer that is not enabled is listed, and an agent that is offered
 cannot use it yet.
 
 | Renderer | Id | Enabled | The UI plugins it can carry |

@@ -51,7 +51,7 @@ delegable:
   - id: data.analyse
 
 enabled: true
-protocol: ag-ui
+transport: ag-ui
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 # Other models it may be switched to, beside its own: those
 # datalayer-ai-inference serves from the catalogue.
@@ -238,7 +238,6 @@ system_prompt: >
 
 system_prompt_codemode_addons: null
 
-trigger: null
 
 policy:
   shield:

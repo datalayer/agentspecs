@@ -5,7 +5,7 @@
 """Battle specifications.
 
 A *Battle* is two or more contestants — each a scene of the catalogue played
-whole, or one application — given the same goal at the same instant, under one
+whole, or one agent — given the same goal at the same instant, under one
 clock, and a referee that says who won. It composes scenes: it is not a second
 notion beside them, and a contestant that is a scene plays as it does on its
 own stage.
@@ -18,10 +18,10 @@ Pong, Space Invaders — as frontend tools, and the arena keeps the score, which
 decides.
 
 A Battle refuses, as it is read: fewer than two contestants, or two with one
-id; a contestant that names a scene and an app, or neither; a scene, an app or
+id; a contestant that names a scene and an agent, or neither; a scene, an agent or
 a Guard the catalogue does not hold; a game without an arena, or in one that
 keeps no score; a contestant played by a decision model that is not an
-application in the browser of a game, that overrides its application, or
+agent in the browser of a game, that overrides its agent, or
 whose model is not of the catalogue or answers no typed decisions; a referee that does not decide as its variant does — a race by
 `first_done`, a game by `score`, a challenge by `measure`; a challenge without
 a measure Guard, or one whose Guard has no number signal; a clock under ten
@@ -102,26 +102,26 @@ class _Strict(BaseModel):
 
 
 class BattleContestant(_Strict):
-    """One side of a Battle: a scene of the catalogue played whole, or one application."""
+    """One side of a Battle: a scene of the catalogue played whole, or one agent."""
 
     id: str = Field(..., description="Its id in the Battle: `blue`, `red`, `left`…")
     name: str = Field(default="", description="The name the audience sees; the id, capitalised, when unsaid")
     scene: str = Field(default="", description="A scene of the catalogue, `id` or `id:version`, played whole")
-    app: str = Field(default="", description="An application of the catalogue, `id` or `id:version`")
+    agent: str = Field(default="", description="An agent of the catalogue, `id` or `id:version`")
     runs_in: Optional[Literal["browser", "runtime"]] = Field(
-        default=None, description="For an app: where it runs; a scene's cast says it"
+        default=None, description="For an agent: where it runs; a scene's cast says it"
     )
     color: str = Field(default="", description="Its colour on stage: a palette name or a hex")
     overrides: Dict[str, Any] = Field(
         default_factory=dict,
-        description="What this contestant plays differently of its application: `model`, `instructions`, `skills`, `context` — for a scene, of every member played in the page",
+        description="What this contestant plays differently of its agent: `model`, `instructions`, `skills`, `context` — for a scene, of every member played in the page",
     )
     decision_model: str = Field(
         default="",
         description=(
             "A game's contestant played by a decision model, `provider:name` of one answering typed decisions "
             "(the user, 10 November 2026): the page asks it a choice on what the arena shows its side and makes "
-            "the move it chooses; its application gives the face, its agent does not play"
+            "the move it chooses; its agent gives the face and does not play"
         ),
     )
 
@@ -144,29 +144,29 @@ class BattleContestant(_Strict):
 
     @model_validator(mode="after")
     def _a_scene_or_an_app(self) -> "BattleContestant":
-        if bool(self.scene) == bool(self.app):
+        if bool(self.scene) == bool(self.agent):
             raise ValueError(
-                f"contestant {self.id!r} names a scene or an app, never both and never neither"
+                f"contestant {self.id!r} names a scene or an agent, never both and never neither"
             )
         if self.scene and self.runs_in is not None:
             raise ValueError(
                 f"contestant {self.id!r} plays a scene: its cast says where it runs, `runs_in` does not"
             )
         if self.decision_model:
-            if not self.app or self.runs_in != "browser":
+            if not self.agent or self.runs_in != "browser":
                 raise ValueError(
-                    f"contestant {self.id!r} is played by a decision model: it is an application that runs in the browser, where the arena is"
+                    f"contestant {self.id!r} is played by a decision model: it is an agent that runs in the browser, where the arena is"
                 )
             if self.overrides:
                 raise ValueError(
-                    f"contestant {self.id!r} is played by a decision model: its application's agent does not play, so nothing of it is overridden"
+                    f"contestant {self.id!r} is played by a decision model: its agent does not play, so nothing of it is overridden"
                 )
         return self
 
     @property
     def plays(self) -> str:
-        """What it plays: the scene's or the app's reference."""
-        return self.scene or self.app
+        """What it plays: the scene's or the agent's reference."""
+        return self.scene or self.agent
 
     @property
     def shown_as(self) -> str:
@@ -297,10 +297,10 @@ class BattleSpec(_Strict):
 
 
 def _check_references(battle: BattleSpec) -> None:
-    """Every scene, app and Guard a Battle names is in the catalogue, at that version."""
+    """Every scene, agent and Guard a Battle names is in the catalogue, at that version."""
     # Imported here: the scenes and apps catalogues are heavy, and a Battle
     # read on its own stays light.
-    from ..apps import get_app  # noqa: PLC0415
+    from ..agents import get_agent  # noqa: PLC0415
     from ..models import get_model  # noqa: PLC0415
     from ..scenes import get_scene  # noqa: PLC0415
 
@@ -317,7 +317,7 @@ def _check_references(battle: BattleSpec) -> None:
         if contestant.scene:
             versioned(contestant.scene, get_scene(contestant.scene), "a scene")
         else:
-            versioned(contestant.app, get_app(contestant.app), "an app")
+            versioned(contestant.agent, get_agent(contestant.agent), "an agent")
         said = override_model_problem(contestant.overrides, f"battle {battle.id!r}'s contestant {contestant.id!r}")
         if said:
             raise BattleError(said)

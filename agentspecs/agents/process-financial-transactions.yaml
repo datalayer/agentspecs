@@ -66,16 +66,17 @@ goal: >-
   transactions for human review, and generate audit-ready reports.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: event
-  description: Triggered on new transaction batch arrival
-  prompt: "Handle this event trigger: Triggered on new transaction batch arrival"
+triggers:
+  - type: event
+    event: transaction_batch_arrived
+    description: Triggered on new transaction batch arrival
+    prompt: "Handle this event trigger: Triggered on new transaction batch arrival"
 
 # Model configuration
 model_config:
@@ -120,12 +121,13 @@ guardrails:
 
 # Evals
 evals:
-  - name: Transaction Accuracy
-    category: coding
-    task_count: 500
-  - name: AML Detection Rate
-    category: safety
-    task_count: 200
+  suites:
+    - name: Transaction Accuracy
+      category: coding
+      task_count: 500
+    - name: AML Detection Rate
+      category: safety
+      task_count: 200
 
 # Codemode
 codemode:
@@ -149,7 +151,7 @@ advanced:
 authorization_policy: ""
 
 # Notifications
-notifications:
+notification_addresses:
   email: david.t@company.com
   slack: "#finance-ops"
 

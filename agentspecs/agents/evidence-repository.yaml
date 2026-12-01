@@ -75,7 +75,7 @@ goal: >-
   Organize research evidence so every conclusion traces back to its source.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

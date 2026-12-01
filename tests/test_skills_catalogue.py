@@ -20,7 +20,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 #: The kinds whose specs name skills, in a top-level ``skills`` list.
-NAMING_KINDS = ("agents", "cogs", "frames", "fragments", "teams", "apps")
+NAMING_KINDS = ("agents", "frames", "fragments", "teams")
 
 
 def _catalogue() -> dict[str, dict]:

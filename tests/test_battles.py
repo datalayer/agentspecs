@@ -51,7 +51,7 @@ class TestCatalogue:
         for identity, arena in (("deck-race", BattleArena.DECK), ("sheet-race", BattleArena.SHEET)):
             battle = get_battle(identity)
             assert battle.variant is BattleVariant.RACE and battle.arena is arena
-            assert [c.app for c in battle.contestants] == [f"{arena.value}-maker:0.0.1"] * 2
+            assert [c.agent for c in battle.contestants] == [f"{arena.value}-maker:0.0.1"] * 2
             assert all(c.runs_in == "browser" for c in battle.contestants)
 
     def test_each_is_decided_as_its_variant(self):
@@ -89,7 +89,7 @@ class TestRefusals:
     def test_a_scene_and_an_app(self):
         with pytest.raises(ValidationError, match="never both"):
             BattleSpec(**_battle(contestants=[
-                {"id": "blue", "scene": "sales-and-accounting", "app": "accounting"},
+                {"id": "blue", "scene": "sales-and-accounting", "agent": "accounting"},
                 {"id": "red", "scene": "sales-and-accounting"},
             ]))
 
@@ -162,10 +162,10 @@ class TestRefusals:
 
     def test_an_app_the_catalogue_does_not_hold(self):
         battle = BattleSpec(**_battle(contestants=[
-            {"id": "blue", "app": "nowhere"},
+            {"id": "blue", "agent": "nowhere"},
             {"id": "red", "scene": "sales-and-accounting"},
         ]))
-        with pytest.raises(BattleError, match="an app 'nowhere'"):
+        with pytest.raises(BattleError, match="an agent 'nowhere'"):
             check_battle(battle)
 
     def test_a_measure_guard_without_a_number_signal(self):
@@ -198,7 +198,7 @@ class TestReportQualityGuard:
 
 
 class TestOverrides:
-    """A contestant plays its application as it is, with what `overrides` says differently (the user, 7 November 2026)."""
+    """A contestant plays its agent as it is, with what `overrides` says differently (the user, 7 November 2026)."""
 
     def test_the_red_contestants_play_with_alibaba_qwen_max(self):
         for identity in ("deck-race", "sheet-race", "invoice-race", "report-challenge"):
@@ -254,27 +254,27 @@ class TestDecisionModel:
             variant="game",
             arena="pong",
             referee={"decides_by": "score"},
-            contestants=[{"id": "blue", "app": "player:0.0.1", "runs_in": "browser"}, {"id": "red", **red}],
+            contestants=[{"id": "blue", "agent": "player:0.0.1", "runs_in": "browser"}, {"id": "red", **red}],
         )
 
     def test_red_is_jev_in_pong_and_invaders(self):
         for identity in ("pong", "invaders"):
             left, right = get_battle(identity).contestants
             assert right.color == "red" and right.decision_model == self.JEV, identity
-            assert right.app == "player:0.0.1" and right.runs_in == "browser" and right.overrides == {}
+            assert right.agent == "player:0.0.1" and right.runs_in == "browser" and right.overrides == {}
             assert left.decision_model == "", identity
 
     def test_an_application_in_the_browser_of_a_game(self):
-        battle = BattleSpec(**self._game({"app": "player:0.0.1", "runs_in": "browser", "decision_model": self.JEV}))
+        battle = BattleSpec(**self._game({"agent": "player:0.0.1", "runs_in": "browser", "decision_model": self.JEV}))
         assert check_battle(battle) is battle
 
     @pytest.mark.parametrize(
         "red, says",
         [
-            ({"scene": "sales-and-accounting:0.0.1", "decision_model": JEV}, "an application that runs in the browser"),
-            ({"app": "player:0.0.1", "runs_in": "runtime", "decision_model": JEV}, "an application that runs in the browser"),
-            ({"app": "player:0.0.1", "decision_model": JEV}, "an application that runs in the browser"),
-            ({"app": "player:0.0.1", "runs_in": "browser", "decision_model": JEV, "overrides": {"model": "alibaba:qwen-max"}}, "nothing of it is overridden"),
+            ({"scene": "sales-and-accounting:0.0.1", "decision_model": JEV}, "an agent that runs in the browser"),
+            ({"agent": "player:0.0.1", "runs_in": "runtime", "decision_model": JEV}, "an agent that runs in the browser"),
+            ({"agent": "player:0.0.1", "decision_model": JEV}, "an agent that runs in the browser"),
+            ({"agent": "player:0.0.1", "runs_in": "browser", "decision_model": JEV, "overrides": {"model": "alibaba:qwen-max"}}, "nothing of it is overridden"),
         ],
     )
     def test_refused_as_it_is_read(self, red, says):
@@ -284,13 +284,13 @@ class TestDecisionModel:
 
     def test_a_game_alone(self):
         with pytest.raises(ValidationError, match="plays a game's arena alone"):
-            BattleSpec(**_battle(contestants=[{"id": "blue", "scene": "sales-and-accounting:0.0.1"}, {"id": "red", "app": "player:0.0.1", "runs_in": "browser", "decision_model": self.JEV}]))
+            BattleSpec(**_battle(contestants=[{"id": "blue", "scene": "sales-and-accounting:0.0.1"}, {"id": "red", "agent": "player:0.0.1", "runs_in": "browser", "decision_model": self.JEV}]))
 
     def test_a_model_of_the_catalogue_that_answers_typed_decisions(self):
         with pytest.raises(BattleError, match="not a model of the catalogue"):
-            check_battle(BattleSpec(**self._game({"app": "player:0.0.1", "runs_in": "browser", "decision_model": "nobody:x"})))
+            check_battle(BattleSpec(**self._game({"agent": "player:0.0.1", "runs_in": "browser", "decision_model": "nobody:x"})))
         with pytest.raises(BattleError, match="answers no typed decisions"):
-            check_battle(BattleSpec(**self._game({"app": "player:0.0.1", "runs_in": "browser", "decision_model": "alibaba:qwen-max"})))
+            check_battle(BattleSpec(**self._game({"agent": "player:0.0.1", "runs_in": "browser", "decision_model": "alibaba:qwen-max"})))
 
 
 class TestEvals:

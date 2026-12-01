@@ -302,7 +302,7 @@ actors:
 - id: agent
   name: Travel Desk
   face: 🤖
-  is: an application on Datalayer, working for Ada
+  is: an agent on Datalayer, working for Ada
 - id: air
   name: Example Air Support
   face: 🛫
@@ -330,13 +330,12 @@ lines:
       - With a code, on the airline’s page
     - - It may ask
       - See your bookings and their status · Change the date of a booking
-  how: The application reads the card the business publishes for agents, at its own
-    domain.
+  how: The agent reads the card the business publishes for agents, at its own domain.
 - from: agent
   to: air
   says: Asks the airline’s agent about Ada’s bookings, as Travel Desk.
-  how: Each request says which application asks, signed by Datalayer; nobody is signed
-    in yet.
+  how: Each request says which agent asks, signed by Datalayer; nobody is signed in
+    yet.
 - from: air
   to: agent
   says: “Happy to help. Please sign in so I can see your bookings.”
@@ -359,7 +358,7 @@ lines:
   says: Signs in on the airline’s page and allows “See your bookings and their status”
     only.
   how: The airline gives Travel Desk a permission of its own, for Ada and for this
-    application only; Datalayer keeps it, out of the agent’s reach.
+    agent only; Datalayer keeps it, out of the agent’s reach.
 - from: air
   to: agent
   says: “Your booking AB123 flies on 2026-11-02.”
@@ -398,7 +397,7 @@ entry: sales
 
 ## Parts
 
-### AppVerified
+### AgentVerified
 
 What was verified, and how, each in a sentence a person reads. An example says it on its card and on its page: what was tried live, what runs on recorded data instead, and what is not verified yet. Said by whoever tried it; nothing here is computed.
 
@@ -422,7 +421,7 @@ What a beat's transcript must look like.
 
 ### SceneActor
 
-Somebody on a scripted scene: a person, an application, a company — never a team member.
+Somebody on a scripted scene: a person, an agent, a company — never a team member.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -480,20 +479,20 @@ What the audience reads on a line: rows and sentences, never a credential.
 
 ### SceneCastMember
 
-A member of the cast. On a staged team, it names a member of the team (`member`) and says only how it appears here (`persona`) and what it is for in this scene (`brief`). Written inline — a scene with no `team` — it is the member: what it is (`app`, `ref` or `server`), its `role`, where it `runs_in` and whom it `talks_to`, as a team member says them.
+A member of the cast. On a staged team, it names a member of the team (`member`) and says only how it appears here (`persona`) and what it is for in this scene (`brief`). Written inline — a scene with no `team` — it is the member: what it is (`agent`, `ref` or `server`), its `role`, where it `runs_in` and whom it `talks_to`, as a team member says them.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `member` (required) | text | Its id: in the team, or in this cast | — |
-| `app` | text | Inline: the application it is, `id` or `id:version` | empty |
+| `agent` | text | Inline: the agent it is, `id` or `id:version` | empty |
 | `ref` | text | Inline: the agent it is, `id` or `id:version` | empty |
 | `server` | text | Inline: the MCP server it is, a system of the scene | empty |
 | `role` | [TeamRole](#teamrole) | Inline: what it is for, structurally | empty |
 | `runs_in` | [TeamPlace](#teamplace) | Inline: `browser` or `runtime` | empty |
 | `talks_to` | list of [TeamLink](#teamlink) | Inline: whom it asks, and over what | — |
 | `persona` | [ScenePersona](#scenepersona) | How it appears on stage | — |
-| `brief` | text | What it is for in this scene, over its application's instructions | empty |
-| `overrides` | mapping | What it plays differently of its application here: `model`, `instructions`, `skills`, `context` | — |
+| `brief` | text | What it is for in this scene, over its agent's instructions | empty |
+| `overrides` | mapping | What it plays differently of its agent here: `model`, `instructions`, `skills`, `context` | — |
 
 ### SceneCue
 
@@ -548,8 +547,8 @@ How a member appears to the audience, in this scene.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
-| `name` | text | The name the audience sees; its application's when unsaid | empty |
-| `face` | text | One emoji; its application's when unsaid | empty |
+| `name` | text | The name the audience sees; its agent's when unsaid | empty |
+| `face` | text | One emoji; its agent's when unsaid | empty |
 | `line` | text | One line of *who I am here* | empty |
 
 ### SceneRecording
@@ -571,7 +570,7 @@ The scene's tests: a passing rehearsal is the gallery's *Live*.
 | `beats` | list of [RehearsalBeat](#rehearsalbeat) | Each beat's expected shape | — |
 | `within` | text | The time the whole scene may take | empty |
 | `recording` | [SceneRecording](#scenerecording) | A recording, for when it cannot play live | empty |
-| `verified` | [AppVerified](#appverified) | What was verified live, what runs on recorded data, and what is not verified yet | — |
+| `verified` | [AgentVerified](#agentverified) | What was verified live, what runs on recorded data, and what is not verified yet | — |
 
 ### SceneSetting
 
@@ -646,7 +645,7 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `member` (required) | text | The member asked, by its id in this team | — |
-| `over` | [TeamProtocol](#teamprotocol) | The protocol it is asked over: `a2a` to an agent, an application or a harness, `acp` to a harness, `mcp` to a server | `"a2a"` |
+| `over` | [TeamProtocol](#teamprotocol) | The protocol it is asked over: `a2a` to an agent or a harness, `acp` to a harness, `mcp` to a server | `"a2a"` |
 
 ## Choices
 

@@ -5,7 +5,7 @@ title: Voices
 
 # Voice Specifications
 
-A voice spec is a voice an agent or an application may speak its answers
+A voice spec is a voice an agent may speak its answers
 with: the engine and the [speech model](../speech-models) that speak it, the
 engine's own name for it, the languages it speaks and where it may run. The
 catalogue is `agentspecs/voices/`, one YAML per voice, read by
@@ -56,17 +56,16 @@ voice.
 
 ## How it is referred to
 
-An application names its voice under `interface.voice.voice`, and an agent
-that is not an application under `voice.voice`, by the voice's id
-([Applications](../../apps#its-voice), [Agents](../#voice-mapping-optional)):
+An agent names its voice under `voice.voice`, by the voice's id
+([Agentspec](../agentspec#its-voice); an application said it under
+`interface.voice`, before):
 
 ```yaml
-interface:
-  voice:
-    enabled: true
-    output: on_request
-    voice: kokoro-af-heart   # the language's first when unsaid
-    language: en-US
+voice:
+  enabled: true
+  output: on_request
+  voice: kokoro-af-heart   # the language's first when unsaid
+  language: en-US
 ```
 
 When the block is enabled and its answers may be heard, a voice the catalogue

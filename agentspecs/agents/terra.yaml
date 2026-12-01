@@ -86,7 +86,7 @@ goal: >-
   Say what satellite images show about a place, honestly: the scenes named with
   their sensor, date and cloud cover, the figures computed from the pixels, and
   what they cannot tell.
-protocol: vercel-ai
+transport: vercel-ai
 
 suggestions:
   - text: >-

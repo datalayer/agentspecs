@@ -2,14 +2,14 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Gate Specification: Tool Violation Retry
-# A Cog that stepped outside its tools is sent back, a bounded number of
+# An agent that stepped outside its tools is sent back, a bounded number of
 # times.
 
 id: tool-violation-retry
 version: 0.0.1
 name: Tool Violation Retry
 description: >-
-  Sends a step back to its Cog when it called a tool it does not declare or
+  Sends a step back to its agent when it called a tool it does not declare or
   exceeded a tool limit; after the retries are used up the Op stops.
 
 stage: in_flight

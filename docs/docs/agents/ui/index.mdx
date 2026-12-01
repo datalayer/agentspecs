@@ -4,16 +4,16 @@ title: UI
 
 # UI Specifications
 
-The interface of an application is made of **UI plugins**: Reactor plugins of
+The interface of an agent is made of **UI plugins**: Reactor plugins of
 Agent Runtimes — the chat, the composer, the notebook and its toolbar, the document
-and its toolbar, the page an application draws, its rules and approvals, its activity,
+and its toolbar, the page an agent draws, its rules and approvals, its activity,
 the *Sign in at a company* card, the page layout… — the ones the Agent editor assembles.
 **A UI spec is one of them**: one YAML per plugin under `agentspecs/ui/`.
 
 A **UI renderer** is something else: how a plugin's interface reaches a host that is
 not Datalayer's own page — A2UI, MCP Apps, MCP UI. Renderers are their own specs,
 under `agentspecs/ui-renderers/` ([Renderers](./renderers.md)). Each UI plugin says the
-renderers it may be exposed through, and an agent or an application names its UI
+renderers it may be exposed through, and an agent names its UI
 plugins and, per plugin, the renderer. A renderer listed as a UI — the old shape,
 `ui: a2ui` — is refused, with no compatibility reading.
 
@@ -32,7 +32,7 @@ the test above resolves each spec's export and holds its manifest to the spec.
 
 The plugin that draws A2UI surfaces (`a2ui-surface`) hosts **the catalog of visual
 components**: the 18 components of A2UI's v0.9 basic catalog and Datalayer's
-own. The catalog is one for the three editors of an application — the Appspec, the
+own. The catalog is one for the three editors of an agent — the Agentspec, the
 Canvas and Python — and a component the catalog does not have is reached by none of
 them. Every component, with its properties, bindings, events and an example, is listed
 in [the catalog of visual components](./components.md), generated from the plugins' files.
@@ -41,15 +41,15 @@ in [the catalog of visual components](./components.md), generated from the plugi
 
 | Field | Meaning |
 |-------|---------|
-| `id` | What an agent's or an application's `ui` names: `chat`, `notebook`, `a2ui-surface`. The file is named for it. |
+| `id` | What an agent's or an agent's `ui` names: `chat`, `notebook`, `a2ui-surface`. The file is named for it. |
 | `version` | The spec's version. |
 | `name` | What a Maker reads. |
 | `description` | What it is, in a Maker's words. |
 | `emoji`, `octicon` | Its faces. |
 | `plugin` | The name the Reactor plugin registers under: `@datalayer/agent-plugin-chat`. |
 | `folder` | The plugin's folder in Agent Runtimes, under `src/apps/plugins/`. |
-| `implementation` | Where the plugin is: the npm `package` that ships it, the `module` of the package that exports it and the `export` (`import { ChatPlugin } from '@datalayer/agent-runtimes/lib/apps/plugins/chat'`), what the export is (`kind`: `plugin`, `plugins` for one per instance, or `factory`, called with the application for a plugin `per: application` and with its placement for one placed in the chat's chrome or a side panel), and, for a UI with a server side, its `backend` Reactor plugin: the PyPI `package` and the `entry_point` (`module.path:attribute`). |
-| `per` | For a plugin registered once per something, `application`, `source` or `ui`: it registers as `<plugin>-<its id>`. |
+| `implementation` | Where the plugin is: the npm `package` that ships it, the `module` of the package that exports it and the `export` (`import { ChatPlugin } from '@datalayer/agent-runtimes/lib/apps/plugins/chat'`), what the export is (`kind`: `plugin`, `plugins` for one per instance, or `factory`, called with the agent for a plugin `per: agent` and with its placement for one placed in the chat's chrome or a side panel), and, for a UI with a server side, its `backend` Reactor plugin: the PyPI `package` and the `entry_point` (`module.path:attribute`). |
+| `per` | For a plugin registered once per something, `agent`, `source` or `ui`: it registers as `<plugin>-<its id>`. |
 | `contributions` | Its Contributions: the `slots` it fills, the Contribution Points it contributes to (`points`), and the `commands` it adds — Reactor Commands by id, the composer's `/` commands by name. |
 | `contribution_points` | The Contribution Points it offers to other plugins. |
 | `settings` | Its settings, as the JSON Schema of an object; each default is the plugin's. |
@@ -65,7 +65,7 @@ id: app-rules
 version: 0.0.1
 name: Rules and approvals
 description: >-
-  When your application acts alone, when it asks you, and the approvals waiting for your yes.
+  When your agent acts alone, when it asks you, and the approvals waiting for your yes.
 emoji: "🛡️"
 octicon: shield-check
 plugin: "@datalayer/agent-plugin-app-rules"
@@ -75,7 +75,7 @@ implementation:
   module: lib/apps/plugins/app-rules
   export: defineAppRulesPlugin
   kind: factory
-per: application
+per: agent
 contributions:
   slots: [agent.sidebar]
   points: []
@@ -110,7 +110,7 @@ Each entry of `a2ui-surface`'s `components`:
   name: Table
   category: data
   emoji: 📋
-  description: Rows the application found or keeps, with the columns the builder chooses.
+  description: Rows the agent found or keeps, with the columns the builder chooses.
   standard: false
   properties:
     type: object
@@ -132,7 +132,7 @@ Datalayer's own has a valid JSON Schema whose every property is titled and descr
 bindings and events, and an example its schema accepts — and that
 [the catalog's page](./components.md) is the one `python -m agentspecs.ui` writes.
 
-## In an agent spec, and in an Appspec
+## In an agent spec, and in an Agentspec
 
 ```yaml
 ui:
@@ -142,7 +142,7 @@ ui:
 ```
 
 Each entry names a UI plugin, once, and the renderer it is exposed through when it is
-one: one the plugin's `renderers` lists, and — for an application that is offered — an
+one: one the plugin's `renderers` lists, and — for an agent that is offered — an
 enabled one. `agentspecs.ui.ui_choices_problems` says what is wrong, in sentences:
 
 ```python
@@ -303,7 +303,7 @@ listed — until its tool says otherwise.
 
 Each agent names its header under `ui`, and so does its public demo, whose instructions allow
 that one tool and say what to show from the example data (`tests/test_ui_header.py`). An
-application lists a header UI beside the plugins of its kind.
+agent lists a header UI beside the plugins of its kind.
 
 ## In the conversation: a deck and a sheet the agent builds
 
@@ -318,10 +318,10 @@ and draw what the tools build, in the page:
 
 A UI and a tool set of one id go together (`ui.hands_frontend_tools`): the
 agent names the set under `frontend_tools` and the UI under `ui`, and an
-application names the UI besides its kind's plugins, as it does a header UI.
+agent names the UI besides its kind's plugins, as it does a header UI.
 
 ```yaml
-# agentspecs/apps/accountant-anonymous-shared.yaml (abridged)
+# agentspecs/agents/accountant-anonymous-shared.yaml (abridged)
 agent: accountant:0.0.1
 ui:
   - plugin: chat
@@ -365,7 +365,7 @@ ui:
     tab: Mermaid
 ```
 
-The left panel also holds what a host says about the application, its presentation, before
+The left panel also holds what a host says about the agent, its presentation, before
 what is placed there. A card a backend tool draws (`trial-balance`, `shopping-basket`…) stays
 in the conversation: its spec lists `message` alone.
 
@@ -407,7 +407,7 @@ A notice is short: info, success, warning or error, a title of a few words and a
 agent slides it in from an edge of the chat — north, east, south or west — with one frontend
 tool, `noticeShow`, of the `notices` page UI and its
 [set](../frontend-tools/#the-side-panels-and-the-notices-side-panels-notices). It holds words
-only: no link, no button but its Close, nothing that could pass for the application's own
+only: no link, no button but its Close, nothing that could pass for the agent's own
 controls, and it says it comes from the agent. It stays inside the chat, never over the page
 around it, goes after its seconds (8 for info and success, 12 for a warning; an error until
 closed) or with Close, Escape or a click, and one per edge: a new one on the same edge
@@ -444,15 +444,15 @@ brought_ui_problems({"id": "shop", "ui": [{"plugin": "nope"}]}, "MCP server")
 # ["MCP server 'shop': There is no UI plugin named 'nope': one of …"]
 ```
 
-## In an Appspec: how a surface names a component
+## In an Agentspec: how a surface names a component
 
-An application's `interface` lists the components its surface may use, and its
+An agent's `interface` lists the components its surface may use, and its
 `surface` is a tree of them, written as A2UI's `updateComponents` carries them: each
 node has an `id` and names its `component` by the catalog's `id`, and the tree starts
 from the node whose `id` is `root`. A node's other keys are the component's properties.
 
 ```yaml
-# agentspecs/apps/quote-calculator.yaml (abridged)
+# agentspecs/agents/quote-calculator.yaml (abridged)
 interface:
   layout: page
   accent: sun
@@ -483,20 +483,20 @@ interface:
         text: Compute the quote
 ```
 
-`app_problems` (`agentspecs.apps`) refuses an application that names a component the
+`agent_problems` (`agentspecs.agents`) refuses an agent that names a component the
 catalog does not have — in `interface.components`, or as the `component` of a node of
 its surface — in a sentence each:
 
 ```python
-from agentspecs.apps import app_problems, load_app
+from agentspecs.agents import agent_problems, load_agent
 
-app_problems(load_app("apps/my-app.yaml"))
+agent_problems(load_agent("agents/my-agent.yaml"))
 # ["There is no component named 'Gauge' in the catalog.",
 #  "The surface's 'speed' is a 'Gauge', which the catalog does not have."]
 ```
 
 A component is in the catalog when a UI plugin renders it
-(`agentspecs.apps.component_named`). What is not checked yet: a node's properties
+(`agentspecs.agents.component_named`). What is not checked yet: a node's properties
 against its component's JSON Schema, and a version per component.
 
 ## In Python and TypeScript

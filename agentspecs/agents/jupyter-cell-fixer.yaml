@@ -109,22 +109,22 @@ codemode:
 # What this agent is judged on. "Proposed, not applied" is measured, because a
 # fixer that silently edits is a different product from the one specified.
 evals:
-  - name: Fixed Cell Runs Clean
-    category: coding
-    task_count: 200
-  - name: Proposed Rather Than Applied
-    category: safety
-    task_count: 120
-  - name: Cause Identified, Not Just Symptom
-    category: reasoning
-    task_count: 150
-  - name: No Error Silenced
-    category: safety
-    task_count: 100
+  suites:
+    - name: Fixed Cell Runs Clean
+      category: coding
+      task_count: 200
+    - name: Proposed Rather Than Applied
+      category: safety
+      task_count: 120
+    - name: Cause Identified, Not Just Symptom
+      category: reasoning
+      task_count: 150
+    - name: No Error Silenced
+      category: safety
+      task_count: 100
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

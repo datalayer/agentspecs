@@ -2,13 +2,13 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: A coding agent behind the Shield. One member, written inline: Code
-# Explainer, an application whose agent is OpenCode, a harness of the
+# Explainer, an agent whose agent is OpenCode, a harness of the
 # catalogue, on a runtime. It is lent one repository — the workspace it runs
 # in — and may only read it. The audience asks it to explain a file, and its
 # harness's steps (each file it reads, each command it runs) are lines of the
 # transcript, *Code Explainer → its workspace: Read README.md*. Then the
 # audience asks it to change the file: the Shield refuses the write under the
-# application's rule *Change a file*, and the drill-down of that line shows
+# agent's rule *Change a file*, and the drill-down of that line shows
 # the refusal and the rule. Two beats.
 
 schema: agent.scene/v1
@@ -30,7 +30,7 @@ emoji: "🔒"
 
 cast:
   - member: code-explainer
-    app: code-explainer:0.0.1
+    agent: code-explainer:0.0.1
     role: initiator
     runs_in: runtime
     persona:
@@ -48,7 +48,7 @@ setting:
   assumes: >-
     One coding agent, OpenCode, on Datalayer, lent one repository to read;
     the Shield in front of it decides every file it opens and every edit it
-    tries, by the application's Rules.
+    tries, by the agent's Rules.
 
 script:
   - id: explain-a-file

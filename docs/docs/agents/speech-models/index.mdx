@@ -5,7 +5,7 @@ title: Speech Models
 
 # Speech Model Specifications
 
-A speech model spec is a model behind an agent's or an application's voice:
+A speech model spec is a model behind an agent's or an agent's voice:
 one that turns speech into text (`stt`), one that turns text into speech
 (`tts`), or one that finds where speech starts and ends in what the microphone
 heard (`vad`). The catalogue is `agentspecs/speech-models/`, one YAML per
@@ -73,9 +73,8 @@ files:
 
 ## How it is used
 
-Neither an agent nor an application names a speech model. An application says
-its voice under `interface.voice`, and an agent that is not an application
-says the same block as `voice:` ([Applications](../../apps#its-voice)): the
+An agent names no speech model. It says its voice under `voice`
+([Agentspec](../agentspec#its-voice)): the
 [voice](../voices) it speaks with, its language and where its speech runs.
 Each voice names the text-to-speech model it is a voice of (`model`), and may
 run only where that model runs.

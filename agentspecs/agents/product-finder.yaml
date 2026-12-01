@@ -75,7 +75,7 @@ goal: >-
   Research and compare products against the user's criteria and recommend the best fit.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

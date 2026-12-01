@@ -74,7 +74,7 @@ goal: >-
   Compare catastrophe models and scenarios and explain the drivers behind divergent results.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

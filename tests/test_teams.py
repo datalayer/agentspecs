@@ -248,24 +248,24 @@ class TestJupyterTeam:
         assert team.member("writer").role is TeamRole.FINALIZER
 
 
-APPS_DIR = pathlib.Path(__file__).parent.parent / "agentspecs" / "apps"
+AGENTS_DIR = pathlib.Path(__file__).parent.parent / "agentspecs" / "agents"
 
 
 class TestTeamsOfApplications:
-    """A team may compose applications.
+    """A team may compose agents.
 
     Sales, in the browser, asks Accounting, on a runtime, over A2A.
     """
 
     def test_every_referenced_application_exists(self):
-        known = {yaml.safe_load(path.read_text())["id"] for path in APPS_DIR.glob("*.yaml")}
+        known = {yaml.safe_load(path.read_text())["id"] for path in AGENTS_DIR.glob("*.yaml")}
         dangling = [
             (team.id, ref)
             for team in TEAM_CATALOGUE
-            for ref in team.referenced_apps()
+            for ref in team.referenced_agent_members()
             if ref.split(":")[0] not in known
         ]
-        assert not dangling, f"teams reference applications that do not exist: {dangling}"
+        assert not dangling, f"teams reference agents that do not exist: {dangling}"
 
     def test_sales_and_accounting_talk_over_a2a_with_sales_at_the_door(self):
         from agentspecs.teams import TeamPlace, TeamProtocol
@@ -273,8 +273,8 @@ class TestTeamsOfApplications:
         team = get_team("sales-and-accounting")
         assert team is not None
         assert team.entry == "sales"
-        assert team.supervisor.app == "sales:0.0.3"
-        assert team.referenced_apps() == ["sales:0.0.3", "accounting:0.0.2"]
+        assert team.supervisor.agent == "sales:0.0.3"
+        assert team.referenced_agent_members() == ["sales:0.0.3", "accounting:0.0.2"]
         assert team.referenced_agents() == []
         sales, accounting = team.member("sales"), team.member("accounting")
         assert sales.runs_in is TeamPlace.BROWSER
@@ -287,22 +287,22 @@ class TestTeamsOfApplications:
 
     def test_the_applications_validate(self):
         """`agent apps validate`, the checks it makes of the spec, for each member."""
-        from agentspecs.apps import APP_CATALOGUE, app_problems
+        from agentspecs.agents import AGENT_CATALOGUE, agent_problems
 
         team = get_team("sales-and-accounting")
-        for ref in team.referenced_apps():
-            assert app_problems(APP_CATALOGUE[ref.split(":")[0]]) == [], ref
+        for ref in team.referenced_agent_members():
+            assert agent_problems(AGENT_CATALOGUE[ref.split(":")[0]]) == [], ref
 
     def test_a_member_is_an_agent_or_an_application_not_both(self):
         with pytest.raises(ValueError, match="not two of them"):
-            TeamSpec(**_minimal(agents=[{"id": "a", "ref": "x:0.0.1", "app": "sales"}]))
+            TeamSpec(**_minimal(agents=[{"id": "a", "ref": "x:0.0.1", "agent": "sales"}]))
         with pytest.raises(ValueError, match="not two of them"):
-            TeamSpec(**_minimal(agents=[{"id": "a", "app": "sales", "server": "odoo-accounting"}]))
+            TeamSpec(**_minimal(agents=[{"id": "a", "agent": "sales", "server": "odoo-accounting"}]))
         with pytest.raises(ValueError, match="not both"):
-            TeamSpec(**_minimal(supervisor={"name": "S", "ref": "x", "app": "sales"}))
+            TeamSpec(**_minimal(supervisor={"name": "S", "ref": "x", "agent": "sales"}))
 
     def test_a_link_and_the_entry_name_members(self):
-        apps = [{"id": "a", "app": "sales"}, {"id": "b", "app": "accounting"}]
+        apps = [{"id": "a", "agent": "sales"}, {"id": "b", "agent": "accounting"}]
         with pytest.raises(ValueError, match="talks to 'c'"):
             TeamSpec(**_minimal(agents=[{**apps[0], "talks_to": [{"member": "c"}]}, apps[1]]))
         with pytest.raises(ValueError, match="talks to itself"):
@@ -352,14 +352,14 @@ class TestScenes:
     def test_a_member_talking_to_one_not_in_the_scene_is_refused(self):
         with pytest.raises(ValueError, match="talks to 'nobody', which is not a member"):
             TeamSpec(
-                **_minimal(agents=[{"id": "a", "app": "sales", "talks_to": [{"member": "nobody"}]}])
+                **_minimal(agents=[{"id": "a", "agent": "sales", "talks_to": [{"member": "nobody"}]}])
             )
 
     def test_a_server_is_asked_over_mcp_and_an_agent_over_a2a(self):
         from agentspecs.teams import TeamProtocol
 
         members = [
-            {"id": "a", "app": "accounting", "talks_to": [{"member": "odoo", "over": "mcp"}]},
+            {"id": "a", "agent": "accounting", "talks_to": [{"member": "odoo", "over": "mcp"}]},
             {"id": "odoo", "server": "odoo-accounting:0.0.1"},
         ]
         team = TeamSpec(**_minimal(agents=members))
@@ -381,8 +381,8 @@ class TestScenes:
             TeamSpec(
                 **_minimal(
                     agents=[
-                        {"id": "a", "app": "sales", "talks_to": [{"member": "b", "over": "mcp"}]},
-                        {"id": "b", "app": "accounting"},
+                        {"id": "a", "agent": "sales", "talks_to": [{"member": "b", "over": "mcp"}]},
+                        {"id": "b", "agent": "accounting"},
                     ]
                 )
             )
@@ -429,21 +429,21 @@ class TestScenes:
 
     def test_the_four_scenes_of_the_home_page(self):
         """Sales & Accounting, Month-end Close, Crop Monitoring, Disaster Assessment."""
-        from agentspecs.apps import APP_CATALOGUE, app_problems
+        from agentspecs.agents import AGENT_CATALOGUE, agent_problems
         from agentspecs.teams import TeamPlace, TeamProtocol, TeamRole
 
         for scene, (entry, others, servers) in SCENES.items():
             team = get_team(scene)
             assert team is not None, scene
             assert "scene" in team.tags or scene == "sales-and-accounting", scene
-            assert team.entry == entry and team.supervisor.app.startswith(f"{entry}:"), scene
+            assert team.entry == entry and team.supervisor.agent.startswith(f"{entry}:"), scene
             assert [member.id for member in team.agents] == [entry, *others], scene
             assert team.member(entry).role is TeamRole.INITIATOR, scene
-            # Its page words: a name, one line, and the entry's starters as its openers.
+            # Its page words: a name, one line, and the entry's suggestions as its openers.
             assert team.name and team.description.strip(), scene
-            front = APP_CATALOGUE[entry]
+            front = AGENT_CATALOGUE[entry]
             assert [item.text for item in team.suggestions] == [
-                starter.message for starter in front.interface.starters
+                item.text for item in front.suggestions
             ], scene
             # The entry asks each other member over A2A; the others ask nobody.
             assert [(asked, over) for _, asked, over in team.links()] == [
@@ -452,12 +452,12 @@ class TestScenes:
             for other in others:
                 assert team.member(other).talks_to == [], scene
                 assert team.member(other).runs_in is TeamPlace.RUNTIME, scene
-            # The MCP servers under each member are its application's connections.
+            # The MCP servers under each member are its agent's connections.
             for member in team.agents:
-                app = APP_CATALOGUE[member.app.split(":")[0]]
-                assert app_problems(app) == [], (scene, member.id)
+                agent = AGENT_CATALOGUE[member.agent.split(":")[0]]
+                assert agent_problems(agent) == [], (scene, member.id)
                 assert [
-                    connection.server.split(":")[0] for connection in app.connections
+                    connection.server.split(":")[0] for connection in agent.mcp_servers
                 ] == servers.get(member.id, []), (scene, member.id)
             # A member with a connection runs where its credential is.
             for member in team.agents:
@@ -473,31 +473,22 @@ class TestScenes:
             assert team.delegation.max_depth == 0, scene
 
     def test_what_each_scene_needs_is_said_as_setup(self):
-        """What is not enabled is setup, said in words: the agents are off,
-        earthdata and odoo-accounting are on."""
-        from agentspecs.apps import APP_CATALOGUE, app_setup
+        """What is not enabled is setup, said in words. The five agents of the scenes are
+        offered (their applications were folded into them), earthdata and odoo-accounting are on:
+        nothing to set up; one that extends an agent that is not enabled says so."""
+        from agentspecs.agents import AGENT_CATALOGUE, agent_setup
 
-        assert app_setup(APP_CATALOGUE["month-end-close"]) == [
-            "The agent 'month-end-close:0.0.1' is not enabled.",
-        ]
-        assert app_setup(APP_CATALOGUE["crop-monitoring"]) == [
-            "The agent 'crop-monitoring:0.0.1' is not enabled.",
-        ]
-        assert app_setup(APP_CATALOGUE["event-response"]) == [
-            "The agent 'event-response:0.0.1' is not enabled.",
-        ]
-        for identity in ("disaster-assessment", "change-detection"):
-            assert app_setup(APP_CATALOGUE[identity]) == [
-                f"The agent '{identity}:0.0.1' is not enabled.",
-            ]
+        for identity in ("month-end-close", "crop-monitoring", "event-response", "disaster-assessment", "change-detection"):
+            assert agent_setup(AGENT_CATALOGUE[identity]) == [], identity
+        assert agent_setup(AGENT_CATALOGUE["support-desk"]) == ["The agent 'document-qa:0.0.1' it extends is not enabled."]
 
     def test_earthdata_reads_its_searches_at_can_read(self):
         """Earthdata's tools are classed (read off its code): at *Can read* the two
         searches are done, and the download — which writes files — is left to the person."""
-        from agentspecs.apps import APP_CATALOGUE, Behaviour, tool_behaviours
+        from agentspecs.agents import AGENT_CATALOGUE, Behaviour, tool_behaviours
 
         for identity in ("crop-monitoring", "disaster-assessment", "change-detection"):
-            behaviours = tool_behaviours(APP_CATALOGUE[identity])
+            behaviours = tool_behaviours(AGENT_CATALOGUE[identity])
             assert behaviours["earthdata.search_earth_datasets"] is Behaviour.DO_IT, identity
             assert behaviours["earthdata.search_earth_datagranules"] is Behaviour.DO_IT, identity
             assert behaviours["earthdata.download_earth_data_granules"] is Behaviour.LEAVE_TO_ME, (

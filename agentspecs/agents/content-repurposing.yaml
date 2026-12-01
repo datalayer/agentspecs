@@ -77,7 +77,7 @@ goal: >-
   Repurpose existing content into channel-specific formats while keeping brand voice.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

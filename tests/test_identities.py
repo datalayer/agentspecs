@@ -89,9 +89,12 @@ class TestCatalogue:
 
     def test_every_agent_says_who_it_acts_as_and_names_an_identity_of_the_catalogue(self):
         # Every agent has an identity (the user, 9 November 2026: "we need identity for all agents").
+        # One that extends another acts as the one it extends, unless it says otherwise.
+        from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
+
         for path in AGENTS.glob("*.yaml"):
             spec = yaml.safe_load(path.read_text()) or {}
-            identity = spec.get("identity")
+            identity = spec.get("identity") or resolve_agent(AGENT_CATALOGUE[spec["id"]]).identity
             assert identity, f"{spec.get('id')} says who it acts as: identity is required"
             assert get_identity(identity) is not None, f"{spec['id']} acts as {identity}, not in the catalogue"
 

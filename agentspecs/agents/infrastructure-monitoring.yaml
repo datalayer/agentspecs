@@ -74,7 +74,7 @@ goal: >-
   Continuously monitor infrastructure from satellite imagery and surface anomalies with supporting evidence.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

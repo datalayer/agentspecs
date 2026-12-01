@@ -11,9 +11,11 @@ decides: the model the questions are asked of, which question types it
 answers, and the limits of one call.
 
 An agent has the capability only when its spec names one
-(``decisions: jev:0.0.1``). The capability brings the ``decide`` backend tool:
-an agent that names ``decisions`` gets it, asked of that spec's model, and an
-agent that lists ``decide`` without naming ``decisions`` is refused.
+(``decider: jev:0.0.1``; ``decisions``, before). The capability brings the
+``decide`` backend tool: an agent that names a ``decider`` gets it, asked of
+that spec's model, and an agent that lists ``decide`` without naming one is
+refused. An agent that extends another is checked flat, over it: it decides
+when the agent it extends does.
 """
 
 from __future__ import annotations
@@ -118,25 +120,25 @@ def agent_decisions(
 ) -> Optional[DecisionsSpec]:
     """The decisions spec an agent's spec names, or None when it names none.
 
-    Refused, in a sentence naming the agent: a ``decisions`` that names a spec
+    Refused, in a sentence naming the agent: a ``decider`` that names a spec
     the catalogue does not have, a version it does not have, or a spec that is
     not enabled; and ``decide`` among its ``backend_tools`` when it names no
-    ``decisions`` — the capability brings the tool, not the other way round.
+    ``decider`` — the capability brings the tool, not the other way round.
     """
     catalogue = decisions if decisions is not None else DECISIONS_CATALOGUE
     agent_id = agent.get("id")
-    ref = agent.get("decisions")
+    ref = agent.get("decider")
     tools = [id_of(tool) for tool in agent.get("backend_tools") or []]
     if not ref:
         if DECIDE_TOOL in tools:
             raise DecisionsError(
-                f"agent {agent_id!r} lists the backend tool `{DECIDE_TOOL}` but its spec names no decisions: "
-                f"say `decisions: <id>:<version>` (for example `decisions: jev:0.0.1`), which brings the tool, "
+                f"agent {agent_id!r} lists the backend tool `{DECIDE_TOOL}` but its spec names no decider: "
+                f"say `decider: <id>:<version>` (for example `decider: jev:0.0.1`), which brings the tool, "
                 f"and remove `{DECIDE_TOOL}` from `backend_tools`"
             )
         return None
     if not isinstance(ref, str):
-        raise DecisionsError(f"agent {agent_id!r}: `decisions` is one reference, `id:version`, not {ref!r}")
+        raise DecisionsError(f"agent {agent_id!r}: `decider` is one reference, `id:version`, not {ref!r}")
     spec = catalogue.get(id_of(ref))
     if spec is None:
         raise DecisionsError(

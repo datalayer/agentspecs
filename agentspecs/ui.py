@@ -4,8 +4,8 @@
 
 """The UI plugins, as specs (R8), and their components page.
 
-The interface of an application is made of Reactor plugins: the chat, the
-notebook and its toolbar, the page an application draws, its rules and
+The interface of an agent is made of Reactor plugins: the chat, the
+notebook and its toolbar, the page an agent draws, its rules and
 approvals… — those of agent-runtimes (``src/apps/plugins/``) the Agent editor
 assembles. **A UI spec is one of them**, one YAML per plugin under ``ui/``,
 named for the plugin's folder: the name the plugin registers under, its
@@ -18,7 +18,7 @@ A renderer is not a UI: a spec of the old shape — a renderer listed under
 ``ui`` — is refused, and so is a renderer a UI plugin names that the
 ``ui-renderers`` catalogue does not have.
 
-An agent spec and an application name their UI plugins in ``ui``, each with
+An agent name their UI plugins in ``ui``, each with
 the renderer it is exposed through, when it is: :func:`ui_choices_problems`.
 
 ``python -m agentspecs.ui`` writes the components page: each plugin and the
@@ -106,7 +106,7 @@ class UiImplementationKind(str, Enum):
     PLUGIN = "plugin"
     #: A list of Reactor plugins, one per instance (``per: source``, ``per: ui``).
     PLUGINS = "plugins"
-    #: A function returning the plugin: called with the application for a plugin
+    #: A function returning the plugin: called with the agent for a plugin
     #: ``per: application``, with its placement for one whose first placement is in
     #: the chat's chrome or a side panel, and with nothing otherwise.
     FACTORY = "factory"
@@ -456,7 +456,7 @@ class UiSpec(BaseModel):
     )
     per: Optional[UiInstances] = Field(
         default=None,
-        description="Registered once per application, per source or per UI spec, as `<plugin>-<its id>`",
+        description="Registered once per agent, per source or per UI spec, as `<plugin>-<its id>`",
     )
     contributions: UiContributions = Field(default_factory=UiContributions)
     contribution_points: List[str] = Field(default_factory=list, description="The Contribution Points it offers")
@@ -551,7 +551,7 @@ class UiSpec(BaseModel):
     def _a_factory_for_instances(self) -> "UiSpec":
         kind = self.implementation.kind
         if self.per is UiInstances.APPLICATION and kind is not UiImplementationKind.FACTORY:
-            raise ValueError(f"{self.id!r} is registered per application: its export is a factory")
+            raise ValueError(f"{self.id!r} is registered per agent: its export is a factory")
         if self.per in (UiInstances.SOURCE, UiInstances.UI) and kind is not UiImplementationKind.PLUGINS:
             raise ValueError(f"{self.id!r} is registered per {self.per.value}: its export is a list of plugins")
         return self
@@ -564,7 +564,7 @@ class UiSpec(BaseModel):
 
 
 class UiChoice(BaseModel):
-    """A UI plugin an agent or an application names, and the renderer it is exposed through, when it is."""
+    """A UI plugin an agent names, and the renderer it is exposed through, when it is."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -644,11 +644,11 @@ def get_ui(ui_id: str) -> Optional[UiSpec]:
 
 
 def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
-    """What is wrong with the UI plugins an agent or an application names, in sentences.
+    """What is wrong with the UI plugins an agent names, in sentences.
 
     Each choice is ``{plugin, renderer}``: a UI plugin of the catalogue, once,
     and the renderer it is exposed through when it is one — one of those the
-    plugin may be exposed through, and an enabled one for an application that
+    plugin may be exposed through, and an enabled one for an agent that
     is offered. A bare id (the old shape, a renderer named as a UI) is refused.
     """
     problems: List[str] = []
@@ -716,7 +716,7 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
             )
         elif to_ship and not renderer.enabled:
             problems.append(
-                f"The UI renderer {renderer.name} ({renderer.id!r}) is not enabled: an application cannot be exposed through it yet."
+                f"The UI renderer {renderer.name} ({renderer.id!r}) is not enabled: an agent cannot be exposed through it yet."
             )
     return problems
 
@@ -830,7 +830,7 @@ def catalogue_markdown() -> str:
         "# The catalog of visual components",
         "",
         "Every UI plugin, and the visual components each renders, by the name a surface gives them. "
-        "A component no UI plugin renders is not in the catalog: an Appspec that names one is refused "
+        "A component no UI plugin renders is not in the catalog: an Agentspec that names one is refused "
         "(see [UI](./index.mdx)).",
         "",
         "| UI plugin | Registered as | Renderers | Catalog | Components |",

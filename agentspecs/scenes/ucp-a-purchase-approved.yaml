@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: A Purchase, Approved, scripted. It plays a
-# purchase at a test shop over UCP: the application fills a checkout, shows
+# purchase at a test shop over UCP: the agent fills a checkout, shows
 # the exact purchase, the person approves it, it is bought once and the
 # record shows it — as written from agent-runtimes' UCP test merchant, Example
 # Store (its product, price and tax word for word), with nothing live
@@ -28,7 +28,7 @@ actors:
 - id: agent
   name: Shopping Desk
   face: 🤖
-  is: an application on Datalayer, shopping for Ada
+  is: an agent on Datalayer, shopping for Ada
 - id: store
   name: Example Store
   face: 🍵
@@ -40,7 +40,7 @@ lines:
 - from: agent
   to: store
   says: Searches the shop for a mug.
-  how: The application reads the page every shop publishes for agents, then its catalogue; reading changes
+  how: The agent reads the page every shop publishes for agents, then its catalogue; reading changes
     nothing, so its rule lets it do it.
 - from: store
   to: agent
@@ -105,6 +105,6 @@ lines:
       - USD 25.92
     - - Approved by
       - Ada, once
-  how: The purchase shows in the application’s Activity with its amount.
+  how: The purchase shows in the agent’s Activity with its amount.
 live: Buying at a test shop is built in the Studio and its services, always asked first, under a limit,
   with no real payment; the test shops answering on Datalayer wait for them to be shipped.

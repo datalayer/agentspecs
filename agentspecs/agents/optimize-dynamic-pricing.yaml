@@ -68,17 +68,17 @@ goal: >-
   recommendations with confidence intervals and projected revenue impact.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 * * * *"
-  description: Hourly competitive price scan and demand forecast update
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 * * * *"
+    description: Hourly competitive price scan and demand forecast update
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Model configuration
 model_config:
@@ -134,15 +134,16 @@ guardrails:
 
 # Evals
 evals:
-  - name: Price Tracking Accuracy
-    category: coding
-    task_count: 500
-  - name: Demand Forecast MAPE
-    category: reasoning
-    task_count: 300
-  - name: Margin Impact
-    category: coding
-    task_count: 200
+  suites:
+    - name: Price Tracking Accuracy
+      category: coding
+      task_count: 500
+    - name: Demand Forecast MAPE
+      category: reasoning
+      task_count: 300
+    - name: Margin Impact
+      category: coding
+      task_count: 200
 
 # Codemode
 codemode:
@@ -172,7 +173,7 @@ advanced:
 authorization_policy: ""
 
 # Notifications
-notifications:
+notification_addresses:
   email: merchandising@company.com
   slack: "#pricing-intelligence"
 

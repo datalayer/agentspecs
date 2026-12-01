@@ -38,7 +38,7 @@ sandbox_variant: jupyter-server
 memory: mem0
 
 # Its mail: Gmail's tools of the Google Workspace server — read, label,
-# archive, draft and send. What it may do alone is the application's rules.
+# archive, draft and send. What it may do alone is the agent's rules.
 mcp_servers:
   - google-workspace:0.0.1
 
@@ -55,7 +55,7 @@ goal: >-
   Classify the inbox, draft replies, and extract tasks, requiring approval before sending anything.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

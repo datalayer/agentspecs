@@ -3,7 +3,7 @@
 
 # Frame Specification: Datalayer
 # The company Frame. Every other Frame in this catalogue extends it, so what is
-# said here is said once and reaches every Cog.
+# said here is said once and reaches every agent.
 
 id: datalayer
 version: 0.0.1
@@ -31,7 +31,7 @@ rules:
 terminology:
   Agentspec: The declarative YAML specification of an agent.
   Frame: The context work happens in, written down, owned, versioned and inherited.
-  Cog: An AI worker you can hold to account — an agent equipped with Frames.
+  agent: An AI worker you can hold to account — an agent equipped with Frames.
   Guard: A check the output of a piece of work has to pass.
   Sandbox: The isolated environment an agent runs code in, beside the data.
 

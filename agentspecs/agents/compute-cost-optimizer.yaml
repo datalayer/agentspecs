@@ -67,7 +67,7 @@ goal: >-
   Analyze pipeline runs and recommend runtime and cost optimizations without breaking reproducibility.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

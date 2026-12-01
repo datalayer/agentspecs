@@ -26,9 +26,10 @@ must finish first, so a runtime can compute the order, run independent members
 at once, and refuse a team whose graph has a cycle. It replaces sentences like
 "On completion of the Triage Agent", which read well and cannot be executed.
 
-**A team may compose applications too.** A member names one with ``app``,
-pointing into the application catalogue, and is then that application — its
-agent, its connections, its rules, its interface. Such a team says where each
+**A member may be an agent whole.** A member names one with ``agent``,
+pointing into the agent catalogue, and is then that agent — its prompt,
+its connections, its rules, its interface — rather than taking it as the
+template of a member (``ref``). Such a team says where each
 member's loop turns (``runs_in``: the person's browser or a runtime), who asks
 whom while the work runs (``talks_to``, over A2A) and which member a person
 talks to (``entry``).
@@ -43,7 +44,7 @@ nothing else: a team may hold one member — an agent working alone with its
 data is a scene — and never none; each member names its ``role``; the team
 names its shared ``context`` — how much of the conversation each member is
 told, and the Frames they all work under (``agentspecs.frames``); and each
-link names its protocol: ``a2a`` to an agent or an application, ``mcp`` to a
+link names its protocol: ``a2a`` to an agent, ``mcp`` to a
 member that is an MCP server (``server``), a system of the scene the others
 reach tool by tool. A member that talks to one not in the team, and a team
 with no member, are refused when the catalogue loads.
@@ -110,7 +111,7 @@ class TeamExecutionMode(str, Enum):
 class TeamPlace(str, Enum):
     """Where a member's loop turns.
 
-    A team of applications can be split between the person's page and a
+    A team of agents can be split between the person's page and a
     runtime: what reads the person's screen and talks to them turns in their
     browser, what reaches a company's systems turns on a runtime, where its
     connections and its credentials are.
@@ -164,7 +165,7 @@ class TeamContext(BaseModel):
     member is told (`sharing`), and the Frames — the rules, the vocabulary,
     the goals, the style and the norms of the organization, the department,
     the project (`agentspecs.frames`) — every member works under (`frames`),
-    in order, as a Cog names its own. A member's own Frames (its application's
+    in order, as an agent names its own (its `context`). A member's own Frames (its agent's
     `context`) come on top of the team's.
     """
 
@@ -205,7 +206,7 @@ class TeamLink(BaseModel):
     over: TeamProtocol = Field(
         default=TeamProtocol.A2A,
         description=(
-            "The protocol it is asked over: `a2a` to an agent, an application or a harness, "
+            "The protocol it is asked over: `a2a` to an agent or a harness, "
             "`acp` to a harness, `mcp` to a server"
         ),
     )
@@ -278,19 +279,19 @@ class TeamMember(BaseModel):
         default="",
         description="Agent catalogue reference, `id` or `id:version`",
     )
-    app: str = Field(
+    agent: str = Field(
         default="",
         description=(
-            "Application catalogue reference, `id` or `id:version`, in place of "
-            "`ref`: the member is that application, with its agent, its "
-            "connections, its rules and its interface."
+            "Agent catalogue reference, `id` or `id:version`, in place of "
+            "`ref`: the member is that agent whole, with its prompt, its "
+            "connections, its rules and its interface (an application, before)."
         ),
     )
     server: str = Field(
         default="",
         description=(
             "MCP server catalogue reference, `id` or `id:version`, in place of "
-            "`ref` and `app`: the member is that server, a system of the scene "
+            "`ref` and `agent`: the member is that server, a system of the scene "
             "the other members reach over MCP (`talks_to` … `over: mcp`). It "
             "answers tool by tool and asks nobody."
         ),
@@ -298,7 +299,7 @@ class TeamMember(BaseModel):
     harness: str = Field(
         default="",
         description=(
-            "Harness catalogue id (`agentspecs/harnesses/`), in place of `ref`, `app` "
+            "Harness catalogue id (`agentspecs/harnesses/`), in place of `ref`, `agent` "
             "and `server`: the member is that agent program over ACP — Claude Code, "
             "Codex, an organization's own — behind the Shield, asked over `a2a` or "
             "`acp` with a budget, a deadline and a manifest, and answering with its "
@@ -316,7 +317,7 @@ class TeamMember(BaseModel):
     name: str = Field(
         default="",
         description=(
-            "Display name. Falls back to the referenced agent or application, then to `id`."
+            "Display name. Falls back to the agent it names, then to `id`."
         ),
     )
     role: TeamRole = Field(
@@ -368,9 +369,9 @@ class TeamMember(BaseModel):
 
     @model_validator(mode="after")
     def _needs_a_definition(self) -> "TeamMember":
-        if sum(1 for given in (self.ref, self.app, self.server, self.harness) if given) > 1:
+        if sum(1 for given in (self.ref, self.agent, self.server, self.harness) if given) > 1:
             raise ValueError(
-                f"member {self.id!r} is an agent (`ref`), an application (`app`), "
+                f"member {self.id!r} is an agent taken by reference (`ref`), an agent whole (`agent`), "
                 f"a server (`server`) or a harness (`harness`), not two of them"
             )
         if self.harness:
@@ -386,10 +387,10 @@ class TeamMember(BaseModel):
                     f"member {self.id!r} is a harness: its tools are its own and the "
                     "Shield lends it the team's MCP, never `tools` or `mcpServer`"
                 )
-        if not self.ref and not self.app and not self.server and not self.harness and not self.name and not self.goal:
+        if not self.ref and not self.agent and not self.server and not self.harness and not self.name and not self.goal:
             raise ValueError(
                 f"member {self.id!r} needs a `ref` into the agent catalogue, an "
-                f"`app` from the application catalogue, a `server` from the MCP "
+                f"`agent` from the agent catalogue, a `server` from the MCP "
                 f"server catalogue, or enough of its own definition (`name`, "
                 f"`goal`) to stand alone"
             )
@@ -415,7 +416,7 @@ class TeamMember(BaseModel):
     @property
     def display_name(self) -> str:
         """What to show a person: the name, what it references, or the id."""
-        return self.name or (self.ref or self.app or self.server or self.harness).split(":")[0] or self.id
+        return self.name or (self.ref or self.agent or self.server or self.harness).split(":")[0] or self.id
 
 
 class TeamSupervisor(BaseModel):
@@ -439,11 +440,11 @@ class TeamSupervisor(BaseModel):
             "restated here."
         ),
     )
-    app: str = Field(
+    agent: str = Field(
         default="",
         description=(
-            "Application catalogue reference, `id` or `id:version`: in a team "
-            "of applications, the one that decides who is asked next, usually "
+            "Agent catalogue reference, `id` or `id:version`: in a team "
+            "of agents, the one that decides who is asked next, usually "
             "the team's `entry`."
         ),
     )
@@ -477,14 +478,14 @@ class TeamSupervisor(BaseModel):
 
     @model_validator(mode="after")
     def _has_a_definition(self) -> "TeamSupervisor":
-        if self.ref and self.app:
+        if self.ref and self.agent:
             raise ValueError(
-                f"supervisor {self.name!r} is an agent (`ref`) or an application (`app`), not both"
+                f"supervisor {self.name!r} names its agent once: by reference (`ref`) or whole (`agent`), not both"
             )
-        if not self.ref and not self.app and not self.instructions and not self.model:
+        if not self.ref and not self.agent and not self.instructions and not self.model:
             raise ValueError(
                 f"supervisor {self.name!r} needs a `ref` into the agent "
-                f"catalogue, an `app` from the application catalogue, or a "
+                f"catalogue, an `agent` from the agent catalogue, or a "
                 f"`model` and `instructions` of its own"
             )
         return self
@@ -648,7 +649,7 @@ class TeamSpec(BaseModel):
         discovered at run time is discovered with a model already loaded and a
         person waiting. Every link, too: who it asks is a member of the team,
         and the protocol fits who is asked — a server over MCP, an agent or an
-        application over A2A.
+        agent over A2A.
         """
         ids = {member.id for member in self.agents}
         servers = {member.id for member in self.agents if member.is_server}
@@ -658,7 +659,7 @@ class TeamSpec(BaseModel):
         if self.entry in servers:
             raise ValueError(
                 f"team {self.id!r} enters at {self.entry!r}, a server: "
-                "a person talks to an agent or an application"
+                "a person talks to an agent"
             )
         for member in self.agents:
             for link in member.talks_to:
@@ -687,7 +688,7 @@ class TeamSpec(BaseModel):
         if link.over is TeamProtocol.MCP and link.member not in servers:
             raise ValueError(
                 f"member {member.id!r} talks to {link.member!r} over mcp, "
-                f"which is not a server: an agent or an application is asked over a2a"
+                f"which is not a server: an agent is asked over a2a"
             )
         if link.over is not TeamProtocol.MCP and link.member in servers:
             raise ValueError(
@@ -697,7 +698,7 @@ class TeamSpec(BaseModel):
         if link.over is TeamProtocol.ACP and link.member not in harnesses:
             raise ValueError(
                 f"member {member.id!r} talks to {link.member!r} over acp, which is not a "
-                "harness: an agent or an application is asked over a2a"
+                "harness: an agent is asked over a2a"
             )
 
     def execution_order(self) -> List[List[str]]:
@@ -751,16 +752,15 @@ class TeamSpec(BaseModel):
         # Order preserved, duplicates dropped.
         return list(dict.fromkeys(refs))
 
-    def referenced_apps(self) -> List[str]:
-        """Every application this team names — its members and its supervisor.
+    def referenced_agent_members(self) -> List[str]:
+        """Every agent this team has as a member whole (`agent`) — its members and its supervisor.
 
-        A team of applications composes them as a team of agents composes
-        agents: by reference, so that each application stays the one of the
+        Composed by reference, so that each agent stays the one of the
         catalogue, with its rules and its connections.
         """
-        refs = [member.app for member in self.agents if member.app]
-        if self.supervisor and self.supervisor.app:
-            refs.append(self.supervisor.app)
+        refs = [member.agent for member in self.agents if member.agent]
+        if self.supervisor and self.supervisor.agent:
+            refs.append(self.supervisor.agent)
         return list(dict.fromkeys(refs))
 
     def referenced_harnesses(self) -> List[str]:

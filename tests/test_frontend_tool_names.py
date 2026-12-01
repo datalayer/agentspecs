@@ -100,7 +100,7 @@ def stale_names(text: str) -> list[str]:
 
 SPECS = sorted(
     path
-    for folder in ("agents", "apps", "battles", "teams", "scenes")
+    for folder in ("agents", "battles", "teams", "scenes")
     if (ROOT / folder).is_dir()
     for path in (ROOT / folder).rglob("*.yaml")
 )

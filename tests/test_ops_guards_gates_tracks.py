@@ -285,19 +285,19 @@ class TestATrackKeepsEvidence:
 
 
 class TestTheComprehensiveOp:
-    """One Cog, and everything the accountability plane puts around it."""
+    """One agent, and everything the accountability plane puts around it."""
 
     def test_it_is_in_the_catalogue_and_owned(self):
         assert list(OP_CATALOGUE) == [OP] and len(list_ops()) == 1
         op = get_op(f"{OP}:0.0.1")
-        assert op.owner.strip() and op.cogs == ["cog-sales-pipeline-board-report:0.0.1"]
+        assert op.owner.strip() and op.agents == ["sales-pipeline-board-report:0.0.1"]
         assert get_op("no-such-op") is None and get_resolved_op("no-such-op") is None
 
     def test_it_uses_every_kind_of_spec(self):
         op = get_resolved_op(OP)
-        assert [cog["id"] for cog in op["cogs"]] == ["cog-sales-pipeline-board-report"]
-        assert op["cogs"][0]["agent"] == "sales-pipeline-board-report"
-        assert op["frames"] == ["datalayer"]
+        assert [agent["id"] for agent in op["agents"]] == ["sales-pipeline-board-report"]
+        assert op["agents"][0]["extends"] == "" and op["agents"][0]["frames"] == []
+        assert op["frames"] == ["sales-pipeline", "board-reporting", "datalayer"]
         assert op["lineage"] == ["datalayer", "sales-pipeline", "board-reporting"]
         assert all(op["guards"][stage.value] for stage in GuardStage)
         assert len(op["gates"]) == 8
@@ -329,7 +329,7 @@ class TestTheComprehensiveOp:
 
     def test_what_names_a_spec_is_found(self):
         for ref in (
-            "cog-sales-pipeline-board-report",
+            "sales-pipeline-board-report",
             "schema-guard:0.0.1",
             "release-approval",
             "financial-reporting",
@@ -354,7 +354,8 @@ class TestAnOpIsNotCompleteWithoutItsValidation:
             ({"track": " "}, "names no Track"),
             ({"guards": {"preflight": ["permission-guard"]}}, "names no post-run Guard"),
             ({"owner": ""}, "names its owner"),
-            ({"cogs": []}, "at least one Cog"),
+            ({"agents": []}, "at least one agent"),
+            ({"cogs": ["sales-pipeline-board-report"]}, "an Op names `agents` now"),
         ],
     )
     def test_an_op_missing_part_of_its_contract_is_refused(self, changes, said):
@@ -364,7 +365,7 @@ class TestAnOpIsNotCompleteWithoutItsValidation:
     @pytest.mark.parametrize(
         "changes, said",
         [
-            ({"cogs": ["ghost-cog"]}, "Cog 'ghost-cog', which is not defined"),
+            ({"agents": ["ghost-agent"]}, "the agent 'ghost-agent', which is not defined"),
             ({"frames": ["ghost-frame"]}, "ghost-frame"),
             ({"track": "ghost-track"}, "Track 'ghost-track', which is not defined"),
             ({"gates": ["ghost-gate"]}, "Gate 'ghost-gate', which is not defined"),
@@ -407,14 +408,14 @@ class TestAnOpIsNotCompleteWithoutItsValidation:
         assert resolve_op(self._op(gates=gates))["gates"][1]["id"] == "tool-violation-retry"
 
     def test_an_op_that_is_offered_has_workers_that_are(self):
-        # The example is a draft, as its Cog is: that resolves.
+        # The example is a draft: that resolves.
         assert get_resolved_op(OP)["enabled"] is False
         with pytest.raises(
             OpError,
-            match="is enabled and names Cog 'cog-sales-pipeline-board-report', which is not",
+            match="is enabled and names the agent 'customer-interviewer', which is not",
         ):
-            resolve_op(self._op(enabled=True))
-        assert resolve_op(self._op(enabled=True, cogs=["cog-crawler:0.0.1"]))["enabled"] is True
+            resolve_op(self._op(enabled=True, agents=["customer-interviewer:0.0.1"]))
+        assert resolve_op(self._op(enabled=True, agents=["crawler:0.0.1"]))["enabled"] is True
 
     def test_a_gate_does_not_decide_before_its_guard_has_run(self):
         guards = dict(_raw("ops", OP)["guards"])

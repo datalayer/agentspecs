@@ -102,7 +102,6 @@ system_prompt_codemode_addons: >
   4. Persist important run states as events.
 
 # No trigger — this is an interactive agent
-trigger: null
 
 # Optional: Jupyter notebook to show on agent creation
 welcome_notebook: null

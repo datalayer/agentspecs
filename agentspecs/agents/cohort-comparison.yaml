@@ -68,7 +68,7 @@ goal: >-
   Compare cohorts, validate the statistics, and confirm results are reproducible.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

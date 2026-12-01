@@ -30,7 +30,7 @@ presentation: |
   - Remembers your sizes, budgets and the stores you like
   - Buys through the Personal Agent Protocol only once you approve the exact purchase
 
-  [How a personal agent acts for you](/docs/applications/personal-agent-protocol)
+  [How a personal agent acts for you](/docs/agents/personal-agent-protocol)
 tags:
   - shopping
   - commerce
@@ -55,7 +55,7 @@ mcp_servers:
   - shopify:0.0.1
 # What it speaks to the world: the Personal Agent Protocol, acting for the
 # person at a company (the latest draft, 1.0), and UCP, a merchant's catalogue
-# and checkout. Its purchases are an application's `pap` and `ucp`
+# and checkout. Its purchases are an agent's `pap` and `ucp`
 # connections, granted by the person, each one approved.
 protocols:
   - poppy
@@ -102,7 +102,7 @@ goal: >-
   Buy what the person needs at a fair price: the products found and compared
   honestly, the basket shown with its total, and nothing paid without the
   person's approval of that exact purchase.
-protocol: vercel-ai
+transport: vercel-ai
 
 suggestions:
   - text: >-

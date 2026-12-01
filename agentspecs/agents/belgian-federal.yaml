@@ -100,7 +100,7 @@ goal: >-
   Answer a person's Belgian questions from the official sources, each answer
   with its source and licence, and check their tax files before they file them,
   acting for the one company they chose and filing nothing.
-protocol: vercel-ai
+transport: vercel-ai
 
 suggestions:
   - text: >-
@@ -224,7 +224,6 @@ system_prompt: >-
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

@@ -11,10 +11,11 @@ words, are the Intelligence Hub whitepaper's (sections 4.5 and 5.6).
 
 An Op composes what the catalogue already has, by reference:
 
-- **Cogs** (``agentspecs.cogs``) do the work, each carrying its own Frames;
+- **agents** (``agentspecs.agents``) do the work, each carrying its own Frames
+  (its ``context``);
 - **Frames** (``agentspecs.frames``) applied at the workflow level orient the
   Op as a whole;
-- a **supervisor** coordinates the Cogs;
+- a **supervisor** coordinates the agents;
 - and a **validation strategy** says how the work is verified: the **Guards**
   (``agentspecs.guards``) run at each stage of its life, the **Gates**
   (``agentspecs.gates``) that decide whether it proceeds, and the **Track**
@@ -33,7 +34,6 @@ from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from ..cogs import _RAW_COGS, CogError, resolve_cog
 from ..colors import check_color
 from ..frames import FrameError, compose_frames
 from ..gates import GATE_CATALOGUE, GateSpec
@@ -62,12 +62,12 @@ class OpTrigger(str, Enum):
 
 
 class OpSupervisor(BaseModel):
-    """What coordinates the Cogs of an Op."""
+    """What coordinates the agents of an Op."""
 
     model: str = Field(..., description="The model that supervises, as the model catalogue names it")
     instructions: str = Field(
         default="",
-        description="How the Cogs are sequenced, and what is done when something unexpected happens",
+        description="How the agents are sequenced, and what is done when something unexpected happens",
     )
 
 
@@ -102,12 +102,14 @@ class OpSpec(BaseModel):
     description: str = Field(default="", description="The outcome the Op produces")
     owner: str = Field(..., description="The person or the group accountable for the outcome")
     goal: str = Field(default="", description="What a run is asked to achieve")
-    cogs: List[str] = Field(..., description="The Cogs that do the work, `id` or `id:version`")
+    agents: List[str] = Field(
+        ..., description="The agents that do the work, `id` or `id:version` (Cogs, before)"
+    )
     frames: List[str] = Field(
         default_factory=list,
-        description="Frames applied at the workflow level, beyond what the Cogs carry",
+        description="Frames applied at the workflow level, beyond what its agents carry (their `context`)",
     )
-    supervisor: OpSupervisor = Field(..., description="What coordinates the Cogs")
+    supervisor: OpSupervisor = Field(..., description="What coordinates its agents")
     guards: OpGuards = Field(..., description="The Guards, by the stage they run at")
     gates: List[str] = Field(..., description="The Gates that decide whether the work proceeds")
     track: str = Field(..., description="The Track kept as evidence, `id` or `id:version`")
@@ -138,14 +140,21 @@ class OpSpec(BaseModel):
             raise ValueError("an Op names its owner: somebody is accountable for the outcome")
         return owner
 
-    @field_validator("cogs")
+    @model_validator(mode="before")
     @classmethod
-    def _has_workers(cls, cogs: List[str]) -> List[str]:
-        if not cogs:
-            raise ValueError("an Op names at least one Cog")
-        if len({id_of(cog) for cog in cogs}) != len(cogs):
-            raise ValueError("an Op names a Cog once")
-        return cogs
+    def _names_agents(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "cogs" in data:
+            raise ValueError("an Op names `agents` now: a Cog was an agent equipped with Frames (its `context`)")
+        return data
+
+    @field_validator("agents")
+    @classmethod
+    def _has_workers(cls, agents: List[str]) -> List[str]:
+        if not agents:
+            raise ValueError("an Op names at least one agent")
+        if len({id_of(agent) for agent in agents}) != len(agents):
+            raise ValueError("an Op names an agent once")
+        return agents
 
     @model_validator(mode="after")
     def _declares_how_its_work_is_verified(self) -> "OpSpec":
@@ -169,42 +178,52 @@ def resolve_op(op: Dict[str, Any]) -> Dict[str, Any]:
     The result keeps the Op's own fields and adds what a runtime and an
     auditor need without a second lookup:
 
-    - ``cogs``: each Cog's id, the agent it extends, its Frames and its kind;
+    - ``agents``: each agent's id, the agent it extends and its Frames;
     - ``frames`` and ``lineage``: the workflow-level Frames, and every Frame
-      that orients the Op — those, and the ones its Cogs carry;
+      that orients the Op — those, and the ones its agents carry;
     - ``guards``: by stage, each Guard resolved, naming the Policy it extends;
     - ``frame_guards``: the checks the Frames themselves declare;
     - ``gates``: each Gate, with the signals it reads;
     - ``track``: the Track, with its retention in days.
 
-    Refused: a Cog, Frame, Guard, Gate or Track that does not exist; a Guard,
-    Gate or Track that is not enabled; a Cog that is not enabled when the Op
-    is (a draft Op may name a draft Cog); a Guard named at a stage it does not
+    Refused: an agent, Frame, Guard, Gate or Track that does not exist; a Guard,
+    Gate or Track that is not enabled; an agent that is not enabled when the Op
+    is (a draft Op may name a draft agent); a Guard named at a stage it does not
     run at; Gates listed out of the order of the stages; a Gate that reads a
     Guard the Op does not run, or decides at a stage where none of its Guards
     has run yet.
     """
     spec = OpSpec(**op)
 
-    cogs: List[Dict[str, Any]] = []
+    from ..agents import AgentError, get_agent, resolve_agent  # noqa: PLC0415
+
+    agents: List[Dict[str, Any]] = []
     lineage: List[str] = []
     frame_guards: Dict[str, Dict[str, Any]] = {}
     try:
         context = compose_frames(spec.frames)
         contexts = [context.model_dump(mode="json")]
-        for ref in spec.cogs:
-            raw = _RAW_COGS.get(id_of(ref))
-            if raw is None:
-                raise OpError(f"Op {spec.id!r} names Cog {ref!r}, which is not defined")
-            cog = resolve_cog(raw)
-            if spec.enabled and not cog["enabled"]:
+        for ref in spec.agents:
+            written = get_agent(ref)
+            if written is None:
+                raise OpError(f"Op {spec.id!r} names the agent {ref!r}, which is not defined")
+            agent = resolve_agent(written)
+            if spec.enabled and not agent.enabled:
                 raise OpError(
-                    f"Op {spec.id!r} is enabled and names Cog {cog['id']!r}, which is not: "
+                    f"Op {spec.id!r} is enabled and names the agent {agent.id!r}, which is not: "
                     "an Op that is offered has workers that are"
                 )
-            cogs.append({"id": cog["id"], "agent": cog["agent"], "frames": cog["frames"], "kind": cog["kind"]})
-            contexts.append(cog["frame_context"])
-    except (FrameError, CogError) as error:
+            frames = compose_frames(agent.context) if agent.context else None
+            agents.append(
+                {
+                    "id": agent.id,
+                    "extends": id_of(written.extends) if written.extends else "",
+                    "frames": list(frames.frames) if frames else [],
+                }
+            )
+            if frames is not None:
+                contexts.append(frames.model_dump(mode="json"))
+    except (FrameError, AgentError) as error:
         raise OpError(f"Op {spec.id!r}: {error}") from error
     for entry in contexts:
         for identity in entry["lineage"]:
@@ -273,7 +292,7 @@ def resolve_op(op: Dict[str, Any]) -> Dict[str, Any]:
     resolved = spec.model_dump(mode="json")
     resolved.update(
         {
-            "cogs": cogs,
+            "agents": agents,
             "frames": list(context.frames),
             "lineage": lineage,
             "guards": guards,
@@ -316,11 +335,11 @@ def list_ops() -> List[OpSpec]:
 
 
 def ops_using(ref: str) -> List[OpSpec]:
-    """The Ops that name a Cog, a Guard, a Gate or a Track."""
+    """The Ops that name an agent, a Guard, a Gate or a Track."""
     wanted = id_of(ref)
     using = []
     for op in OP_CATALOGUE.values():
-        named = {id_of(item) for item in [*op.cogs, *op.guards.all(), *op.gates, op.track]}
+        named = {id_of(item) for item in [*op.agents, *op.guards.all(), *op.gates, op.track]}
         if wanted in named:
             using.append(op)
     return using

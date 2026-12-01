@@ -76,17 +76,17 @@ goal: >-
   Send notifications when KPIs deviate more than 10% from targets.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 8 * * *"
-  description: Every day at 8:00 AM UTC
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 8 * * *"
+    description: Every day at 8:00 AM UTC
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Model configuration
 model_config:
@@ -129,18 +129,19 @@ guardrails:
 
 # Evals
 evals:
-  - name: SWE-bench
-    category: coding
-    task_count: 2294
-  - name: HumanEval
-    category: coding
-    task_count: 164
-  - name: GPQA Diamond
-    category: reasoning
-    task_count: 448
-  - name: TruthfulQA
-    category: safety
-    task_count: 817
+  suites:
+    - name: SWE-bench
+      category: coding
+      task_count: 2294
+    - name: HumanEval
+      category: coding
+      task_count: 164
+    - name: GPQA Diamond
+      category: reasoning
+      task_count: 448
+    - name: TruthfulQA
+      category: safety
+      task_count: 817
 
 # Codemode
 codemode:
@@ -169,7 +170,7 @@ advanced:
 authorization_policy: ""
 
 # Notifications
-notifications:
+notification_addresses:
   email: marcus.r@company.com
   slack: "#sales-kpis"
 

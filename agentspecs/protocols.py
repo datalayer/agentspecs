@@ -8,10 +8,10 @@ One YAML per protocol under ``protocols/``: what it is, who publishes it, its
 layer (transport, consent, identity, commerce, ui), the specification and the
 version implemented, whether it is ``shipped`` or ``planned``, what it connects
 an agent to, the roles a runtime can take in it, the packages implementing it, the ``protocol-tools`` tables of its
-tools, and the Appspec block that configures it, if any.
+tools, and the Agentspec block that configures it, if any.
 
-An agent spec or an application says the protocols it speaks in ``protocols``:
-ids of this catalogue, a planned one refused for an application.
+An agent says the protocols it speaks in ``protocols``:
+ids of this catalogue, a planned one refused for an agent.
 
 ``python -m agentspecs.protocols`` writes the JSON Schema beside the specs and
 the reference page of the documentation.
@@ -63,8 +63,8 @@ class ProtocolStatus(str, Enum):
     PLANNED = "planned"
 
 
-class AppspecBlock(str, Enum):
-    """The Appspec blocks a protocol configures."""
+class AgentspecBlock(str, Enum):
+    """The Agentspec blocks a protocol configures."""
 
     PAP = "pap"
     PACT = "pact"
@@ -109,8 +109,8 @@ class ProtocolSpec(BaseModel):
     protocol_tools: List[str] = Field(
         default_factory=list, description="Its tools' action-class tables, under protocol-tools/"
     )
-    appspec_block: Optional[AppspecBlock] = Field(
-        default=None, description="The Appspec block that configures it: refused unless `protocols` lists it"
+    agentspec_block: Optional[AgentspecBlock] = Field(
+        default=None, description="The Agentspec block that configures it: refused unless `protocols` lists it"
     )
 
     @field_validator("id")
@@ -154,8 +154,8 @@ def load_protocols(directory: Path = PROTOCOLS_DIR) -> Dict[str, ProtocolSpec]:
         spec = ProtocolSpec.model_validate(yaml.safe_load(path.read_text()) or {})
         if spec.id != path.stem:
             raise ValueError(f"{path.name}: the file is named for {path.stem!r}, the spec says {spec.id!r}")
-        if spec.appspec_block is not None:
-            block = spec.appspec_block.value
+        if spec.agentspec_block is not None:
+            block = spec.agentspec_block.value
             if block in blocks:
                 raise ValueError(f"{path.name}: the block {block!r} is already {blocks[block]!r}'s")
             blocks[block] = spec.id
@@ -173,15 +173,15 @@ def get_protocol(protocol_id: str) -> Optional[ProtocolSpec]:
 
 
 def protocol_of_block(block: str) -> ProtocolSpec:
-    """The protocol an Appspec block configures."""
+    """The protocol an Agentspec block configures."""
     for spec in PROTOCOL_CATALOGUE.values():
-        if spec.appspec_block is not None and spec.appspec_block.value == block:
+        if spec.agentspec_block is not None and spec.agentspec_block.value == block:
             return spec
     raise KeyError(block)
 
 
 def protocols_problems(ids: List[str], *, to_ship: bool) -> List[str]:
-    """What is wrong with a list of protocols, in sentences: unknown, said twice, or planned for an application."""
+    """What is wrong with a list of protocols, in sentences: unknown, said twice, or planned for an agent."""
     problems: List[str] = []
     seen: List[str] = []
     for protocol_id in ids:
@@ -195,7 +195,7 @@ def protocols_problems(ids: List[str], *, to_ship: bool) -> List[str]:
                 f"There is no protocol named {protocol_id!r}: one of {', '.join(sorted(PROTOCOL_CATALOGUE))}."
             )
         elif to_ship and spec.status is ProtocolStatus.PLANNED:
-            problems.append(f"{spec.name} ({protocol_id!r}) is planned, not shipped: an application cannot speak it yet.")
+            problems.append(f"{spec.name} ({protocol_id!r}) is planned, not shipped: an agent cannot speak it yet.")
     return problems
 
 
@@ -226,11 +226,11 @@ def reference_text() -> str:
         "# Protocols",
         "",
         "The agent protocols Datalayer targets, one spec each under `agentspecs/protocols/`.",
-        "An agent spec or an application lists the ones it speaks in `protocols`; an",
-        "application may not list a planned one, and its `pap`, `pact`, `signed_fetch` and",
+        "An agent lists the ones it speaks in `protocols`; an",
+        "agent may not list a planned one, and its `pap`, `pact`, `signed_fetch` and",
         "`a2a` blocks are refused unless their protocol is listed.",
         "",
-        "| Protocol | Id | Layer | Publisher | Version implemented | Status | Connects to | Appspec block |",
+        "| Protocol | Id | Layer | Publisher | Version implemented | Status | Connects to | Agentspec block |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     order = [layer.value for layer in ProtocolLayer]
@@ -238,7 +238,7 @@ def reference_text() -> str:
         lines.append(
             f"| [{_cell(spec.name)}]({spec.spec_url}) | `{spec.id}` | {spec.layer.value} | {_cell(spec.publisher)} "
             f"| {_cell(spec.spec_version)} | {spec.status.value} | {_cell(spec.connects)} "
-            f"| {'`' + spec.appspec_block.value + '`' if spec.appspec_block else ''} |"
+            f"| {'`' + spec.agentspec_block.value + '`' if spec.agentspec_block else ''} |"
         )
     lines += ["", "## Each protocol", ""]
     for spec in sorted(PROTOCOL_CATALOGUE.values(), key=lambda s: s.id):
@@ -267,7 +267,7 @@ if __name__ == "__main__":
 
 __all__ = [
     "PROTOCOL_CATALOGUE",
-    "AppspecBlock",
+    "AgentspecBlock",
     "ProtocolLayer",
     "ProtocolPackages",
     "ProtocolSpec",

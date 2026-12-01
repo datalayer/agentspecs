@@ -118,7 +118,6 @@ welcome_notebook: null
 welcome_document: null
 
 # No trigger — this is an interactive agent
-trigger: null
 
 policy:
   shield:

@@ -2,10 +2,10 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Buy from a shop
-# Two applications working as a team over A2A. A person talks to their
+# Two agents working as a team over A2A. A person talks to their
 # Shopper, in their browser. The Shopper asks the Online Shop, on a runtime,
 # for products, a quote and a test order, and hands over what the shop
-# answers. The shop's member id is its application's (online-shop), as the
+# answers. The shop's member id is its agent's (online-shop), as the
 # platform account's always-on deployment names it. The shop answers from its own catalogue and charges nothing.
 
 id: buy-from-a-shop
@@ -13,7 +13,7 @@ version: 0.0.1
 name: Buy from a shop
 description: >-
   A person's Shopper in the browser that buys from the Online Shop, a company
-  application on a runtime, over A2A: the shop finds its products with their
+  agent on a runtime, over A2A: the shop finds its products with their
   photos, quotes the basket and places a test order — nothing is charged and
   nothing ships.
 tags:
@@ -32,7 +32,7 @@ execution_mode: supervisor
 # The Shopper decides when the shop is asked, and what the person is told.
 supervisor:
   name: Shopper
-  app: shopper:0.0.2
+  agent: shop-at-online-shop:0.0.2
   can_terminate: true
 entry: shopper
 routing_instructions: >-
@@ -56,7 +56,7 @@ validation:
 
 agents:
   - id: shopper
-    app: shopper:0.0.2
+    agent: shop-at-online-shop:0.0.2
     role: initiator
     runs_in: browser
     goal: >-
@@ -66,7 +66,7 @@ agents:
       - member: online-shop
         over: a2a
   - id: online-shop
-    app: online-shop:0.0.1
+    agent: online-shop:0.0.1
     role: contributor
     runs_in: runtime
     goal: >-

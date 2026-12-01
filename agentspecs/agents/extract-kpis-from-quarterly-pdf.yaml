@@ -73,7 +73,6 @@ codemode:
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

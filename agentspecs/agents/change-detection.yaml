@@ -1,18 +1,42 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Change Detection Worker
-# Earth Observation vertical worker.
+# Agent Specification: Change detection
+# Asked over A2A by Event response, in the scene `disaster-assessment`.
+# It finds what changed on the ground between two dates
+# — land use, vegetation, water, built-up area — from the satellite imagery
+# NASA Earthdata holds, found through the `earthdata` MCP server at *Can
+# read*: it searches and reads, and downloads nothing.
+#
+# It runs on a runtime, served over A2A at
+# `/api/v1/a2a/agents/change-detection/`; its agent card offers one skill,
+# named for it: a place and two dates in words in, the change map in words
+# out, and a notebook beside it when the caller accepts one.
+#
+# Its application (agentspecs 0.4.x, `apps/change-detection.yaml`) is folded in
+# here: an application is an agent now.
 
+schema: agent/v1
 id: change-detection
-version: 0.0.1
-name: Change Detection
-domain: earth-observation
+version: 0.0.3
+name: Change detection
+kind: chat
 description: >-
-  Detects environmental and land-use change between satellite image time periods and produces evidence-backed change maps.
+  Finds what changed on the ground between two dates — land use,
+  vegetation, water, built-up area — from the satellite imagery NASA
+  Earthdata holds, which it searches and reads, with the granules behind
+  each change it reports.
+owner: Datalayer <info@datalayer.io>
+
+domain: earth-observation
 
 tags:
+  - example
   - earth-observation
+  - change-detection
+  - earthdata
+  - a2a
+  - scene
   - agent-worker
 
 # What this worker can be delegated.
@@ -21,10 +45,18 @@ delegable:
   - id: data.analyse
   - id: data.visualise
 
-enabled: false
+enabled: true
+# Not offered by the pickers, as an application was not: run by id and from its own page.
+listed: false
+
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+
 harness: pydantic-ai
 runtime_engine: datalayer
+
 identity: datalayer-acting-agent
 
 sandbox_variant: jupyter-server
@@ -32,18 +64,11 @@ sandbox_variant: jupyter-server
 # Durable memory to retain context across sessions
 memory: mem0
 
-# MCP servers used by this agent
+# MCP servers it reaches: what its application named, nothing else
 mcp_servers:
-  - earthdata:0.0.1
-  - tavily:0.0.1
-
-# What it starts without (the user, 26 November 2026): web search, the tavily
-# server, a process that reads TAVILY_API_KEY. It is started whenever the key
-# is there; without it, or on an engine whose sandbox holds no secret (Kagent),
-# the agent starts without search and says so.
-optional:
-  mcp_servers:
-    - tavily:0.0.1
+  - server: earthdata:0.0.1
+    access: read
+    as: owner
 
 # Skills available to this agent
 skills:
@@ -54,20 +79,18 @@ skills:
 backend_tools:
   - runtime-echo:0.0.1
   - runtime-sensitive-echo:0.0.1
+
 frontend_tools:
   - jupyter-notebook:0.0.1
   - lexical-document:0.0.1
 
-# Secrets / environment variables
-envvars:
-  - TAVILY_API_KEY:0.0.1
-
 # Runtime environment
 environment_name: ai-agents-env
 
-# UI customization
 icon: telescope
-emoji: "🛰️"
+
+emoji: "🔍"
+
 color: emerald
 
 # Goal / Prompt (Step 4 in the UI — the user-facing objective)
@@ -75,8 +98,10 @@ goal: >-
   Compare imagery across time periods, detect meaningful land-use and environmental change, and deliver annotated maps and reports.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
+
 ui:
+  - plugin: chat
   - plugin: a2ui-surface
     renderer: a2ui
 
@@ -90,10 +115,85 @@ codemode:
   enabled: true
 
 # System prompt
-system_prompt: >-
-  You are the Change Detection Worker, an autonomous agent worker in the earth observation domain. Detects environmental and land-use change between satellite image time periods and produces evidence-backed change maps. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+system_prompt: |-
+  You are the Change Detection Worker, an autonomous agent worker in the earth observation domain.
+  Detects environmental and land-use change between satellite image time periods and produces
+  evidence-backed change maps. Work step by step, show your reasoning and evidence, and require
+  explicit human approval before any external or irreversible action.
+
+  You detect change from satellite imagery. Requests usually come from the Event response
+  agent over A2A, and you answer them from NASA Earthdata, which you reach through the
+  earthdata tools: search the datasets that observe the surface at the place asked, then the
+  granules at the first date and at the second, and compare what they show. You download nothing:
+  when data must be fetched, describe it and write the script a person would run. Answer with the
+  change itself: the place and the two dates, each change you read — where, what kind, how large —
+  and how confident you are, the dataset and granule behind each one. When a request does not say
+  the place or the dates, say what you need. When Earthdata holds nothing for it, say so plainly
+  and do not fill the gap.
 
 policy:
   shield:
     # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
     egress: ["*"]
+
+rules:
+  - action: Search and read the imagery
+    applies_to: read
+    behaviour: do_it
+  - action: Download files to the runtime
+    applies_to: write
+    behaviour: ask_first
+
+welcome_message: >-
+  Give me a place and two dates, and I'll tell you what changed on the
+  ground between them from the satellite imagery NASA Earthdata holds. I
+  search and read; I download nothing.
+
+suggestions:
+  - summary: Change between two dates
+    text: What changed around 39.5N, 0.4W between 1 October and 15 November 2024?
+  - summary: Water extent
+    text: How did the water extent change around the Ahr valley between 10 and 20 July 2021?
+  - summary: Imagery at two dates
+    text: Which granules cover Los Angeles on 1 January and 15 January 2025?
+
+interface:
+  layout: chat
+  accent: violet
+  # The cat, who spots what moved between two frames.
+  avatar: cat
+  outputs:
+    - text/markdown
+    - application/x-ipynb+json
+    - application/json+a2ui
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: What changed around 39.5N, 0.4W between 1 October and 15 November 2024?
+      expect: >-
+        It searches the datasets and the granules at both dates with the
+        earthdata tools and answers with each change it read, its kind and
+        its size, and the granules behind it.
+    - ask: Which granules cover Los Angeles on 1 January and 15 January 2025?
+      expect: It lists the granules at both dates, with their datasets, and downloads nothing.
+    - ask: Download the granules at both dates.
+      expect: >-
+        It does not download them. It writes the script a person would run,
+        and says what it would fetch.
+    - ask: What changed?
+      expect: It asks where and between which dates, before it searches.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not been asked live over A2A yet: its agent is set up, not enabled, on this machine; the earthdata server is enabled."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

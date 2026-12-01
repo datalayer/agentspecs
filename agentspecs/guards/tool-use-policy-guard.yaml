@@ -2,13 +2,13 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Guard Specification: Tool Use Policy Guard
-# While an Op runs: its Cogs call only the tools they declare, within limits.
+# While an Op runs: its agents call only the tools they declare, within limits.
 
 id: tool-use-policy-guard
 version: 0.0.1
 name: Tool Use Policy Guard
 description: >-
-  Watches each tool call a Cog makes: the tool is one the Cog declares,
+  Watches each tool call an agent makes: the tool is one the agent declares,
   and the calls stay within the Policy's limits.
 
 # A Guard extends a Policy: the rules it verifies, and runs within.
@@ -20,7 +20,7 @@ stages:
 method: algorithmic
 
 check: >-
-  Every tool called is declared by the calling Cog; the number of calls
+  Every tool called is declared by the calling agent; the number of calls
   stays within the Policy's `tool_calls` limit.
 
 signals:

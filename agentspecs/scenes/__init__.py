@@ -12,9 +12,9 @@ membership twice. What a scene spec holds:
 - **who** — ``team``, the team it stages, or a ``cast`` written inline that
   makes one; on either, each cast member's ``persona`` on stage (the name the
   audience sees, its face, one line of *who I am here*) and its ``brief``,
-  laid over its application's instructions;
+  laid over its agent's instructions;
 - **its face** — ``name``, ``description``, ``icon`` and ``emoji``, exactly as
-  an application has them: the tabs and the lists draw the emoji before the
+  an agent has them: the tabs and the lists draw the emoji before the
   name;
 - **the setting** — the systems on stage (the MCP servers the cast reaches,
   each with the name the audience reads), the shared Frames, the data in
@@ -38,7 +38,7 @@ membership twice. What a scene spec holds:
   its address is read from at build.
 
 A **scripted** scene (``kind: scripted``) stages no team: it names its
-``actors`` (a person, an application, a company — each a name, a face and what
+``actors`` (a person, an agent, a company — each a name, a face and what
 it is) and writes its ``lines`` — who acts, to whom, what they say or do, a
 ``card`` the audience reads, ``how`` it happened underneath and the audience's
 ``turn`` where they decide — and says what of it is ``live`` on Datalayer
@@ -64,7 +64,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from ..actions import ActionClass, matches, server_specs, server_tool_classes
-from ..apps import APP_CATALOGUE, AppSpec, AppVerified, app_setup
+from ..agents import AGENT_CATALOGUE, AgentSpec, AgentVerified, agent_setup
 from ..teams import (
     TeamExecutionMode,
     TeamLink,
@@ -114,7 +114,7 @@ class _Strict(BaseModel):
 
 
 def _is_a_face(emoji: str, what: str) -> str:
-    """One emoji, as an application's face is checked."""
+    """One emoji, as an agent's face is checked."""
     face = emoji.strip()
     if not face or len(face) > 16 or any(character.isalnum() or character.isspace() for character in face):
         raise ValueError(f"{what} is one emoji, its face")
@@ -127,8 +127,8 @@ def _is_a_face(emoji: str, what: str) -> str:
 class ScenePersona(_Strict):
     """How a member appears to the audience, in this scene."""
 
-    name: str = Field(default="", description="The name the audience sees; its application's when unsaid")
-    face: str = Field(default="", description="One emoji; its application's when unsaid")
+    name: str = Field(default="", description="The name the audience sees; its agent's when unsaid")
+    face: str = Field(default="", description="One emoji; its agent's when unsaid")
     line: str = Field(default="", description="One line of *who I am here*")
 
     @field_validator("face")
@@ -143,22 +143,22 @@ class SceneCastMember(_Strict):
     On a staged team, it names a member of the team (`member`) and says only
     how it appears here (`persona`) and what it is for in this scene
     (`brief`). Written inline — a scene with no `team` — it is the member:
-    what it is (`app`, `ref` or `server`), its `role`, where it `runs_in`
+    what it is (`agent`, `ref` or `server`), its `role`, where it `runs_in`
     and whom it `talks_to`, as a team member says them.
     """
 
     member: str = Field(..., description="Its id: in the team, or in this cast")
-    app: str = Field(default="", description="Inline: the application it is, `id` or `id:version`")
+    agent: str = Field(default="", description="Inline: the agent it is, `id` or `id:version`")
     ref: str = Field(default="", description="Inline: the agent it is, `id` or `id:version`")
     server: str = Field(default="", description="Inline: the MCP server it is, a system of the scene")
     role: Optional[TeamRole] = Field(default=None, description="Inline: what it is for, structurally")
     runs_in: Optional[TeamPlace] = Field(default=None, description="Inline: `browser` or `runtime`")
     talks_to: List[TeamLink] = Field(default_factory=list, description="Inline: whom it asks, and over what")
     persona: ScenePersona = Field(default_factory=ScenePersona, description="How it appears on stage")
-    brief: str = Field(default="", description="What it is for in this scene, over its application's instructions")
+    brief: str = Field(default="", description="What it is for in this scene, over its agent's instructions")
     overrides: Dict[str, Any] = Field(
         default_factory=dict,
-        description="What it plays differently of its application here: `model`, `instructions`, `skills`, `context`",
+        description="What it plays differently of its agent here: `model`, `instructions`, `skills`, `context`",
     )
 
     @field_validator("overrides")
@@ -169,13 +169,13 @@ class SceneCastMember(_Strict):
     @property
     def is_defined(self) -> bool:
         """Whether the member is written here rather than taken from a team."""
-        return bool(self.app or self.ref or self.server)
+        return bool(self.agent or self.ref or self.server)
 
     def as_team_member(self) -> TeamMember:
         """The team member an inline cast member is."""
         return TeamMember(
             id=self.member,
-            app=self.app,
+            agent=self.agent,
             ref=self.ref,
             server=self.server,
             role=self.role or TeamRole.CONTRIBUTOR,
@@ -262,7 +262,7 @@ class AnswerKind(str, Enum):
     IMAGE = "image"
     #: The sources it read, as cards that open (the catalog's Evidence).
     SOURCES = "sources"
-    #: A choice as buttons that answer the application.
+    #: A choice as buttons that answer the agent.
     CHOICE = "choice"
     #: A choice whose action does more than read: asked of a person, refused to a visitor.
     APPROVAL = "approval"
@@ -514,8 +514,8 @@ class SceneRehearsal(_Strict):
     beats: List[RehearsalBeat] = Field(default_factory=list, description="Each beat's expected shape")
     within: str = Field(default="", pattern=rf"^(?:{DURATION})?$", description="The time the whole scene may take")
     recording: Optional[SceneRecording] = Field(default=None, description="A recording, for when it cannot play live")
-    verified: AppVerified = Field(
-        default_factory=lambda: AppVerified(),
+    verified: AgentVerified = Field(
+        default_factory=lambda: AgentVerified(),
         description="What was verified live, what runs on recorded data, and what is not verified yet",
     )
 
@@ -583,7 +583,7 @@ class SceneKind(str, Enum):
 
 
 class SceneActor(_Strict):
-    """Somebody on a scripted scene: a person, an application, a company — never a team member."""
+    """Somebody on a scripted scene: a person, an agent, a company — never a team member."""
 
     id: str = Field(..., description="Its id, as the lines name it")
     name: str = Field(..., description="The name the audience sees")
@@ -769,7 +769,7 @@ class SceneSpec(_Strict):
                 emoji=self.emoji,
                 orchestration_protocol="a2a",
                 execution_mode=TeamExecutionMode.SUPERVISOR,
-                supervisor=TeamSupervisor(name=front.persona.name or front.member, app=front.app, ref=front.ref),
+                supervisor=TeamSupervisor(name=front.persona.name or front.member, agent=front.agent, ref=front.ref),
                 entry=entry,
                 agents=[member.as_team_member() for member in self.cast],
             )
@@ -794,20 +794,20 @@ class SceneSpec(_Strict):
     def cast_of(self) -> List[SceneCastMember]:
         """The whole cast, resolved: every member of the team, each with its persona filled.
 
-        The persona's name is the cast's, else the application's, else the
-        member's display name; its face the cast's, else the application's;
+        The persona's name is the cast's, else the agent's, else the
+        member's display name; its face the cast's, else the agent's;
         the brief the cast's, else the member's goal in the team.
         """
         team = self.team_of()
         resolved: List[SceneCastMember] = []
         for member in team.agents:
             said = self.cast_member(member.id)
-            app = APP_CATALOGUE.get(member.app.split(":")[0]) if member.app else None
+            agent = AGENT_CATALOGUE.get(member.agent.split(":")[0]) if member.agent else None
             persona = said.persona if said else ScenePersona()
             resolved.append(
                 SceneCastMember(
                     member=member.id,
-                    app=member.app,
+                    agent=member.agent,
                     ref=member.ref,
                     server=member.server,
                     role=member.role,
@@ -815,8 +815,8 @@ class SceneSpec(_Strict):
                     talks_to=list(member.talks_to),
                     overrides=dict(said.overrides) if said else {},
                     persona=ScenePersona(
-                        name=persona.name or (app.name if app else member.display_name),
-                        face=persona.face or (app.emoji if app else ""),
+                        name=persona.name or (agent.name if agent else member.display_name),
+                        face=persona.face or (agent.emoji if agent else ""),
                         line=persona.line,
                     ),
                     brief=(said.brief if said else "") or member.goal,
@@ -851,14 +851,18 @@ def _id_of(ref: str) -> str:
     return ref.split(":")[0]
 
 
-def _app_of(member: TeamMember) -> Optional[AppSpec]:
-    return APP_CATALOGUE.get(_id_of(member.app)) if member.app else None
+def _agent_of(member: TeamMember) -> Optional[AgentSpec]:
+    """The agent a member is, flat over what it extends (`resolve_agent`), or None."""
+    from ..agents import resolve_agent  # noqa: PLC0415
+
+    agent = AGENT_CATALOGUE.get(_id_of(member.agent)) if member.agent else None
+    return resolve_agent(agent) if agent is not None else None
 
 
 def _reaches(member: TeamMember, team: TeamSpec, server_id: str) -> bool:
-    """Whether a member reaches a system: through its application's connection, or a team link."""
-    app = _app_of(member)
-    if app is not None and any(_id_of(connection.server) == server_id for connection in app.connections):
+    """Whether a member reaches a system: through its agent's connection, or a team link."""
+    agent = _agent_of(member)
+    if agent is not None and any(_id_of(connection.server) == server_id for connection in agent.mcp_servers):
         return True
     for link in member.talks_to:
         asked = team.member(link.member)
@@ -869,9 +873,9 @@ def _reaches(member: TeamMember, team: TeamSpec, server_id: str) -> bool:
 
 def _tool_problem(member: TeamMember, name: str, server_id: str, tool: str, does: Optional[ActionClass]) -> Optional[str]:
     """Why a tool of a system is not one a member may use, or None."""
-    app = _app_of(member)
-    if app is not None:
-        connections = [connection for connection in app.connections if _id_of(connection.server) == server_id]
+    agent = _agent_of(member)
+    if agent is not None:
+        connections = [connection for connection in agent.mcp_servers if _id_of(connection.server) == server_id]
         if connections and not any(connection.reaches(tool) for connection in connections):
             return f"'{tool}', a tool no connection of {name} offers."
     server = server_specs().get(server_id)
@@ -903,13 +907,12 @@ def harness_of(member: TeamMember) -> str:
     A member that runs one acts in a workspace, its steps decided by the
     Shield; the framework agents (`pydantic-ai`, `vercel-ai`) do not.
     """
-    app = _app_of(member)
-    if app is None or not app.agent:
+    agent = _agent_of(member)
+    if agent is None:
         return ""
-    from ..apps import _agent_of
     from ..harnesses import BUILTIN_HARNESSES
 
-    harness = str((_agent_of(app) or {}).get("harness") or "")
+    harness = agent.harness
     return "" if harness in BUILTIN_HARNESSES else harness
 
 
@@ -1121,13 +1124,13 @@ def _move_problems(
 
 
 def scene_setup(scene: SceneSpec) -> List[str]:
-    """What a scene names that is not offered today, in sentences: its members' applications' setup."""
+    """What a scene names that is not offered today, in sentences: its members' agents' setup."""
     setup: List[str] = []
     if scene.kind is SceneKind.SCRIPTED:
         return setup
     for member in scene.team_of().agents:
-        app = _app_of(member)
-        for sentence in app_setup(app) if app is not None else []:
+        agent = _agent_of(member)
+        for sentence in agent_setup(agent) if agent is not None else []:
             if sentence not in setup:
                 setup.append(sentence)
     return setup

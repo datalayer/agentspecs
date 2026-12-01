@@ -74,7 +74,7 @@ goal: >-
   Geocode portfolios, overlay hazard layers, and quantify catastrophe exposure with lineage.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

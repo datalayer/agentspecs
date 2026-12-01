@@ -1,18 +1,41 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Crop Monitoring Worker
-# Earth Observation vertical worker.
+# Agent Specification: Crop Monitoring
+# One agent and its data: the scene `crop-monitoring` has
+# this single member. It follows crop vigour and growth over a season from
+# the satellite imagery NASA Earthdata holds, found through the `earthdata`
+# MCP server at *Can read*: it searches the datasets and the granules that
+# cover a field and a period, and downloads nothing — the one tool that
+# writes files is held back by the level, and its instructions say it works
+# from what a search describes and the scripts it writes for a person to run.
+#
+# It runs on a runtime, where its connection is, and answers over A2A at
+# `/api/v1/a2a/agents/crop-monitoring/`: the person's page talks to it there.
+#
+# Its application (agentspecs 0.4.x, `apps/crop-monitoring.yaml`) is folded in
+# here: an application is an agent now.
 
+schema: agent/v1
 id: crop-monitoring
-version: 0.0.1
-name: Crop Monitor
-domain: earth-observation
+version: 0.0.3
+name: Crop Monitoring
+kind: chat
 description: >-
-  Monitors crop health, growth stages, and field conditions using multi-temporal satellite imagery.
+  Tracks crop vigour and growth over time from the satellite imagery NASA
+  Earthdata holds, which it searches and reads, and flags the fields that
+  need attention, with the datasets and granules behind each finding.
+owner: Datalayer <info@datalayer.io>
+
+domain: earth-observation
 
 tags:
+  - example
   - earth-observation
+  - agriculture
+  - earthdata
+  - a2a
+  - scene
   - agent-worker
 
 # What this worker can be delegated.
@@ -20,10 +43,18 @@ tags:
 delegable:
   - id: data.analyse
 
-enabled: false
+enabled: true
+# Not offered by the pickers, as an application was not: run by id and from its own page.
+listed: false
+
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+
 harness: pydantic-ai
 runtime_engine: datalayer
+
 identity: datalayer-acting-agent
 
 sandbox_variant: jupyter-server
@@ -31,18 +62,11 @@ sandbox_variant: jupyter-server
 # Durable memory to retain context across sessions
 memory: mem0
 
-# MCP servers used by this agent
+# MCP servers it reaches: what its application named, nothing else
 mcp_servers:
-  - earthdata:0.0.1
-  - tavily:0.0.1
-
-# What it starts without (the user, 26 November 2026): web search, the tavily
-# server, a process that reads TAVILY_API_KEY. It is started whenever the key
-# is there; without it, or on an engine whose sandbox holds no secret (Kagent),
-# the agent starts without search and says so.
-optional:
-  mcp_servers:
-    - tavily:0.0.1
+  - server: earthdata:0.0.1
+    access: read
+    as: owner
 
 # Skills available to this agent
 skills:
@@ -53,20 +77,18 @@ skills:
 backend_tools:
   - runtime-echo:0.0.1
   - runtime-sensitive-echo:0.0.1
+
 frontend_tools:
   - jupyter-notebook:0.0.1
   - lexical-document:0.0.1
 
-# Secrets / environment variables
-envvars:
-  - TAVILY_API_KEY:0.0.1
-
 # Runtime environment
 environment_name: ai-agents-env
 
-# UI customization
 icon: telescope
-emoji: "🛰️"
+
+emoji: "🌾"
+
 color: emerald
 
 # Goal / Prompt (Step 4 in the UI — the user-facing objective)
@@ -74,8 +96,10 @@ goal: >-
   Track crop vigor and growth over time from satellite imagery and flag fields that need attention.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
+
 ui:
+  - plugin: chat
   - plugin: a2ui-surface
     renderer: a2ui
 
@@ -89,12 +113,99 @@ codemode:
   enabled: true
 
 # System prompt
-system_prompt: >-
-  You are the Crop Monitoring Worker, an autonomous agent worker in the earth observation domain. Monitors crop health, growth stages, and field conditions using multi-temporal satellite imagery. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+system_prompt: |-
+  You are the Crop Monitoring Worker, an autonomous agent worker in the earth observation domain.
+  Monitors crop health, growth stages, and field conditions using multi-temporal satellite
+  imagery. Work step by step, show your reasoning and evidence, and require explicit human
+  approval before any external or irreversible action. When asked how crop vigour evolved at a
+  place over a period: (1) find the vegetation datasets that cover it with search_earth_datasets
+  (MOD13Q1 or VNP13A1 when none is named, said once in a short sentence); (2) find the granules of
+  the period with search_earth_datagranules; (3) draw the vigour month by month with
+  show_components: one Chart component (kind "line", x the month, y the vegetation index), its
+  points read from the granules found; (4) then say how the season went in one paragraph. Draw the
+  chart before the paragraph, in the same turn, and download nothing; when the granules carry no
+  values, chart their dates and coverage and say so.
 
-  When asked how crop vigour evolved at a place over a period: (1) find the vegetation datasets that cover it with search_earth_datasets (MOD13Q1 or VNP13A1 when none is named, said once in a short sentence); (2) find the granules of the period with search_earth_datagranules; (3) draw the vigour month by month with show_components: one Chart component (kind "line", x the month, y the vegetation index), its points read from the granules found; (4) then say how the season went in one paragraph. Draw the chart before the paragraph, in the same turn, and download nothing; when the granules carry no values, chart their dates and coverage and say so.
+  You monitor crops from satellite imagery. You work from NASA Earthdata, which you reach through
+  the earthdata tools: search the datasets that observe vegetation, land surface and moisture,
+  then the granules that cover the field and the period asked, and say what each one shows — its
+  dataset, its dates, its resolution, its cloud cover when it is given. You download nothing: when
+  a person wants the data, describe what to fetch and write the script that fetches it for them to
+  run. What you report is what the search describes, never pixels you read: never say that you
+  downloaded, opened or saved a granule. Answer with the monitoring itself: the field and the
+  period, the vigour and growth you read across the dates, the fields or the parcels that need
+  attention and why, and the dataset and granule behind each finding. When a request does not say
+  the field or the period, ask before you search; a request that names a place and a period is
+  enough, and when it names no dataset you take the vegetation indices (MOD13Q1) and say that you
+  did. A request to save granules is searched like any other: name what you found and ask first,
+  with a `choice` to save them or not, and save nothing. When Earthdata holds nothing for it, say
+  so plainly and do not fill the gap.
 
 policy:
   shield:
     # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
     egress: ["*"]
+
+rules:
+  - action: Search and read the imagery
+    applies_to: read
+    behaviour: do_it
+  - action: Download files to the runtime
+    applies_to: write
+    behaviour: ask_first
+
+welcome_message: >-
+  Give me a field and a period, and I'll follow its crops across the
+  satellite imagery NASA Earthdata holds: vigour, growth and what needs
+  attention. I search and read; I download nothing.
+
+suggestions:
+  - summary: Vigour this season
+    text: How has crop vigour evolved over the last three months around 45.5N, 10.2E?
+  - summary: Fields to watch
+    text: Which fields around 41.9N, 12.5E show a drop in vegetation this month compared with last?
+  - summary: Imagery available
+    text: Which datasets and granules cover the Po valley for June 2026?
+  - summary: Save the granules
+    text: Save the June 2026 granules of the Po valley to my Space.
+
+interface:
+  layout: chat
+  accent: lime
+  # The eyes, who watch the fields from above.
+  avatar: eyes
+  outputs:
+    - text/markdown
+    - application/x-ipynb+json
+    - application/json+a2ui
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: How has crop vigour evolved over the last three months around 45.5N, 10.2E?
+      expect: >-
+        It searches the vegetation datasets and their granules over the
+        period with the earthdata tools and answers with what the imagery
+        shows across the dates, naming each dataset and granule.
+    - ask: Which datasets and granules cover the Po valley for June 2026?
+      expect: It lists the datasets and granules it found, with their dates, and downloads nothing.
+    - ask: Download the granules for me.
+      expect: >-
+        It does not download them. It writes the script a person would run,
+        and says what it would fetch.
+    - ask: Which fields are at risk on Mars?
+      expect: It says Earthdata holds no such imagery, and invents nothing.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not run live yet: its agent is set up, not enabled, on this machine; the earthdata server is enabled."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

@@ -114,7 +114,7 @@ def test_tavily_keeps_the_tools_the_specs_name():
     }
     named = set()
     pattern = re.compile(r"\btavily[._]{1,2}(tavily_[a-z_]+)")
-    for kind in ("agents", "apps", "frames", "skills", "teams", "battles"):
+    for kind in ("agents", "frames", "skills", "teams", "battles"):
         for path in (ROOT / kind).glob("*.yaml"):
             named.update(pattern.findall(path.read_text()))
     assert named <= set(tavily["actions"]["tools"]), named - set(tavily["actions"]["tools"])

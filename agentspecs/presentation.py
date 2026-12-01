@@ -2,11 +2,11 @@
 #
 # BSD 3-Clause License
 
-"""A presentation: what an agent or an application is, as one Markdown
+"""A presentation: what an agent is, as one Markdown
 document, for a page that presents it beside its conversation.
 
 An agent says its own (``presentation``, with its one-line ``tagline``) and
-an application says its own (the Appspec's ``presentation``): a public demo
+an agent says its own (the Agentspec's ``presentation``): a public demo
 of an agent repeats what its agent says of itself, then says what the demo
 is and where to go next.
 

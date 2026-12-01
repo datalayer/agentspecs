@@ -63,7 +63,7 @@ goal: >-
   Reconcile bank feeds against the ledger, auto-match transactions, and flag exceptions for review.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

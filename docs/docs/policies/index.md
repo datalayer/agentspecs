@@ -4,7 +4,7 @@
 
 The Shield's policy document: one schema, the
 `agent-shield` package's, carried here verbatim as `policies/shield-policy.schema.json`.
-One document per scope — the organization's in IAM, the application's Rules read
+One document per scope — the organization's in IAM, the agent's Rules read
 into the team's, the session's — the strictest scope deciding first, the first
 decision winning, a lower scope only tightening. The catalogue holds the documents
 the platform ships or shows, each wrapped under the catalogue's fields.

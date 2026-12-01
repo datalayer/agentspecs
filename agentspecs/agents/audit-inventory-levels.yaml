@@ -66,19 +66,20 @@ goal: >-
   generate reorder recommendations, and compile audit reports with findings.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Inventory Accuracy
-    category: coding
-    task_count: 500
-  - name: Forecast Precision
-    category: reasoning
-    task_count: 300
+  suites:
+    - name: Inventory Accuracy
+      category: coding
+      task_count: 500
+    - name: Forecast Precision
+      category: reasoning
+      task_count: 300
 
 # Advanced settings
 advanced:
@@ -91,11 +92,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 */6 * * *"
-  description: Every 6 hours
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 */6 * * *"
+    description: Every 6 hours
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Guardrails
 guardrails:
@@ -130,7 +131,7 @@ output:
   storage: /outputs/inventory-audit/
 
 # Notifications
-notifications:
+notification_addresses:
   email: linda.m@company.com
   slack: "#inventory-ops"
 

@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Scene: Your Application, a Company, scripted. It plays
-# an application published as a company (slice 3),
+# Scene: Your Agent, a Company, scripted. It plays
+# an agent published as a company (slice 3),
 # as written from the Personal Agent Protocol SDK's demo companies — their
 # answers, proposals and results word for word — with nothing live behind it.
 # The audience takes the person's part where the person decides.
@@ -11,8 +11,8 @@ schema: agent.scene/v1
 id: poppy-your-application-a-company
 version: 0.0.1
 kind: scripted
-name: Your Application, a Company
-description: An application built in the Studio answers people’s own agents as a company does.
+name: Your Agent, a Company
+description: An agent built in the Studio answers people’s own agents as a company does.
 tags:
 - stage
 - poppy
@@ -22,11 +22,11 @@ actors:
 - id: maker
   name: Maker
   face: 🛠️
-  is: who builds the application
+  is: who builds the agent
 - id: app
   name: Exchange desk
   face: 🏪
-  is: an application on Datalayer
+  is: an agent on Datalayer
 - id: visitor-agent
   name: Sam’s agent
   face: 🤖
@@ -50,7 +50,7 @@ lines:
 - from: visitor-agent
   to: app
   says: 'Finds Exchange desk by its domain and asks, before Sam signed in: “Do you exchange jackets?”'
-  how: The application answers what anybody may ask, as its Maker allowed.
+  how: The agent answers what anybody may ask, as its Maker allowed.
 - from: app
   to: visitor-agent
   says: “Yes. Sign in to see your orders.”
@@ -98,5 +98,5 @@ lines:
       - Sam
     - - Done
       - Once
-live: The Studio’s card to make an application a company is built; its own domain and the company answering
+live: The Studio’s card to make an agent a company is built; its own domain and the company answering
   on Datalayer wait for the services to be shipped.

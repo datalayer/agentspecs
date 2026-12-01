@@ -22,5 +22,5 @@ packages:
   typescript: ["@datalayer/personal-agent-protocol"]
 # Its tools' action classes, under protocol-tools/ (agentspecs.actions).
 protocol_tools: ["poppy"]
-# The Appspec block it is configured by: refused unless `protocols` lists it.
-appspec_block: pap
+# The Agentspec block it is configured by: refused unless `protocols` lists it.
+agentspec_block: pap

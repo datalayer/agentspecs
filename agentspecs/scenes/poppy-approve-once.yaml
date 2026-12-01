@@ -26,7 +26,7 @@ actors:
 - id: agent
   name: Her agent
   face: 🤖
-  is: an application on Datalayer, working for Ada
+  is: an agent on Datalayer, working for Ada
 - id: manzanita
   name: Manzanita Outfitters
   face: 🧥

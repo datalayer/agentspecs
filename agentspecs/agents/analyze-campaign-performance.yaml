@@ -70,22 +70,23 @@ goal: >-
   generate budget reallocation recommendations to maximise ROAS.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Data Ingestion Completeness
-    category: coding
-    task_count: 400
-  - name: Anomaly Detection Precision
-    category: reasoning
-    task_count: 300
-  - name: ROAS Optimisation Impact
-    category: coding
-    task_count: 200
+  suites:
+    - name: Data Ingestion Completeness
+      category: coding
+      task_count: 400
+    - name: Anomaly Detection Precision
+      category: reasoning
+      task_count: 300
+    - name: ROAS Optimisation Impact
+      category: coding
+      task_count: 200
 
 # Codemode
 codemode:
@@ -106,11 +107,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 */4 * * *"
-  description: Every 4 hours for cross-platform campaign data sync and analysis
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 */4 * * *"
+    description: Every 4 hours for cross-platform campaign data sync and analysis
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Output configuration
 output:
@@ -151,7 +152,7 @@ guardrails:
       per_month: "5M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: marketing@company.com
   slack: "#campaign-analytics"
 

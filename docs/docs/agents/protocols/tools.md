@@ -75,5 +75,5 @@ an MCP server of the catalogue.
 | `agentic-commerce` | `acp` | `acp` | `acp_get_checkout` read; `acp_create_checkout`, `acp_update_checkout`, `acp_cancel_checkout` write; `acp_complete` buy | Checking out at a seller over ACP. |
 | `pact` | `pact` | `pact` | `pact_brand`, `pact_ask`, `pact_sign_in`, `pact_sign_in_status` read; `pact_ask_for_person`, `pact_disconnect` write | A personal agent at a business's agent, through Datalayer's MCP gateway. |
 | `poppy` | `poppy` | `pap` | `pap_company`, `pap_sign_in`, `pap_sign_in_status`, `pap_read`, `pap_mcp_tools` read; `pap_propose`, `pap_mcp_call`, `pap_disconnect` write; `pap_ask`, `pap_handoff`, `pap_feedback` send; `pap_confirm` write and buy | A person's agent at a company, through Datalayer's MCP gateway. |
-| `signed-fetch` | `web-bot-auth` | `signed-fetch` | `signed_fetch` read | Reading a page at a site the application names, signed, through Datalayer's MCP gateway. |
+| `signed-fetch` | `web-bot-auth` | `signed-fetch` | `signed_fetch` read | Reading a page at a site the agent names, signed, through Datalayer's MCP gateway. |
 | `ucp` | `ucp` | `ucp` | `ucp_search`, `ucp_get_checkout`, `ucp_get_order` read; `ucp_create_checkout`, `ucp_update_checkout`, `ucp_cancel_checkout` write; `ucp_complete` buy | Shopping at a merchant over UCP. |

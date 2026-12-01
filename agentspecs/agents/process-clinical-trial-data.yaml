@@ -68,22 +68,23 @@ goal: >-
   submission-ready datasets with full validation and audit trails.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: SDTM Mapping Accuracy
-    category: coding
-    task_count: 500
-  - name: Adverse Event Detection Rate
-    category: safety
-    task_count: 300
-  - name: Data Quality Score
-    category: reasoning
-    task_count: 200
+  suites:
+    - name: SDTM Mapping Accuracy
+      category: coding
+      task_count: 500
+    - name: Adverse Event Detection Rate
+      category: safety
+      task_count: 300
+    - name: Data Quality Score
+      category: reasoning
+      task_count: 200
 
 # Codemode
 codemode:
@@ -104,10 +105,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: event
-  description: Triggered on new data batch arrival from clinical sites
-  prompt: "Handle this event trigger: Triggered on new data batch arrival from clinical sites"
+triggers:
+  - type: event
+    event: clinical_data_batch_arrived
+    description: Triggered on new data batch arrival from clinical sites
+    prompt: "Handle this event trigger: Triggered on new data batch arrival from clinical sites"
 
 # Output configuration
 output:
@@ -156,7 +158,7 @@ guardrails:
       per_month: "5M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: clinical-ops@company.com
   slack: "#clinical-data"
 

@@ -5,7 +5,7 @@
 """Guard specifications.
 
 A *Guard* is a reusable verification and protection component: it checks
-whether the output or the action of a Cog or an Op is correct, safe,
+whether the output or the action of an agent or an Op is correct, safe,
 policy-compliant and ready for use. Guards check; Gates (``agentspecs.gates``)
 decide. The idea, and the words, are the Intelligence Hub whitepaper's
 (section 5.1).
@@ -19,7 +19,7 @@ A Guard is that verification. ``extends`` names the Policy, ``id`` or
 refused. Resolution does not merge the Policy into the Guard: the resolved
 Guard carries ``policy``, the Policy's ``id:version``, and :func:`policy_of`
 gives the :class:`~agentspecs.policies.PolicySpec` — the standard the Guard
-checks against, and the bounds it runs within when the Guard is itself a Cog
+checks against, and the bounds it runs within when the Guard is itself an agent
 or a person — beside what the Guard adds: which of the seven categories it
 is, at which stages of an Op it runs, what it checks, and the signals it
 reports for a Gate to decide on.
@@ -77,7 +77,7 @@ class GuardMethod(str, Enum):
     """Code decides: a schema, a reconciliation, a rule."""
 
     COG = "cog"
-    """A Cog judges, where the check needs interpretation."""
+    """An agent judges, where the check needs interpretation."""
 
     HUMAN = "human"
     """A person judges."""
@@ -121,7 +121,7 @@ class GuardSpec(BaseModel):
     )
     check: str = Field(
         ...,
-        description="What is verified, written so that code, a Cog or a person can run it",
+        description="What is verified, written so that code, an agent or a person can run it",
     )
     signals: list[GuardSignal] = Field(
         default_factory=list,

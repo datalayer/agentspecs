@@ -7,7 +7,7 @@ title: Components
 
 # The catalog of visual components
 
-Every UI plugin, and the visual components each renders, by the name a surface gives them. A component no UI plugin renders is not in the catalog: an Appspec that names one is refused (see [UI](./index.mdx)).
+Every UI plugin, and the visual components each renders, by the name a surface gives them. A component no UI plugin renders is not in the catalog: an Agentspec that names one is refused (see [UI](./index.mdx)).
 
 | UI plugin | Registered as | Renderers | Catalog | Components |
 | --- | --- | --- | --- | --- |

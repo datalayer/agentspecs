@@ -5,14 +5,14 @@
 """Stage specifications.
 
 A *Stage* is something of the catalogue put on stage: a scene played whole,
-one application, or a Battle — and where it plays. It composes what the
+one agent, or a Battle — and where it plays. It composes what the
 catalogue already holds; it is not a second notion beside Scenes,
-Applications and Battles. A Stage says:
+Agents and Battles. A Stage says:
 
-- what is on it: exactly one of `scene`, `app` and `battle`, by `id` or
+- what is on it: exactly one of `scene`, `agent` and `battle`, by `id` or
   `id:version`;
 - where its members play on Datalayer: `deployments`, each member of the
-  scene (or the application itself) to the slug of the deployment that
+  scene (or the agent itself) to the slug of the deployment that
   answers for it — the platform account's, for the always-on Stages
   Datalayer declares; nothing for a scripted scene, which plays in the page, and
   nothing for a Battle, which plays on the visitor's own key;
@@ -21,8 +21,8 @@ Applications and Battles. A Stage says:
 Its name, its face and its description are what it stages says of itself,
 unless the Stage says otherwise.
 
-A Stage refuses, as it is read: two of `scene`, `app` and `battle`, or none;
-a scene, an application or a Battle the catalogue does not hold; a member in
+A Stage refuses, as it is read: two of `scene`, `agent` and `battle`, or none;
+a scene, an agent or a Battle the catalogue does not hold; a member in
 `deployments` that is not on the scene's stage; deployments on a scripted
 scene or on a Battle; an id or a slug that is not one.
 """
@@ -48,8 +48,8 @@ class StageKind(str, Enum):
 
     #: A scene of the catalogue, played whole.
     SCENE = "scene"
-    #: One application of the catalogue.
-    APP = "app"
+    #: One agent of the catalogue.
+    AGENT = "agent"
     #: A Battle of the catalogue.
     BATTLE = "battle"
 
@@ -69,7 +69,7 @@ class StageSpec(_Strict):
     name: str = Field(default="", description="Display name; what it stages is named when unsaid")
     description: str = Field(default="", description="What it shows; what it stages says when unsaid")
     scene: str = Field(default="", description="A scene of the catalogue, `id` or `id:version`, played whole")
-    app: str = Field(default="", description="An application of the catalogue, `id` or `id:version`")
+    agent: str = Field(default="", description="An agent of the catalogue, `id` or `id:version`")
     battle: str = Field(default="", description="A Battle of the catalogue, `id` or `id:version`")
     deployments: Dict[str, str] = Field(
         default_factory=dict,
@@ -100,10 +100,10 @@ class StageSpec(_Strict):
 
     @model_validator(mode="after")
     def _one_thing_on_it(self) -> "StageSpec":
-        named = [kind for kind, ref in (("scene", self.scene), ("app", self.app), ("battle", self.battle)) if ref]
+        named = [kind for kind, ref in (("scene", self.scene), ("agent", self.agent), ("battle", self.battle)) if ref]
         if len(named) != 1:
             raise ValueError(
-                f"stage {self.id!r} puts one thing on stage: a `scene`, an `app` or a `battle`, "
+                f"stage {self.id!r} puts one thing on stage: a `scene`, an `agent` or a `battle`, "
                 f"not {', '.join(named) if named else 'nothing'}"
             )
         if self.battle and self.deployments:
@@ -113,12 +113,12 @@ class StageSpec(_Strict):
     @property
     def kind(self) -> StageKind:
         """What is on it."""
-        return StageKind.SCENE if self.scene else StageKind.APP if self.app else StageKind.BATTLE
+        return StageKind.SCENE if self.scene else StageKind.AGENT if self.agent else StageKind.BATTLE
 
     @property
     def stages(self) -> str:
-        """What it stages: the scene's, the app's or the Battle's reference."""
-        return self.scene or self.app or self.battle
+        """What it stages: the scene's, the agent's or the Battle's reference."""
+        return self.scene or self.agent or self.battle
 
 
 def _versioned(stage: StageSpec, ref: str, found: Any, what: str) -> Any:
@@ -143,16 +143,16 @@ def _members_of(scene: Any) -> List[str]:
 
 
 def staged_of(stage: StageSpec) -> Any:
-    """What a Stage stages, from the catalogue: the scene, the app or the Battle; raised when it is not there."""
+    """What a Stage stages, from the catalogue: the scene, the agent or the Battle; raised when it is not there."""
     # Imported here: the catalogues are heavy, and a Stage read on its own stays light.
     if stage.scene:
         from ..scenes import get_scene  # noqa: PLC0415
 
         return _versioned(stage, stage.scene, get_scene(stage.scene), "a scene")
-    if stage.app:
-        from ..apps import get_app  # noqa: PLC0415
+    if stage.agent:
+        from ..agents import get_agent  # noqa: PLC0415
 
-        return _versioned(stage, stage.app, get_app(stage.app), "an app")
+        return _versioned(stage, stage.agent, get_agent(stage.agent), "an agent")
     from ..battles import get_battle  # noqa: PLC0415
 
     return _versioned(stage, stage.battle, get_battle(stage.battle), "a Battle")
@@ -172,10 +172,10 @@ def _check_references(stage: StageSpec) -> Any:
                     f"stage {stage.id!r} deploys {member!r}, who is not on the stage of scene {staged.id!r} "
                     f"({', '.join(members)})"
                 )
-    elif stage.app:
+    elif stage.agent:
         for member in stage.deployments:
             if member != staged.id:
-                raise StageError(f"stage {stage.id!r} deploys {member!r}; the one application on it is {staged.id!r}")
+                raise StageError(f"stage {stage.id!r} deploys {member!r}; the one agent on it is {staged.id!r}")
     return staged
 
 

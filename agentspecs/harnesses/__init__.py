@@ -301,7 +301,7 @@ class HarnessTerms(_Strict):
 
 
 class HarnessSkills(_Strict):
-    """Where the Shield writes an application's skills for it."""
+    """Where the Shield writes an agent's skills for it."""
 
     format: SkillsFormat = Field(description="skill-md, or none")
     dir: str = Field(default="", description="The directory of the workspace it reads skills from")

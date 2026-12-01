@@ -14,7 +14,7 @@ tags:
   - output
 
 enabled: false
-protocol: vercel-ai
+transport: vercel-ai
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 harness: pydantic-ai
 runtime_engine: datalayer
@@ -97,7 +97,6 @@ system_prompt: |
   screen — do not apologise for it or offer to fix the code.
 
 system_prompt_codemode_addons: null
-trigger: null
 
 policy:
   shield:

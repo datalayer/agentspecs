@@ -13,24 +13,7 @@
       "title": "ActionClass",
       "type": "string"
     },
-    "AnswerKind": {
-      "description": "What kind of answer comes back, and what the page shows.",
-      "enum": [
-        "words",
-        "table",
-        "chart",
-        "notebook",
-        "map",
-        "file",
-        "image",
-        "sources",
-        "choice",
-        "approval"
-      ],
-      "title": "AnswerKind",
-      "type": "string"
-    },
-    "AppVerified": {
+    "AgentVerified": {
       "additionalProperties": false,
       "description": "What was verified, and how, each in a sentence a person reads.\n\nAn example says it on its card and on its page: what was tried live,\nwhat runs on recorded data instead, and what is not verified yet. Said\nby whoever tried it; nothing here is computed.",
       "properties": {
@@ -59,8 +42,25 @@
           "type": "array"
         }
       },
-      "title": "AppVerified",
+      "title": "AgentVerified",
       "type": "object"
+    },
+    "AnswerKind": {
+      "description": "What kind of answer comes back, and what the page shows.",
+      "enum": [
+        "words",
+        "table",
+        "chart",
+        "notebook",
+        "map",
+        "file",
+        "image",
+        "sources",
+        "choice",
+        "approval"
+      ],
+      "title": "AnswerKind",
+      "type": "string"
     },
     "Backdrop": {
       "description": "How a stage is drawn, wherever the scene plays: the same cast, systems and links, in another look.",
@@ -146,7 +146,7 @@
     },
     "SceneActor": {
       "additionalProperties": false,
-      "description": "Somebody on a scripted scene: a person, an application, a company \u2014 never a team member.",
+      "description": "Somebody on a scripted scene: a person, an agent, a company \u2014 never a team member.",
       "properties": {
         "face": {
           "description": "One emoji, drawn before the name",
@@ -364,17 +364,17 @@
     },
     "SceneCastMember": {
       "additionalProperties": false,
-      "description": "A member of the cast.\n\nOn a staged team, it names a member of the team (`member`) and says only\nhow it appears here (`persona`) and what it is for in this scene\n(`brief`). Written inline \u2014 a scene with no `team` \u2014 it is the member:\nwhat it is (`app`, `ref` or `server`), its `role`, where it `runs_in`\nand whom it `talks_to`, as a team member says them.",
+      "description": "A member of the cast.\n\nOn a staged team, it names a member of the team (`member`) and says only\nhow it appears here (`persona`) and what it is for in this scene\n(`brief`). Written inline \u2014 a scene with no `team` \u2014 it is the member:\nwhat it is (`agent`, `ref` or `server`), its `role`, where it `runs_in`\nand whom it `talks_to`, as a team member says them.",
       "properties": {
-        "app": {
+        "agent": {
           "default": "",
-          "description": "Inline: the application it is, `id` or `id:version`",
-          "title": "App",
+          "description": "Inline: the agent it is, `id` or `id:version`",
+          "title": "Agent",
           "type": "string"
         },
         "brief": {
           "default": "",
-          "description": "What it is for in this scene, over its application's instructions",
+          "description": "What it is for in this scene, over its agent's instructions",
           "title": "Brief",
           "type": "string"
         },
@@ -385,7 +385,7 @@
         },
         "overrides": {
           "additionalProperties": true,
-          "description": "What it plays differently of its application here: `model`, `instructions`, `skills`, `context`",
+          "description": "What it plays differently of its agent here: `model`, `instructions`, `skills`, `context`",
           "title": "Overrides",
           "type": "object"
         },
@@ -641,7 +641,7 @@
       "properties": {
         "face": {
           "default": "",
-          "description": "One emoji; its application's when unsaid",
+          "description": "One emoji; its agent's when unsaid",
           "title": "Face",
           "type": "string"
         },
@@ -653,7 +653,7 @@
         },
         "name": {
           "default": "",
-          "description": "The name the audience sees; its application's when unsaid",
+          "description": "The name the audience sees; its agent's when unsaid",
           "title": "Name",
           "type": "string"
         }
@@ -714,7 +714,7 @@
           "description": "A recording, for when it cannot play live"
         },
         "verified": {
-          "$ref": "#/$defs/AppVerified",
+          "$ref": "#/$defs/AgentVerified",
           "description": "What was verified live, what runs on recorded data, and what is not verified yet"
         },
         "within": {
@@ -949,7 +949,7 @@
         "over": {
           "$ref": "#/$defs/TeamProtocol",
           "default": "a2a",
-          "description": "The protocol it is asked over: `a2a` to an agent, an application or a harness, `acp` to a harness, `mcp` to a server"
+          "description": "The protocol it is asked over: `a2a` to an agent or a harness, `acp` to a harness, `mcp` to a server"
         }
       },
       "required": [
@@ -959,7 +959,7 @@
       "type": "object"
     },
     "TeamPlace": {
-      "description": "Where a member's loop turns.\n\nA team of applications can be split between the person's page and a\nruntime: what reads the person's screen and talks to them turns in their\nbrowser, what reaches a company's systems turns on a runtime, where its\nconnections and its credentials are.",
+      "description": "Where a member's loop turns.\n\nA team of agents can be split between the person's page and a\nruntime: what reads the person's screen and talks to them turns in their\nbrowser, what reaches a company's systems turns on a runtime, where its\nconnections and its credentials are.",
       "enum": [
         "browser",
         "runtime"

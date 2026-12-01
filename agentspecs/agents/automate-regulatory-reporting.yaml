@@ -73,22 +73,23 @@ goal: >-
   and generate submission-ready compliance reports with full audit trails.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Evals
 evals:
-  - name: Risk Metric Accuracy
-    category: coding
-    task_count: 500
-  - name: Regulatory Rule Compliance
-    category: reasoning
-    task_count: 300
-  - name: Reconciliation Break Detection
-    category: coding
-    task_count: 200
+  suites:
+    - name: Risk Metric Accuracy
+      category: coding
+      task_count: 500
+    - name: Regulatory Rule Compliance
+      category: reasoning
+      task_count: 300
+    - name: Reconciliation Break Detection
+      category: coding
+      task_count: 200
 
 # Codemode
 codemode:
@@ -109,11 +110,11 @@ advanced:
 authorization_policy: ""
 
 # Trigger configuration
-trigger:
-  type: schedule
-  cron: "0 6 3 * *"
-  description: Monthly on the 3rd at 06:00 for regulatory reporting deadlines
-  prompt: "Run the scheduled workflow and produce the configured deliverable."
+triggers:
+  - type: schedule
+    cron: "0 6 3 * *"
+    description: Monthly on the 3rd at 06:00 for regulatory reporting deadlines
+    prompt: "Run the scheduled workflow and produce the configured deliverable."
 
 # Output configuration
 output:
@@ -153,7 +154,7 @@ guardrails:
       per_month: "6M"
 
 # Notifications
-notifications:
+notification_addresses:
   email: compliance@company.com
   slack: "#regulatory-reporting"
 

@@ -67,7 +67,7 @@ goal: >-
   Attribute portfolio performance to its drivers and produce a clear, auditable report.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

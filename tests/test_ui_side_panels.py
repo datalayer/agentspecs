@@ -159,11 +159,11 @@ def test_the_side_panels_and_the_notices_are_page_uis(ui_id, tools):
 @pytest.mark.parametrize("agent_id", sorted(SEVEN))
 def test_each_seed_agent_has_notices_and_its_placed_ui_its_side_panels(agent_id):
     agent = raw("agents", agent_id)
-    demo = raw("apps", SEVEN[agent_id])
+    demo = raw("agents", SEVEN[agent_id])
     sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
     plugins = {each["plugin"] for each in agent["ui"]}
     prompt = " ".join(agent["system_prompt"].split())
-    said = " ".join(demo["instructions"].split())
+    said = " ".join(demo["system_prompt_append"].split())
     # The notice, for all seven: named on both sides, and when to use it.
     assert "notices" in sets and "notices" in plugins
     assert {"plugin": "notices"} in demo["ui"]
@@ -194,15 +194,15 @@ def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
     steward = " ".join(raw("agents", "steward-aws")["system_prompt"].split())
     assert "Monthly saving" in steward and "=SUM(E2:E7)" in steward
     for demo in ("data-analyst-anonymous-shared", "aws-steward-anonymous-shared"):
-        said = " ".join(raw("apps", demo)["instructions"].split())
+        said = " ".join(raw("agents", demo)["system_prompt_append"].split())
         assert "sheetCreate" in said and "they too are tools you use here" in said
         assert "only" in said
     # The Analyst's demo now opens the live notebook and uses its cell tools.
-    analyst_demo = raw("apps", "data-analyst-anonymous-shared")
+    analyst_demo = raw("agents", "data-analyst-anonymous-shared")
     # Since e9fb357 the notebook is a tab of the right panel, beside the conversation.
     assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo["ui"]
     assert analyst_demo["interface"]["layout"] == "chat"
-    analyst_words = " ".join(analyst_demo["instructions"].split())
+    analyst_words = " ".join(analyst_demo["system_prompt_append"].split())
     assert "notebookReadAllCells" in analyst_words and "notebookInsertCell" in analyst_words
     assert "notebookRunCell" in analyst_words and "nothing ran here" not in analyst_words
 
@@ -236,6 +236,9 @@ def test_recent_workspace_plugins_all_have_ui_and_frontend_tool_specs():
 def test_only_the_agents_that_name_a_set_name_its_ui():
     for path in sorted((ROOT / "agents").glob("*.yaml")):
         agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if agent.get("extends"):
+            # Its sets are those of the agent it extends: its UI plugins are said over them.
+            continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
         for ui_id in ("side-panels", "notices"):
@@ -263,7 +266,7 @@ def test_spaces_is_a_page_ui_with_its_set():
 @pytest.mark.parametrize("agent_id", WITH_SPACES)
 def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
     agent = raw("agents", agent_id)
-    demo = raw("apps", SEVEN[agent_id])
+    demo = raw("agents", SEVEN[agent_id])
     sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
     assert {"page-document", "spaces"} <= sets
     for choices in (agent["ui"], demo["ui"]):
@@ -271,7 +274,7 @@ def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
         assert {"plugin": "spaces", "placement": "right", "tab": "Spaces"} in choices
     for words in (
         " ".join(agent["system_prompt"].split()),
-        " ".join(demo["instructions"].split()),
+        " ".join(demo["system_prompt_append"].split()),
     ):
         for tool in ("spacesList", "spacesListItems", "spacesListItemsOfType", "spacesOpenItem", "spacesSaveItem"):
             assert tool in words, f"{agent_id} is not told {tool}"
@@ -281,6 +284,9 @@ def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
 def test_only_the_agents_that_name_spaces_name_its_ui():
     for path in sorted((ROOT / "agents").glob("*.yaml")):
         agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if agent.get("extends"):
+            # Its sets are those of the agent it extends: its UI plugins are said over them.
+            continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
         assert ("spaces" in sets) == ("spaces" in plugins), f"{path.stem}: spaces is named on one side only"

@@ -29,7 +29,7 @@ delegable:
 
 # Enabled, out of the pickers (the user, 14 November 2026): /agents/new, the chats, the
 # assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
-# Runnable by id, and an application naming it runs with nothing to set up.
+# Runnable by id, and an agent naming it runs with nothing to set up.
 enabled: true
 listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
@@ -89,7 +89,7 @@ suggestions:
     summary: "AI agent news"
   - text: Find trending open-source Python projects on GitHub
     summary: "Trending Python projects"
-  - text: Research best practices for building RAG applications
+  - text: Research best practices for building RAG agents
     summary: "RAG best practices"
   - text: Compare popular JavaScript frameworks in 2024
     summary: "JavaScript frameworks 2024"
@@ -147,7 +147,6 @@ welcome_notebook: null
 welcome_document: null
 
 # No trigger — this is an interactive chat agent
-trigger: null
 
 policy:
   shield:

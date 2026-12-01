@@ -20,7 +20,7 @@ model: "bedrock:us.anthropic.claude-sonnet-5-5"
 harness: pydantic-ai
 runtime_engine: datalayer
 identity: datalayer-acting-agent
-protocol: a2a
+transport: a2a
 
 memory: ephemeral
 
@@ -56,7 +56,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

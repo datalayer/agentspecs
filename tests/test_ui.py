@@ -21,9 +21,14 @@ import yaml
 from pydantic import ValidationError
 
 from agentspecs import ui, ui_renderers
-from agentspecs.apps import AppSpec
+from agentspecs.agents import AgentSpec
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
+
+
+#: The agents that were applications: those the checks below hold to their interface.
+FORMER_APPS = {target["id"] for target in __import__("agentspecs.agents", fromlist=["renamed_ids"]).renamed_ids()["apps"].values()}
+
 
 
 def _yaml(folder: str, name: str) -> dict:
@@ -62,7 +67,7 @@ def test_a_ui_spec_says_where_its_plugin_is():
     """Each spec names its implementation: the package, a module under the plugin's folder, the export.
 
     A plugin registered per instance is exported as what makes it: a factory per
-    application, a list per source or UI spec.
+    agent, a list per source or UI spec.
     """
     for spec in ui.UI_CATALOGUE.values():
         implementation = spec.implementation
@@ -220,10 +225,10 @@ def test_the_old_names_are_gone():
 
 
 def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
-    """The Appspec's `ui` (R8): UI plugins, each once, each with a renderer it may be exposed through."""
-    base = {"id": "shop", "name": "Shop", "kind": "chat", "agent": "a"}
+    """The Agentspec's `ui` (R8): UI plugins, each once, each with a renderer it may be exposed through."""
+    base = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}
     chosen = [{"plugin": "a2ui-surface", "renderer": "a2ui"}, {"plugin": "chat"}]
-    assert [c.model_dump(exclude_none=True) for c in AppSpec.model_validate({**base, "ui": chosen}).ui] == chosen
+    assert [c.model_dump(exclude_none=True) for c in AgentSpec.model_validate({**base, "ui": chosen}).ui] == chosen
     for choices, why in (
         (["a2ui"], "it is a UI renderer"),
         ([{"plugin": "a2ui"}], "There is no UI plugin named 'a2ui'"),
@@ -234,15 +239,15 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
         ([{"plugin": "app-page", "renderer": "mcp-apps"}], "not enabled"),
     ):
         with pytest.raises(ValidationError, match=why):
-            AppSpec.model_validate({**base, "ui": choices})
+            AgentSpec.model_validate({**base, "ui": choices})
     off = {**base, "ui": [{"plugin": "app-page", "renderer": "mcp-apps"}], "enabled": False, "unavailable_because": "Later."}
-    assert AppSpec.model_validate(off).ui[0].renderer == "mcp-apps"
+    assert AgentSpec.model_validate(off).ui[0].renderer == "mcp-apps"
 
 
 def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow():
-    """Each catalogue application lists its UI plugins (R8): each a plugin of `ui`, each renderer one it allows.
+    """Each catalogue agent lists its UI plugins (R8): each a plugin of `ui`, each renderer one it allows.
 
-    The loader refuses any other (`AppSpec`'s check runs `ui_choices_problems`); this reads the files as written.
+    The loader refuses any other (`AgentSpec`'s check runs `ui_choices_problems`); this reads the files as written.
     """
     for path in sorted((ROOT / "apps").glob("*.yaml")):
         spec = yaml.safe_load(path.read_text()) or {}
@@ -256,29 +261,29 @@ def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow
 
 
 def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with():
-    """What each catalogue application lists in `ui` is what its kind, layout, outputs, Poppy and components mount.
+    """What each catalogue agent lists in `ui` is what its kind, layout, outputs, Poppy and components mount.
 
     The mapping is `ui_of` (`ui_for` on the spec's facts): agent-runtimes' `uiFor` is held to the same
-    cases (`agent_runtimes/tests/fixtures/app_ui.json`), and seeds a new blank application with it.
+    cases (`agent_runtimes/tests/fixtures/app_ui.json`), and seeds a new blank agent with it.
     """
-    from agentspecs.apps import load_apps, ui_of
+    from agentspecs.agents import load_agents, ui_of
 
-    apps = load_apps()
+    apps = {i: a for i, a in load_agents().items() if i in FORMER_APPS}
     assert apps
-    for identity, app in apps.items():
-        # A header UI is the application's own addition (its agent's title bar), not its kind's;
+    for identity, agent in apps.items():
+        # A header UI is the agent's own addition (its agent's title bar), not its kind's;
         # so is a page UI, which hands its agent a set of frontend tools (a deck, a sheet in the page),
         # and the Composer's button, which a demo adds to show how it is built (21 November 2026).
         drawn = [
             c.model_dump(exclude_none=True)
-            for c in app.ui
+            for c in agent.ui
             if ui.UI_CATALOGUE[c.plugin].header is None
             and not ui.hands_frontend_tools(c.plugin)
             and c.plugin != "composer-portal"
             # The notebook in the page is a page UI too: it binds the notebook tool sets to its tab.
             and c.plugin != "page-notebook"
         ]
-        assert drawn == ui_of(app), identity
+        assert drawn == ui_of(agent), identity
 
 
 @pytest.mark.parametrize("folder,what", [("mcp-servers", "MCP server"), ("skills", "Skill"), ("backend-tools", "Backend tool")])
@@ -394,31 +399,31 @@ SEED_AGENTS_WITH_COMPOSER = {
 @pytest.mark.parametrize("agent,demo", sorted(SEED_AGENTS_WITH_COMPOSER.items()))
 def test_each_seed_agent_and_its_demo_bring_the_composer(agent, demo):
     """The seed agents and their public demos bring the Composer's button (the user, 21 November 2026):
-    it opens how the application is built — its Canvas, its spec and its Python — full screen, from the toolbar."""
-    from agentspecs.apps import load_apps
+    it opens how the agent is built — its Canvas, its spec and its Python — full screen, from the toolbar."""
+    from agentspecs.agents import load_agents
 
     spec = yaml.safe_load((ROOT / "agents" / f"{agent}.yaml").read_text())
     assert "composer-portal" in [choice["plugin"] for choice in spec["ui"]], agent
-    app = load_apps()[demo]
-    assert "composer-portal" in [choice.plugin for choice in app.ui], demo
+    agent = load_agents()[demo]
+    assert "composer-portal" in [choice.plugin for choice in agent.ui], demo
     composer = ui.UI_CATALOGUE["composer-portal"]
     assert composer.plugin == "@datalayer/agent-plugin-composer-portal"
     assert [p.value for p in composer.placements][0] == "toolbar"
 
 
 def test_every_application_has_the_composer_unless_it_leaves_it_out():
-    """Every application's chat has the Composer button, listed in `ui` or not (the user, 21 November 2026),
+    """Every agent's chat has the Composer button, listed in `ui` or not (the user, 21 November 2026),
     unless its spec leaves it out with `interface.composer_portal_disabled`; never both said."""
-    from agentspecs.apps import COMPOSER_PORTAL, load_apps
+    from agentspecs.agents import COMPOSER_PORTAL, load_agents
 
     assert COMPOSER_PORTAL == "composer-portal" and COMPOSER_PORTAL in ui.UI_CATALOGUE
-    base = {"id": "notes", "name": "Notes", "kind": "chat", "agent": "a"}
-    assert AppSpec.model_validate(base).interface.composer_portal_disabled is False
-    left_out = AppSpec.model_validate({**base, "interface": {"composer_portal_disabled": True}})
+    base = {"id": "notes", "name": "Notes", "kind": "chat", "extends": "a"}
+    assert AgentSpec.model_validate(base).interface.composer_portal_disabled is False
+    left_out = AgentSpec.model_validate({**base, "interface": {"composer_portal_disabled": True}})
     assert left_out.interface.composer_portal_disabled is True
     assert COMPOSER_PORTAL not in [choice.plugin for choice in left_out.ui]
     with pytest.raises(ValidationError, match="leaves it out"):
-        AppSpec.model_validate(
+        AgentSpec.model_validate(
             {
                 **base,
                 "ui": [{"plugin": "chat"}, {"plugin": COMPOSER_PORTAL}],
@@ -426,16 +431,16 @@ def test_every_application_has_the_composer_unless_it_leaves_it_out():
             }
         )
     with pytest.raises(ValidationError):
-        AppSpec.model_validate({**base, "interface": {"composer_portal_disabled": "maybe"}})
-    # The catalogue's applications all have it today: none leaves it out.
-    assert not [app.id for app in load_apps().values() if app.interface.composer_portal_disabled]
+        AgentSpec.model_validate({**base, "interface": {"composer_portal_disabled": "maybe"}})
+    # The catalogue's agents all have it today: none leaves it out.
+    assert not [agent.id for agent in {i: a for i, a in load_agents().items() if i in FORMER_APPS}.values() if agent.interface.composer_portal_disabled]
 
 
 def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
-    """Every application has the plugins manager's button in its chat's footer, listed in `ui` or not (the user,
+    """Every agent has the plugins manager's button in its chat's footer, listed in `ui` or not (the user,
     21 November 2026: "all our apps should render with that plugin"), unless its spec leaves it out with
     `interface.plugin_manager_disabled`; never both said."""
-    from agentspecs.apps import PLUGIN_MANAGER, load_apps
+    from agentspecs.agents import PLUGIN_MANAGER, load_agents
 
     assert PLUGIN_MANAGER == "plugin-manager" and PLUGIN_MANAGER in ui.UI_CATALOGUE
     manager = ui.UI_CATALOGUE[PLUGIN_MANAGER]
@@ -451,12 +456,12 @@ def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
         "export": "pluginManagerPlugin",
         "kind": "factory",
     }
-    base = {"id": "notes", "name": "Notes", "kind": "chat", "agent": "a"}
-    assert AppSpec.model_validate(base).interface.plugin_manager_disabled is False
-    left_out = AppSpec.model_validate({**base, "interface": {"plugin_manager_disabled": True}})
+    base = {"id": "notes", "name": "Notes", "kind": "chat", "extends": "a"}
+    assert AgentSpec.model_validate(base).interface.plugin_manager_disabled is False
+    left_out = AgentSpec.model_validate({**base, "interface": {"plugin_manager_disabled": True}})
     assert left_out.interface.plugin_manager_disabled is True
     with pytest.raises(ValidationError, match="leaves it out"):
-        AppSpec.model_validate(
+        AgentSpec.model_validate(
             {
                 **base,
                 "ui": [{"plugin": "chat"}, {"plugin": PLUGIN_MANAGER}],
@@ -464,8 +469,8 @@ def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
             }
         )
     with pytest.raises(ValidationError):
-        AppSpec.model_validate({**base, "interface": {"plugin_manager_disabled": "maybe"}})
-    # None of the catalogue's applications lists it or leaves it out today: each has it by default.
-    for app in load_apps().values():
-        assert not app.interface.plugin_manager_disabled, app.id
-        assert PLUGIN_MANAGER not in [choice.plugin for choice in app.ui], app.id
+        AgentSpec.model_validate({**base, "interface": {"plugin_manager_disabled": "maybe"}})
+    # None of the catalogue's agents lists it or leaves it out today: each has it by default.
+    for agent in {i: a for i, a in load_agents().items() if i in FORMER_APPS}.values():
+        assert not agent.interface.plugin_manager_disabled, agent.id
+        assert PLUGIN_MANAGER not in [choice.plugin for choice in agent.ui], agent.id

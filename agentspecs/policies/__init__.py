@@ -10,14 +10,14 @@ thresholds (tool calls, terminals, bytes written, the model budget and the
 spend limit), the hosts a fetch may reach, the MCP servers lent, and the
 harnesses admitted with their credentials rule. One schema decides it
 everywhere — the standalone proxy's ``agent-shield.yaml``, IAM's stored
-documents per scope, the Appspec's Rules read into one — and that schema is
+documents per scope, the Agentspec's Rules read into one — and that schema is
 the ``agent-shield`` package's, carried here **verbatim** as
 ``policies/shield-policy.schema.json`` (:data:`SHIELD_SCHEMA_PATH`), never
 forked: a test holds the copy to the package's own when it is installed.
 
 The catalogue under ``policies/`` holds one YAML per document the platform
 ships or shows: ``default`` (the session document, the one every
-Shield decides with under the organization's and the application's) and
+Shield decides with under the organization's and the agent's) and
 ``organization-baseline`` (an example of what an administrator writes in
 IAM). Each entry wraps the document as ``policy`` under the catalogue's
 usual ``id``, ``version``, ``name``, ``description``, ``enabled`` and
@@ -357,7 +357,7 @@ def reference_text() -> str:
         "",
         "The Shield's policy document: one schema, the",
         "`agent-shield` package's, carried here verbatim as `policies/shield-policy.schema.json`.",
-        "One document per scope — the organization's in IAM, the application's Rules read",
+        "One document per scope — the organization's in IAM, the agent's Rules read",
         "into the team's, the session's — the strictest scope deciding first, the first",
         "decision winning, a lower scope only tightening. The catalogue holds the documents",
         "the platform ships or shows, each wrapped under the catalogue's fields.",

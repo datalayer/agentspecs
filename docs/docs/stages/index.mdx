@@ -6,9 +6,9 @@ title: Stages
 # Stages
 
 A Stage is something of the catalogue put on stage, and where it plays: a
-[scene](../scenes) played whole, one [application](../apps), or a
+[scene](../scenes) played whole, one [agent](../agents/agentspec), or a
 [Battle](../battles). It *composes* what the catalogue already holds — there
-is no second notion beside Scenes, Applications and Battles — and adds the
+is no second notion beside Scenes, Agents and Battles — and adds the
 two things a running Stage needs that none of them says: where each member
 answers on Datalayer, and whether anyone may watch without an account.
 
@@ -16,7 +16,7 @@ answers on Datalayer, and whether anyone may watch without an account.
 # stages/sales-and-accounting.yaml
 id: sales-and-accounting
 version: 0.0.1
-scene: sales-and-accounting:0.0.1     # one of scene | app | battle
+scene: sales-and-accounting:0.0.1     # one of scene | agent | battle
 deployments:
   accounting: accounting-stage         # the member on a runtime → the deployment that answers for it
 public: true                          # a page of its own, no account needed
@@ -32,7 +32,7 @@ wears 🤝 and is described as the scene is.
 | On stage | What plays | `deployments` |
 | --- | --- | --- |
 | `scene` | The scene, whole: its cast on its setting, its script. A scripted scene (`kind: scripted`) plays in the page from its lines. | Each member on a runtime, to the slug of the deployment that answers for it. None for a scripted scene. |
-| `app` | One application, alone. | The application itself, to its deployment's slug. |
+| `agent` | One agent, alone. | The agent itself, to its deployment's slug. |
 | `battle` | A Battle: its contestants on their ring, under its clock and referee. | None: a Battle plays on the visitor's own key. |
 
 A Stage names exactly one of the three; two, or none, is refused as it is
@@ -44,14 +44,14 @@ read.
 | --- | --- |
 | `id`, `version` | As on every spec; the file is named for the id. |
 | `name`, `description`, `icon`, `emoji` | Its own when said; what it stages says otherwise. |
-| `scene` | A scene of the catalogue, `id` or `id:version`, played whole. One of `scene`, `app` and `battle`. |
-| `app` | An application of the catalogue, `id` or `id:version`. |
+| `scene` | A scene of the catalogue, `id` or `id:version`, played whole. One of `scene`, `agent` and `battle`. |
+| `agent` | An agent of the catalogue, `id` or `id:version`. |
 | `battle` | A Battle of the catalogue, `id` or `id:version`. |
-| `deployments` | Each member to the slug of the deployment that answers for it on Datalayer, both slugs. A member must be on the scene's stage — its cast, or its team's members when it writes no cast; for an application, the application itself. Refused on a scripted scene and on a Battle. |
+| `deployments` | Each member to the slug of the deployment that answers for it on Datalayer, both slugs. A member must be on the scene's stage — its cast, or its team's members when it writes no cast; for an agent, the agent itself. Refused on a scripted scene and on a Battle. |
 | `public` | Whether it has a page of its own that needs no account. `false` when unsaid. |
 | `enabled`, `tags` | As on every spec. |
 
-Every scene, application and Battle a Stage names is in the catalogue, at
+Every scene, agent and Battle a Stage names is in the catalogue, at
 the version it names when it names one; a Stage that names one the catalogue
 does not hold is refused.
 
@@ -67,7 +67,7 @@ does not hold is refused.
 | `poppy-a-person-and-a-company`, `poppy-approve-once`, `poppy-your-application-a-company`, `poppy-two-companies` | scripted scene | yes | in the page, from the Personal Agent Protocol's demo companies |
 | `ucp-a-purchase-approved` | scripted scene | yes | in the page, at the test shop |
 | `pact-a-personal-agent-at-a-business` | scripted scene | yes | in the page, at the demo airline |
-| `accounting` | app | no | Accounting alone, at `accounting-stage` |
+| `accounting` | agent | no | Accounting alone, at `accounting-stage` |
 | `pong` | battle | no | the Pong Battle, on the visitor's key |
 
 The five demo Stages are the ones Datalayer keeps running under its demo

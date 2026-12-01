@@ -68,17 +68,17 @@ goal: >-
   Flag urgent items for immediate human review.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: event
-  event: email_received
-  description: Triggered on each incoming email via webhook
-  prompt: "Handle the 'email_received' event and execute the workflow end-to-end."
+triggers:
+  - type: event
+    event: email_received
+    description: Triggered on each incoming email via webhook
+    prompt: "Handle the 'email_received' event and execute the workflow end-to-end."
 
 # Model configuration
 model_config:
@@ -123,18 +123,19 @@ guardrails:
 
 # Evals
 evals:
-  - name: Classification Accuracy
-    category: reasoning
-    task_count: 500
-  - name: Priority Detection
-    category: reasoning
-    task_count: 300
-  - name: Entity Extraction
-    category: coding
-    task_count: 400
+  suites:
+    - name: Classification Accuracy
+      category: reasoning
+      task_count: 500
+    - name: Priority Detection
+      category: reasoning
+      task_count: 300
+    - name: Entity Extraction
+      category: coding
+      task_count: 400
 
 # Notifications
-notifications:
+notification_addresses:
   slack: "#email-routing"
   email: "ops@acme.com"
 

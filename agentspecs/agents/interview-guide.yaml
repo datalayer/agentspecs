@@ -75,7 +75,7 @@ goal: >-
   Turn research objectives into a structured research plan and interview guide.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui

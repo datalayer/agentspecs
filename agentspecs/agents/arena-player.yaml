@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A Player: the agent behind the Player application (apps/player.yaml), a
+# A Player: the agent behind the Player agent (apps/player.yaml), a
 # contestant at an arena of a Battle (the user, 6 November 2026). It runs in
 # the browser with the arena's tools the page binds to its side — the Pong
 # arena's to start — and nothing else: no servers, no skills, no files.
@@ -21,7 +21,7 @@ tags:
   - game
 
 enabled: false
-protocol: vercel-ai
+transport: vercel-ai
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 harness: vercel-ai
 runtime_engine: datalayer

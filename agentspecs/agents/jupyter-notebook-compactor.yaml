@@ -38,7 +38,7 @@ delegable:
 
 # Enabled, out of the pickers (the user, 14 November 2026): /agents/new, the chats, the
 # assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
-# Runnable by id, and an application naming it runs with nothing to set up.
+# Runnable by id, and an agent naming it runs with nothing to set up.
 enabled: true
 listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
@@ -134,22 +134,22 @@ codemode:
 # What this agent is judged on. The first is the one that matters: a shorter
 # notebook that computes something different is not a compaction, it is a bug.
 evals:
-  - name: Outputs Unchanged After Compaction
-    category: coding
-    task_count: 120
-  - name: Cells And Lines Actually Reduced
-    category: coding
-    task_count: 120
-  - name: No Dependency Broken
-    category: reasoning
-    task_count: 80
-  - name: Report Names Every Cell Touched
-    category: reasoning
-    task_count: 60
+  suites:
+    - name: Outputs Unchanged After Compaction
+      category: coding
+      task_count: 120
+    - name: Cells And Lines Actually Reduced
+      category: coding
+      task_count: 120
+    - name: No Dependency Broken
+      category: reasoning
+      task_count: 80
+    - name: Report Names Every Cell Touched
+      category: reasoning
+      task_count: 60
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

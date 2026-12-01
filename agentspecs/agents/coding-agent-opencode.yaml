@@ -16,7 +16,7 @@ name: OpenCode
 description: >
   OpenCode as a Datalayer agent: launched in the runtime over the Agent
   Client Protocol, its files, terminals and permissions decided by the
-  Shield under the application's Rules, every action in the record. Its
+  Shield under the agent's Rules, every action in the record. Its
   model calls go through Datalayer's ai-inference, paid in credits.
 
 tags:

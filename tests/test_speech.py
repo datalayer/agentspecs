@@ -2,25 +2,25 @@
 #
 # BSD 3-Clause License
 
-"""The voice catalogue and the Appspec's voice."""
+"""The voice catalogue and the Agentspec's voice."""
 
 import pytest
 from pydantic import ValidationError
 
 from agentspecs import speech
-from agentspecs.apps import (
-    AppError,
+from agentspecs.agents import (
+    AgentError,
     RecordItem,
-    app_problems,
-    dump_app,
+    agent_problems,
+    dump_agent,
     json_schema,
-    list_apps,
-    parse_app,
+    list_agents,
+    parse_agent,
 )
 
 
 def _app(**changes):
-    data = dump_app(next(app for app in list_apps() if app.kind.value == "chat"))
+    data = dump_agent(next(agent for agent in list_agents() if agent.kind.value == "chat"))
     data.pop("deployment", None)
     data.update(changes)
     return data
@@ -203,13 +203,12 @@ def test_a_voice_problem_is_a_sentence():
 
 
 def test_the_appspec_voice_is_off_unless_said_and_round_trips():
-    app = parse_app(_app())
-    assert app.interface.voice.enabled is False
-    assert "voice" not in (dump_app(app).get("interface") or {})
-    voiced = parse_app(
+    agent = parse_agent(_app())
+    assert agent.voice.enabled is False
+    assert "voice" not in dump_agent(agent)
+    voiced = parse_agent(
         _app(
-            interface={
-                "voice": {
+            voice={
                     "enabled": True,
                     "input": "push_to_talk",
                     "output": "always",
@@ -217,93 +216,90 @@ def test_the_appspec_voice_is_off_unless_said_and_round_trips():
                     "language": "fr-FR",
                     "where": "server",
                 }
-            }
         )
     )
-    assert dump_app(voiced)["interface"]["voice"] == {
+    assert dump_agent(voiced)["voice"] == {
         "enabled": True,
         "output": "always",
         "voice": "kokoro-ff-siwis",
         "language": "fr-FR",
         "where": "server",
     }
-    assert app_problems(voiced) == app_problems(parse_app(_app()))
+    assert agent_problems(voiced) == agent_problems(parse_agent(_app()))
 
 
 def test_hands_free_is_a_way_to_talk():
     """Built 15 October 2026: a conversation by voice, taken as said."""
-    app = parse_app(_app(interface={"voice": {"enabled": True, "input": "hands_free"}}))
-    assert app.interface.voice.input == "hands_free"
+    agent = parse_agent(_app(voice={"enabled": True, "input": "hands_free"}))
+    assert agent.voice.input == "hands_free"
     assert json_schema()["$defs"]["VoiceInput"]["enum"] == ["off", "push_to_talk", "hands_free"]
 
 
 def test_a_voice_not_in_the_catalogue_or_not_speaking_the_language_is_a_problem():
-    unknown = parse_app(
-        _app(interface={"voice": {"enabled": True, "output": "always", "voice": "piper-lessac"}})
+    unknown = parse_agent(
+        _app(voice={"enabled": True, "output": "always", "voice": "piper-lessac"})
     )
-    assert any("no voice named 'piper-lessac'" in problem for problem in app_problems(unknown))
-    mute = parse_app(
+    assert any("no voice named 'piper-lessac'" in problem for problem in agent_problems(unknown))
+    mute = parse_agent(
         _app(
-            interface={
-                "voice": {
+            voice={
                     "enabled": True,
                     "output": "always",
                     "voice": "kokoro-af-heart",
                     "language": "fr-FR",
                 }
-            }
         )
     )
-    assert any("does not speak fr-FR" in problem for problem in app_problems(mute))
+    assert any("does not speak fr-FR" in problem for problem in agent_problems(mute))
 
 
 def test_a_language_is_bcp_47():
-    with pytest.raises(AppError, match="language"):
-        parse_app(_app(interface={"voice": {"enabled": True, "language": "french"}}))
+    with pytest.raises(AgentError, match="language"):
+        parse_agent(_app(voice={"enabled": True, "language": "french"}))
 
 
 def test_audio_is_kept_only_when_listening_and_never_in_public():
     listening = {"voice": {"enabled": True}}
-    kept = parse_app(
+    kept = parse_agent(
         _app(
-            interface=listening,
+            **listening,
             record={"keep_for": "30_days", "include": ["conversations", "audio"]},
         )
     )
     assert RecordItem.AUDIO in kept.record.include
-    with pytest.raises(AppError, match="keeps no audio"):
-        parse_app(
+    with pytest.raises(AgentError, match="keeps no audio"):
+        parse_agent(
             _app(
-                interface=listening,
+                **listening,
                 record={"keep_for": "30_days", "include": ["conversations", "audio"]},
                 deployment={"hosted": {"visibility": "public"}},
             )
         )
-    with pytest.raises(AppError, match="only when it listens"):
-        parse_app(_app(record={"keep_for": "30_days", "include": ["conversations", "audio"]}))
+    with pytest.raises(AgentError, match="only when it listens"):
+        parse_agent(_app(record={"keep_for": "30_days", "include": ["conversations", "audio"]}))
 
 
 def test_audio_is_kept_thirty_days_at_most():
     """What was said aloud is kept 30 days at most, by `keep_for` or a Track."""
     listening = {"voice": {"enabled": True}}
     for keep_for in ("1_days", "30_days", "1_months"):
-        parse_app(_app(interface=listening, record={"keep_for": keep_for, "include": ["audio"]}))
+        parse_agent(_app(**listening, record={"keep_for": keep_for, "include": ["audio"]}))
     for keep_for, days in (("31_days", 31), ("2_months", 60), ("1_years", 365)):
         with pytest.raises(
-            AppError,
+            AgentError,
             match=f"audio is kept 30 days at most, and `record.keep_for` \\({keep_for}\\) keeps the record {days} days",
         ):
-            parse_app(
-                _app(interface=listening, record={"keep_for": keep_for, "include": ["audio"]})
+            parse_agent(
+                _app(**listening, record={"keep_for": keep_for, "include": ["audio"]})
             )
     # Unsaid, the record is kept a year: too long for audio.
-    with pytest.raises(AppError, match="30 days at most"):
-        parse_app(_app(interface=listening, record={"include": ["audio"]}))
+    with pytest.raises(AgentError, match="30 days at most"):
+        parse_agent(_app(**listening, record={"include": ["audio"]}))
     # A Track's retention is how long the record is kept, whatever `keep_for` says.
-    with pytest.raises(AppError, match="its Track standard"):
-        parse_app(
+    with pytest.raises(AgentError, match="its Track standard"):
+        parse_agent(
             _app(
-                interface=listening,
+                **listening,
                 record={"keep_for": "30_days", "include": ["audio"]},
                 checks={"track": "standard"},
             )

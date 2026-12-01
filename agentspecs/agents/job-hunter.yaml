@@ -9,7 +9,7 @@ version: 0.0.1
 name: Job Hunter
 domain: personal-assistant
 description: >-
-  Searches for relevant jobs and prepares tailored application materials.
+  Searches for relevant jobs and prepares tailored agent materials.
 
 tags:
   - personal-assistant
@@ -73,10 +73,10 @@ color: purple
 
 # Goal / Prompt (Step 4 in the UI — the user-facing objective)
 goal: >-
-  Find relevant roles and prepare tailored application materials for review.
+  Find relevant roles and prepare tailored agent materials for review.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
@@ -92,7 +92,7 @@ codemode:
 
 # System prompt
 system_prompt: >-
-  You are the Job Hunter, an autonomous agent worker in the personal assistant domain. Searches for relevant jobs and prepares tailored application materials. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+  You are the Job Hunter, an autonomous agent worker in the personal assistant domain. Searches for relevant jobs and prepares tailored agent materials. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
 
 policy:
   shield:

@@ -71,17 +71,17 @@ goal: >-
   confidence scores for each extracted field.
 
 # Protocols & UI
-protocol: vercel-ai
+transport: vercel-ai
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
 
 # Trigger configuration
-trigger:
-  type: event
-  event: file_uploaded
-  description: Triggered when new files are dropped into the extraction folder
-  prompt: "Handle the 'file_uploaded' event and execute the workflow end-to-end."
+triggers:
+  - type: event
+    event: file_uploaded
+    description: Triggered when new files are dropped into the extraction folder
+    prompt: "Handle the 'file_uploaded' event and execute the workflow end-to-end."
 
 # Model configuration
 model_config:
@@ -126,18 +126,19 @@ guardrails:
 
 # Evals
 evals:
-  - name: Table Extraction Accuracy
-    category: coding
-    task_count: 450
-  - name: Key-Value Pair Extraction
-    category: coding
-    task_count: 380
-  - name: Schema Mapping Quality
-    category: reasoning
-    task_count: 250
+  suites:
+    - name: Table Extraction Accuracy
+      category: coding
+      task_count: 450
+    - name: Key-Value Pair Extraction
+      category: coding
+      task_count: 380
+    - name: Schema Mapping Quality
+      category: reasoning
+      task_count: 250
 
 # Notifications
-notifications:
+notification_addresses:
   slack: "#data-extraction"
   email: "data-team@acme.com"
 

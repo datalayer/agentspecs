@@ -2,14 +2,14 @@
 #
 # BSD 3-Clause License
 
-"""Presentations: what an agent or an application is, as one Markdown document."""
+"""Presentations: what an agent or an agent is, as one Markdown document."""
 
 from pathlib import Path
 
 import pytest
 import yaml
 
-from agentspecs.apps import APP_CATALOGUE, AppError, json_schema, parse_app
+from agentspecs.agents import renamed_ids, AGENT_CATALOGUE, AgentError, json_schema, parse_agent
 from agentspecs.presentation import (
     PRESENTATION_MAX,
     TAGLINE_MAX,
@@ -33,13 +33,19 @@ DEMOS = {
     "functional-analyst-anonymous-shared": "functional-analyst",
 }
 
+#: The agents that were applications (`renamed_from_apps.json`): those with an interface,
+#: rules and tests, the examples this file holds to account.
+FORMER_APPS = {target["id"] for target in renamed_ids()["apps"].values()}
+APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if identity in FORMER_APPS}
+
+
 
 def agent(agent_id: str) -> dict:
     return yaml.safe_load((AGENTS / f"{agent_id}.yaml").read_text())
 
 
 def raw(app_id: str = "marketer-anonymous-shared") -> dict:
-    return yaml.safe_load((AGENTS.parent / "apps" / f"{app_id}.yaml").read_text())
+    return yaml.safe_load((AGENTS / f"{app_id}.yaml").read_text())
 
 
 def one_line(text: str) -> str:
@@ -86,13 +92,13 @@ def test_html_headings_and_length_are_refused():
 
 
 def test_the_appspec_takes_a_presentation_and_refuses_html():
-    app = parse_app({**raw(), "presentation": "\nWhat it is.\n\n- Does this\n\n"})
-    assert app.presentation == "What it is.\n\n- Does this"
-    assert parse_app({key: value for key, value in raw().items() if key != "presentation"}).presentation == ""
-    with pytest.raises(AppError, match="raw HTML is refused"):
-        parse_app({**raw(), "presentation": "<b>Bold</b>"})
-    with pytest.raises(AppError, match="has no heading"):
-        parse_app({**raw(), "presentation": "## Marketer"})
+    agent = parse_agent({**raw(), "presentation": "\nWhat it is.\n\n- Does this\n\n"})
+    assert agent.presentation == "What it is.\n\n- Does this"
+    assert parse_agent({key: value for key, value in raw().items() if key != "presentation"}).presentation == ""
+    with pytest.raises(AgentError, match="raw HTML is refused"):
+        parse_agent({**raw(), "presentation": "<b>Bold</b>"})
+    with pytest.raises(AgentError, match="has no heading"):
+        parse_agent({**raw(), "presentation": "## Marketer"})
     assert json_schema()["properties"]["presentation"]["maxLength"] == PRESENTATION_MAX
 
 
@@ -112,10 +118,10 @@ def test_a_seed_agent_presents_itself(app_id: str, agent_id: str):
 
 @pytest.mark.parametrize("app_id, agent_id", sorted(DEMOS.items()))
 def test_a_demo_repeats_its_agent_then_says_what_it_is(app_id: str, agent_id: str):
-    app = APP_CATALOGUE[app_id]
-    assert app.agent.split(":")[0] == agent_id
+    demo = AGENT_CATALOGUE[app_id]
+    assert demo.extends.split(":")[0] == agent_id
     own = presentation_blocks(agent(agent_id)["presentation"])
-    blocks = presentation_blocks(app.presentation)
+    blocks = presentation_blocks(demo.presentation)
     assert [block.kind for block in blocks] == ["paragraph", "list", "note", "actions"]
     # Its agent's paragraph and list, word for word.
     assert blocks[:2] == own[:2]
@@ -128,4 +134,4 @@ def test_a_demo_repeats_its_agent_then_says_what_it_is(app_id: str, agent_id: st
 
 
 def test_no_other_application_presents_itself_yet():
-    assert sorted(app.id for app in APP_CATALOGUE.values() if app.presentation) == sorted(DEMOS)
+    assert sorted(agent.id for agent in APPS.values() if agent.presentation) == sorted(DEMOS)

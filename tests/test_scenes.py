@@ -21,7 +21,7 @@ import yaml
 
 import agentspecs.scenes
 from agentspecs.actions import ActionClass
-from agentspecs.apps import APP_CATALOGUE
+from agentspecs.agents import AGENT_CATALOGUE
 from agentspecs.scenes import (
     SCENE_CATALOGUE,
     SCENE_SCHEMA,
@@ -43,7 +43,7 @@ from agentspecs.scenes import (
     scenes_staging,
     schema_text,
 )
-from agentspecs.teams import TeamPlace, TeamProtocol, get_team
+from agentspecs.teams import TeamPlace, TeamProtocol, get_team, list_teams
 
 SCENES_DIR = pathlib.Path(agentspecs.scenes.__file__).parent
 
@@ -75,9 +75,9 @@ def _minimal_cast(**overrides: Any) -> Dict[str, Any]:
         "name": "Pair",
         "emoji": "\U0001f3ad",
         "cast": [
-            {"member": "front", "app": "sales:0.0.1", "role": "initiator", "runs_in": "browser",
+            {"member": "front", "agent": "sales:0.0.1", "role": "initiator", "runs_in": "browser",
              "talks_to": [{"member": "books", "over": "a2a"}], "persona": {"name": "Front"}},
-            {"member": "books", "app": "accounting:0.0.1", "runs_in": "runtime"},
+            {"member": "books", "agent": "accounting:0.0.1", "runs_in": "runtime"},
         ],
         "script": [
             {"id": "one", "cue": {"say": "Hello?"}, "expect": "An answer.",
@@ -125,12 +125,14 @@ def test_every_scene_has_a_face_of_its_own() -> None:
     for scene in SCENE_CATALOGUE.values():
         assert scene.name and scene.description.strip() and scene.icon, scene.id
         if scene.kind is SceneKind.SCRIPTED:
-            # Its actors are the company it is about, not a cast of applications: none is checked here.
+            # Its actors are the company it is about, not a cast of agents: none is checked here.
             continue
         members = [member.persona.face for member in scene.cast_of()]
         assert all(members), scene.id
         assert scene.emoji not in members, scene.id
-        assert scene.emoji not in {app.emoji for app in APP_CATALOGUE.values()}, scene.id
+        # Nor the face of an agent a team has as a member (an application, before).
+        whole = {ref.split(":")[0] for team in list_teams() for ref in team.referenced_agent_members()}
+        assert scene.emoji not in {AGENT_CATALOGUE[identity].emoji for identity in whole}, scene.id
 
 
 def test_the_four_scenes_stage_their_teams() -> None:
@@ -147,10 +149,10 @@ def test_the_four_scenes_stage_their_teams() -> None:
         assert [item.id for item in scene.setting.systems] == [system], scene_id
         assert scene.setting.systems[0].shown_as and scene.setting.systems[0].holds, scene_id
         assert scene.setting.assumes.strip(), scene_id
-        # Four beats, their cues the entry's starters, each with moves, what it shows and a narration.
+        # Four beats, their cues the entry's suggestions, each with moves, what it shows and a narration.
         assert len(scene.script) == 4, scene_id
-        front = APP_CATALOGUE[entry]
-        assert scene.cues() == [starter.message for starter in front.interface.starters], scene_id
+        front = AGENT_CATALOGUE[entry]
+        assert scene.cues() == [item.text for item in front.suggestions], scene_id
         for beat in scene.script:
             assert beat.moves and beat.narration and beat.shown, (scene_id, beat.id)
             assert any(move.who == entry and not move.asks for move in beat.moves), (scene_id, beat.id)
@@ -207,9 +209,9 @@ def test_a_coding_agent_acts_in_its_workspace_behind_the_shield() -> None:
     assert harness_of(member) == "opencode" and member.runs_in is TeamPlace.RUNTIME
     assert scene_problems(scene) == []
     assert any(line.whom == WORKSPACE for item in scene.rehearsal.beats for line in item.parsed())
-    app = APP_CATALOGUE["code-explainer"]
+    agent = AGENT_CATALOGUE["code-explainer"]
     # Reading is done; changing or deleting a file is left to a person: the Shield refuses it.
-    assert [(rule.action, rule.behaviour.value) for rule in app.rules] == [
+    assert [(rule.action, rule.behaviour.value) for rule in agent.rules] == [
         ("Read the repository", "do_it"),
         ("Change a file", "leave_to_me"),
     ]
@@ -249,12 +251,9 @@ def test_each_scene_of_the_home_page_answers_four_kinds() -> None:
 
 
 def test_what_each_scene_needs_is_said_as_setup() -> None:
-    assert scene_setup(SCENE_CATALOGUE["crop-monitoring"]) == [
-        "The agent 'crop-monitoring:0.0.1' is not enabled.",
-    ]
-    assert scene_setup(SCENE_CATALOGUE["month-end-close"]) == [
-        "The agent 'month-end-close:0.0.1' is not enabled.",
-    ]
+    # Their agents are offered (each folded its application), their servers on: nothing to set up.
+    assert scene_setup(SCENE_CATALOGUE["crop-monitoring"]) == []
+    assert scene_setup(SCENE_CATALOGUE["month-end-close"]) == []
 
 
 # --- reading and writing ---------------------------------------------------------------
@@ -370,10 +369,10 @@ def test_a_cast_written_inline_makes_a_team() -> None:
     scene = parse_scene(_minimal_cast())
     assert scene_problems(scene) == []
     team = scene.team_of()
-    assert team.id == "pair" and team.entry == "front" and team.supervisor.app == "sales:0.0.1"
+    assert team.id == "pair" and team.entry == "front" and team.supervisor.agent == "sales:0.0.1"
     assert team.links() == [("front", "books", TeamProtocol.A2A)]
     cast = scene.cast_of()
-    # A persona is filled from the application when the cast says nothing.
+    # A persona is filled from the agent when the cast says nothing.
     assert [(member.persona.name, member.persona.face) for member in cast] == [("Front", "\U0001f4bc"), ("Accounting", "\U0001f9fe")]
     # The entry is the initiator unless said.
     assert parse_scene(_minimal_cast(entry="books")).entry_of() == "books"
@@ -402,7 +401,7 @@ def test_a_cast_member_not_in_the_team_is_refused() -> None:
     )
     # On a staged team, a cast member says its persona and its brief, nothing of what it is.
     document = raw("sales-and-accounting")
-    document["cast"][0]["app"] = "sales:0.0.1"
+    document["cast"][0]["agent"] = "sales:0.0.1"
     assert scene_problems(parse_scene(document)) == [
         "The cast member 'sales' is the team's: it says its persona and its brief, nothing of what it is."
     ]
@@ -473,17 +472,17 @@ def test_a_move_is_by_a_cast_member_to_one_it_may_ask() -> None:
 
 def test_a_tool_a_connection_does_not_offer_is_refused() -> None:
     """A connection with `only` offers some tools: a move or a rehearsal naming another is refused."""
-    from agentspecs.apps import AppConnection
+    from agentspecs.agents import AgentConnection
 
-    accounting = APP_CATALOGUE["accounting"]
+    accounting = AGENT_CATALOGUE["accounting"]
     narrowed = accounting.model_copy(
-        update={"connections": [AppConnection(server="odoo-accounting:0.0.1", only=["odoo_accounting_list_*"])]}
+        update={"mcp_servers": [AgentConnection(server="odoo-accounting:0.0.1", only=["odoo_accounting_list_*"])]}
     )
-    APP_CATALOGUE["accounting"] = narrowed
+    AGENT_CATALOGUE["accounting"] = narrowed
     try:
         found = problems()
     finally:
-        APP_CATALOGUE["accounting"] = accounting
+        AGENT_CATALOGUE["accounting"] = accounting
     assert found == [
         "Beat 'aged-receivables': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Accounting offers.",
         "Beat 'payment-reminders': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Accounting offers.",
@@ -657,7 +656,7 @@ def test_a_scripted_scene_names_its_actors_and_writes_its_lines_and_stages_no_te
     assert parse_scene(dump_scene(scene)) == scene
     for overrides, says in (
         ({"team": "month-end-close"}, "stages no team: it has no `team`"),
-        ({"cast": [{"member": "front", "app": "order-desk"}]}, "it has no `cast`"),
+        ({"cast": [{"member": "front", "agent": "order-desk"}]}, "it has no `cast`"),
         ({"lines": []}, "names its `actors` and writes its `lines`"),
         ({"live": " "}, "runs on Datalayer today"),
         ({"lines": [{"from": "bob", "says": "Hello."}]}, "names 'bob', who is not among the actors"),
@@ -704,7 +703,7 @@ def test_the_protocol_stages_are_scripted_from_the_test_counterparts() -> None:
 
 
 def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one_of_the_catalogue() -> None:
-    """A cast member plays its application with what `overrides` says differently (the user, 7 November 2026)."""
+    """A cast member plays its agent with what `overrides` says differently (the user, 7 November 2026)."""
     from pydantic import ValidationError as _ValidationError
 
     from agentspecs.scenes import SceneCastMember, get_scene, scene_problems
