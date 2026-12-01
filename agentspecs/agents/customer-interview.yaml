@@ -1,9 +1,9 @@
 # Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
-# agent:code start: opening (app.py:166)
-# agent:code message: reply (app.py:179)
-# agent:code action save: save (app.py:195)
-# agent:code action finish: finish (app.py:205)
+# agent:code start: opening (app.py:165)
+# agent:code message: reply (app.py:178)
+# agent:code action save: save (app.py:194)
+# agent:code action finish: finish (app.py:204)
 schema: agent/v1
 id: customer-interview
 version: 0.0.3
@@ -110,8 +110,8 @@ evals:
       the questions the interview left open, which it lists.'
   verified:
     live:
-    - 'Tried signed out in the browser from its example''s page: the
-      model answered. Its Python code did not run there.'
+    - 'Tried signed out in the browser from its example''s page: the model answered.
+      Its Python code did not run there.'
     recorded:
     - 'Its code runs in process in Datalayer''s own tests with a scripted model: consent
       asked, a refusal honoured, a reply per message, an insight saved, the result

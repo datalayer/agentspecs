@@ -1,6 +1,6 @@
 # Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
-# agent:code message: run (app.py:219)
+# agent:code message: run (app.py:218)
 schema: agent/v1
 id: report-from-a-file
 version: 0.0.5

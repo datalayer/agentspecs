@@ -127,8 +127,8 @@ app = Agent.from_spec(
             ],
             "verified": {
                 "live": [
-                    "Tried signed out in the browser from its example's page "
-                    "(2026-10-04): the model answered. Its Python code did not run there.",
+                    "Tried signed out in the browser from its example's page: "
+                    "the model answered. Its Python code did not run there.",
                 ],
                 "recorded": [
                     "Its code runs in process in Datalayer's own tests with a scripted "
