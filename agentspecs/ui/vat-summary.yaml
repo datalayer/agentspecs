@@ -18,11 +18,11 @@ emoji: "💶"
 octicon: checklist
 plugin: "@datalayer/agent-plugin-vat-summary"
 folder: "vat-summary"
-# Its implementation: `import { VatSummaryPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/vat-summary"`
+# Its implementation: `import { VatSummaryPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/vat-summary"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/vat-summary"
+  module: "lib/agents/plugins/vat-summary"
   export: "VatSummaryPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

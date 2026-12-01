@@ -18,11 +18,11 @@ emoji: "💸"
 octicon: list-ordered
 plugin: "@datalayer/agent-plugin-aws-savings"
 folder: "aws-savings"
-# Its implementation: `import { AwsSavingsPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/aws-savings"`
+# Its implementation: `import { AwsSavingsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/aws-savings"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/aws-savings"
+  module: "lib/agents/plugins/aws-savings"
   export: "AwsSavingsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

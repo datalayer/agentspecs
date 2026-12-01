@@ -22,7 +22,7 @@ plugin: "@datalayer/agent-plugin-spaces"
 folder: spaces
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/spaces"
+  module: "lib/agents/plugins/spaces"
   export: SpacesPlugin
   kind: plugin
 contributions:

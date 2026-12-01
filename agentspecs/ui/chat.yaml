@@ -16,11 +16,11 @@ emoji: "💬"
 octicon: comment-discussion
 plugin: "@datalayer/agent-plugin-chat"
 folder: "chat"
-# Its implementation: `import { ChatPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/chat"`
+# Its implementation: `import { ChatPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/chat"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/chat"
+  module: "lib/agents/plugins/chat"
   export: "ChatPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

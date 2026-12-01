@@ -18,11 +18,11 @@ emoji: "🗺️"
 octicon: calendar
 plugin: "@datalayer/agent-plugin-trip-itinerary"
 folder: "trip-itinerary"
-# Its implementation: `import { TripItineraryPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/trip-itinerary"`
+# Its implementation: `import { TripItineraryPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/trip-itinerary"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/trip-itinerary"
+  module: "lib/agents/plugins/trip-itinerary"
   export: "TripItineraryPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -16,11 +16,11 @@ emoji: "🛡️"
 octicon: shield-check
 plugin: "@datalayer/agent-plugin-app-rules"
 folder: "app-rules"
-# Its implementation: `import { defineAppRulesPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/app-rules"`
+# Its implementation: `import { defineAppRulesPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-rules"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/app-rules"
+  module: "lib/agents/plugins/app-rules"
   export: "defineAppRulesPlugin"
   kind: factory
 per: application

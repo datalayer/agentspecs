@@ -18,11 +18,11 @@ emoji: "🏢"
 octicon: briefcase
 plugin: "@datalayer/agent-plugin-odoo-context"
 folder: "odoo-context"
-# Its implementation: `import { odooContextPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/odoo-context"`
+# Its implementation: `import { odooContextPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/odoo-context"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/odoo-context"
+  module: "lib/agents/plugins/odoo-context"
   export: "odooContextPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

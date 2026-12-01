@@ -12,7 +12,7 @@ plugin: "@datalayer/agent-plugin-page-react-flow"
 folder: "page-react-flow"
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-react-flow"
+  module: "lib/agents/plugins/page-react-flow"
   export: "PageReactFlowPlugin"
   kind: plugin
 contributions:

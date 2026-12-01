@@ -23,11 +23,11 @@ emoji: "📑"
 octicon: table
 plugin: "@datalayer/agent-plugin-page-sheet"
 folder: "page-sheet"
-# Its implementation: `import { PageSheetPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/page-sheet"`
+# Its implementation: `import { PageSheetPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/page-sheet"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-sheet"
+  module: "lib/agents/plugins/page-sheet"
   export: "PageSheetPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

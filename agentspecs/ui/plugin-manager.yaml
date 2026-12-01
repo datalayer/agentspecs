@@ -24,11 +24,11 @@ emoji: "🔌"
 octicon: plug
 plugin: "@datalayer/agent-plugin-plugin-manager"
 folder: "plugin-manager"
-# Its implementation: `import { pluginManagerPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/plugin-manager"`
+# Its implementation: `import { pluginManagerPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/plugin-manager"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/plugin-manager"
+  module: "lib/agents/plugins/plugin-manager"
   export: "pluginManagerPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

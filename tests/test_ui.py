@@ -72,7 +72,7 @@ def test_a_ui_spec_says_where_its_plugin_is():
     for spec in ui.UI_CATALOGUE.values():
         implementation = spec.implementation
         assert implementation.package == "@datalayer/agent-runtimes", spec.id
-        assert implementation.module == f"lib/apps/plugins/{spec.folder}", spec.id
+        assert implementation.module == f"lib/agents/plugins/{spec.folder}", spec.id
         assert implementation.export, spec.id
         assert implementation.backend is None, spec.id
     assert ui.UI_CATALOGUE["chat"].implementation.export == "ChatPlugin"
@@ -452,7 +452,7 @@ def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
     assert slot.startswith("agent.") and f"(`{slot}`" in manager.description, slot
     assert manager.implementation.model_dump(exclude_none=True) == {
         "package": "@datalayer/agent-runtimes",
-        "module": "lib/apps/plugins/plugin-manager",
+        "module": "lib/agents/plugins/plugin-manager",
         "export": "pluginManagerPlugin",
         "kind": "factory",
     }

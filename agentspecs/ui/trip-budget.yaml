@@ -18,11 +18,11 @@ emoji: "💰"
 octicon: credit-card
 plugin: "@datalayer/agent-plugin-trip-budget"
 folder: "trip-budget"
-# Its implementation: `import { TripBudgetPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/trip-budget"`
+# Its implementation: `import { TripBudgetPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/trip-budget"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/trip-budget"
+  module: "lib/agents/plugins/trip-budget"
   export: "TripBudgetPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

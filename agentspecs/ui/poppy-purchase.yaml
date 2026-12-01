@@ -18,11 +18,11 @@ emoji: "💳"
 octicon: credit-card
 plugin: "@datalayer/agent-plugin-poppy-purchase"
 folder: "poppy-purchase"
-# Its implementation: `import { PapPurchasePlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/poppy-purchase"`
+# Its implementation: `import { PapPurchasePlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/poppy-purchase"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/poppy-purchase"
+  module: "lib/agents/plugins/poppy-purchase"
   export: "PapPurchasePlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

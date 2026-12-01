@@ -17,11 +17,11 @@ emoji: "🔔"
 octicon: bell
 plugin: "@datalayer/agent-plugin-notices"
 folder: "notices"
-# Its implementation: `import { NoticesPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/notices"`
+# Its implementation: `import { NoticesPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/notices"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/notices"
+  module: "lib/agents/plugins/notices"
   export: "NoticesPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

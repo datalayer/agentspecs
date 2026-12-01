@@ -18,11 +18,11 @@ emoji: "💼"
 octicon: megaphone
 plugin: "@datalayer/agent-plugin-linkedin-post-preview"
 folder: "linkedin-post-preview"
-# Its implementation: `import { LinkedInPostPreviewPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/linkedin-post-preview"`
+# Its implementation: `import { LinkedInPostPreviewPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/linkedin-post-preview"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/linkedin-post-preview"
+  module: "lib/agents/plugins/linkedin-post-preview"
   export: "LinkedInPostPreviewPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

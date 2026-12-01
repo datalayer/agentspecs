@@ -16,11 +16,11 @@ emoji: "🧰"
 octicon: package
 plugin: "@datalayer/agent-plugin-parts"
 folder: "canvas-parts"
-# Its implementation: `import { CANVAS_PART_PLUGINS } from "@datalayer/agent-runtimes/lib/apps/plugins/canvas-parts"`
+# Its implementation: `import { CANVAS_PART_PLUGINS } from "@datalayer/agent-runtimes/lib/agents/plugins/canvas-parts"`
 # is its instances, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/canvas-parts"
+  module: "lib/agents/plugins/canvas-parts"
   export: "CANVAS_PART_PLUGINS"
   kind: plugins
 per: source

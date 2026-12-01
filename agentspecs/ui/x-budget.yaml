@@ -18,11 +18,11 @@ emoji: "💲"
 octicon: meter
 plugin: "@datalayer/agent-plugin-x-budget"
 folder: "x-budget"
-# Its implementation: `import { xBudgetPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/x-budget"`
+# Its implementation: `import { xBudgetPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/x-budget"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/x-budget"
+  module: "lib/agents/plugins/x-budget"
   export: "xBudgetPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

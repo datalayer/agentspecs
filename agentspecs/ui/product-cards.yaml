@@ -18,11 +18,11 @@ emoji: "🛍️"
 octicon: apps
 plugin: "@datalayer/agent-plugin-product-cards"
 folder: "product-cards"
-# Its implementation: `import { ProductCardsPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/product-cards"`
+# Its implementation: `import { ProductCardsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/product-cards"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/product-cards"
+  module: "lib/agents/plugins/product-cards"
   export: "ProductCardsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

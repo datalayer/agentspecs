@@ -18,11 +18,11 @@ emoji: "🧾"
 octicon: git-compare
 plugin: "@datalayer/agent-plugin-bank-reconciliation"
 folder: "bank-reconciliation"
-# Its implementation: `import { BankReconciliationPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/bank-reconciliation"`
+# Its implementation: `import { BankReconciliationPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/bank-reconciliation"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/bank-reconciliation"
+  module: "lib/agents/plugins/bank-reconciliation"
   export: "BankReconciliationPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

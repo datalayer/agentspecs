@@ -18,11 +18,11 @@ emoji: "🧭"
 octicon: paper-airplane
 plugin: "@datalayer/agent-plugin-trip-summary"
 folder: "trip-summary"
-# Its implementation: `import { tripSummaryPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/trip-summary"`
+# Its implementation: `import { tripSummaryPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/trip-summary"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/trip-summary"
+  module: "lib/agents/plugins/trip-summary"
   export: "tripSummaryPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

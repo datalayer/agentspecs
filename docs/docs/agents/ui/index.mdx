@@ -48,7 +48,7 @@ in [the catalog of visual components](./components.md), generated from the plugi
 | `emoji`, `octicon` | Its faces. |
 | `plugin` | The name the Reactor plugin registers under: `@datalayer/agent-plugin-chat`. |
 | `folder` | The plugin's folder in Agent Runtimes, under `src/apps/plugins/`. |
-| `implementation` | Where the plugin is: the npm `package` that ships it, the `module` of the package that exports it and the `export` (`import { ChatPlugin } from '@datalayer/agent-runtimes/lib/apps/plugins/chat'`), what the export is (`kind`: `plugin`, `plugins` for one per instance, or `factory`, called with the agent for a plugin `per: agent` and with its placement for one placed in the chat's chrome or a side panel), and, for a UI with a server side, its `backend` Reactor plugin: the PyPI `package` and the `entry_point` (`module.path:attribute`). |
+| `implementation` | Where the plugin is: the npm `package` that ships it, the `module` of the package that exports it and the `export` (`import { ChatPlugin } from '@datalayer/agent-runtimes/lib/agents/plugins/chat'`), what the export is (`kind`: `plugin`, `plugins` for one per instance, or `factory`, called with the agent for a plugin `per: agent` and with its placement for one placed in the chat's chrome or a side panel), and, for a UI with a server side, its `backend` Reactor plugin: the PyPI `package` and the `entry_point` (`module.path:attribute`). |
 | `per` | For a plugin registered once per something, `agent`, `source` or `ui`: it registers as `<plugin>-<its id>`. |
 | `contributions` | Its Contributions: the `slots` it fills, the Contribution Points it contributes to (`points`), and the `commands` it adds — Reactor Commands by id, the composer's `/` commands by name. |
 | `contribution_points` | The Contribution Points it offers to other plugins. |
@@ -72,7 +72,7 @@ plugin: "@datalayer/agent-plugin-app-rules"
 folder: app-rules
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: lib/apps/plugins/app-rules
+  module: lib/agents/plugins/app-rules
   export: defineAppRulesPlugin
   kind: factory
 per: agent

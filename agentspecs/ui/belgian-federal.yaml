@@ -20,11 +20,11 @@ emoji: "🇧🇪"
 octicon: organization
 plugin: "@datalayer/agent-plugin-belgian-federal"
 folder: "belgian-federal"
-# Its implementation: `import { BelgianFederalPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/belgian-federal"`
+# Its implementation: `import { BelgianFederalPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/belgian-federal"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/belgian-federal"
+  module: "lib/agents/plugins/belgian-federal"
   export: "BelgianFederalPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

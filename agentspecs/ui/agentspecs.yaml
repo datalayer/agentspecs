@@ -16,11 +16,11 @@ emoji: "🤖"
 octicon: people
 plugin: "@datalayer/agent-plugin-agentspecs"
 folder: "agentspecs"
-# Its implementation: `import { AgentspecsPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/agentspecs"`
+# Its implementation: `import { AgentspecsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/agentspecs"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/agentspecs"
+  module: "lib/agents/plugins/agentspecs"
   export: "AgentspecsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

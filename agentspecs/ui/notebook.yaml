@@ -16,11 +16,11 @@ emoji: "📓"
 octicon: rows
 plugin: "@datalayer/agent-plugin-notebook"
 folder: "notebook"
-# Its implementation: `import { NotebookPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/notebook"`
+# Its implementation: `import { NotebookPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/notebook"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/notebook"
+  module: "lib/agents/plugins/notebook"
   export: "NotebookPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

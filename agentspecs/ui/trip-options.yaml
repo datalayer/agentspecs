@@ -18,11 +18,11 @@ emoji: "🧳"
 octicon: briefcase
 plugin: "@datalayer/agent-plugin-trip-options"
 folder: "trip-options"
-# Its implementation: `import { TripOptionsPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/trip-options"`
+# Its implementation: `import { TripOptionsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/trip-options"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/trip-options"
+  module: "lib/agents/plugins/trip-options"
   export: "TripOptionsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

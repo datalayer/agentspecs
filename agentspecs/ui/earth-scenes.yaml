@@ -18,11 +18,11 @@ emoji: "🛰️"
 octicon: globe
 plugin: "@datalayer/agent-plugin-earth-scenes"
 folder: "earth-scenes"
-# Its implementation: `import { EarthScenesPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/earth-scenes"`
+# Its implementation: `import { EarthScenesPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/earth-scenes"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/earth-scenes"
+  module: "lib/agents/plugins/earth-scenes"
   export: "EarthScenesPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

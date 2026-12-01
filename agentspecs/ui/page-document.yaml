@@ -13,7 +13,7 @@ plugin: "@datalayer/agent-plugin-page-document"
 folder: page-document
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-document"
+  module: "lib/agents/plugins/page-document"
   export: PageDocumentPlugin
   kind: plugin
 contributions:

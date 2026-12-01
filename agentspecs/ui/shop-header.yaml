@@ -21,11 +21,11 @@ emoji: "🛍️"
 octicon: package
 plugin: "@datalayer/agent-plugin-shop-header"
 folder: "shop-header"
-# Its implementation: `import { shopHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/shop-header"`
+# Its implementation: `import { shopHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/shop-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/shop-header"
+  module: "lib/agents/plugins/shop-header"
   export: "shopHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -16,11 +16,11 @@ emoji: "🔑"
 octicon: sign-in
 plugin: "@datalayer/agent-plugin-poppy-sign-in"
 folder: "poppy-sign-in"
-# Its implementation: `import { PapSignInPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/poppy-sign-in"`
+# Its implementation: `import { PapSignInPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/poppy-sign-in"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/poppy-sign-in"
+  module: "lib/agents/plugins/poppy-sign-in"
   export: "PapSignInPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

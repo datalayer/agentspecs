@@ -21,11 +21,11 @@ emoji: "💸"
 octicon: graph
 plugin: "@datalayer/agent-plugin-aws-header"
 folder: "aws-header"
-# Its implementation: `import { awsHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/aws-header"`
+# Its implementation: `import { awsHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/aws-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/aws-header"
+  module: "lib/agents/plugins/aws-header"
   export: "awsHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -21,11 +21,11 @@ emoji: "🧮"
 octicon: book
 plugin: "@datalayer/agent-plugin-books-header"
 folder: "books-header"
-# Its implementation: `import { booksHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/books-header"`
+# Its implementation: `import { booksHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/books-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/books-header"
+  module: "lib/agents/plugins/books-header"
   export: "booksHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

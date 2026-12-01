@@ -18,11 +18,11 @@ emoji: "🌿"
 octicon: graph
 plugin: "@datalayer/agent-plugin-earth-index"
 folder: "earth-index"
-# Its implementation: `import { EarthIndexPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/earth-index"`
+# Its implementation: `import { EarthIndexPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/earth-index"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/earth-index"
+  module: "lib/agents/plugins/earth-index"
   export: "EarthIndexPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

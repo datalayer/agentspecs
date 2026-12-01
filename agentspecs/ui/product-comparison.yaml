@@ -18,11 +18,11 @@ emoji: "📊"
 octicon: table
 plugin: "@datalayer/agent-plugin-product-comparison"
 folder: "product-comparison"
-# Its implementation: `import { ProductComparisonPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/product-comparison"`
+# Its implementation: `import { ProductComparisonPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/product-comparison"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/product-comparison"
+  module: "lib/agents/plugins/product-comparison"
   export: "ProductComparisonPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

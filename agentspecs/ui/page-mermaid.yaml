@@ -23,11 +23,11 @@ emoji: "🧜"
 octicon: workflow
 plugin: "@datalayer/agent-plugin-page-mermaid"
 folder: "page-mermaid"
-# Its implementation: `import { PageMermaidPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/page-mermaid"`
+# Its implementation: `import { PageMermaidPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/page-mermaid"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-mermaid"
+  module: "lib/agents/plugins/page-mermaid"
   export: "PageMermaidPlugin"
   kind: plugin
 contributions:

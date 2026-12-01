@@ -16,11 +16,11 @@ emoji: "🖥️"
 octicon: device-desktop
 plugin: "@datalayer/agent-plugin-app-computer"
 folder: "app-computer"
-# Its implementation: `import { defineAppComputerPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/app-computer"`
+# Its implementation: `import { defineAppComputerPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-computer"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/app-computer"
+  module: "lib/agents/plugins/app-computer"
   export: "defineAppComputerPlugin"
   kind: factory
 per: application

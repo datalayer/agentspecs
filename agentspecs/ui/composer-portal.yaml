@@ -22,11 +22,11 @@ emoji: "🧱"
 octicon: pencil
 plugin: "@datalayer/agent-plugin-composer-portal"
 folder: "composer-portal"
-# Its implementation: `import { composerPortalPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/composer-portal"`
+# Its implementation: `import { composerPortalPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/composer-portal"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/composer-portal"
+  module: "lib/agents/plugins/composer-portal"
   export: "composerPortalPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

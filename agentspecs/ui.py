@@ -155,7 +155,7 @@ class UiImplementation(BaseModel):
     package: str = Field(description="The npm package that ships the plugin, e.g. `@datalayer/agent-runtimes`")
     module: str = Field(
         min_length=1,
-        description="The module of the package that exports it, from the package's root (`lib/apps/plugins/chat`)",
+        description="The module of the package that exports it, from the package's root (`lib/agents/plugins/chat`)",
     )
     export: str = Field(description="The name it is exported under, e.g. `ChatPlugin`")
     kind: UiImplementationKind = Field(

@@ -21,11 +21,11 @@ emoji: "🧭"
 octicon: paper-airplane
 plugin: "@datalayer/agent-plugin-trip-header"
 folder: "trip-header"
-# Its implementation: `import { tripHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/trip-header"`
+# Its implementation: `import { tripHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/trip-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/trip-header"
+  module: "lib/agents/plugins/trip-header"
   export: "tripHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -20,11 +20,11 @@ emoji: "🔗"
 octicon: link
 plugin: "@datalayer/agent-plugin-linkedin-link"
 folder: "linkedin-link"
-# Its implementation: `import { linkedInLinkPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/linkedin-link"`
+# Its implementation: `import { linkedInLinkPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/linkedin-link"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/linkedin-link"
+  module: "lib/agents/plugins/linkedin-link"
   export: "linkedInLinkPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it
