@@ -8,6 +8,14 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.0
+
+- **One Agent spec.** The application spec and the Cogs are merged into the agent's (`schema: agent/v1`, `extends`): an application is an agent. The five applications that carried a seed agent fold into it; the shopper's and the marketer's are `shop-at-online-shop` and `marketer-campaigns`; `renamed_from_apps.json` says each former id. The Cog specs are gone, duplicates of agent specs.
+- The three agents written in Python import agent-runtimes' `Agent` (`agent_runtimes.agents`, was `Application` of `agent_runtimes.apps`); their specs are rebuilt with `agent specs build`.
+- The UI plugins' modules are under `lib/agents/plugins` and export their Agent names (`defineAgentActivityPlugin`, `defineAgentComponentsPlugin`, `defineAgentComputerPlugin`, `AgentElementsPlugin`, `defineAgentPagePlugin`, `defineAgentRulesPlugin`).
+- A session file's first line names the agent it is a session of under `agentspec {id, version}` (`SessionAgentspec`, was `app`, `SessionApp`); a UI plugin is registered `per: agent` (was `application`); the Poppy personal agent's identity is of subject `agent`.
+- Anonymous Shared Runtime, capitalized as a name, in the comments and docs.
+
 ## 0.4.8
 
 - The eight seed agents a signed-out visitor tries are **anonymous shared** applications: `apps/<agent>-anonymous-shared.yaml`, each `id` equal to its address (`marketer-anonymous-shared`, `shopper-anonymous-shared`, `accountant-anonymous-shared`, `traveller-anonymous-shared`, `terra-anonymous-shared`, `aws-steward-anonymous-shared`, `data-analyst-anonymous-shared`, `functional-analyst-anonymous-shared`); the `*-tryout` ids are gone. Their comments say the anonymous shared runtime and the platform account (`datalayer-platform`).
