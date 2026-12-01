@@ -12,7 +12,7 @@
 # `page-excalidraw` set (agentspecs/frontend-tools/page-excalidraw.yaml), which are
 # `@datalayer/reactor-excalidraw`'s, run in the page, and draws their calls. Named
 # under `ui` by the agent that names the set under `frontend_tools`, and by
-# its applications.
+# its agents.
 
 id: "page-excalidraw"
 version: 0.0.1

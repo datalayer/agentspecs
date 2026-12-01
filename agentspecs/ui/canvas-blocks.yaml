@@ -11,7 +11,7 @@ id: "canvas-blocks"
 version: 0.0.1
 name: Blocks
 description: >-
-  The blocks you place on your application's page in the visual editor, one set for each part that draws them.
+  The blocks you place on your agent's page in the visual editor, one set for each part that draws them.
 emoji: "🧱"
 octicon: apps
 plugin: "@datalayer/agent-plugin-ui"

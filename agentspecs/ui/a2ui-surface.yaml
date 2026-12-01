@@ -647,7 +647,7 @@ components:
   name: Table
   category: data
   emoji: 📋
-  description: Rows the application found or keeps, with the columns the builder chooses.
+  description: Rows the agent found or keeps, with the columns the builder chooses.
   version: 1.0.0
   standard: false
   properties:
@@ -695,7 +695,7 @@ components:
   name: Chart
   category: data
   emoji: 📊
-  description: 'Numbers drawn: a bar, a line, a scatter of what the application measured.'
+  description: 'Numbers drawn: a bar, a line, a scatter of what the agent measured.'
   version: 1.0.0
   standard: false
   properties:
@@ -744,7 +744,7 @@ components:
   name: File upload
   category: input
   emoji: 📎
-  description: 'A file the person gives the application: a document to read, a sheet to check.'
+  description: 'A file the person gives the agent: a document to read, a sheet to check.'
   version: 1.0.0
   standard: false
   properties:
@@ -790,7 +790,7 @@ components:
   name: Chat
   category: conversation
   emoji: 💬
-  description: 'The conversation with the application: its welcome, its starters, the composer.'
+  description: 'The conversation with the agent: its welcome, its starters, the composer.'
   version: 1.0.0
   standard: false
   properties:
@@ -917,7 +917,7 @@ components:
   name: File to download
   category: data
   emoji: 📄
-  description: 'A file the application gives, to save: a report, a sheet, an export — by its link, or
+  description: 'A file the agent gives, to save: a report, a sheet, an export — by its link, or
     the file itself as a data: URL.'
   version: 1.0.0
   standard: false

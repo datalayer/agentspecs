@@ -113,9 +113,9 @@ class TestRefusals:
 
     def test_a_pap_identity_says_its_roles_and_speaks_pap(self):
         with pytest.raises(ValidationError, match="says its `pap` roles"):
-            IdentitySpec(id="p", name="P", subject="application", provider="poppy", protocols=["poppy"])
+            IdentitySpec(id="p", name="P", subject="agent", provider="poppy", protocols=["poppy"])
         with pytest.raises(ValidationError, match="speaks the `poppy` protocol"):
-            IdentitySpec(id="p", name="P", subject="application", provider="poppy", pap={"roles": ["company"]})
+            IdentitySpec(id="p", name="P", subject="agent", provider="poppy", pap={"roles": ["company"]})
 
     def test_a_pap_block_belongs_to_a_pap_identity(self):
         with pytest.raises(ValidationError, match="no `pap` block"):

@@ -53,7 +53,7 @@ _ID = re.compile(r"^[a-z][a-z0-9-]{0,40}$")
 class UiInstances(str, Enum):
     """A plugin registered once per something, named ``<plugin>-<its id>``."""
 
-    APPLICATION = "application"
+    AGENT = "agent"
     SOURCE = "source"
     UI = "ui"
 
@@ -107,7 +107,7 @@ class UiImplementationKind(str, Enum):
     #: A list of Reactor plugins, one per instance (``per: source``, ``per: ui``).
     PLUGINS = "plugins"
     #: A function returning the plugin: called with the agent for a plugin
-    #: ``per: application``, with its placement for one whose first placement is in
+    #: ``per: agent``, with its placement for one whose first placement is in
     #: the chat's chrome or a side panel, and with nothing otherwise.
     FACTORY = "factory"
 
@@ -550,7 +550,7 @@ class UiSpec(BaseModel):
     @model_validator(mode="after")
     def _a_factory_for_instances(self) -> "UiSpec":
         kind = self.implementation.kind
-        if self.per is UiInstances.APPLICATION and kind is not UiImplementationKind.FACTORY:
+        if self.per is UiInstances.AGENT and kind is not UiImplementationKind.FACTORY:
             raise ValueError(f"{self.id!r} is registered per agent: its export is a factory")
         if self.per in (UiInstances.SOURCE, UiInstances.UI) and kind is not UiImplementationKind.PLUGINS:
             raise ValueError(f"{self.id!r} is registered per {self.per.value}: its export is a list of plugins")

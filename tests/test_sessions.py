@@ -14,7 +14,7 @@ SESSION = {
     "record_type": "session",
     "format": "datalayer-session/1",
     "uid": "e67a52b2-0001",
-    "app": {"id": "shield-mvp-claude-code", "version": 3},
+    "agentspec": {"id": "shield-mvp-claude-code", "version": 3},
     "agent": "shield-mvp-claude-code",
     "harness": "claude-code",
     "owner": {"uid": "01jq"},

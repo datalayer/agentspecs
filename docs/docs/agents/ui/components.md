@@ -15,12 +15,12 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `a2ui-view` (Surface view) | `@datalayer/agent-plugin-a2ui` | `a2ui` | — | none of its own |
 | `agentspecs` (Agent picker) | `@datalayer/agent-plugin-agentspecs` | — | — | none of its own |
 | `analysis-header` (Analysis header) | `@datalayer/agent-plugin-analysis-header` | — | — | none of its own |
-| `app-activity` (Activity) | `@datalayer/agent-plugin-app-activity` (one per application) | — | — | none of its own |
-| `app-components` (Your own components) | `@datalayer/agent-plugin-app-components` (one per application) | `a2ui` | — | none of its own |
-| `app-computer` (Computer) | `@datalayer/agent-plugin-app-computer` (one per application) | — | — | none of its own |
+| `app-activity` (Activity) | `@datalayer/agent-plugin-app-activity` (one per agent) | — | — | none of its own |
+| `app-components` (Your own components) | `@datalayer/agent-plugin-app-components` (one per agent) | `a2ui` | — | none of its own |
+| `app-computer` (Computer) | `@datalayer/agent-plugin-app-computer` (one per agent) | — | — | none of its own |
 | `app-elements` (Side panel and pages) | `@datalayer/agent-plugin-app-elements` | `a2ui` | — | none of its own |
-| `app-page` (Application page) | `@datalayer/agent-plugin-app-page` (one per application) | `a2ui`, `mcp-apps` | — | none of its own |
-| `app-rules` (Rules and approvals) | `@datalayer/agent-plugin-app-rules` (one per application) | — | — | none of its own |
+| `app-page` (Agent page) | `@datalayer/agent-plugin-app-page` (one per agent) | `a2ui`, `mcp-apps` | — | none of its own |
+| `app-rules` (Rules and approvals) | `@datalayer/agent-plugin-app-rules` (one per agent) | — | — | none of its own |
 | `aws-header` (AWS header) | `@datalayer/agent-plugin-aws-header` | — | — | none of its own |
 | `aws-savings` (AWS savings) | `@datalayer/agent-plugin-aws-savings` | `a2ui` | — | none of its own |
 | `aws-savings-badge` (Savings found) | `@datalayer/agent-plugin-aws-savings-badge` | — | — | none of its own |
@@ -118,13 +118,13 @@ Catalog `a2ui/v0.9`: 18 standard components, named and drawn as the protocol say
 | [`ChoicePicker`](#choicepicker) | 🔽 Select | input | 0.9.0 | yes | One choice, or several, among options the builder lists or the data gives. |
 | [`Slider`](#slider) | 🎚️ Slider | input | 0.9.0 | yes | A number chosen along a range: a weight, a budget, a threshold. |
 | [`DateTimeInput`](#datetimeinput) | 📅 Date and time | input | 0.9.0 | yes | A date, a time, or both, chosen from a calendar. |
-| [`Table`](#table) | 📋 Table | data | 1.0.0 | no | Rows the application found or keeps, with the columns the builder chooses. |
-| [`Chart`](#chart) | 📊 Chart | data | 1.0.0 | no | Numbers drawn: a bar, a line, a scatter of what the application measured. |
-| [`FileUpload`](#fileupload) | 📎 File upload | input | 1.0.0 | no | A file the person gives the application: a document to read, a sheet to check. |
-| [`Chat`](#chat) | 💬 Chat | conversation | 1.0.0 | no | The conversation with the application: its welcome, its starters, the composer. |
+| [`Table`](#table) | 📋 Table | data | 1.0.0 | no | Rows the agent found or keeps, with the columns the builder chooses. |
+| [`Chart`](#chart) | 📊 Chart | data | 1.0.0 | no | Numbers drawn: a bar, a line, a scatter of what the agent measured. |
+| [`FileUpload`](#fileupload) | 📎 File upload | input | 1.0.0 | no | A file the person gives the agent: a document to read, a sheet to check. |
+| [`Chat`](#chat) | 💬 Chat | conversation | 1.0.0 | no | The conversation with the agent: its welcome, its starters, the composer. |
 | [`Evidence`](#evidence) | 🔎 Evidence | data | 1.0.0 | no | What an answer rests on: the sources opened, the passages cited, each with its link. |
 | [`Form`](#form) | 🧾 Form | input | 1.1.0 | no | Several fields asked at once, from a JSON Schema, checked as they are filled and again when they arrive (drawn with @datalayer/primer-rjsf). |
-| [`Download`](#download) | 📄 File to download | data | 1.0.0 | no | A file the application gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL. |
+| [`Download`](#download) | 📄 File to download | data | 1.0.0 | no | A file the agent gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL. |
 
 ## Surfaces in the conversation: standard components
 
@@ -997,7 +997,7 @@ Its properties, as a JSON Schema:
 
 ### `Table`
 
-📋 **Table** · data · version 1.0.0 — Rows the application found or keeps, with the columns the builder chooses.
+📋 **Table** · data · version 1.0.0 — Rows the agent found or keeps, with the columns the builder chooses.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1063,7 +1063,7 @@ columns:
 
 ### `Chart`
 
-📊 **Chart** · data · version 1.0.0 — Numbers drawn: a bar, a line, a scatter of what the application measured.
+📊 **Chart** · data · version 1.0.0 — Numbers drawn: a bar, a line, a scatter of what the agent measured.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1134,7 +1134,7 @@ y: pass rate
 
 ### `FileUpload`
 
-📎 **File upload** · input · version 1.0.0 — A file the person gives the application: a document to read, a sheet to check.
+📎 **File upload** · input · version 1.0.0 — A file the person gives the agent: a document to read, a sheet to check.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1199,7 +1199,7 @@ accept:
 
 ### `Chat`
 
-💬 **Chat** · conversation · version 1.0.0 — The conversation with the application: its welcome, its starters, the composer.
+💬 **Chat** · conversation · version 1.0.0 — The conversation with the agent: its welcome, its starters, the composer.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1372,7 +1372,7 @@ schema:
 
 ### `Download`
 
-📄 **File to download** · data · version 1.0.0 — A file the application gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL.
+📄 **File to download** · data · version 1.0.0 — A file the agent gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |

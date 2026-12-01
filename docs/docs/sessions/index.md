@@ -2,7 +2,7 @@
 
 # Session files
 
-`datalayer-session/1`: One session of an application as a portable, redacted JSONL file — the session line first, its record's entries after — imported as a new session whose author is the importer.
+`datalayer-session/1`: One session of an agent as a portable, redacted JSONL file — the session line first, its record's entries after — imported as a new session whose author is the importer.
 
 JSONL (`application/x-ndjson`, `.session.jsonl`). The first line is the session
 (`record_type: session`) — or, for a team session, the team line
@@ -26,7 +26,7 @@ file's bytes; it is imported as a new session whose author is the importer.
 | --- | --- |
 | `authorization_header` | A header or key named Authorization, Proxy-Authorization or Cookie, whatever its value. |
 | `bearer_token` | A value that reads `Bearer …`, `Basic …` or `token …`, or a key, secret or password field. |
-| `declared_secret` | The value of a secret the application or its harness declares (`requires.secrets`, the Appspec's env), by name. |
+| `declared_secret` | The value of a secret the agent or its harness declares (`requires.secrets`, its agent spec's env), by name. |
 | `url_userinfo` | A URL with userinfo (`https://user:pass@host`): the userinfo is dropped. |
 | `signed_user` | The user an embed's host signed for the session (`signed`): dropped, with the entry's `user`. |
 | `runtime_address` | The runtime's uid and addresses (`runs_on`, the sandbox's host): dropped from every entry. |

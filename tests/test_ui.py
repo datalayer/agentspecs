@@ -174,7 +174,7 @@ def test_the_schema_and_the_reference_are_the_specs():
             },
             "not an entry point",
         ),
-        ({"per": "application"}, "its export is a factory"),
+        ({"per": "agent"}, "its export is a factory"),
         ({"per": "source"}, "its export is a list of plugins"),
     ],
 )

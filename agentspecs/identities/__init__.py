@@ -9,7 +9,7 @@ proves it. Three identities meet at every tool call: the **person** an agent
 works for, the **agent** itself (a workload), and the **third party** it
 reaches. An Identity spec describes one of them as a provider holds it:
 
-- `subject`: whose identity it is — a person, an agent, an application, an
+- `subject`: whose identity it is — a person, an agent, an
   organization, a visitor or a service;
 - `provider`: who issues and verifies it — Datalayer IAM, Poppy (the Personal
   Agent Protocol), Amazon Bedrock AgentCore Identity, or an organization's own
@@ -57,7 +57,6 @@ class IdentitySubject(str, Enum):
 
     PERSON = "person"
     AGENT = "agent"
-    APPLICATION = "application"
     ORGANIZATION = "organization"
     VISITOR = "visitor"
     SERVICE = "service"

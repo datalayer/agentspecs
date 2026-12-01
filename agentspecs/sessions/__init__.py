@@ -4,8 +4,8 @@
 
 """The session file: ``datalayer-session/1``.
 
-A session — one conversation of one person with one application's agent,
-kept in the application's record — travels as a JSONL file whose first line
+A session — one conversation of one person with one agent, kept in the
+agent's record — travels as a JSONL file whose first line
 is the session (``record_type: session``) and whose other lines are its
 record's entries in order (``record_type: entry``), redacted. A team
 session's file is the team line (``record_type: team_session``: the
@@ -150,8 +150,8 @@ class Owner(_Strict):
     uid: str = Field(min_length=1)
 
 
-class SessionApp(_Strict):
-    """The application a session is of, and the version it was had on."""
+class SessionAgentspec(_Strict):
+    """The agent a session is of (its agent spec's id), and the version it was had on."""
 
     id: str = Field(min_length=1)
     version: int = Field(ge=0)
@@ -203,8 +203,8 @@ class SessionLine(_Strict):
     record_type: str = Field(pattern=r"^session$")
     format: str = Field(pattern=r"^datalayer-session/1$")
     uid: str
-    app: SessionApp
-    agent: str = Field(min_length=1, description="The agentspec bound to it when exported")
+    agentspec: SessionAgentspec
+    agent: str = Field(min_length=1, description="The catalogue agent bound to it when exported")
     harness: Optional[str] = Field(description="Its harness when the agent is one; null otherwise")
     owner: Owner
     state: SessionState
@@ -213,7 +213,7 @@ class SessionLine(_Strict):
     archived: bool
     lineage: Lineage
     kinds: List[str] = Field(
-        description="The kinds the application's record keeps: what is in the file",
+        description="The kinds the agent's record keeps: what is in the file",
         json_schema_extra={"items": {"enum": list(ENTRY_KINDS), "type": "string"}},
     )
     entries: int = Field(ge=0, description="How many entry lines follow")
@@ -449,7 +449,7 @@ __all__ = [
     "Lineage",
     "Line",
     "Owner",
-    "SessionApp",
+    "SessionAgentspec",
     "SessionFileError",
     "SessionFormat",
     "SessionLine",

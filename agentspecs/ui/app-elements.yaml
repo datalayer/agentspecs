@@ -11,7 +11,7 @@ id: "app-elements"
 version: 0.0.1
 name: Side panel and pages
 description: >-
-  What your application opens beside the conversation: a side panel, a page of its own, a question for you.
+  What your agent opens beside the conversation: a side panel, a page of its own, a question for you.
 emoji: "🗂️"
 octicon: sidebar-expand
 plugin: "@datalayer/agent-plugin-app-elements"

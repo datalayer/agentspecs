@@ -1,16 +1,16 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A personal agent under Poppy: an application acting for a person at a company.
+# A personal agent under Poppy: an agent acting for a person at a company.
 id: poppy-personal-agent
 version: 0.0.1
 name: Poppy personal agent
 description: >-
-  An application acting for a person at a company, under the Personal Agent
-  Protocol: one client id per application published with its keys, a pairwise
+  An agent acting for a person at a company, under the Personal Agent
+  Protocol: one client id per agent published with its keys, a pairwise
   user id per company that companies cannot link, DPoP-bound tokens, keys signed
   in Vault transit and never handed to a runtime.
-subject: application
+subject: agent
 provider: poppy
 protocols: [poppy, web-bot-auth]
 inbound:

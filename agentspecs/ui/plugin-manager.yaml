@@ -11,7 +11,7 @@
 # 21 November 2026: "reactor has a plugin plugin-manager to list, enable,
 # disable the plugins of the reactor app"): every plugin of the platform the
 # page runs, a switch each, the button's own plugin and the manager protected.
-# On every application by default (the user, 21 November 2026: "all our apps
+# On every agent by default (the user, 21 November 2026: "all our apps
 # should render with that plugin"), unless its spec sets
 # `interface.plugin_manager_disabled: true`.
 
@@ -19,7 +19,7 @@ id: "plugin-manager"
 version: 0.0.1
 name: Plugins
 description: >-
-  A plug button in the chat's footer, in its row under the prompt (`agent.promptStatus`, usable while the prompt is closed), that opens the plugins manager in a dialog over the page: every plugin of the application's platform, filtered by name, each with a switch to turn it off and back on while the application runs. Every application has it, listed in its `ui` or not, unless its spec leaves it out (`interface.plugin_manager_disabled: true`). Needs no connection: an anonymous visitor has it.
+  A plug button in the chat's footer, in its row under the prompt (`agent.promptStatus`, usable while the prompt is closed), that opens the plugins manager in a dialog over the page: every plugin of the agent's platform, filtered by name, each with a switch to turn it off and back on while the agent runs. Every agent has it, listed in its `ui` or not, unless its spec leaves it out (`interface.plugin_manager_disabled: true`). Needs no connection: an anonymous visitor has it.
 emoji: "🔌"
 octicon: plug
 plugin: "@datalayer/agent-plugin-plugin-manager"

@@ -12,7 +12,7 @@
 # the `page-deck` set (agentspecs/frontend-tools/page-deck.yaml), run in the
 # page on the conversation's deck, and draws their calls — the deck, live,
 # at the last call that changed it. Named under `ui` by the agent that names
-# the set under `frontend_tools`, and by its applications.
+# the set under `frontend_tools`, and by its agents.
 
 id: "page-deck"
 version: 0.0.1

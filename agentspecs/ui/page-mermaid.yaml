@@ -12,7 +12,7 @@
 # `page-mermaid` set (agentspecs/frontend-tools/page-mermaid.yaml), which are
 # `@datalayer/reactor-mermaid`'s, run in the page, and draws their calls. Named
 # under `ui` by the agent that names the set under `frontend_tools`, and by
-# its applications.
+# its agents.
 
 id: "page-mermaid"
 version: 0.0.1

@@ -12,7 +12,7 @@
 # the `page-sheet` set (agentspecs/frontend-tools/page-sheet.yaml), run in the
 # page on the conversation's workbook, and draws their calls — the sheet, live,
 # at the last call that changed it. Named under `ui` by the agent that names
-# the set under `frontend_tools`, and by its applications.
+# the set under `frontend_tools`, and by its agents.
 
 id: "page-sheet"
 version: 0.0.1

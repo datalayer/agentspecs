@@ -164,9 +164,9 @@
       "title": "Owner",
       "type": "object"
     },
-    "SessionApp": {
+    "SessionAgentspec": {
       "additionalProperties": false,
-      "description": "The application a session is of, and the version it was had on.",
+      "description": "The agent a session is of (its agent spec's id), and the version it was had on.",
       "properties": {
         "id": {
           "minLength": 1,
@@ -183,7 +183,7 @@
         "id",
         "version"
       ],
-      "title": "SessionApp",
+      "title": "SessionAgentspec",
       "type": "object"
     },
     "SessionLine": {
@@ -191,13 +191,13 @@
       "description": "The first line: the session.",
       "properties": {
         "agent": {
-          "description": "The agentspec bound to it when exported",
+          "description": "The catalogue agent bound to it when exported",
           "minLength": 1,
           "title": "Agent",
           "type": "string"
         },
-        "app": {
-          "$ref": "#/$defs/SessionApp"
+        "agentspec": {
+          "$ref": "#/$defs/SessionAgentspec"
         },
         "archived": {
           "title": "Archived",
@@ -235,7 +235,7 @@
           "title": "Harness"
         },
         "kinds": {
-          "description": "The kinds the application's record keeps: what is in the file",
+          "description": "The kinds the agent's record keeps: what is in the file",
           "items": {
             "enum": [
               "session",
@@ -309,7 +309,7 @@
         "record_type",
         "format",
         "uid",
-        "app",
+        "agentspec",
         "agent",
         "harness",
         "owner",
