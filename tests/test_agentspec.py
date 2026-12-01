@@ -3090,3 +3090,21 @@ def test_the_traveller_demo_finds_real_places_with_overture_in_any_city() -> Non
     # The map comes with the overture server and show_trip_map, not the agent's own ui.
     server = agentspecs.agents._catalogue("mcp-servers")["overture"]
     assert [ui["plugin"] for ui in server["ui"]] == ["trip-map"]
+
+
+@pytest.mark.parametrize(
+    ("section", "said"),
+    [
+        ({"interface": {"bogus": 1}}, "interface.bogus is not a field of the spec"),
+        (
+            {"deployment": {"hosted": {"bogus": 1}}},
+            "deployment.hosted.bogus is not a field of the spec",
+        ),
+    ],
+)
+def test_a_key_the_interface_or_the_hosted_deployment_does_not_know_is_refused(
+    section: dict, said: str
+) -> None:
+    spec = {"id": "x", "name": "X", "kind": "chat", "extends": "chat-agent"}
+    with pytest.raises(AgentError, match=re.escape(said)):
+        parse_agent({**spec, **section})
