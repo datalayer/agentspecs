@@ -9,7 +9,7 @@ agent may not list a planned one, and its `pap`, `pact`, `signed_fetch` and
 
 | Protocol | Id | Layer | Publisher | Version implemented | Status | Connects to | Agentspec block |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Agent2Agent](https://a2a-protocol.org) | `a2a` | transport | Google, now the Linux Foundation | 1.0 | shipped | Other agents, each at its address with its Agent Card | `a2a` |
+| [Agent2Agent](https://a2a-protocol.org) | `a2a` | transport | The Linux Foundation (from Google) | 1.0 | shipped | Other agents, each at its address with its Agent Card | `a2a` |
 | [Model Context Protocol](https://modelcontextprotocol.io/specification) | `mcp` | transport | Anthropic | 2026-07-28 (Python), 2025-11-25 (TypeScript) | shipped | Tools, resources and prompts served by MCP servers |  |
 | [Personal Agent Consent & Trust](https://openpactprotocol.org) | `pact` | consent | Decagon, Instinct | 1.0 | shipped | Businesses' agents, asked for a person with their delegation | `pact` |
 | [Poppy](https://personalagentprotocol.org) | `poppy` | consent | Sierra, Meta | draft 1.0 | shipped | Companies, as a person's agent there, or being one | `pap` |
@@ -40,7 +40,7 @@ How an agent's answer becomes an interface: components the host renders from a d
 
 ### Agentic Commerce Protocol (`acp`)
 
-Checkout sessions at a seller, completed with a payment the model never sees. In applications at test merchants only, with no real payment token (decided 2026-10-13): each purchase asked of the person first, made at most once.
+Checkout sessions at a seller, completed with a payment the model never sees. In applications at test merchants only, with no real payment token: each purchase asked of the person first, made at most once.
 
 - Roles: `buyer`
 - Python: `agent-runtimes`
@@ -83,7 +83,7 @@ A person's agent working with a company for them — signed out, then signed in 
 
 ### Trusted Agent Protocol (`tap`)
 
-An agent-recognition profile over Web Bot Auth for merchants: a signature tagged agent-browser-auth to browse or agent-payer-auth to pay. Still a draft profile, built from Visa's public Merchant Specifications (2026-10-13) until Visa confirms it. In applications at test merchants only (decided 2026-10-14): the MCP gateway signs each UCP or ACP purchase with agent-payer-auth under the application's own key, and the test merchants verify it; browsing stays Web Bot Auth.
+An agent-recognition profile over Web Bot Auth for merchants: a signature tagged agent-browser-auth to browse or agent-payer-auth to pay. Still a draft profile, built from Visa's public Merchant Specifications until Visa confirms it. In applications at test merchants only: the MCP gateway signs each UCP or ACP purchase with agent-payer-auth under the application's own key, and the test merchants verify it; browsing stays Web Bot Auth.
 
 - Roles: `signer`, `verifier`
 - Python: `agent-runtimes`
@@ -91,7 +91,7 @@ An agent-recognition profile over Web Bot Auth for merchants: a signature tagged
 
 ### Universal Commerce Protocol (`ucp`)
 
-Shopping at a merchant: catalogue, checkout and orders, every purchase an exact proposal the person approves. In applications at test merchants only, with no real payment (decided 2026-10-13): each purchase asked of the person first, made at most once.
+Shopping at a merchant: catalogue, checkout and orders, every purchase an exact proposal the person approves. In applications at test merchants only, with no real payment: each purchase asked of the person first, made at most once.
 
 - Roles: `shopper`
 - Python: `ucp-sdk`, `agent-runtimes`
@@ -100,7 +100,7 @@ Shopping at a merchant: catalogue, checkout and orders, every purchase an exact 
 
 ### Web Bot Auth (`web-bot-auth`)
 
-Signed outbound requests (RFC 9421) and the key directory a website checks them against. In applications, every request to a company, business or merchant is signed, and a signed fetch reads pages at the sites an application names, GET only (decided 2026-10-13).
+Signed outbound requests (RFC 9421) and the key directory a website checks them against. In applications, every request to a company, business or merchant is signed, and a signed fetch reads pages at the sites an application names, GET only.
 
 - Roles: `signer`, `verifier`, `directory`
 - Python: `agent-runtimes`

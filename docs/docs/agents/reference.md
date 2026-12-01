@@ -26,19 +26,19 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `includes` | list of text | Fragments whose capability it takes (`fragments/`), `id:version` | — |
 | `system_prompt` | text | Its system prompt | empty |
 | `system_prompt_prepend` | text | Said before the system prompt of the agent it extends | empty |
-| `system_prompt_append` | text | Said after the system prompt of the agent it extends: what an application told its agent on top of its own (`instructions`, before) | empty |
+| `system_prompt_append` | text | Said after the system prompt of the agent it extends | empty |
 | `system_prompt_codemode_addons` | text | What its system prompt says besides when codemode is on | empty |
 | `model` | text | The model, when it is not the organization's default | empty |
 | `model_additionals` | list of text | Other models of the catalogue it may be switched to | — |
 | `model_config` | mapping | The model's configuration: `temperature`, `max_tokens` | empty |
 | `inference_provider` | `local` \\| `datalayer` | `local` (the model provider, called directly) or `datalayer` (Datalayer's AI inference) | `"local"` |
 | `goal` | text | What it works toward; a worker's is said | empty |
-| `mcp_servers` | list of text or [AgentConnection](#agentconnection) | The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) or `{server, access, as, only}` (an application's `connections`, before) | — |
+| `mcp_servers` | list of text or [AgentConnection](#agentconnection) | The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) or `{server, access, as, only}` | — |
 | `skills` | list of text | Skills of the catalogue, `id:version` | — |
 | `backend_tools` | list of text | Backend tools of the catalogue (`backend-tools/`), `id:version` | — |
 | `frontend_tools` | list of text | Frontend tools of the catalogue (`frontend-tools/`): run on the page | — |
 | `frontend_render_tools` | list of mapping | Bindings of backend tools to the frontend renderers that draw them, by `tool` | — |
-| `code_tools` | list of [AgentCodeTool](#agentcodetool) | Tools of its own, written in its code (`@app.tool`): the agent calls them, rules decide them (an application's `tools`, before) | — |
+| `code_tools` | list of [AgentCodeTool](#agentcodetool) | Tools of its own, written in its code (`@app.tool`): the agent calls them, rules decide them | — |
 | `mcp_server_tools` | list of mapping | Per-tool settings of its MCP servers' tools, their approvals | — |
 | `disable_tool_approvals` | true or false | Whether its tool calls need no approval | `false` |
 | `envvars` | list of text | The secrets and variables it needs (`env-vars/`), `NAME:version` | — |
@@ -46,7 +46,7 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `openapi` | mapping | What it answers when called, as an OpenAPI 3.1 document: each operation's `summary` and `description` its instruction to the agent, its JSON request body and parameters its inputs, its `200` JSON schema what the agent answers. Its MCP tools, its REST endpoints and its Personal Agent Protocol operations (`x-pap`) all come from it. Without it, the agent answers one operation, `ask`. In a file, a path relative to the spec | empty |
 | `context` | list of text | The Frames it works under: the catalogue's, or its organization's own (`org-…`) | — |
 | `contents` | list of text | The documents and datasets it answers from | — |
-| `transport` | text | How a page reaches it: `vercel-ai`, `ag-ui`, `a2a` or `acp` (`protocol`, before); `protocols` says what it speaks to the world | empty |
+| `transport` | text | How a page reaches it: `vercel-ai`, `ag-ui`, `a2a` or `acp`; `protocols` says what it speaks to the world | empty |
 | `protocols` | list of text | The agent protocols it speaks, ids of the protocols catalogue: its `pap`, `pact`, `signed_fetch` and `a2a` blocks, and each merchant of `commerce`, are refused unless their protocol is listed, and a planned protocol only while it is not offered | — |
 | `ui` | list of [UiChoice](#uichoice) | Its UI plugins, added to those of the agent it extends: that agent's `ui` first, then these, each plugin once, an entry here replacing that agent's for the same plugin. Each `{plugin, renderer}`: a plugin of `agentspecs/ui`, each once, and the renderer of `agentspecs/ui-renderers` it is exposed through, when it is — one the plugin may be exposed through, and one that is not enabled only while the agent is not offered. Its chat has the Composer button (`composer-portal`) in its toolbar besides, listed or not, unless `interface.composer_portal_disabled` leaves it out; and the plugins manager's button (`plugin-manager`) in its footer, listed or not, unless `interface.plugin_manager_disabled` leaves it out | — |
 | `pap` | [AgentPap](#agentpap) | Personal Agent Protocol: companies it works with, or being one | — |
@@ -57,13 +57,13 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `a2a` | [AgentA2A](#agenta2a) | A2A: the extensions its Agent Card advertises | — |
 | `rules` | list of [AgentRule](#agentrule) | When it acts alone, and when it asks | — |
 | `permissions` | [AgentPermissions](#agentpermissions) | What else it may reach: Spaces, its computer. Nothing, unless said | — |
-| `welcome_message` | text | What it says first (an application's `interface.welcome`, before) | empty |
+| `welcome_message` | text | What it says first | empty |
 | `welcome_notebook` | text | A Jupyter notebook shown when it is created | empty |
 | `welcome_document` | text | A Lexical document shown when it is created | empty |
-| `suggestions` | list of [AgentSuggestion](#agentsuggestion) | First messages offered to the user (an application's `interface.starters`, before) | — |
-| `voice` | [AgentVoice](#agentvoice) | Its voice: whether it listens and speaks, with which voice, in which language (off unless said; an application's `interface.voice`, before) | — |
+| `suggestions` | list of [AgentSuggestion](#agentsuggestion) | First messages offered to the user | — |
+| `voice` | [AgentVoice](#agentvoice) | Its voice: whether it listens and speaks, with which voice, in which language (off unless said) | — |
 | `interface` | [AgentInterface](#agentinterface) | What the user sees | — |
-| `evals` | [AgentEvals](#agentevals) | How it is verified: its test conversations and its suites (an application's `tests`, before) | — |
+| `evals` | [AgentEvals](#agentevals) | How it is verified: its test conversations and its suites | — |
 | `record` | [AgentRecord](#agentrecord) | What is kept of what it did | — |
 | `checks` | [AgentChecks](#agentchecks) | Optional checks from the catalogue | — |
 | `deployment` | [AgentDeployment](#agentdeployment) | Where it goes | — |
@@ -71,10 +71,10 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `memory` | text | A memory of the catalogue (`mem0`, `ephemeral`), when it remembers | empty |
 | `memory_config` | mapping | Its memory backend's own configuration | empty |
 | `notifications` | list of text | Where an approval reaches a person: channels of `notifications/` | — |
-| `notification_addresses` | mapping | Addresses its reports are sent to, `email` and `slack` (an agent's `notifications`, before) | empty |
+| `notification_addresses` | mapping | Addresses its reports are sent to, `email` and `slack` | empty |
 | `decision` | [AgentDecision](#agentdecision) | For a decision: what it decides | empty |
 | `samples` | [AgentSamples](#agentsamples) | What it is tried on before it is anybody's: published with it by Datalayer, read only | — |
-| `decider` | text | Who it asks to decide: a spec of the decisions catalogue, `id:version` (`jev:0.0.1`), which brings the `decide` backend tool (an agent's `decisions`, before) | empty |
+| `decider` | text | Who it asks to decide: a spec of the decisions catalogue, `id:version` (`jev:0.0.1`), which brings the `decide` backend tool | empty |
 | `harness` | text | Which agent framework turns its loop (`harnesses/`) | `"pydantic-ai"` |
 | `runtime_engine` | text | What runs and hosts it (`runtime-engines/`); the catalogue's first when unsaid | empty |
 | `sandbox_variant` | text | The sandbox its code runs in: `eval`, `jupyter-server`… | empty |
@@ -1315,7 +1315,7 @@ Commerce: the merchants it shops at for each person.
 
 ### AgentCommerceMerchant
 
-A merchant the agent shops at for each person, over UCP or ACP. Decided 2026-10-13: test merchants only, with no real payment — a purchase is always asked of the person first (*Ask me first*), as the exact checkout, and made at most once; Datalayer's gateway pays with a test instrument and refuses any merchant it does not know as a test one. Named by its domain (its profile at `/.well-known/ucp`, or `/.well-known/acp.json`), always in each person's own name. No credential is ever part of a spec.
+A merchant the agent shops at for each person, over UCP or ACP. Test merchants only, with no real payment — a purchase is always asked of the person first (*Ask me first*), as the exact checkout, and made at most once; Datalayer's gateway pays with a test instrument and refuses any merchant it does not know as a test one. Named by its domain (its profile at `/.well-known/ucp`, or `/.well-known/acp.json`), always in each person's own name. No credential is ever part of a spec.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1411,7 +1411,7 @@ A suite it is evaluated on, as the agents' cards list it: a name, a category, it
 
 ### AgentEvals
 
-How the agent is verified: its test conversations, and the suites it is evaluated on (an application's `tests` and an agent's `evals`, before).
+How the agent is verified: its test conversations, and the suites it is evaluated on.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1776,7 +1776,7 @@ Signed fetch: the sites it reads pages of, signed with its Web Bot Auth key.
 
 ### AgentSignedFetchSite
 
-A website the agent reads pages of, each request signed. Decided 2026-10-13: a *signed fetch* names exact sites, an allow-list. Datalayer's gateway reads a page there with `GET` only, on its safe egress path (public addresses only), each request signed with the agent's own Web Bot Auth key and recorded; reading is under the agent's Rules like any read. Named by its domain: no other host is reached, and no credential is ever part of a spec.
+A website the agent reads pages of, each request signed. A *signed fetch* names exact sites, an allow-list. Datalayer's gateway reads a page there with `GET` only, on its safe egress path (public addresses only), each request signed with the agent's own Web Bot Auth key and recorded; reading is under the agent's Rules like any read. Named by its domain: no other host is reached, and no credential is ever part of a spec.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1803,7 +1803,7 @@ The most one purchase may cost at a merchant.
 
 ### AgentSuggestion
 
-A first message offered to the user (an application's starter, before).
+A first message offered to the user.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |

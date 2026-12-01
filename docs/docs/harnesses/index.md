@@ -24,10 +24,10 @@ is refused with the sentence below, by the runtime, by `agent --harness` and by 
 
 | Harness | Id | Why not |
 | --- | --- | --- |
-| [fast-agent](https://github.com/evalstate/fast-agent/blob/main/docs/docs/acp/index.md) | `fast-agent` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md) | `gemini-cli` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there. |
-| [goose](https://block.github.io/goose/docs/gdk/acp/) | `goose` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); goose is a binary of its own release, not an npm adapter, the runtime image does not carry it, and it has not been drilled on Datalayer. |
-| [OpenHands](https://docs.openhands.dev/openhands/usage/run-openhands/acp) | `openhands` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); OpenHands' adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
+| [fast-agent](https://github.com/evalstate/fast-agent/blob/main/docs/docs/acp/index.md) | `fast-agent` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md) | `gemini-cli` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there. |
+| [goose](https://block.github.io/goose/docs/gdk/acp/) | `goose` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; goose is a binary of its own release, not an npm adapter, the runtime image does not carry it, and it has not been drilled on Datalayer. |
+| [OpenHands](https://docs.openhands.dev/openhands/usage/run-openhands/acp) | `openhands` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; OpenHands' adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
 
 ## Listed, not drilled yet
 
@@ -50,7 +50,7 @@ to the catalogue with a spec.
 | [crow-cli](https://github.com/crow-cli/crow-cli) | `crow-cli` | `crow-cli acp` | MIT | permitted | An API key for an OpenAI-compatible provider |
 | [CUGA](https://github.com/cuga-project/cuga-agent/tree/main/docs/examples/acp_stdio) | `cuga` | `cuga-acp` | Apache-2.0 | permitted | The configured provider's key (e.g. OPENAI_API_KEY) |
 | [Cursor CLI](https://cursor.com/docs/cli/acp) | `cursor` | `agent acp` | Proprietary (Cursor terms of service) | unknown | A Cursor login or a Cursor API key (CURSOR_API_KEY) |
-| [Docker Agent (formerly cagent)](https://docker.github.io/docker-agent/features/acp/) | `docker-agent` | `docker agent serve acp ./agent.yaml` | Apache-2.0 | permitted | The configured provider's key (OPENAI_API_KEY, ANTHROPIC_API_KEY, …) or Docker Model Runner |
+| [Docker Agent](https://docker.github.io/docker-agent/features/acp/) | `docker-agent` | `docker agent serve acp ./agent.yaml` | Apache-2.0 | permitted | The configured provider's key (OPENAI_API_KEY, ANTHROPIC_API_KEY, …) or Docker Model Runner |
 | [Factory Droid](https://docs.factory.com/ide-integrations.md) | `factory-droid` | `droid exec --output-format acp` | Proprietary (Factory terms of service) | refused | A Factory login or a Factory API key (FACTORY_API_KEY) |
 | [fount](https://github.com/steve02081504/fount) | `fount` | undocumented | unknown | unknown | A fount API key plus the model sources configured in fount |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server) | `github-copilot` | `copilot --acp --stdio` | Proprietary (GitHub Copilot CLI License) | unknown | A GitHub Copilot subscription login, or a provider of one's own (COPILOT_PROVIDER_*) |
@@ -86,7 +86,7 @@ Anthropic's coding agent, driven over ACP through the Agent Client Protocol proj
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `load`, fork history `replay`, interrupt yes, steering no, images yes, compaction `own`; vendor session id `none`; runs unasked 8 command families (its own read-only allowlist)
 - Licence read at https://www.npmjs.com/package/@agentclientprotocol/claude-agent-acp; terms read at https://code.claude.com/docs/en/legal-and-compliance
-- Anthropic's legal page (read 2026-10-15): running Claude Code in hosted sandboxes or agent infrastructure requires the Commercial Terms; each end user authenticates with their own API key or subscription; developers may not route requests through Free, Pro or Max plan credentials on behalf of their users, nor collect or intermediate Claude.ai credentials. So only API keys are taken; a subscription login is refused. The npm package moved from @zed-industries (0.23.1, March 2026) to @agentclientprotocol. On a Datalayer runtime the end user holds no key and Anthropic is not reached: the model calls are AWS Bedrock's, on Datalayer's account, metered in credits. The user decided on 30 October 2026 to offer it to customers on Datalayer that way. Counsel has not reviewed this entry's api_key_only reading against that use.
+- Anthropic's legal page (read 2026-10-15): running Claude Code in hosted sandboxes or agent infrastructure requires the Commercial Terms; each end user authenticates with their own API key or subscription; developers may not route requests through Free, Pro or Max plan credentials on behalf of their users, nor collect or intermediate Claude.ai credentials. So only API keys are taken; a subscription login is refused. On a Datalayer runtime the end user holds no key and Anthropic is not reached: the model calls are AWS Bedrock's, on Datalayer's account, metered in credits. Datalayer offers it to customers that way. Counsel has not reviewed this entry's api_key_only reading against that use.
 
 ### Codex (`codex`)
 
@@ -98,7 +98,7 @@ OpenAI's coding agent, driven over ACP through the Agent Client Protocol project
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `load`, fork history `replay`, interrupt yes, steering no, images yes, compaction `own`; vendor session id `none`; asks about every command
 - Licence read at https://www.npmjs.com/package/@agentclientprotocol/codex-acp; terms read at https://learn.chatgpt.com/docs/auth
-- Codex's authentication page (read 2026-10-15) recommends API keys for automation and device-code login for headless machines; a ChatGPT login needs a browser and is hidden with NO_BROWSER=1 in the adapter. Only API keys are taken; a ChatGPT login is refused. The Zed-scoped package was archived on 22 July 2026 and names this one. On a Datalayer runtime the end user holds no key and OpenAI is not reached: the model calls are AWS Bedrock's, on Datalayer's account, metered in credits. The user decided on 30 October 2026 to offer it that way. Counsel has not reviewed this entry's api_key_only reading against that use, nor whether running Codex on another vendor's model fits OpenAI's terms.
+- Codex's authentication page (read 2026-10-15) recommends API keys for automation and device-code login for headless machines; a ChatGPT login needs a browser and is hidden with NO_BROWSER=1 in the adapter. Only API keys are taken; a ChatGPT login is refused. On a Datalayer runtime the end user holds no key and OpenAI is not reached: the model calls are AWS Bedrock's, on Datalayer's account, metered in credits. Datalayer offers it that way. Counsel has not reviewed this entry's api_key_only reading against that use, nor whether running Codex on another vendor's model fits OpenAI's terms.
 
 ### Custom harness (`custom`)
 
@@ -115,7 +115,7 @@ An organization's own ACP agent, its command named by the organization's own har
 
 llmindset's agent framework served over ACP; each agent it defines is a session mode, with any model provider it is configured with.
 
-- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
+- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
 - Credential: The provider's key fast-agent is given (ANTHROPIC_API_KEY, OPENAI_API_KEY or HF_TOKEN); ANTHROPIC_API_KEY declared; secrets declared: `ANTHROPIC_API_KEY`
 - Needs: uv (uvx), Python 3.12 to 3.15 (requires_python on PyPI)
 - ACP 1: `session/load` yes; modes none advertised
@@ -128,23 +128,23 @@ llmindset's agent framework served over ACP; each agent it defines is a session 
 
 Google's coding agent, which speaks ACP itself when started with --experimental-acp.
 
-- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there.
+- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there.
 - Credential: A Gemini API key (GEMINI_API_KEY), the person's own; or a Google login on a Code Assist Standard or Enterprise subscription; secrets declared: `GEMINI_API_KEY`
 - Needs: Node 20 or later (engines.node >=20 on npm), git
 - ACP 1: `session/load` no; modes `default`, `auto_edit`, `yolo`, `plan`
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `none`, fork history `replay`, interrupt yes, steering no, images yes, compaction `own`; vendor session id `none`; asks about every command
-- Tiers: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier stopped being served on 18 June 2026); a Gemini API key otherwise
+- Tiers: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier is not served); a Gemini API key otherwise
 - Licence read at https://www.npmjs.com/package/@google/gemini-cli; terms read at https://developers.google.com/gemini-code-assist/resources/privacy-notice-gemini-code-assist-individuals
 - Google's notice (read 2026-10-15): "Starting June 18, 2026, Gemini Code Assist IDE extensions stopped serving requests for the Gemini Code Assist for individuals"; Standard and Enterprise follow a separate schedule. The ACP flag is --experimental-acp in the CLI reference (docs/cli/cli-reference.md).
 
 ### goose (`goose`)
 
-Block's open agent (now the Agentic AI Foundation's), which speaks ACP itself with goose acp; any model provider it is configured with.
+Block's open agent, under the Agentic AI Foundation, which speaks ACP itself with goose acp; any model provider it is configured with.
 
-- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); goose is a binary of its own release, not an npm adapter, the runtime image does not carry it, and it has not been drilled on Datalayer.
+- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; goose is a binary of its own release, not an npm adapter, the runtime image does not carry it, and it has not been drilled on Datalayer.
 - Credential: The provider's key goose is configured with (GOOSE_PROVIDER); ANTHROPIC_API_KEY declared; secrets declared: `ANTHROPIC_API_KEY`
-- Needs: The goose CLI (release v1.54.0 of 8 October 2026), git
+- Needs: The goose CLI (release v1.54.0), git
 - ACP 1: `session/load` no; modes none advertised
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `none`, fork history `replay`, interrupt yes, steering no, images no, compaction `own`; vendor session id `none`; asks about every command
@@ -167,14 +167,14 @@ Anomaly's open coding agent, which speaks ACP itself with opencode acp; any mode
 
 The OpenHands CLI, which speaks ACP itself with openhands acp; any model provider it is configured with.
 
-- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); OpenHands' adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
+- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; OpenHands' adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
 - Credential: The provider's key OpenHands reads as LLM_API_KEY, with LLM_MODEL, under --override-with-envs; secrets declared: `LLM_API_KEY`
 - Needs: uv (uvx), Python 3.12 or later, git
 - ACP 1: `session/load` yes; modes `always-ask`, `always-approve`, `llm-approve`
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `load`, fork history `replay`, interrupt yes, steering no, images no, compaction `own`; vendor session id `none`; asks about every command
 - Licence read at https://pypi.org/project/openhands/; terms read at https://github.com/OpenHands/OpenHands-CLI/blob/main/LICENSE
-- Open source under MIT, no vendor terms of its own; the model provider's terms apply to the key. Launched as openhands acp (OpenHands-CLI README; docs.openhands.dev's ACP page); resumes with --resume; reads skills from .agents/skills (.openhands/skills is legacy).
+- Open source under MIT, no vendor terms of its own; the model provider's terms apply to the key. Launched as openhands acp (OpenHands-CLI README; docs.openhands.dev's ACP page); resumes with --resume; reads skills from .agents/skills.
 
 ### pi (`pi`)
 
