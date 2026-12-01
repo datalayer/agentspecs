@@ -88,7 +88,7 @@ class TestCatalogue:
         assert get_identity("poppy-person").pap.client_id_per_application is False
 
     def test_every_agent_says_who_it_acts_as_and_names_an_identity_of_the_catalogue(self):
-        # Every agent has an identity (the user, 9 November 2026: "we need identity for all agents").
+        # Every agent has an identity.
         # One that extends another acts as the one it extends, unless it says otherwise.
         from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
 

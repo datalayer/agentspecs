@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# The person's LinkedIn session, pasted once (the user, 15 November 2026):
+# The person's LinkedIn session, pasted once:
 # LinkedIn's reCAPTCHA loops forever when the sign-in is made from the
 # runtime's browser on an AWS address, so the session is the one the person's
 # own browser already holds. Kept in their Vault secrets under this name

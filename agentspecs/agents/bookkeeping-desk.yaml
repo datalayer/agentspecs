@@ -22,7 +22,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-

@@ -14,7 +14,7 @@ actions:
   checked: "2026-10-13"
   note: >-
     Completing a checkout pays: the exact purchase is always asked of the
-    person first, and made at most once (decided 2026-10-13: test merchants
+    person first, and made at most once (test merchants
     only, no real payment).
   tools:
     ucp_search: read

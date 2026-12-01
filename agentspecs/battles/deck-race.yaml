@@ -3,7 +3,7 @@
 
 # Battle: The deck race. Two Deck Makers in the browser, the same brief at
 # the same instant, each building its deck in the page; the first to say its
-# deck is complete wins (the user, 6 November 2026: battles using the decks
+# deck is complete wins (battles using the decks
 # visuals).
 
 id: deck-race
@@ -31,12 +31,12 @@ contestants:
     agent: deck-maker:0.0.1
     runs_in: browser
     color: red
-    # Red plays with Alibaba Qwen-Max (the user, 7 November 2026): the agent as it is, its model overridden.
+    # Red plays with Alibaba Qwen-Max: the agent as it is, its model overridden.
     overrides:
       model: "alibaba:qwen-max"
 
-# The evals that confirm each contestant's result once the referee has a verdict
-# (the user, 7 November 2026): the winner is declared only when its evals pass.
+# The evals that confirm each contestant's result once the referee has a verdict:
+# the winner is declared only when its evals pass.
 evals:
   - eval: max-duration:0.0.1
     config:

@@ -6,9 +6,7 @@
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
-# It reads the demo Odoo (0.0.8; the user, 19 November 2026: "accountant
-# should also use the odoo account mcp server connected to the demo odoo, use
-# the same credential as the Accounting agent in the accounting stage"): the
+# It reads the demo Odoo: the
 # gateway's odoo-accounting toolset, read only, in its owner's account — the
 # books the platform account's Accounting (accounting-stage, a member of the Sales &
 # Accounting Stage) reads with its principal, the gateway reading that
@@ -29,7 +27,7 @@ description: >-
   receivables, payments to match or a trial balance: a demo that reads
   Datalayer's demo Odoo books and changes nothing.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 extends: accountant:0.0.1
 # The demo Odoo, through Datalayer's gateway, read only, in the platform account.

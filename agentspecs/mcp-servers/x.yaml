@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# MCP server: X (the user, 7 November 2026). X hosts its own MCP server at
+# MCP server: X. X hosts its own MCP server at
 # https://api.x.com/mcp over Streamable HTTP. Reached there with an App-only
 # Bearer Token, it answers its read tools with no user context: posts, search,
 # users, news and trends. Writing — bookmarks, draft and published articles —

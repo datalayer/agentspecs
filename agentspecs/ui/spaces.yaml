@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A page UI (the user, 24 November 2026: "create a datalayer spaces reactor
-# plugin and associated frontend tools to access the spaces"): it hands the
+# A page UI: it hands the
 # chat's agent the frontend tools of the `spaces` set
 # (agentspecs/frontend-tools/spaces.yaml), run in the page with the person's
 # own sign-in, and draws each of their calls as a line. Its side panel lists

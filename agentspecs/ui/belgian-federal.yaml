@@ -3,7 +3,7 @@
 
 # UI Specification: Belgian federal services — the Reactor plugin `@datalayer/agent-plugin-belgian-federal`.
 #
-# A message UI (29 November 2026): it hands the chat's agent the frontend
+# A message UI: it hands the chat's agent the frontend
 # tools of agentspecs/frontend-tools/belgian-federal.yaml, run in the page,
 # and draws each call where it lands in the conversation — the person's
 # organizations with their enterprise number (KBO/BCE) and its state, the

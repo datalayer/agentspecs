@@ -3,9 +3,7 @@
 
 # UI Specification: Social header — the Reactor plugin `@datalayer/agent-plugin-social-header`.
 #
-# A header UI (the user, 18 November 2026: "plugins to show suited buttons in
-# the header for the other seed agents ... a drop-down choice, or visual
-# indicators; the chat can interact to share visual indications"): what it
+# A header UI: what it
 # puts in the chat's title bar is declared under `header`, and drawn by
 # agent-runtimes from this declaration (src/apps/plugins/social-header). Its
 # indicators are set by the agent with the frontend tool `set_social_header`, run in

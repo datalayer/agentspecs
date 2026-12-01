@@ -10,10 +10,8 @@ description: Claude Opus 4.8 via AWS Bedrock
 provider: bedrock
 provider_url: "https://aws.amazon.com/bedrock/anthropic/"
 default: false
-# Not offered. It was switched off when the AWS account backing this
-# deployment was not entitled to it (Bedrock answered `AccessDeniedException`,
-# 403). The account answers it now (`converse`, 25 November 2026); offering it
-# is a product decision not taken yet. Flip to `true` to offer it.
+# Not offered: the account answers it (`converse`), and offering it is a
+# product decision not taken yet. Flip to `true` to offer it.
 available: false
 tokens_limit: 32000
 

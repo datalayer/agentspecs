@@ -14,7 +14,7 @@ envvars:
 dependencies:
   - PyGithub>=2.1.0
 
-# Offered on the platform (the user, 7 November 2026): the runtime image installs datalayer-skills[skills].
+# Offered on the platform: the runtime image installs datalayer-skills[skills].
 enabled: true
 
 install:

@@ -34,9 +34,8 @@ color: blue
 
 # What to ask for, in the words somebody would actually use.
 #
-# These used to read 'Call run_jupyter_output_demo with kind "figure"', which
-# is a person reciting a function signature to a machine that already knows
-# it. Which tool answers a request is the agent's problem, and the system
+# Not a function signature recited to a machine that already knows it: which
+# tool answers a request is the agent's problem, and the system
 # prompt below tells it; a suggestion is for the reader, and it should sound
 # like something a reader would say.
 suggestions:

@@ -417,7 +417,7 @@ def transcriber_for(language: str, where: str = "device") -> Optional[SpeechMode
         if where in model.where and base in model.languages
     ]
     # On the device, tiny first: on the fixtures it heard better than base (WER
-    # 3.3% against 4.9%, agent-runtimes tests/voice, 2026-10-05), at half the
+    # 3.3% against 4.9%, agent-runtimes tests/voice), at half the
     # download. On the server, large-v3-turbo hears a language at any length;
     # the speech service picks a turn's model itself.
     order = (

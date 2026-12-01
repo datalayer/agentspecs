@@ -11,7 +11,7 @@ decides: the model the questions are asked of, which question types it
 answers, and the limits of one call.
 
 An agent has the capability only when its spec names one
-(``decider: jev:0.0.1``; ``decisions``, before). The capability brings the
+(``decider: jev:0.0.1``). The capability brings the
 ``decide`` backend tool: an agent that names a ``decider`` gets it, asked of
 that spec's model, and an agent that lists ``decide`` without naming one is
 refused. An agent that extends another is checked flat, over it: it decides

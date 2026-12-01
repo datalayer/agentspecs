@@ -6,9 +6,8 @@
 # visitor without an account talks to it on the Anonymous Shared Runtime.
 #
 # The real Terra searches NASA Earthdata through the Earthdata MCP server and
-# analyses the granules in a notebook. This one searches NASA's catalogue too
-# (0.0.7; the user, 19 November 2026: "the demo agents should try to start mcp
-# server as much as possible"): the gateway's earthdata toolset, its two
+# analyses the granules in a notebook. This one searches NASA's catalogue too:
+# the gateway's earthdata toolset, its two
 # searches, read only, reached on the Anonymous Shared Runtime with the platform account's
 # own key (agent-runtimes' battle_books). It downloads nothing and runs no
 # notebook there, so the figures it reasons over (NDVI, NDWI, temperature)
@@ -24,12 +23,9 @@ description: >-
   their figures show: a demo that searches the live catalogue and reads its
   figures from an example, downloading no imagery.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
-# Its agent, terra, since 14 November 2026: the Anonymous Shared Runtime
-# runs agent-runtimes 1.6.48 with agentspecs 0.0.186, which have it; until then
-# the demo stood in on change-detection. The instructions below carry
-# the demo.
+# Its agent is terra. The instructions below carry the demo.
 extends: terra:0.0.1
 # NASA Earthdata's catalogue through Datalayer's gateway: its searches, read only.
 # What it reaches is what it names, not what the agent it extends reaches.
@@ -94,7 +90,7 @@ system_prompt_append: >-
   visitor's page with their own sign-in; signed out, they say so. Save only
   when the visitor asks for it.
 # A public demo remembers nothing of its visitors: its agent's memory is not
-# inherited (`null` resets it, the user, 29 November 2026).
+# inherited (`null` resets it).
 memory: null
 
 ui:

@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: the Marketer (the user, 7 November 2026). One person's or one
+# Agent: the Marketer. One person's or one
 # company's voice on X, Bluesky, LinkedIn and Discord: it plans the campaign, drafts
 # the posts in the brand's voice, reads what the audience says back, and
 # remembers — the voice, what was posted, what worked — through its memory.
@@ -47,25 +47,22 @@ runtime_engine: datalayer
 identity: datalayer-acting-agent
 sandbox_variant: jupyter-server
 memory: mem0
-# Neither Bluesky nor X is a server here since 15 November 2026: the Marketer
+# Neither Bluesky nor X is a server here: the Marketer
 # reads and acts on both with the person's linked accounts through IAM
 # (datalayer-social), no app password or X_BEARER_TOKEN pasted. The catalogue's
 # bluesky and x servers stay for other agents.
 mcp_servers:
   - discord:0.0.1
-  # LinkedIn with full access (the user, 15 November 2026: "for linkedin, we
-  # need to use the embedded browser with the mcp server to allow full
-  # access"): the person signs in to LinkedIn in their runtime's own browser,
+  # LinkedIn with full access: the person signs in to LinkedIn in their runtime's own browser,
   # from the chat, and the server reads and acts through that session.
   - linkedin:0.0.1
 # What a marketer makes — snapshots, recordings, PDFs, summaries, a crawl of a
-# page, the repository. Accounting, events and jokes left out (the user,
-# 15 November 2026: leftovers of "every skill of the catalogue", 7 November).
+# page, the repository.
 skills:
   - crawl:0.0.1
   - github:0.0.1
   - image:0.0.1
-  # Stock photos for a post or a page (the user, 18 November 2026): searched
+  # Stock photos for a post or a page: searched
   # on the providers the person has a key for, credited as each asks.
   - image-stock:0.0.1
   - pdf:0.0.1
@@ -73,27 +70,23 @@ skills:
   - video:0.0.1
   # The person's memory of this agent — the brand's voice, what was posted and
   # what worked — kept, read, listed and deleted on request: datalayer-skills'
-  # memory skills, as the Crawler's (9 November 2026).
+  # memory skills, as the Crawler's.
   - datalayer-memory-add
   - datalayer-memory-search
   - datalayer-memory-list
   - datalayer-memory-delete
-  # Email to the person alone, through Datalayer's mailer (the user, 15 November
-  # 2026): their summary or a draft, when they ask to get it by email.
+  # Email to the person alone, through Datalayer's mailer: their summary or a draft, when they ask to get it by email.
   - datalayer-email:0.0.1
   - datalayer-library-publish:0.0.1
-# What it starts without (the user, 14 November 2026): a network, web search or
+# What it starts without: a network, web search or
 # the repositories the person has not set up is left out, and the agent is told
 # which, so it says what it cannot do. It needs one network at least: the
 # Discord server with its pasted secrets, or an X, Bluesky or LinkedIn account
 # the person linked in Settings, which the posting tools post to
 # (linked_accounts); Bluesky's is also read, replied, liked, reposted and
-# followed with (15 November 2026: "for Bluesky, make it clear we can do
-# everything"), and X's read, replied, liked and reposted with (15 November
-# 2026: "move X read/write to iam"). LinkedIn came back on 14
-# November 2026 through IAM (the user: "post through IAM for linkedin"); on 15
-# November the catalogue's linkedin server joined it, on a browser session the
-# person signs in from the chat, which reads LinkedIn too.
+# followed with, and X's read, replied, liked and reposted with. LinkedIn is
+# posted to through IAM, and read through the catalogue's linkedin server, on a
+# browser session the person signs in from the chat.
 optional:
   mcp_servers:
     - discord:0.0.1
@@ -128,16 +121,16 @@ backend_tools:
   # The person's GitHub repositories with their own grant: on AWS AgentCore, from
   # AgentCore Identity's token vault, asked in the chat the first time.
   - github-repositories:0.0.1
-  # datalayer-social (decided 14 November 2026): it posts to X, Bluesky and
+  # datalayer-social: it posts to X, Bluesky and
   # LinkedIn on the person's linked accounts through Datalayer's IAM, with the
   # runtime's social token; no account's token reaches it, and every post waits
   # for approval. On LinkedIn it also comments under a post the person names;
   # LinkedIn lets it read no post, comment or reaction. On Bluesky it does
-  # everything (15 November 2026): reads the timeline, posts, threads, likes,
+  # everything: reads the timeline, posts, threads, likes,
   # reposts, profiles, search, notifications and follows, and replies, likes,
   # reposts and follows, each of these four asked first. On X it reads the
   # person's profile, timeline, posts, mentions, replies and a search, and
-  # replies, likes and reposts, each asked first (15 November 2026), every call
+  # replies, likes and reposts, each asked first, every call
   # held to the person's X budget (the x-api-budget guardrail below).
   - social-accounts:0.0.1
   - social-post-x:0.0.1
@@ -154,7 +147,7 @@ backend_tools:
   - social-post-linkedin:0.0.1
   - social-comment-linkedin:0.0.1
 environment_name: ai-agents-env
-# What to ask it, as the other seed agents have (the user, 15 November 2026):
+# What to ask it, as the other seed agents have:
 # the demo's starters, in the person's own words.
 suggestions:
   - text: >-
@@ -174,10 +167,7 @@ suggestions:
       positioning, campaign idea, channel plan, two-week calendar, and success
       measures, with concise speaker notes on every slide.
     summary: "Build a launch deck"
-# What X costs Datalayer, held to budgets (the user, 15 November 2026: "move X
-# read/write to iam but create a guardrail to cap the usage to a limited amount
-# to avoid paying too much", then "we want to use a agent guardrail, not a iam
-# cap"). X bills every call made with a person's grant to Datalayer's developer
+# What X costs Datalayer, held to budgets by an agent guardrail. X bills every call made with a person's grant to Datalayer's developer
 # app, pay per use (docs.x.com/x-api/getting-started/pricing, November 2026):
 # the prices below, in USD. Each X tool call is priced before it runs and
 # refused past the person's budget for the day or the month, or the platform's
@@ -235,17 +225,17 @@ goal: >-
   voice fitted to each network (X, Bluesky, LinkedIn, Discord), what the audience said read back, and nothing
   published without approval.
 transport: vercel-ai
-# Its own UI (15 November 2026): what is left of today's X budget, read from
+# Its own UI: what is left of today's X budget, read from
 # its x-api-budget guardrail. The linked accounts and the post previews come
 # with its social tools, Sign in to LinkedIn with the linkedin server.
 ui:
   - plugin: a2ui-surface
     renderer: a2ui
   - plugin: x-budget
-  # In the chat's title bar (18 November 2026): the network drop-down and the drafts waiting,
+  # In the chat's title bar: the network drop-down and the drafts waiting,
   # set by the agent with its frontend tool, run in the page.
   - plugin: social-header
-  # A deck built in the conversation (18 November 2026): it hands the agent the
+  # A deck built in the conversation: it hands the agent the
   # page-deck frontend tools and draws the deck as it is built.
   - plugin: page-deck
     placement: right
@@ -253,16 +243,16 @@ ui:
   - plugin: page-document
     placement: right
     tab: Document
-  # Its side panels (18 November 2026): it opens and closes them, and the
+  # Its side panels: it opens and closes them, and the
   # deck it builds shows in the right one.
   - plugin: side-panels
-  # A short notice from an edge of the chat (18 November 2026), run in the page.
+  # A short notice from an edge of the chat, run in the page.
   - plugin: notices
-  # Its Composer, full screen from the toolbar (21 November 2026): its Canvas,
+  # Its Composer, full screen from the toolbar: its Canvas,
   # its spec and its Python, read only.
   - plugin: composer-portal
   - plugin: public-library
-# The tools run in the page (18 November 2026): a slide deck built in the
+# The tools run in the page: a slide deck built in the
 # conversation, for a campaign plan, a results recap or a launch pitch. Nothing
 # is published by them.
 frontend_tools:
@@ -365,7 +355,7 @@ system_prompt: >-
 
 policy:
   shield:
-    # The web, and nothing else (the user, 15 November 2026): any public
+    # The web, and nothing else: any public
     # address on ports 80 and 443 (agent-shield 0.2.21's '*:port'), never
     # another port, never a private, link-local, metadata, loopback, CGNAT or
     # cluster address. LinkedIn, X, Bluesky, Discord and the pages it

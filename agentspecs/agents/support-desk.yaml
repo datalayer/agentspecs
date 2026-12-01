@@ -26,7 +26,7 @@ owner: Datalayer <info@datalayer.io>
 extends: document-qa:0.0.1
 # Offered, though the agent it extends is not.
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 system_prompt_append: >-
   Before you write a word, search the documents you were given, for every
@@ -236,7 +236,7 @@ evals:
     live: []
     recorded: []
     unverified:
-      - "No conversation has run: its agent was switched on in the catalogue on 2026-10-06 and has not answered yet."
+      - "No conversation has run."
       - "Its two documents are Datalayer's own examples, for a made-up product: a builder gives their own on What it knows."
       - "Its tests have not been run."
 

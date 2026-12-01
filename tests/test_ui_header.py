@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""A header UI: buttons, drop-downs and indicators in the chat's title bar (the user, 18 November 2026).
+"""A header UI: buttons, drop-downs and indicators in the chat's title bar.
 
 A UI spec whose first placement is ``header`` may declare what it puts there under ``header``:
 at most three items — an ``action`` (a button that says its message), a ``choice`` (a drop-down

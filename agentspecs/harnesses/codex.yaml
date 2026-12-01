@@ -1,9 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Codex over ACP, through the Agent Client Protocol project's adapter (the
-# former @zed-industries/codex-acp, archived on 22 July 2026; it ships a
-# compatible @openai/codex with it).
+# Codex over ACP, through the Agent Client Protocol project's adapter (it
+# ships a compatible @openai/codex with it).
 
 id: codex
 version: 0.0.1

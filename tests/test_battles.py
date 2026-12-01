@@ -198,7 +198,7 @@ class TestReportQualityGuard:
 
 
 class TestOverrides:
-    """A contestant plays its agent as it is, with what `overrides` says differently (the user, 7 November 2026)."""
+    """A contestant plays its agent as it is, with what `overrides` says differently."""
 
     def test_the_red_contestants_play_with_alibaba_qwen_max(self):
         for identity in ("deck-race", "sheet-race", "invoice-race", "report-challenge"):
@@ -244,7 +244,7 @@ class TestOverrides:
 
 
 class TestDecisionModel:
-    """A game's contestant played by a decision model (the user, 10 November 2026): Jev chooses red's moves in Pong and Space Invaders."""
+    """A game's contestant played by a decision model: Jev chooses red's moves in Pong and Space Invaders."""
 
     JEV = "cloudflare:wrk/typesafe/jev"
 
@@ -294,7 +294,7 @@ class TestDecisionModel:
 
 
 class TestEvals:
-    """The evals that confirm a result (the user, 7 November 2026): of the catalogue, runnable, carried as written."""
+    """The evals that confirm a result: of the catalogue, runnable, carried as written."""
 
     def test_every_battle_names_evals_of_the_catalogue(self):
         for battle in list_battles():

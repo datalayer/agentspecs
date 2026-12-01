@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Frontend tool set: the chat's side panels (the user, 18 November 2026:
-# "the agent can open, close and fill them through frontend tools").
+# Frontend tool set: the chat's side panels.
 #
 # The tools run in the page: they open and close the left or the right panel
 # of the chat, and nothing else. An open call may name the visible tab or its

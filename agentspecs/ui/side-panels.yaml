@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A page UI (the user, 18 November 2026: "left and right side panels ... the
-# agent can open, close and fill them through frontend tools"): it hands the
+# A page UI: it hands the
 # chat's agent the frontend tools of the `side-panels` set
 # (agentspecs/frontend-tools/side-panels.yaml), run in the page, and draws
 # each of their calls as a line. What fills a panel is the UI placed there

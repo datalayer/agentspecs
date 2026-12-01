@@ -581,7 +581,7 @@ def frames_with_organization(
     - An id starting with ``org-``: a Frame of the organization's own, with its
       ``name`` and ``description``, for the whole organization, managed by
       ``owner``.
-    - Any other id is a version of a Frame the catalogue no longer has, and is
+    - Any other id is a version of a Frame the catalogue does not have, and is
       left out: an agent naming it is refused by its checks.
 
     The result is what `compose_frames` reads in place of the catalogue.

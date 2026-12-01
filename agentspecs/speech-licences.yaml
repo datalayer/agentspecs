@@ -129,7 +129,7 @@ entries:
     where: server
     status: used
     source: https://github.com/espeak-ng/espeak-ng
-    note: Never in a browser bundle (2026-10-05). In the speech service's image; on the person's machine too, below.
+    note: Never in a browser bundle. In the speech service's image; on the person's machine too, below.
   - {name: onnxruntime, kind: library, version: 1.30.0, licence: MIT, where: server, status: used, source: https://pypi.org/pypi/onnxruntime/json}
   - {name: soundfile, kind: library, version: 0.14.0, licence: BSD-3-Clause, where: server, status: used, source: https://pypi.org/pypi/soundfile/json}
   - {name: libsndfile, kind: library, version: 1.2.2, licence: LGPL-2.1-or-later, where: server, status: used, source: https://github.com/libsndfile/libsndfile, note: "Inside soundfile's wheel. Not on the person's machine: the `voice` extra does not bring soundfile (checked 2026-10-20)."}
@@ -145,7 +145,7 @@ entries:
     source: https://github.com/PyAV-Org/pyav-ffmpeg
     note: Inside av's wheel, built LGPL. On the person's machine too, below.
   - {name: moonshine-base-en-server, kind: model, licence: MIT, where: server, status: used, source: https://huggingface.co/UsefulSensors/moonshine-base, note: "The browser's 8-bit export (onnx-community/moonshine-base-ONNX, pinned), run by onnxruntime with Datalayer's own greedy decoder and tokenizers: no useful-moonshine-onnx, no new library. Hears English spoken turns (since 16 October 2026; speech:0.0.11)."}
-  - {name: whisper-small, kind: model, licence: MIT, where: server, status: used, source: https://huggingface.co/openai/whisper-small, note: "Its CTranslate2 conversion, https://huggingface.co/Systran/faster-whisper-small (MIT), pinned: short spoken turns (decided 2026-10-15)."}
+  - {name: whisper-small, kind: model, licence: MIT, where: server, status: used, source: https://huggingface.co/openai/whisper-small, note: "Its CTranslate2 conversion, https://huggingface.co/Systran/faster-whisper-small (MIT), pinned: short spoken turns."}
   - {name: whisper-large-v3-turbo, kind: model, licence: MIT, where: server, status: used, source: https://huggingface.co/openai/whisper-large-v3-turbo, note: "Its CTranslate2 conversion, https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo (MIT), pinned."}
   - {name: jiwer, kind: library, version: 4.0.0, licence: Apache-2.0, where: server, status: used, source: https://pypi.org/pypi/jiwer/json, note: "The WER check, in tests only."}
 
@@ -163,8 +163,8 @@ entries:
     status: used
     source: https://pypi.org/pypi/phonemizer/json
     note: >-
-      kokoro-onnx's G2P, installed by pip from PyPI with the `voice` extra (since
-      agent-runtimes 1.5.45). Accepted on the machine by the owner on 2026-10-20 and kept
+      kokoro-onnx's G2P, installed by pip from PyPI with the `voice` extra.
+      Accepted on the machine by the owner on 2026-10-20 and kept
       in the extra.
   - name: eSpeak NG
     kind: library
@@ -176,7 +176,7 @@ entries:
       Inside espeakng-loader's wheel, installed by pip from PyPI with the `voice` extra.
       Accepted on the machine by the owner on 2026-10-20 and kept in the extra.
   - {name: kokoro-82m, kind: model, licence: Apache-2.0, where: machine, status: used, source: https://huggingface.co/hexgrad/Kokoro-82M, note: "The store filled from Datalayer's CDN by `python -m agent_runtimes.voice.store`."}
-  - {name: faster-whisper, kind: library, version: 1.2.1, licence: MIT, where: machine, status: used, source: https://pypi.org/pypi/faster-whisper/json, note: "What is said heard on the machine by the `voice` extra (16 October 2026). It brings ctranslate2, tokenizers and av: av's wheel carries FFmpeg (LGPL-2.1-or-later), below."}
+  - {name: faster-whisper, kind: library, version: 1.2.1, licence: MIT, where: machine, status: used, source: https://pypi.org/pypi/faster-whisper/json, note: "What is said heard on the machine by the `voice` extra. It brings ctranslate2, tokenizers and av: av's wheel carries FFmpeg (LGPL-2.1-or-later), below."}
   - {name: ctranslate2, kind: library, version: 4.8.3, licence: MIT, where: machine, status: used, source: https://pypi.org/pypi/ctranslate2/json, note: "faster-whisper's engine on the machine."}
   - {name: tokenizers, kind: library, licence: Apache-2.0, where: machine, status: used, source: https://pypi.org/pypi/tokenizers/json, note: "faster-whisper's tokenizer on the machine."}
   - {name: av, kind: library, version: 19.0.1, licence: BSD-3-Clause, where: machine, status: used, source: https://pypi.org/pypi/av/json, note: "A dependency of faster-whisper; the machine's recordings reach it as 16 kHz samples, not files. Its wheel ships FFmpeg, below."}

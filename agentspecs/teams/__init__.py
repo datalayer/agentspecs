@@ -38,7 +38,7 @@ Subagents work here as they do on an agent: a member may delegate to
 specialists, and ``delegation`` bounds how far that can go for the team as a
 whole.
 
-**A scene is a team** (decided 2026-10-07). Agents arranged with
+**A scene is a team.** Agents arranged with
 their roles, their shared context and their interactions are a team and
 nothing else: a team may hold one member — an agent working alone with its
 data is a scene — and never none; each member names its ``role``; the team
@@ -284,7 +284,7 @@ class TeamMember(BaseModel):
         description=(
             "Agent catalogue reference, `id` or `id:version`, in place of "
             "`ref`: the member is that agent whole, with its prompt, its "
-            "connections, its rules and its interface (an application, before)."
+            "connections, its rules and its interface."
         ),
     )
     server: str = Field(
@@ -337,10 +337,7 @@ class TeamMember(BaseModel):
         description=(
             "What starts this member from *outside* the team — an event, a "
             "schedule, a webhook. Distinct from `depends_on`, which is what it "
-            "waits for inside. The two used to be one prose field, so "
-            "'Event: new ticket received' and 'On completion of the Triage "
-            "Agent' were the same kind of thing to a reader and neither was "
-            "the same kind of thing to a runtime."
+            "waits for inside."
         ),
     )
     approval: TeamApproval = Field(

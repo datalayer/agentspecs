@@ -5,7 +5,7 @@
 """An agent's `enabled` and `listed`: whether it runs, and whether the pickers offer it.
 
 `enabled: false` says an agent is not offered today: an application naming it has it to
-set up. `listed: false` (0.0.187, the user, 14 November 2026) keeps an enabled agent out
+set up. `listed: false` keeps an enabled agent out
 of the pickers — the new agent page, the chats, the assign menu, `agent`'s local and cloud
 pickers — while it stays runnable by id, the default of blank applications and quick
 launches, and the agent of the applications that name it.
@@ -17,9 +17,7 @@ import yaml
 
 AGENTS_DIR = Path(__file__).resolve().parent.parent / "agentspecs" / "agents"
 
-#: The agents the pickers offer: the seed agents (the Traveller since 15 November 2026,
-#: the Data Analyst since 18 November 2026, the Functional Analyst since 19 November 2026, the
-#: Belgian Federal Assistant since 29 November 2026).
+#: The agents the pickers offer: the seed agents.
 LISTED = {
     "accountant",
     "belgian-federal",

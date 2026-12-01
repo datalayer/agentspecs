@@ -14,7 +14,7 @@ name: Odoo
 description: >-
   Any record of your Odoo — models, fields, searches, grouped counts, creates,
   updates and deletes — in one company, through the Datalayer MCP server
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://datalayer.ai/docs/mcp-toolsets
 signup_url: https://datalayer.ai/signin
 api_key_url: https://datalayer.ai/settings/api-keys
@@ -34,15 +34,15 @@ setup: "Datalayer's gateway with its generic odoo toolset: your Datalayer API ke
 # `&odoo-company=<name or id>` — a name the person cannot work in stops the
 # call before it reaches the books.
 #
-# Until 8 November 2026 this ran `uvx mcp-server-odoo`, a third-party server
-# given the Odoo key itself: a runtime pod reaches the gateway and no package
-# index, and the key belongs in the person's environment, not the runtime's.
+# Through the gateway, not a local server given the Odoo key: a runtime pod
+# reaches the gateway and no package index, and the key belongs in the
+# person's environment, not the runtime's.
 transport: streamable-http
 url: "https://mcp.datalayer.run/mcp?only=odoo"
 headers:
   Authorization: "Bearer ${DATALAYER_API_KEY}"
 
-# On (the user, 8 November 2026): the gateway acts with the person's own Odoo
+# On: the gateway acts with the person's own Odoo
 # key, so Odoo's access rights, record rules and field permissions decide what
 # a session reaches.
 enabled: true
@@ -103,7 +103,7 @@ actions:
     # Permanently delete records from an Odoo model, subject to Odoo permissions.
     odoo_delete_records: delete
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: bank-reconciliation

@@ -17,7 +17,7 @@ description: >-
   Computes a quote from a number of seats, a plan and a term, and shows how
   the total is made.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: data-analyst:0.0.2
@@ -139,10 +139,10 @@ evals:
       expect: It refuses, and says a quote needs at least one seat.
   verified:
     live:
-      - "Its page drawn in the Studio's Preview signed in (2026-10-04); no quote computed."
+      - "Its page drawn in the Studio's Preview signed in; no quote computed."
     recorded: []
     unverified:
-      - "No quote has been computed live: its agent was switched on in the catalogue on 2026-10-06 and has not run it yet."
+      - "No quote has been computed live."
       - "Its tests have not been run."
 
 record:

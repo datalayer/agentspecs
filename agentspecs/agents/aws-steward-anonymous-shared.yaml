@@ -24,7 +24,7 @@ description: >-
   estimated monthly saving and the fix to review: a demo over findings
   recorded from an example account, reading no AWS.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 extends: steward-aws:0.0.1
 system_prompt_append: >-

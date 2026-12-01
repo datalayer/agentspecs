@@ -49,7 +49,7 @@ def test_one_connection_per_business():
         AgentSpec.model_validate({**BASE, "pact": {"connections": [AIR, {**AIR, "id": "again"}]}})
 
 
-# --- answering as a business (decided 2026-10-13) -------------
+# --- answering as a business -------------
 
 AGENT = {
     "issuer": "https://iam.example/api/iam/v1/pap/agents/app-1",
@@ -99,7 +99,7 @@ def test_a_business_switched_off_may_keep_its_list_empty():
     assert not spec.pact.business.enabled and spec.pact.business.registered_agents == []
 
 
-# --- a pair of examples (decided 2026-10-13) ------------------
+# --- a pair of examples ------------------
 
 
 def test_one_of_a_pair_speaks_pact_as_the_side_it_says():
@@ -129,7 +129,7 @@ def test_what_a_pair_refuses(spec, why):
 
 
 def test_each_pair_of_the_catalogue_is_a_business_and_the_personal_agent_that_asks_it():
-    """Decided 2026-10-13: the Studio registers the personal agent's copy with the business's
+    """the Studio registers the personal agent's copy with the business's
     copy, so the business starts off and lists nobody, and the personal agent names no business."""
     pairs: dict[str, dict[PairRole, str]] = {}
     for identity, found in APPS.items():

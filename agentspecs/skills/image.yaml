@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Image Skills (the user, 7 November 2026): snapshots of web pages and video
+# Image Skills: snapshots of web pages and video
 # frames, and images read, resized, cropped, converted, optimized and
 # thumbnailed — datalayer-skills' `image` skill, run by its scripts in the sandbox.
 

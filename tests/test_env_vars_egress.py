@@ -7,7 +7,7 @@
 A runtime engine whose sandbox may hold no secret (Kagent) gives the sandbox a
 placeholder and has the credential put in at egress, in one request header, for
 named hosts. So a variable says ``egress`` only when that is how it travels.
-Tavily is a local process again (26 November 2026): its key is read in that
+Tavily is a local process again: its key is read in that
 process, so ``TAVILY_API_KEY`` says no ``egress``.
 """
 
@@ -87,7 +87,7 @@ def test_a_remote_servers_secret_is_a_headers_whole_value_never_in_its_address()
 def test_tavily_is_a_local_process_reading_its_key_again():
     """The hosted server (0.1.22, 0.1.23) left codemode agents without its tools:
     the entry is ``npx -y tavily-mcp`` over stdio again, as in 0.1.21, the key in
-    its environment (the user, 26 November 2026)."""
+    its environment."""
     tavily = _specs("mcp-servers")["tavily"]
     assert tavily["transport"] == "stdio"
     assert tavily["command"] == "npx"

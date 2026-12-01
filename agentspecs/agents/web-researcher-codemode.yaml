@@ -28,7 +28,7 @@ memory: ephemeral
 mcp_servers:
   - tavily:0.0.1
 
-# What it starts without (the user, 26 November 2026): web search, the tavily
+# What it starts without: web search, the tavily
 # server, a process that reads TAVILY_API_KEY. It is started whenever the key
 # is there; without it, or on an engine whose sandbox holds no secret (Kagent),
 # the agent starts without search and says so.
@@ -90,8 +90,7 @@ system_prompt: >-
   results.
 
 # The server's standard codemode section is injected when this is null: it
-# names the codemode tools and asks for chained calls and previews, which a
-# one-line addon here used to replace.
+# names the codemode tools and asks for chained calls and previews.
 system_prompt_codemode_addons: null
 
 codemode:

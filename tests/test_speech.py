@@ -130,7 +130,7 @@ def test_the_server_hears_the_first_languages_with_whisper_turbo():
 
 
 def test_the_server_hears_short_turns_with_whisper_small():
-    """Decided 2026-10-15: a smaller Whisper for turns, never sent to a browser."""
+    """A smaller Whisper for turns, never sent to a browser."""
     small = speech.get_speech_model("whisper-small")
     assert small.where == ["server", "machine"] and small.engine == "faster-whisper"
     assert small.folder == "openai/whisper-small"
@@ -229,7 +229,7 @@ def test_the_appspec_voice_is_off_unless_said_and_round_trips():
 
 
 def test_hands_free_is_a_way_to_talk():
-    """Built 15 October 2026: a conversation by voice, taken as said."""
+    """A conversation by voice, taken as said."""
     agent = parse_agent(_app(voice={"enabled": True, "input": "hands_free"}))
     assert agent.voice.input == "hands_free"
     assert json_schema()["$defs"]["VoiceInput"]["enum"] == ["off", "push_to_talk", "hands_free"]

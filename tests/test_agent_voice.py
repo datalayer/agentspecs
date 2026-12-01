@@ -2,8 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""An agent's voice: its ``voice:``, one of the catalogue's and speaking its language
-(an application said it under ``interface.voice``, before)."""
+"""An agent's voice: its ``voice:``, one of the catalogue's and speaking its language."""
 
 import pytest
 

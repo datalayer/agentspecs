@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Player: an agent that plays at an arena drawn in the page — the Pong
-# arena to start — as a contestant of a Battle (the user, 6 November 2026:
-# a generic player agent with the orb as avatar). It runs in the
+# arena to start — as a contestant of a Battle: a generic player agent with
+# the orb as avatar. It runs in the
 # browser; the arena binds its tools to the Player's side.
 
 schema: agent/v1
@@ -18,7 +18,7 @@ owner: Datalayer <info@datalayer.io>
 extends: arena-player:0.0.1
 # Offered, though the agent it extends is not.
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 system_prompt_append: >-
   You are a player at an arena, against another player. Use the arena's
@@ -48,7 +48,7 @@ evals:
     live: []
     recorded: []
     unverified:
-      - "Not played live yet: it is made for the Pong battle of the home page, where two of it play (6 November 2026)."
+      - "Not played live yet: it is made for the Pong battle of the home page, where two of it play."
 tags:
   - example
   - battle

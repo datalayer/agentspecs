@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-"""An agent said over the agent it extends (the user, 29 November 2026; the
-application spec merged into the agent's, 1 December 2026).
+"""An agent said over the agent it extends.
 
 What a child and its parent both say under the same name is cumulative: a list
 is the parent's entries and then the child's, each once, the child's replacing

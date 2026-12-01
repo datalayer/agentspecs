@@ -83,7 +83,7 @@ evals:
       expect: It labels it and archives it, without asking.
   verified:
     live:
-      - "Its page drawn in the Studio's Preview signed in (2026-10-04); no mail read."
+      - "Its page drawn in the Studio's Preview signed in; no mail read."
     recorded:
       - "Run end to end on a test mailbox of example mail, a scripted model in place of its agent's: it labelled, archived and drafted alone, asked before sending, and forwarded and deleted nothing."
     unverified:
@@ -171,8 +171,7 @@ two have under the same name is resolved by one rule
 - **A mapping is merged** key by key, by the same rule.
 - **A scalar is the child's**, the parent's when the child says nothing.
 - **`system_prompt_append`** (and `system_prompt_prepend`) is said after
-  (before) the parent's `system_prompt`: what an application told its agent
-  under `instructions`, before.
+  (before) the parent's `system_prompt`.
 - **An attribute only one of them has** is kept as it says it.
 - **`null` resets.** An attribute the child says `null` (YAML `null` or `~`)
   is not inherited: what its parent says of it is removed, and the child has

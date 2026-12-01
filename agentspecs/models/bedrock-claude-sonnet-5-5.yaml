@@ -3,10 +3,10 @@
 
 # AI Model Specification: Bedrock Claude Sonnet 5.5
 #
-# The latest Claude Sonnet Bedrock lists (`aws bedrock list-inference-profiles`,
-# 25 November 2026: `us.anthropic.claude-sonnet-5-5`, ACTIVE), and the one the
-# platform defaults to since that day: the account answers it (`converse`,
-# with a tool and a temperature through LiteLLM as well).
+# The latest Claude Sonnet Bedrock lists (`aws bedrock list-inference-profiles`:
+# `us.anthropic.claude-sonnet-5-5`, ACTIVE), and the one the platform defaults
+# to: the account answers it (`converse`, with a tool and a temperature through
+# LiteLLM as well).
 
 id: "bedrock:us.anthropic.claude-sonnet-5-5"
 version: 0.0.1
@@ -17,7 +17,7 @@ provider_url: "https://aws.amazon.com/bedrock/anthropic/"
 default: true
 available: true
 # Bedrock takes up to 128,000 output tokens for it (its own refusal of a
-# larger request, 25 November 2026); a run asks for half of that at most, as
+# larger request); a run asks for half of that at most, as
 # for Sonnet 4.6.
 tokens_limit: 64000
 # What a request carries at least, as Sonnet 4.6 does: the larger window

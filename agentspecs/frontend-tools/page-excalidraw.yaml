@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Frontend tool set: drawings on an Excalidraw canvas in the page (the user,
-# 19 November 2026: the Functional Analyst's Excalidraw tools).
+# Frontend tool set: drawings on an Excalidraw canvas in the page (the Functional Analyst's Excalidraw tools).
 #
 # The tools are @datalayer/reactor-excalidraw's eleven, run in the page on
 # the conversation's drawings: they reach nothing beyond the page. Their

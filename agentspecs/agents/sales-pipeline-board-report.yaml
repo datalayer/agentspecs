@@ -25,7 +25,7 @@ delegable:
   - id: report.author
 
 # The Sales desk of the sales-and-accounting scene runs as this agent (apps/sales.yaml):
-# runnable by id, and kept out of the pickers (20 November 2026).
+# runnable by id, and kept out of the pickers.
 enabled: true
 listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"

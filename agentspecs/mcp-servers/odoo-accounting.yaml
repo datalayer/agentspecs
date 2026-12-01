@@ -15,7 +15,7 @@ name: Odoo Accounting
 description: >-
   An accountant's day in Odoo — invoices, bills, journal entries, reconciliations,
   bank lines, payments and tax returns — in one company, through the Datalayer MCP server
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://datalayer.ai/docs/accountant
 signup_url: https://datalayer.ai/signin
 api_key_url: https://datalayer.ai/settings/api-keys
@@ -36,15 +36,14 @@ setup: "Datalayer's gateway with its odoo-accounting toolset: your Datalayer API
 #
 # A remote server: no command, the runtime connects to the url itself over
 # Streamable HTTP and sends the headers with every request, the bearer's
-# `${DATALAYER_API_KEY}` expanded as it starts (the `npx -y mcp-remote` shim
-# this went through could never start on a runtime: its pod reaches the
-# gateway and no package registry — 28 October 2026).
+# `${DATALAYER_API_KEY}` expanded as it starts (a runtime pod reaches the
+# gateway and no package registry, so no stdio shim could start there).
 transport: streamable-http
 url: "https://mcp.datalayer.run/mcp?only=odoo-accounting"
 headers:
   Authorization: "Bearer ${DATALAYER_API_KEY}"
 
-# On (the user, 8 November 2026). It writes to somebody's books: the gateway
+# On. It writes to somebody's books: the gateway
 # acts with the person's own Odoo key, drafting and posting are separate
 # tools so a client can ask before the financial transition.
 enabled: true
@@ -228,7 +227,7 @@ actions:
     # Record that a reviewed return was filed on Intervat: its receipt attached, its state submitted, a note in its chatter.
     odoo_accounting_record_return_submission: write
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: bank-reconciliation

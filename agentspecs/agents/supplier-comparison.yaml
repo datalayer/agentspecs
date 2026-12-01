@@ -15,7 +15,7 @@ description: >-
   Which supplier should we choose for these orders? For an operations or
   procurement lead, at each sourcing round.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: data-analyst:0.0.2
@@ -120,7 +120,7 @@ evals:
   ready_at: 0.8
   verified:
     live:
-      - "Decided in the Studio signed in (2026-10-04): alternatives added, metrics filled, the ranking recomputed, Assess all answered by the decision model, an alternative chosen and the decision saved; on its public run page and embedded too."
+      - "Decided in the Studio signed in: alternatives added, metrics filled, the ranking recomputed, Assess all answered by the decision model, an alternative chosen and the decision saved; on its public run page and embedded too."
     recorded:
       - "Its measured criteria are filled from the past orders, the price lists and the delivery records you give it, not fetched live."
     unverified:

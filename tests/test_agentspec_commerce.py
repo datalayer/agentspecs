@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 """The Agentspec's `commerce` block: merchants over UCP or ACP,
-test merchants only, each purchase asked of the person (decided 2026-10-13)."""
+test merchants only, each purchase asked of the person."""
 
 from __future__ import annotations
 

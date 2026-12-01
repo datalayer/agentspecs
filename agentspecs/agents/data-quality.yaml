@@ -15,7 +15,7 @@ description: >-
   Which anomalies in this dataset should we fix first? For a data team, before
   a dataset is used for a decision.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: data-analyst:0.0.2

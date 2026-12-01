@@ -122,12 +122,12 @@ welcome_message: >
 
 # Its own UI.
 ui:
-  # In the chat's title bar (18 November 2026): the savings found, the region drop-down and the Savings Plans coverage,
+  # In the chat's title bar: the savings found, the region drop-down and the Savings Plans coverage,
   # set by the agent with its frontend tool, run in the page.
   - plugin: aws-header
-  # A short notice from an edge of the chat (18 November 2026), run in the page.
+  # A short notice from an edge of the chat, run in the page.
   - plugin: notices
-  # A spreadsheet beside the conversation (18 November 2026): built with the
+  # A spreadsheet beside the conversation: built with the
   # page-sheet tools, shown in the right panel, which it opens and closes.
   - plugin: page-sheet
     placement: right
@@ -138,7 +138,7 @@ ui:
     placement: right
     tab: Spaces
   - plugin: side-panels
-  # Its Composer, full screen from the toolbar (21 November 2026): its Canvas,
+  # Its Composer, full screen from the toolbar: its Canvas,
   # its spec and its Python, read only.
   - plugin: composer-portal
   - plugin: public-library
@@ -289,6 +289,5 @@ policy:
       - compute-optimizer.ap-southeast-2.amazonaws.com:443
       - run1.datalayer.run:443
       - core1.datalayer.run:443
-      # The tokenizer file every runtime fetches (tiktoken's encodings; the
-      # user, 15 November 2026).
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
       - openaipublic.blob.core.windows.net:443

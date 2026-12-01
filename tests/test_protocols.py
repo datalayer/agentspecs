@@ -20,8 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 def test_the_catalogue_holds_the_protocols_the_plan_targets_as_they_stand():
     catalogue = protocols.PROTOCOL_CATALOGUE
-    # UCP and ACP in agents at test merchants only (decided 2026-10-13); TAP too, a draft
-    # profile signing their purchases there (decided 2026-10-14). No protocol is planned any more.
+    # UCP and ACP in agents at test merchants only; TAP too, a draft profile signing their
+    # purchases there. No protocol is planned.
     shipped = {"mcp", "a2a", "a2ui", "ag-ui", "poppy", "pact", "web-bot-auth", "ucp", "acp", "tap"}
     assert set(catalogue) == shipped
     assert {p for p, spec in catalogue.items() if spec.status.value == "shipped"} == shipped
@@ -112,7 +112,7 @@ def test_an_application_speaks_tap_now_it_is_shipped():
 
 @pytest.fixture
 def planned_tap(monkeypatch):
-    """No protocol of the catalogue is planned (14 October 2026): the rule is held on TAP as it was."""
+    """No protocol of the catalogue is planned: the rule is held on TAP as it was."""
     spec = protocols.PROTOCOL_CATALOGUE["tap"]
     monkeypatch.setitem(
         protocols.PROTOCOL_CATALOGUE, "tap", spec.model_copy(update={"status": protocols.ProtocolStatus.PLANNED})

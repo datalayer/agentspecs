@@ -9,17 +9,16 @@ id: datalayer
 version: 0.0.1
 name: Datalayer
 description: Read, edit and run Jupyter notebooks on Datalayer, with sandboxes and data
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://github.com/datalayer/datalayer-mcp-server
 signup_url: https://datalayer.ai/signin
 api_key_url: https://datalayer.ai/settings/api-keys
 setup: "Datalayer's own gateway, reached at its url with your Datalayer API key as the bearer: create one under [Settings, API keys](https://datalayer.ai/settings/api-keys) and put it in `DATALAYER_API_KEY`."
 
 # A hosted server, reached by the runtime itself over Streamable HTTP: no
-# command, the url and the headers sent with every request. (It went through
-# `npx -y mcp-remote` until 28 October 2026, a stdio bridge a runtime pod can
-# neither fetch — it reaches the gateway and no package registry — nor finds
-# in its image.)
+# command, the url and the headers sent with every request: a runtime pod
+# reaches the gateway and no package registry, so a stdio bridge fetched with
+# `npx` would not start there.
 #
 # The header rather than an OAuth flow, and deliberately: OAuth 2.1 with PKCE
 # is right for a person at a desktop client and wrong here, since it opens a
@@ -31,7 +30,7 @@ url: "https://mcp.datalayer.run/mcp"
 headers:
   Authorization: "Bearer ${DATALAYER_API_KEY}"
 
-# In the catalogue for everyone signed in (the user, 14 November 2026): an
+# In the catalogue for everyone signed in: an
 # agent may act on its owner's other notebooks through Datalayer's own
 # gateway, with the owner's DATALAYER_API_KEY. Each agent still adds it
 # itself; nothing reaches the gateway until the key is set.
@@ -92,7 +91,7 @@ actions:
     overture_place_details: read
     overture_place_categories: read
     # The Belgian toolsets (belgium-addresses, -statistics, -companies, -open-data, -transport): reads of public
-    # registers, catalogues, files and live feeds; nothing written or sent (28 November 2026).
+    # registers, catalogues, files and live feeds; nothing written or sent.
     best_search_addresses: read
     best_addresses_near: read
     best_get_address: read
@@ -106,14 +105,14 @@ actions:
     traffic_events: read
     shared_bikes_near: read
     # belgium-open-data's statistics, belgium-transport's shared mobility and car parks,
-    # belgium-regional-data's Opendatasoft portals: reads of public files and feeds (29 November 2026).
+    # belgium-regional-data's Opendatasoft portals: reads of public files and feeds.
     open_data_stats: read
     shared_mobility_near: read
     parking_availability: read
     regional_data_search: read
     regional_data_query: read
     # belgium-tax: a VAT return the caller gives, checked against Intervat's published schemas on
-    # the server; nothing filed or sent (29 November 2026).
+    # the server; nothing filed or sent.
     intervat_validate_return: read
     # belgium-tax: the VAT listings, Intervat's other declarations and an AC4 excise declaration,
     # the caller's file checked against FPS Finance's published schemas on the server; nothing filed or sent.
@@ -271,7 +270,7 @@ actions:
     save_query_as_revision: write
     mount_local_folder: read
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: poppy-sign-in

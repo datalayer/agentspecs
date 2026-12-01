@@ -2,8 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Belgian transport
-# The Datalayer MCP server with its Belgian transport toolset (the user,
-# 28 November 2026): SNCB, De Lijn and TEC disruptions from the Belgian Mobility
+# The Datalayer MCP server with its Belgian transport toolset: SNCB, De Lijn and TEC disruptions from the Belgian Mobility
 # Company's hub (CC BY 4.0, each operator its licensor), road events in Brussels
 # (Mobiris, CC0) and Flanders (Verkeerscentrum, CC BY 4.0), shared bikes and
 # scooters from the open GBFS feeds (Blue-bike, Donkey Republic, Dott, Voi, Bird),

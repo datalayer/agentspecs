@@ -471,7 +471,6 @@ pre_hooks:
 - Use UPPER_SNAKE_CASE for env var IDs (`TAVILY_API_KEY`).
 - Keep descriptions concise and action-oriented.
 - Prefer explicit versioned references, even when alias lookup works.
-- Maintain backward compatibility by preserving old versions when possible.
 
 ## License
 

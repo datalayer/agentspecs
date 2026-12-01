@@ -36,7 +36,7 @@ delegable:
   - id: document.summarise
   - id: document.extract
 
-# In the galleries (the user, 14 November 2026): the Accountant segment's agent.
+# In the galleries: the Accountant segment's agent.
 enabled: true
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 model_additionals:
@@ -51,8 +51,7 @@ mcp_servers:
   - odoo:0.0.1
   - odoo-accounting:0.0.1
   - belgium-minfin:0.0.1
-# Belgian finance through the gateway (the user, 28 November 2026: "add the mcp
-# server for minfin to the accountant"): optional, so the Accountant still
+# Belgian finance through the gateway: optional, so the Accountant still
 # starts for an anonymous visitor, who has no DATALAYER_API_KEY; without it the
 # Accountant says it could not check a VAT number.
 optional:
@@ -62,7 +61,7 @@ skills:
   - accounting:0.0.1
 backend_tools:
   - runtime-echo:0.0.1
-  # The cards the person is shown (15 November 2026), each bringing the UI
+  # The cards the person is shown, each bringing the UI
   # plugin that draws it (agent_runtimes.tools.cards).
   - show-reconciliation:0.0.1
   - show-trial-balance:0.0.1
@@ -71,7 +70,7 @@ frontend_tools:
   - public-library:0.0.1
   - jupyter-notebook:0.0.1
   - lexical-document:0.0.1
-  # A spreadsheet filled in the conversation (18 November 2026): aged
+  # A spreadsheet filled in the conversation: aged
   # receivables, a trial balance, unmatched payments. It runs in the page and
   # reaches no books.
   - page-sheet:0.0.1
@@ -102,19 +101,19 @@ welcome_message: >-
 
 # Its own UI.
 ui:
-  # In the chat's title bar (18 November 2026): the period drop-down, the payments to match and the open invoices,
+  # In the chat's title bar: the period drop-down, the payments to match and the open invoices,
   # set by the agent with its frontend tool, run in the page.
   - plugin: books-header
-  # A spreadsheet filled in the conversation (18 November 2026): it hands the agent
+  # A spreadsheet filled in the conversation: it hands the agent
   # the page-sheet frontend tools and draws the sheet as it is built.
   - plugin: page-sheet
     placement: right
-  # Its side panels (18 November 2026): it opens and closes them, and the
+  # Its side panels: it opens and closes them, and the
   # sheet it builds shows in the right one.
   - plugin: side-panels
-  # A short notice from an edge of the chat (18 November 2026), run in the page.
+  # A short notice from an edge of the chat, run in the page.
   - plugin: notices
-  # Its Composer, full screen from the toolbar (21 November 2026): its Canvas,
+  # Its Composer, full screen from the toolbar: its Canvas,
   # its spec and its Python, read only.
   - plugin: composer-portal
   - plugin: public-library
@@ -188,7 +187,7 @@ welcome_document: null
 
 policy:
   shield:
-    # Exact hosts, no wildcard (the user, 15 November 2026; a firewall sees
+    # Exact hosts, no wildcard (a firewall sees
     # addresses, not names). Its Odoo is reached through Datalayer's gateway:
     # the odoo and odoo-accounting servers are mcp.datalayer.run's toolsets,
     # and the gateway, not the pod, calls the person's Odoo (DATALAYER_ODOO_URL
@@ -200,6 +199,5 @@ policy:
       - mcp.datalayer.run:443
       - run1.datalayer.run:443
       - core1.datalayer.run:443
-      # The tokenizer file every runtime fetches (tiktoken's encodings; the
-      # user, 15 November 2026).
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
       - openaipublic.blob.core.windows.net:443

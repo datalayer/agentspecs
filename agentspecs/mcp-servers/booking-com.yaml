@@ -2,15 +2,14 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Booking.com
-# Booking.com's own MCP server for its partners (the user, 15 November 2026,
-# for the Traveller): stays searched and compared — location, price, amenities,
+# Booking.com's own MCP server for its partners, for the Traveller: stays searched and compared — location, price, amenities,
 # cancellation terms — each with its link at Booking.com.
 #
 # What Booking.com offers agents today (read off
-# https://developers.booking.com/mcp-server/docs on 15 November 2026):
+# https://developers.booking.com/mcp-server/docs):
 # - `https://demandapi-mcp.booking.com/v1/sp/mcp/` (the trailing slash kept),
 #   Streamable HTTP, for approved partners only. Without credentials it answers
-#   401 Unauthorized (probed 15 November 2026).
+#   401 Unauthorized.
 # - Two headers on every request: `x-booking-affiliate-id`, the partner's
 #   affiliate id (digits), and `x-booking-authorization`, the Demand API key as
 #   issued, with no `Bearer ` prefix.
@@ -46,7 +45,7 @@ headers:
   x-booking-authorization: "${BOOKING_DEMAND_API_KEY}"
 
 # On for those who hold partner access: the endpoint answers and refuses
-# without it (15 November 2026). Its tools have not been listed.
+# without it. Its tools have not been listed.
 enabled: true
 
 envvars:
@@ -80,7 +79,7 @@ actions:
     tools, and class each one here.
   tools: {}
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: trip-options

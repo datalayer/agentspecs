@@ -21,12 +21,8 @@ flat, a runtime keeps no inheritance logic, and the result of a merge is
 visible in a diff. The rules are documented under `docs/modularity`.
 
 This is the mechanism an agent uses to extend an agent
-(`agentspecs.agents.resolve_agent`): what an application said over its agent
-(`agent: <id>:<version>`) before the two specs were one, and what a Cog said
-over the agent it extended before Cogs were agents too, an agent says over
-the one it `extends`. It lived only in
-agent-runtimes' code generation before agentspecs 0.0.12; it is here so that
-the package that documents the rules also applies them.
+(`agentspecs.agents.resolve_agent`). It is here so that the package that
+documents the rules also applies them.
 """
 
 from __future__ import annotations

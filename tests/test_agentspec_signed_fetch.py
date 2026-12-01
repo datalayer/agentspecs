@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-"""The Agentspec's `signed_fetch` block (decided 2026-10-13): exact sites,
+"""The Agentspec's `signed_fetch` block: exact sites,
 read with GET only through the gateway, every request signed with the agent's key."""
 
 from __future__ import annotations
@@ -59,6 +59,6 @@ def test_the_signed_reader_reads_the_hosted_verifier_only():
     assert [(site.id, site.site) for site in agent.signed_fetch.sites] == [
         ("example-verifier", "verify.examples.datalayer.run")
     ]
-    # Reading is a read under its Rules; on since drilled live at the hosted verifier (13 October 2026).
+    # Reading is a read under its Rules; on since drilled live at the hosted verifier.
     assert [rule.behaviour.value for rule in agent.rules] == ["do_it"]
     assert agent.enabled and agent.evals.verified.live

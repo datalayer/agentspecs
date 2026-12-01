@@ -43,8 +43,7 @@ honours:
 # What a session may rely on of it: read by swap, clone and resume,
 # never guessed per harness in code. `images` is the claim `initialize`'s
 # promptCapabilities must confirm; `native_session` is the drill's to answer.
-# Drilled on r1, 21 October 2026 (claude-agent-acp 0.91.0, agent-runtimes
-# 1.5.70): `session/new`'s `_meta` carries no id; Claude Code's own session
+# Drilled with claude-agent-acp 0.91.0 and agent-runtimes 1.5.70: `session/new`'s `_meta` carries no id; Claude Code's own session
 # uuid comes in each prompt's stop result (`session_id`); a swap back starts
 # a new Claude Code session (a new uuid), the earlier turns not replayed —
 # so `none` stands: nothing is loaded back.
@@ -57,7 +56,7 @@ capabilities:
   compaction: own
   modes: [default, plan, acceptEdits, bypassPermissions]
   # What it runs without asking its client: Claude Code's read-only command
-  # allowlist, read on 21 October 2026 from the Claude Code 2.1.300 binary
+  # allowlist, read from the Claude Code 2.1.300 binary
   # (the Claude Agent SDK 0.3.300 that claude-agent-acp@0.91.0 pins; the
   # list was taken from the 2.1.302 build at hand, the nearest). A simple
   # command of a listed family whose flags it checks is allowed, and a

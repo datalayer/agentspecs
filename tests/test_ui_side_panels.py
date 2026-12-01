@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""The chat's side panels and the agent's notices (the user, 18 November 2026).
+"""The chat's side panels and the agent's notices.
 
 "Left and right side panels are the main deliverable. They are real panels that receive controls
 and visuals: an agent's UI plugins placed there ... A spec places a UI in `left` or `right`; the
@@ -43,12 +43,12 @@ SEVEN = {
 PLACED = {
     "marketer": ("page-deck", "page-document"),
     "accountant": ("page-sheet",),
-    # The user, 18 November 2026: the Data Analyst's dataset profile and chart, the Steward's findings by service.
-    # The user, 24 November 2026: the document and the person's Spaces for the four seed agents.
+    # The Data Analyst's dataset profile and chart, the Steward's findings by service; the document
+    # and the person's Spaces for the four seed agents.
     "data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
     "steward-aws": ("page-sheet", "page-document", "spaces"),
     "terra": ("page-document", "spaces"),
-    # The user, 19 November 2026: the Analyst's canvas and diagrams, one above the other.
+    # The Analyst's canvas and diagrams, one above the other.
     "functional-analyst": (
         "page-excalidraw",
         "page-mermaid",
@@ -78,7 +78,7 @@ TABS = {
     },
 }
 
-#: The four seed agents that carry the document and the person's Spaces (24 November 2026).
+#: The four seed agents that carry the document and the person's Spaces.
 WITH_SPACES = (
     "data-analyst",
     "functional-analyst",

@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# MCP server: Bluesky (the user, 7 November 2026), brianellin's bsky-mcp-server:
+# MCP server: Bluesky, brianellin's bsky-mcp-server:
 # the timeline, feeds, lists, profiles, follows, likes, trends, threads and
 # searches of a Bluesky account, and three writes — like, post, follow. The
 # package is not on npm and has no bin: the runtime image builds it from its
@@ -21,7 +21,7 @@ command: node
 args:
   - "${BLUESKY_MCP_SERVER_DIR:-/opt/mcp-servers/bsky-mcp-server}/build/src/index.js"
 transport: stdio
-# Enabled (the user, 7 November 2026): offered in the catalogue; where it runs is the runtime image's affair.
+# Enabled: offered in the catalogue; where it runs is the runtime image's affair.
 enabled: true
 env:
   BLUESKY_IDENTIFIER: "${BLUESKY_IDENTIFIER}"
@@ -74,7 +74,7 @@ actions:
     create-post: publish
     follow-user: write
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: bluesky-post-preview

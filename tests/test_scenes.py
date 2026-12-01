@@ -130,7 +130,7 @@ def test_every_scene_has_a_face_of_its_own() -> None:
         members = [member.persona.face for member in scene.cast_of()]
         assert all(members), scene.id
         assert scene.emoji not in members, scene.id
-        # Nor the face of an agent a team has as a member (an application, before).
+        # Nor the face of an agent a team has as a member.
         whole = {ref.split(":")[0] for team in list_teams() for ref in team.referenced_agent_members()}
         assert scene.emoji not in {AGENT_CATALOGUE[identity].emoji for identity in whole}, scene.id
 
@@ -703,7 +703,7 @@ def test_the_protocol_stages_are_scripted_from_the_test_counterparts() -> None:
 
 
 def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one_of_the_catalogue() -> None:
-    """A cast member plays its agent with what `overrides` says differently (the user, 7 November 2026)."""
+    """A cast member plays its agent with what `overrides` says differently."""
     from pydantic import ValidationError as _ValidationError
 
     from agentspecs.scenes import SceneCastMember, get_scene, scene_problems
@@ -724,7 +724,7 @@ def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one
 
 
 def test_a_rehearsal_tool_line_fits_only_tools_of_its_move_s_class() -> None:
-    """A tool line with a pattern fits only the tools its beat's move may use (Copilot on #30, 20 November 2026).
+    """A tool line with a pattern fits only the tools its beat's move may use.
 
     `odoo_accounting_*` also names odoo_accounting_post_invoice (a write) and
     odoo_accounting_delete_draft (a delete): read under the move's `does: read`,

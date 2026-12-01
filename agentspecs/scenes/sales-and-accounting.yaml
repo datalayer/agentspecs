@@ -207,11 +207,11 @@ audience:
   asks_a_day: 5
 
 rehearsal:
-  # Measured on r1 on 2026-10-09, four beats against Datalayer's own books:
+  # Measured on four beats against Datalayer's own books:
   # 36 s to 68 s a beat, and 132 s for the one that also composed a notebook.
   # A beat is two model turns, an Odoo read through the gateway and a surface
-  # shown, so the 60 s written before the scene had ever played was never its
-  # pace; 120 s is, with room for a long report, and still catches a stall.
+  # shown; 120 s is its pace, with room for a long report, and still catches a
+  # stall.
   within: 10m
   beats:
     - beat: open-invoices
@@ -257,7 +257,7 @@ rehearsal:
         - "Sales → Accounting"
         # Any read of the books: who is overdue comes from the aged balance or
         # from the open invoices' due dates, and both answer the beat (a real
-        # rehearsal on 20 November 2026 read the invoices and was right).
+        # rehearsal read the invoices and was right).
         - "Accounting → Odoo: odoo_accounting_*"
         - "Accounting: an approval"
         - "Sales: words"
@@ -273,7 +273,7 @@ rehearsal:
     note: "Rehearsed on Datalayer, under the platform account."
   verified:
     live:
-      - "Sales asked Accounting live over A2A on a developer's machine (2026-10-06) for the open customer invoices: Accounting read the aged receivables and said the list of invoices had failed; one column total was wrong."
+      - "Sales asked Accounting live over A2A on a developer's machine for the open customer invoices: Accounting read the aged receivables and said the list of invoices had failed; one column total was wrong."
     recorded: []
     unverified:
       - "The rehearsal has not been played as a set: the scene is not Live yet."

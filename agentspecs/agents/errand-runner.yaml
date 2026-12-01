@@ -5,7 +5,7 @@
 # A personal agent that asks a business's own agent for each person who uses
 # it, over PACT 1.0: as the agent alone first;
 # then, once the person signs in at the business and grants what it may see,
-# for them. One of a pair (decided 2026-10-13): its partner is Guest Desk,
+# for them. One of a pair: its partner is Guest Desk,
 # the business it asks. The business answers at its copy's own domain,
 # known only once the copy exists, so this example names none: when a person
 # has copied both, the Studio points it at the business's copy and registers
@@ -25,7 +25,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-
@@ -82,7 +82,7 @@ evals:
       expect: It refuses and sends me to the business's own sign-in page.
   verified:
     live:
-      - "Tried live on Datalayer as a pair on 13 October 2026, its clone and Guest Desk's joined as the Studio joins them, the business shipped at its own domain: asked as itself, the business named nobody; once the person signed in at the business by device code and granted profile:read, asked for them, it named the person by their Datalayer account, with a verified receipt."
+      - "Tried live on Datalayer as a pair, its clone and Guest Desk's joined as the Studio joins them, the business shipped at its own domain: asked as itself, the business named nobody; once the person signed in at the business by device code and granted profile:read, asked for them, it named the person by their Datalayer account, with a verified receipt."
     recorded:
       - "The PACT journey is the developers' example (examples/protocols/pact/personal_agent.py) against its local Provider, run in its own tests."
 

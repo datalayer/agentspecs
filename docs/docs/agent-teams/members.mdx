@@ -25,7 +25,7 @@ agent changes.
 ## `agent` (string)
 An agent of the [agent catalogue](../agents/agentspec), `id` or `id:version`,
 in place of `ref`: the member is that agent whole, with its prompt,
-connections, rules and interface (an application, `app`, before). A member
+connections, rules and interface. A member
 names its agent once: by reference (`ref`) or whole (`agent`), not both. See [Teams of agents](./agents).
 
 ## `server` (string)
@@ -70,10 +70,7 @@ is discovered with a model already loaded and a person waiting.
 
 ## `trigger` (string)
 What starts this member from *outside* the team — an event, a schedule, a
-webhook. Distinct from `depends_on`, which is what it waits for inside. The two
-used to be one prose field, so `Event: new ticket received` and `On completion
-of the Triage Agent` were the same kind of thing to a reader and neither was
-the same kind of thing to a runtime.
+webhook. Distinct from `depends_on`, which is what it waits for inside.
 
 ## `approval` (enum)
 `auto` or `manual`. Use `manual` for a member that changes something the person

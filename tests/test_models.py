@@ -174,7 +174,7 @@ def test_every_model_names_a_provider_the_catalogue_has_and_its_page():
 
 def test_every_provider_says_how_a_call_reaches_it():
     """Through ai-inference, which holds the account, or directly from the agent with the
-    person's key (the user, 7 November 2026): OpenRouter direct, Cloudflare through."""
+    person's key: OpenRouter direct, Cloudflare through."""
     from agentspecs.model_providers import (
         MODEL_PROVIDER_CATALOGUE,
         PROVIDER_VIA,
@@ -249,8 +249,8 @@ def test_the_titan_embedding_models_are_priced_and_embed_only():
     assert "embeddings" in MODEL_CAPABILITIES
 
 
-def test_the_default_is_the_latest_sonnet_on_bedrock_and_the_former_one_stays_offered():
-    """Sonnet 5.5 since 25 November 2026; Sonnet 4.6 is still a choice."""
+def test_the_default_is_the_latest_sonnet_on_bedrock_and_sonnet_4_6_is_offered():
+    """Sonnet 5.5 is the default; Sonnet 4.6 is a choice."""
     from agentspecs.models import DEFAULT_MODEL, get_default_model
 
     defaults = [m.id for m in AI_MODEL_CATALOGUE if m.default]

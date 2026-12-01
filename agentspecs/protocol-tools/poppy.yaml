@@ -18,7 +18,7 @@ actions:
   checked: "2026-10-27"
   note: >-
     Read off the gateway's `extensions/pap/pap.py`. Asking the company's agent
-    is `send` (decided 13 October 2026): a
+    is `send`: a
     message goes out to the company in the person's name, so it is a Rule's to
     decide, *Ask me first* unless the Maker says otherwise. Asking for one of the
     company's people (`pap_handoff`) is the same conversation's control and is

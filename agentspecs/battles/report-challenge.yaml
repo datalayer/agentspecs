@@ -29,12 +29,12 @@ contestants:
     name: Red
     scene: month-end-close:0.0.1
     color: red
-    # Red plays with Alibaba Qwen-Max (the user, 7 November 2026): the agent as it is, its model overridden.
+    # Red plays with Alibaba Qwen-Max: the agent as it is, its model overridden.
     overrides:
       model: "alibaba:qwen-max"
 
-# The evals that confirm each contestant's result once the referee has a verdict
-# (the user, 7 November 2026): the winner is declared only when its evals pass.
+# The evals that confirm each contestant's result once the referee has a verdict:
+# the winner is declared only when its evals pass.
 evals:
   - eval: llm-judge:0.0.1
     config:

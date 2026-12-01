@@ -988,7 +988,7 @@ class AgentSpendLimit(_Strict):
 class AgentCommerceMerchant(_Strict):
     """A merchant the agent shops at for each person, over UCP or ACP.
 
-    Decided 2026-10-13: test merchants only, with no real payment — a
+    Test merchants only, with no real payment — a
     purchase is always asked of the person first (*Ask me first*),
     as the exact checkout, and made at most once; Datalayer's gateway pays
     with a test instrument and refuses any merchant it does not know as a
@@ -1059,7 +1059,7 @@ class AgentCommerce(_Strict):
 class AgentSignedFetchSite(_Strict):
     """A website the agent reads pages of, each request signed.
 
-    Decided 2026-10-13: a *signed fetch* names exact sites, an allow-list.
+    A *signed fetch* names exact sites, an allow-list.
     Datalayer's gateway reads a page there with `GET` only, on its safe
     egress path (public addresses only), each request signed with the
     agent's own Web Bot Auth key and recorded; reading is under the
@@ -1273,7 +1273,7 @@ _CLASS_NAMES = frozenset(item.value for item in ActionClass)
 
 
 class AgentSuggestion(_Strict):
-    """A first message offered to the user (an application's starter, before)."""
+    """A first message offered to the user."""
 
     text: str = Field(..., min_length=1, description="What is sent when it is chosen")
     summary: str = Field(default="", description="What its button says; its text when unsaid")
@@ -2859,8 +2859,7 @@ class AgentEvalSuite(_Strict):
 
 
 class AgentEvals(_Strict):
-    """How the agent is verified: its test conversations, and the suites it is evaluated on
-    (an application's `tests` and an agent's `evals`, before)."""
+    """How the agent is verified: its test conversations, and the suites it is evaluated on."""
 
     ready_at: float = Field(
         default=DEFAULT_READY_AT,
@@ -3572,8 +3571,7 @@ class AgentSpec(_Strict):
     system_prompt_append: str = Field(
         default="",
         description=(
-            "Said after the system prompt of the agent it extends: what an application told its agent "
-            "on top of its own (`instructions`, before)"
+            "Said after the system prompt of the agent it extends"
         ),
     )
     system_prompt_codemode_addons: str = Field(
@@ -3597,7 +3595,7 @@ class AgentSpec(_Strict):
         default_factory=list,
         description=(
             "The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) "
-            "or `{server, access, as, only}` (an application's `connections`, before)"
+            "or `{server, access, as, only}`"
         ),
     )
     skills: List[str] = Field(default_factory=list, description="Skills of the catalogue, `id:version`")
@@ -3614,8 +3612,7 @@ class AgentSpec(_Strict):
     code_tools: List[AgentCodeTool] = Field(
         default_factory=list,
         description=(
-            "Tools of its own, written in its code (`@app.tool`): the agent calls them, rules decide them "
-            "(an application's `tools`, before)"
+            "Tools of its own, written in its code (`@app.tool`): the agent calls them, rules decide them"
         ),
     )
     mcp_server_tools: List[Dict[str, Any]] = Field(
@@ -3650,7 +3647,7 @@ class AgentSpec(_Strict):
     transport: str = Field(
         default="",
         description=(
-            "How a page reaches it: `vercel-ai`, `ag-ui`, `a2a` or `acp` (`protocol`, before); "
+            "How a page reaches it: `vercel-ai`, `ag-ui`, `a2a` or `acp`; "
             "`protocols` says what it speaks to the world"
         ),
     )
@@ -3701,25 +3698,25 @@ class AgentSpec(_Strict):
     )
 
     welcome_message: str = Field(
-        default="", description="What it says first (an application's `interface.welcome`, before)"
+        default="", description="What it says first"
     )
     welcome_notebook: str = Field(default="", description="A Jupyter notebook shown when it is created")
     welcome_document: str = Field(default="", description="A Lexical document shown when it is created")
     suggestions: List[AgentSuggestion] = Field(
         default_factory=list,
-        description="First messages offered to the user (an application's `interface.starters`, before)",
+        description="First messages offered to the user",
     )
     voice: AgentVoice = Field(
         default_factory=lambda: AgentVoice(),
         description=(
             "Its voice: whether it listens and speaks, with which voice, in which language "
-            "(off unless said; an application's `interface.voice`, before)"
+            "(off unless said)"
         ),
     )
     interface: AgentInterface = Field(default_factory=AgentInterface, description="What the user sees")
     evals: AgentEvals = Field(
         default_factory=AgentEvals,
-        description="How it is verified: its test conversations and its suites (an application's `tests`, before)",
+        description="How it is verified: its test conversations and its suites",
     )
     record: AgentRecord = Field(default_factory=AgentRecord, description="What is kept of what it did")
     checks: AgentChecks = Field(default_factory=AgentChecks, description="Optional checks from the catalogue")
@@ -3737,7 +3734,7 @@ class AgentSpec(_Strict):
     )
     notification_addresses: Optional[Dict[str, Any]] = Field(
         default=None,
-        description="Addresses its reports are sent to, `email` and `slack` (an agent's `notifications`, before)",
+        description="Addresses its reports are sent to, `email` and `slack`",
     )
 
     decision: Optional[AgentDecision] = Field(default=None, description="For a decision: what it decides")
@@ -3750,7 +3747,7 @@ class AgentSpec(_Strict):
         default="",
         description=(
             "Who it asks to decide: a spec of the decisions catalogue, `id:version` (`jev:0.0.1`), which "
-            "brings the `decide` backend tool (an agent's `decisions`, before)"
+            "brings the `decide` backend tool"
         ),
     )
 
@@ -4385,9 +4382,7 @@ def _refs(agent: AgentSpec) -> List[Tuple[str, str, str]]:
 
 
 def _parents() -> Dict[str, Dict[str, Any]]:
-    """What an agent may extend, as plain data by id: the agents of the catalogue, as written.
-    (There were Cogs too — an agent equipped with Frames — until an agent's `context` said the
-    same; a Cog id is refused like any id the catalogue does not have.)"""
+    """What an agent may extend, as plain data by id: the agents of the catalogue, as written."""
     return _catalogue("agents")
 
 

@@ -6,7 +6,7 @@
 # the exact purchase, the person approves it, it is bought once and the
 # record shows it — as written from agent-runtimes' UCP test merchant, Example
 # Store (its product, price and tax word for word), with nothing live
-# behind it. Test merchants only, with no real payment (decided 2026-10-13).
+# behind it. Test merchants only, with no real payment.
 # The audience takes the person's part where the person decides.
 
 schema: agent.scene/v1

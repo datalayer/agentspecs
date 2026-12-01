@@ -14,7 +14,7 @@ description: >-
   Which agent configuration should we ship, on the evidence of a benchmark
   run? For an AI platform team, after every run.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: data-analyst:0.0.2

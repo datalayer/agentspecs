@@ -17,9 +17,7 @@
 # `pap_agent_approves`). Nothing is charged, nothing ships and no other store
 # is bought from.
 #
-# And it searches Shopify's Global Catalog (0.0.12; the user, 19 November 2026:
-# "shopify mcp server should be started for the shopper agent (anonymous is
-# fine to search items)"): the `shopify` server, which takes no key, read only,
+# And it searches Shopify's Global Catalog: the `shopify` server, which takes no key, read only,
 # real products from Shopify stores found and compared, never bought here.
 
 schema: agent/v1
@@ -32,12 +30,10 @@ description: >-
   total and places a test order at Datalayer's Online Shop: nothing is charged
   and nothing ships.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
-# Its agent, shopper, since 14 November 2026: the Anonymous Shared Runtime
-# runs agent-runtimes 1.6.48 with agentspecs 0.0.186, which have it; until then
-# the demo stood in on shopper. Its online shopping is at the Demo
-# Shop, through the shop's own tools (16 November 2026).
+# Its agent is shopper. Its online shopping is at the Demo Shop, through the
+# shop's own tools.
 extends: shopper:0.0.1
 # Shopify's Global Catalog, anonymous and read only: its three catalogue reads.
 # What it reaches is what it names, not what the agent it extends reaches.
@@ -66,10 +62,9 @@ rules:
   - action: Quote a basket and place a test order at the Online Shop
     applies_to: write
     behaviour: do_it
-  # Open again (0.0.9, with agent-runtimes 1.6.90): the Online Shop's API holds an order to
-  # an approval now. A proposed order comes back as an operation, nothing done; the
-  # gateway approves it as the agent, as its owner lets it, and records that approval.
-  # 0.0.8 closed proposals for visitors while the shop's API placed an order at once.
+  # The Online Shop's API holds an order to an approval. A proposed order comes
+  # back as an operation, nothing done; the gateway approves it as the agent, as
+  # its owner lets it, and records that approval.
   # Confirming an operation may buy: here the one company is the Online Shop, whose
   # orders are test orders, and the gateway approves as the agent only those (a
   # write that moves no money); anything else would wait for a person nobody is.
@@ -137,7 +132,7 @@ system_prompt_append: >-
   here. Use a notice at most once in a turn, for what the visitor should not
   miss, such as a purchase waiting for their approval or an item out of stock.
 # A public demo remembers nothing of its visitors: its agent's memory is not
-# inherited (`null` resets it, the user, 29 November 2026).
+# inherited (`null` resets it).
 memory: null
 
 ui:

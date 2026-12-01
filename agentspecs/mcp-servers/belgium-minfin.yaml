@@ -3,8 +3,7 @@
 
 # MCP Server Specification: Belgian finance (MinFin)
 # The Datalayer MCP server (the gateway behind `datalayer`) with its Belgian
-# companies and tax toolsets (the user, 28 November 2026: "add the mcp server for
-# minfin to the accountant"): today a VAT number checked in the EU's VIES, a
+# companies and tax toolsets: today a VAT number checked in the EU's VIES, a
 # Belgian number's checksum first, and the tax files checked against FPS
 # Finance's published schemas before they are filed (belgium-tax): the periodic
 # VAT return, the customer listing and the intra-Community statement, the

@@ -2,8 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Belgian regional open data
-# The Datalayer MCP server with its belgium-regional-data toolset (the user,
-# 29 November 2026): the Opendatasoft portals of Wallonia and Brussels (ODWB),
+# The Datalayer MCP server with its belgium-regional-data toolset: the Opendatasoft portals of Wallonia and Brussels (ODWB),
 # Infrabel and the City of Brussels, their catalogues searched and their
 # datasets queried with ODSQL on the portal (filters, groups, orders), so an
 # agent counts and sums there rather than downloading the file. No key of

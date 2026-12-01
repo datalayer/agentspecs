@@ -20,7 +20,7 @@ description: >-
   Mermaid diagrams and on an Excalidraw canvas in the page: a demo on an
   example system or one the visitor describes.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 extends: functional-analyst:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.

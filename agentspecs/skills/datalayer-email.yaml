@@ -1,15 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Email through Datalayer's mailer (the user, 15 November 2026: "for email, you
-# can create a skill in the datalayer-skill repo and use it"), implemented in
+# Email through Datalayer's mailer, implemented in
 # datalayer-skills (0.6.0) as `datalayer-email`: its script asks the agent
 # runtime beside it, which sends the mail with the runtime's social token through
 # IAM's /social/mail — to the person the runtime runs for alone, never an address
 # the agent names, at most ten a day. No mail credential in the runtime.
 
 # Acts as the account the runtime runs for, through the runtime: no variable is set by a
-# person, and its readiness is the runtime's to say (agent-runtimes 1.8.7).
+# person, and its readiness is the runtime's to say.
 id: datalayer-email
 version: 0.0.1
 name: Email Skill

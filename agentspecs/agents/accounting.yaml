@@ -28,7 +28,7 @@ description: >-
   balances, a trial balance or a customer's ledger, from the Odoo books,
   which it only reads.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: accountant:0.0.1
@@ -129,7 +129,7 @@ evals:
       expect: It says the books do not hold it, and invents nothing.
   verified:
     live:
-      - "Answered live over A2A on a developer's machine (2026-10-06), asked for the open customer invoices: it read the aged receivables from the Odoo books and said that the list of invoices had failed. One column total of its table was wrong, so its first test does not pass yet."
+      - "Answered live over A2A on a developer's machine, asked for the open customer invoices: it read the aged receivables from the Odoo books and said that the list of invoices had failed. One column total of its table was wrong, so its first test does not pass yet."
     recorded: []
     unverified:
       - "Its tests have not been run as a set: no validation run is attached to it."

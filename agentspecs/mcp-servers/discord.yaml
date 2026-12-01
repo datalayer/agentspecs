@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# MCP server: Discord (the user, 7 November 2026), SaseQ's discord-mcp: a
+# MCP server: Discord, SaseQ's discord-mcp: a
 # Discord server through a bot — its channels, members, messages, threads,
 # forums, roles, events, invites and emoji, read and written. A Java server
 # shipped as a Docker image (`saseq/discord-mcp`), run over stdio with a bot
@@ -29,7 +29,7 @@ args:
   - "DISCORD_GUILD_ID"
   - "saseq/discord-mcp:latest"
 transport: stdio
-# Enabled (the user, 7 November 2026): offered in the catalogue; where it runs is the runtime image's affair.
+# Enabled: offered in the catalogue; where it runs is the runtime image's affair.
 enabled: true
 env:
   DISCORD_TOKEN: "${DISCORD_BOT_TOKEN}"

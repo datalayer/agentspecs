@@ -192,8 +192,7 @@ app = Agent.from_spec(
                     "on its page answering what its code asks.",
                 ],
                 "unverified": [
-                    "No real model has written a report: its agent was switched on in "
-                    "the catalogue on 2026-10-06, and its tests have not been run.",
+                    "No real model has written a report: its tests have not been run.",
                     "The report is kept in its record; no download link is drawn yet.",
                 ],
             },

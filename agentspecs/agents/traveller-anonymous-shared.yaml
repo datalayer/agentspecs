@@ -8,19 +8,16 @@
 #
 # The real Traveller searches Kiwi.com's flights, Booking.com's stays (with the
 # person's partner access) and Google Maps (with the person's key), and hands
-# over the booking links. This one searches Kiwi.com's flights too (0.0.6; the
-# user, 19 November 2026: "the demo agents should try to start mcp server as
-# much as possible"): the `kiwi` server takes no key, and its search alone is
+# over the booking links. This one searches Kiwi.com's flights too: the `kiwi` server takes no key, and its search alone is
 # connected, read only. Booking.com needs a partner's keys, which the demo
 # account does not hold: the stays, restaurants and sights are the example
-# written below, which it says is one. Google Maps is optional (the user, 19
-# November 2026): read only, in its owner's account, with the billed
+# written below, which it says is one. Google Maps is optional: read only, in its owner's account, with the billed
 # GOOGLE_MAPS_API_KEY among the platform account's own secrets, which the anonymous shared
 # runtime reads for that account's deployment alone; without it the Traveller
 # runs with Kiwi.com alone and says nothing of Maps. It books nothing.
 #
-# 0.0.7 (the user, 19 November 2026: real restaurants and sights in any city
-# from Overture, attributed): Overture Maps' open places through the gateway's
+# Real restaurants and sights in any city come from Overture, attributed:
+# Overture Maps' open places through the gateway's
 # `overture` toolset, read only in its owner's account, and the options on a
 # map (show_trip_map, over
 # Overture's open basemap). Flights stay Kiwi.com's; stays stay the example.
@@ -36,15 +33,14 @@ description: >-
   and sights in Overture Maps' open data, takes its stays from an example, and
   books nothing.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 extends: traveller:0.0.1
 # Kiwi.com's flight search, anonymous and read only: its search alone, never
 # the feedback form that sends a text to Kiwi.com. Google Maps, read only and
 # optional (its agent says it optional): started only with the platform account's
 # own GOOGLE_MAPS_API_KEY secret, off without it. Overture Maps' open places,
-# read only through the gateway in its owner's account, optional too (22
-# November 2026, so that a visitor is shown the Traveller whatever the gateway
+# read only through the gateway in its owner's account, optional too (so that a visitor is shown the Traveller whatever the gateway
 # holds): its three tools, which
 # all only read (search, a place's details, an area's categories); a demo
 # reaches every read tool of a server it connects.
@@ -141,7 +137,7 @@ system_prompt_append: >-
 # The map (trip-map) is not listed: the overture server and show_trip_map bring it
 # while they are in use, as kiwi brings trip-options.
 # A public demo remembers nothing of its visitors: its agent's memory is not
-# inherited (`null` resets it, the user, 29 November 2026).
+# inherited (`null` resets it).
 memory: null
 
 ui:

@@ -15,7 +15,7 @@ method: summarize_text
 dependencies:
   - datalayer-skills>=0.3.0
 
-# Offered on the platform (the user, 7 November 2026): the runtime image installs datalayer-skills[skills].
+# Offered on the platform: the runtime image installs datalayer-skills[skills].
 enabled: true
 
 install:

@@ -28,7 +28,7 @@ MODEL_PROVIDERS_DIR = Path(__file__).parent / "model-providers"
 #: Where a provider runs the model.
 PROVIDER_HOSTING = ("cloud", "local")
 
-#: How a runtime's call reaches the provider (the user, 7 November 2026):
+#: How a runtime's call reaches the provider:
 #: ``ai-inference`` — Datalayer holds the account, the call goes through its
 #: inference service with a Datalayer token and is metered in credits (Bedrock,
 #: Azure OpenAI, Alibaba, Cloudflare); ``direct`` — the agent calls the

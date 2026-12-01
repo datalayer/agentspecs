@@ -16,7 +16,7 @@ description: >-
   for one job — a summarizer, a classifier, an agent — from what a benchmark
   run measured and what a decision model reads in the answers.
 owner: Datalayer <info@datalayer.io>
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 extends: data-analyst:0.0.2
@@ -152,7 +152,7 @@ evals:
   ready_at: 0.8
   verified:
     live:
-      - "Its page edited on the Canvas in Chrome signed in (2026-10-04); a decision of it is kept, with its record."
+      - "Its page edited on the Canvas in Chrome signed in; a decision of it is kept, with its record."
     recorded:
       - "Its three measured criteria — pass rate, cost and latency per task — are read from a run already recorded, not measured as it decides."
     unverified:

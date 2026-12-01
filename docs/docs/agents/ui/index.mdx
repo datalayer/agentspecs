@@ -154,7 +154,7 @@ ui_choices_problems(["a2ui"], to_ship=True)
 
 ## Where it goes: `placements`
 
-A UI spec says where in the chat it may go, its default first (0.0.197): in the chat's own
+A UI spec says where in the chat it may go, its default first: in the chat's own
 chrome — `header` (beside its title), `toolbar` (the input toolbar's controls), `footer` (under
 the prompt), `banner` (above the messages) — in one of its two **side panels**, `left` or `right`
 (beside the conversation, [described below](#beside-the-conversation-the-side-panels-left-right)),
@@ -340,8 +340,8 @@ a connection of the person's, so a visitor's demo has them.
 
 ## Beside the conversation: the side panels, `left`, `right`
 
-The chat has two side panels (the user, 18 November 2026: "left and right side panels ... real
-panels that receive controls and visuals: an agent's UI plugins placed there"). A `ui` entry
+The chat has two side panels: real panels that receive controls and visuals, an agent's UI
+plugins placed there. A `ui` entry
 places a UI in one with `placement: left` or `placement: right`, when its spec lists it:
 
 | What may go there | What it draws there |
@@ -417,7 +417,7 @@ miss (`tests/test_ui_side_panels.py`).
 
 ## In an MCP server, a skill and a backend tool
 
-An MCP server, a skill and a backend tool bring their own UI (0.0.196): they say `ui`
+An MCP server, a skill and a backend tool bring their own UI: they say `ui`
 in the same format, and the chat that uses them injects it. Shopify brings the
 basket and the comparison, Odoo the reconciliation, the trial balance and the VAT,
 Stripe its checkout card:

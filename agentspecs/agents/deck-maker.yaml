@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Deck Maker: an agent that builds a presentation in the page, slide
-# by slide, with the deck arena's tools (a Battle's `arena: deck`, the user,
-# 6 November 2026). It runs in the browser; the deck it builds is drawn
+# by slide, with the deck arena's tools (a Battle's `arena: deck`).
+# It runs in the browser; the deck it builds is drawn
 # under it as Datalayer Decks draws one.
 
 schema: agent/v1
@@ -18,7 +18,7 @@ owner: Datalayer <info@datalayer.io>
 extends: deck-writer:0.0.1
 # Offered, though the agent it extends is not.
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 system_prompt_append: >-
   You make presentations. Given a brief, build the deck with your tools and
@@ -48,7 +48,7 @@ evals:
     live: []
     recorded: []
     unverified:
-      - "Not played live yet: it is made for the Battles of the home page, where two of it race for the same brief (6 November 2026)."
+      - "Not played live yet: it is made for the Battles of the home page, where two of it race for the same brief."
 tags:
   - example
   - decks

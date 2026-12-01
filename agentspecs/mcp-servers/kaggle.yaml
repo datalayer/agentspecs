@@ -8,7 +8,7 @@ id: kaggle
 version: 0.0.1
 name: Kaggle
 description: Kaggle datasets, models, competitions, and notebooks access
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://www.kaggle.com/docs/api
 signup_url: https://www.kaggle.com/account/login
 api_key_url: https://www.kaggle.com/settings/account

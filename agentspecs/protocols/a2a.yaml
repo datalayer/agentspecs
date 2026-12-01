@@ -9,7 +9,7 @@ version: 0.0.1
 name: Agent2Agent
 description: >-
   How agents talk to agents: teams and scenes talk over it, an application's route serves it, and its Agent Card advertises its extensions.
-publisher: Google, now the Linux Foundation
+publisher: The Linux Foundation (from Google)
 layer: transport
 spec_url: https://a2a-protocol.org
 spec_version: "1.0"

@@ -2,15 +2,15 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Gemini CLI speaks ACP itself: `gemini --experimental-acp` (its CLI
-# reference). Gemini Code Assist for individuals stopped being served on
-# 18 June 2026: a Google login needs a Standard or Enterprise subscription;
+# reference). Gemini Code Assist for individuals is not served: a Google
+# login needs a Standard or Enterprise subscription;
 # an API key is the other credential.
 
 id: gemini-cli
 version: 0.0.1
 enabled: false
 unavailable_because: >-
-  the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi (28 October 2026); Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there.
+  the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there.
 name: Gemini CLI
 description: Google's coding agent, which speaks ACP itself when started with --experimental-acp.
 docs: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md
@@ -31,7 +31,7 @@ requires:
 terms:
   served_to_third_parties: api_key_only
   licence: Apache-2.0 (the agent); Gemini API or Gemini Code Assist terms (the model)
-  tier_restrictions: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier stopped being served on 18 June 2026); a Gemini API key otherwise
+  tier_restrictions: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier is not served); a Gemini API key otherwise
 
 skills:
   format: skill-md

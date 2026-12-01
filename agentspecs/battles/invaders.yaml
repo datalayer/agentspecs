@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Battle: Space Invaders (7 November 2026). Two Players at the Space
+# Battle: Space Invaders. Two Players at the Space
 # Invaders arena, drawn in the page: one wave for both, a cannon each; a hit
 # scores the invader's row, and the game ends when the wave is cleared, a
 # cannon is hit or the wave lands. The arena keeps the score, which decides.
@@ -31,8 +31,7 @@ contestants:
     agent: player:0.0.1
     runs_in: browser
     color: blue
-  # Red is played by Jev, the typed-decision model (the user, 10 November
-  # 2026): it calls no tools, so the page asks it a choice on what the arena
+  # Red is played by Jev, the typed-decision model: it calls no tools, so the page asks it a choice on what the arena
   # shows its side and moves its cannon as it chooses. The Player gives it
   # its face.
   - id: right
@@ -42,8 +41,8 @@ contestants:
     color: red
     decision_model: "cloudflare:wrk/typesafe/jev"
 
-# The evals that confirm each contestant's result once the referee has a verdict
-# (the user, 7 November 2026): the winner is declared only when its evals pass.
+# The evals that confirm each contestant's result once the referee has a verdict:
+# the winner is declared only when its evals pass.
 evals:
   - eval: max-duration:0.0.1
     config:

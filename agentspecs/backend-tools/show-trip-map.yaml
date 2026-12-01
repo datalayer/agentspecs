@@ -3,7 +3,7 @@
 
 # A card the person is shown: the data the agent passes, checked and answered
 # normalized; it reads and writes nothing (agent_runtimes.tools.cards).
-# The Traveller's options on a map (the user, 19 November 2026), drawn over
+# The Traveller's options on a map, drawn over
 # Overture Maps' open basemap by the trip-map UI plugin.
 
 id: show-trip-map

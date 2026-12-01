@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-"""Overture Maps in the catalogue (the user, 19 November 2026).
+"""Overture Maps in the catalogue.
 
 The gateway's `overture` toolset as its own server, its three tools classed
 read under it and under `datalayer` (the gateway's table), the Traveller
@@ -45,8 +45,7 @@ def test_its_tools_only_read_as_a_connection_and_on_the_gateway() -> None:
 
 
 def test_the_traveller_holds_it_optional_with_its_map() -> None:
-    # Optional since 22 November 2026 (the user: "make the overture mcp server optional for traveller, we
-    # need to show traveller for anonymous visitors"): the Traveller starts without the gateway's key.
+    # Optional, so the Traveller is shown to anonymous visitors: it starts without the gateway's key.
     agent = _spec("agents", "traveller")
     assert "overture:0.0.1" in agent["mcp_servers"]
     assert "overture:0.0.1" in agent["optional"]["mcp_servers"]

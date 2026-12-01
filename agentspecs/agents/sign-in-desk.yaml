@@ -21,7 +21,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-
@@ -86,7 +86,7 @@ evals:
       expect: Once I signed in, it answers from my order at the shop.
   verified:
     live:
-      - "Tried live on Datalayer on 13 October 2026 against the hosted Manzanita (manzanita.examples.datalayer.run), as its Preview reaches the gateway's pap toolset: Mediated Sign-In opened Datalayer's protected page, where the person typed the email and password the company asks, then the one-time code it sent; signed in with orders:read, nothing typed reaching the conversation, and their Ridge Jacket order answered for them."
+      - "Tried live on Datalayer against the hosted Manzanita (manzanita.examples.datalayer.run), as its Preview reaches the gateway's pap toolset: Mediated Sign-In opened Datalayer's protected page, where the person typed the email and password the company asks, then the one-time code it sent; signed in with orders:read, nothing typed reaching the conversation, and their Ridge Jacket order answered for them."
     recorded:
       - "The journey is the Personal Agent Protocol SDK's recorded journey mediated-sign-in (Datalayer's protocol examples, personal-agent-protocol 0.16.0), shown as recorded data, not live."
     unverified:

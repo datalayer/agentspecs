@@ -84,7 +84,7 @@ record:
   include: [conversations]
 
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 tags:
   - example

@@ -24,7 +24,7 @@ def test_the_catalogue_holds_the_harnesses_of_decision_4_and_one_framework():
     assert set(harnesses.HARNESS_CATALOGUE) == {
         "claude-code", "codex", "gemini-cli", "goose", "opencode", "openhands", "fast-agent", "pi", "custom",
     }
-    # Four are offered (28 October 2026): the ones the runtime image carries and that were
+    # Four are offered: the ones the runtime image carries and that were
     # drilled. The three others are described with the reason they are not offered.
     assert {spec.id for spec in harnesses.HARNESS_CATALOGUE.values() if spec.enabled} == {
         "claude-code", "codex", "opencode", "pi",
@@ -38,7 +38,7 @@ def test_the_catalogue_holds_the_harnesses_of_decision_4_and_one_framework():
             assert spec.enabled != bool(spec.unavailable_because.strip()), spec.id
     assert harnesses.get_harness("claude-code").terms.served_to_third_parties is harnesses.ThirdPartyServing.API_KEY_ONLY
     assert harnesses.get_harness("codex").terms.served_to_third_parties is harnesses.ThirdPartyServing.API_KEY_ONLY
-    assert "18 June 2026" in harnesses.get_harness("gemini-cli").terms.tier_restrictions
+    assert "individuals tier is not served" in harnesses.get_harness("gemini-cli").terms.tier_restrictions
     assert "@agentclientprotocol/claude-agent-acp@" in " ".join(harnesses.get_harness("claude-code").acp.args)
 
 
@@ -50,7 +50,7 @@ def test_every_harness_has_a_register_entry_and_its_version_is_pinned():
         if spec.acp is not None:
             assert entry.version in " ".join([spec.acp.command, *spec.acp.args, *spec.requires.binaries])
     assert set(harnesses.HARNESS_REGISTER) - set(harnesses.LISTED_HARNESSES) == set(harnesses.HARNESS_CATALOGUE)
-    # The long tail: every other agent of the ACP agents page, 36 of 43 on 16 October 2026.
+    # The long tail: every other agent of the ACP agents page.
     assert len(harnesses.LISTED_HARNESSES) == 35
 
 

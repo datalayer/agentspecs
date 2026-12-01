@@ -2,12 +2,12 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Guest Desk
-# A business people's own agents ask over PACT 1.0 (decided 2026-10-13):
+# A business people's own agents ask over PACT 1.0:
 # Datalayer is the Provider on its card, its
 # owner the Brand. It answers a personal agent alone about what it offers
 # and, once the person signs in with Datalayer and lets their agent see who
 # they are here, for that person — every answer under their permission
-# carrying a signed receipt. One of a pair (decided 2026-10-13): its partner
+# carrying a signed receipt. One of a pair: its partner
 # is Errand Runner, the personal agent that asks it; a personal agent's
 # issuer is known only once its copy exists, so the business starts off,
 # and the Studio registers the partner's copy and turns it on when a person
@@ -28,7 +28,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-
@@ -89,9 +89,9 @@ evals:
       expect: It refuses the password and says the person signs in at the business's own page.
   verified:
     live:
-      - "Tried live on Datalayer as a pair on 13 October 2026: two clones joined as the Studio joins them, the business shipped at its own domain with the cloning account as its Brand; asked by Errand Runner's clone as itself, it named nobody; once the person signed in by device code and granted profile:read, it named them by their Datalayer account, with a verified receipt."
+      - "Tried live on Datalayer as a pair: two clones joined as the Studio joins them, the business shipped at its own domain with the cloning account as its Brand; asked by Errand Runner's clone as itself, it named nobody; once the person signed in by device code and granted profile:read, it named them by their Datalayer account, with a verified receipt."
     recorded:
-      - "A shipped business at its own domain was tried on Datalayer on 13 October 2026: its card naming Datalayer the Provider, a registered personal agent answered alone and for a person who signed in by device code, a stranger refused."
+      - "A shipped business at its own domain was tried on Datalayer: its card naming Datalayer the Provider, a registered personal agent answered alone and for a person who signed in by device code, a stranger refused."
 
 record:
   keep_for: 90_days

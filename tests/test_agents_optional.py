@@ -2,9 +2,9 @@
 #
 # BSD 3-Clause License
 
-"""An agent's `optional`: the MCP servers and skills it starts without (0.0.188).
+"""An agent's `optional`: the MCP servers and skills it starts without.
 
-The user, 14 November 2026: Start is allowed without Terra's Earthdata login, with one
+Start is allowed without Terra's Earthdata login, with one
 network at least for the Marketer, and without web search and the repositories for the
 Marketer and the Shopper; the agent says what it cannot do. An optional entry names one
 of the agent's own servers or skills; a group (`at_least_one`) names optional entries.
@@ -91,7 +91,7 @@ def test_the_marketer_needs_one_network_and_neither_search_nor_the_repositories(
             "social-post-linkedin:0.0.1",
         ]
     ]
-    # Crawling asks no key (25 November 2026): nothing of the Shopper's is optional.
+    # Crawling asks no key: nothing of the Shopper's is optional.
     assert "optional" not in agents["shopper"]
     assert "crawl:0.0.1" in agents["shopper"]["skills"]
 
@@ -102,7 +102,7 @@ def test_the_skill_said_optional_is_the_one_reading_github():
 
 
 def test_crawl_asks_no_key_and_no_agent_calls_it_optional():
-    """The crawl skill fetches pages itself and reads no key (the user, 25 November 2026: "Drop it").
+    """The crawl skill fetches pages itself and reads no key.
 
     Its scripts (datalayer-skills) never read TAVILY_API_KEY: web search is the
     tavily MCP server's, which declares the key itself. So the skill declares no
@@ -128,8 +128,7 @@ def test_an_agent_that_searches_with_tavily_declares_the_server_that_reads_the_k
 
 
 def test_every_agent_that_names_tavily_may_start_without_it():
-    """Tavily is a local process reading TAVILY_API_KEY (the user, 26 November 2026:
-    "make it optional, so agent can launch on kagent without tavily").
+    """Tavily is a local process reading TAVILY_API_KEY.
 
     Every agent that names the server lists it optional: started whenever the key
     is there, left out without it or on an engine whose sandbox holds no secret.
@@ -150,7 +149,7 @@ def test_terras_earthdata_login_is_never_required():
 
 
 def test_linkedin_through_iam_and_its_browser_server():
-    """LinkedIn through datalayer-social (14 November 2026) and the linkedin server (15 November).
+    """LinkedIn through datalayer-social and the linkedin server.
 
     The Marketer posts and comments through IAM with the person's linked
     account; with the linkedin server, on a browser session the person signs in
@@ -174,7 +173,7 @@ def test_linkedin_through_iam_and_its_browser_server():
     linkedin = yaml.safe_load((ROOT / "mcp-servers" / "linkedin.yaml").read_text())
     assert linkedin["envvars"] == []
     assert "Sign in to LinkedIn" in linkedin["setup"]
-    # The user's own session, pasted in Settings › LinkedIn (15 November 2026):
+    # The user's own session, pasted in Settings › LinkedIn:
     # given when the account has it, never required.
     assert linkedin["optional_envvars"] == ["LINKEDIN_LI_AT:0.0.1"]
     assert "Settings › LinkedIn" in linkedin["setup"]
@@ -182,7 +181,7 @@ def test_linkedin_through_iam_and_its_browser_server():
 
 
 def test_the_linkedin_session_cookie_says_which_cookie_to_copy():
-    """LINKEDIN_LI_AT (the user, 15 November 2026): the cookie named, the others not, the steps."""
+    """LINKEDIN_LI_AT: the cookie named, the others not, the steps."""
     spec = yaml.safe_load((ROOT / "env-vars" / "LINKEDIN_LI_AT.yaml").read_text())
     assert spec["id"] == "LINKEDIN_LI_AT"
     assert spec["name"] == "LinkedIn session cookie (li_at)"
@@ -236,7 +235,7 @@ def test_the_marketer_campaigns_needs_one_network_as_its_parent_does():
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
-    """15 November 2026: Bluesky read and acted on through IAM, no agent password; the server stays in the catalogue."""
+    """Bluesky read and acted on through IAM, no agent password; the server stays in the catalogue."""
     marketer = dict(_agents())["marketer"]
     servers = [_base(ref) for ref in marketer["mcp_servers"]]
     assert "bluesky" not in servers
@@ -259,7 +258,7 @@ def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
 
 
 def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budget():
-    """15 November 2026: X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
+    """X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
     marketer = dict(_agents())["marketer"]
     assert "x" not in [_base(ref) for ref in marketer["mcp_servers"]]
     assert "x:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())["mcp_servers"] if isinstance(c, dict)]
@@ -299,11 +298,11 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
 
 
 def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
-    """The Traveller (the user, 15 November 2026): Kiwi.com anonymous, Booking.com and Google Maps the person's own."""
+    """The Traveller: Kiwi.com anonymous, Booking.com and Google Maps the person's own."""
     traveller = dict(_agents())["traveller"]
-    # Overture Maps (19 November 2026): the gateway's open places. Optional since 22 November 2026 (the
-    # gateway takes a DATALAYER_API_KEY), so that an anonymous visitor is shown the Traveller.
-    # Belgian transport through the gateway, optional like Overture (28 November 2026).
+    # Overture Maps: the gateway's open places. Optional (the gateway takes a
+    # DATALAYER_API_KEY), so that an anonymous visitor is shown the Traveller.
+    # Belgian transport through the gateway, optional like Overture.
     assert traveller["mcp_servers"] == [
         "kiwi:0.0.1", "overture:0.0.1", "belgium-transport:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1",
     ]
@@ -330,7 +329,7 @@ def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
 
 
 def test_the_marketer_mails_the_person_alone_through_datalayer():
-    """15 November 2026: datalayer-skills' email skill, optional for the Marketer; no address, no mail credential."""
+    """datalayer-skills' email skill, optional for the Marketer; no address, no mail credential."""
     marketer = dict(_agents())["marketer"]
     assert "datalayer-email:0.0.1" in marketer["skills"]
     assert "datalayer-email:0.0.1" in marketer["optional"]["skills"]
@@ -342,7 +341,7 @@ def test_the_marketer_mails_the_person_alone_through_datalayer():
 
 
 def test_the_marketer_finds_stock_pictures_when_the_person_has_a_key():
-    """18 November 2026: datalayer-skills' image-stock, optional for the Marketer; no key is required, one is enough."""
+    """datalayer-skills' image-stock, optional for the Marketer; no key is required, one is enough."""
     marketer = dict(_agents())["marketer"]
     assert "image-stock:0.0.1" in marketer["skills"]
     assert "image-stock:0.0.1" in marketer["optional"]["skills"]

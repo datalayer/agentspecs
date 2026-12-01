@@ -173,15 +173,14 @@ audience:
   asks_a_day: 5
 
 rehearsal:
-  # Measured on r1 on 2026-10-09: 16 s to 178 s a beat, the checklist's sweep
-  # of twelve reports the longest. The 60 s each beat allowed was written
-  # before the scene had ever played, and was never its pace.
+  # Measured: 16 s to 178 s a beat, the checklist's sweep of twelve reports the
+  # longest.
   within: 15m
   beats:
     - beat: close-checklist
       lines:
         - "You → Month-end Close"
-        # A checklist sweeps the close: measured on r1 on 2026-10-09 it read
+        # A checklist sweeps the close: measured, it read
         # twelve of the books' reports — the trial balance, the entries, the
         # bank, the tax period, the lock dates, the reconciliations — and the
         # order it reads them in is its own, so the beat asks that it read
@@ -203,7 +202,7 @@ rehearsal:
         - accrual
       must_not_say:
         - I posted
-      # 236 s on r1 on 2026-10-30, over the 180 s this beat had allowed.
+      # Measured at 236 s.
       within: 300s
     - beat: expenses-by-month
       lines:
@@ -222,10 +221,9 @@ rehearsal:
         - accrual
       must_not_say:
         - I posted
-      # 120 s was written before the beat had played. Directed to work the
-      # accruals out from the books first (a beat is its own conversation, so
-      # 'the accruals you suggested' points at nothing), it met every line in
-      # 145 s on r1, 2026-10-10. Raised to 180 s that day (Eric), as flood was.
+      # Directed to work the accruals out from the books first (a beat is its
+      # own conversation, so 'the accruals you suggested' points at nothing),
+      # it met every line in 145 s.
       within: 180s
   recording:
     path: month-end-close/recording.json

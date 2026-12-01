@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # A Player: the agent behind the Player agent (apps/player.yaml), a
-# contestant at an arena of a Battle (the user, 6 November 2026). It runs in
+# contestant at an arena of a Battle. It runs in
 # the browser with the arena's tools the page binds to its side — the Pong
 # arena's to start — and nothing else: no servers, no skills, no files.
 

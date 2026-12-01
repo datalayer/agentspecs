@@ -29,11 +29,10 @@ entries:
       infrastructure requires the Commercial Terms; each end user authenticates with their own
       API key or subscription; developers may not route requests through Free, Pro or Max plan
       credentials on behalf of their users, nor collect or intermediate Claude.ai credentials.
-      So only API keys are taken; a subscription login is refused. The npm package moved from
-      @zed-industries (0.23.1, March 2026) to @agentclientprotocol. On a Datalayer runtime the end
+      So only API keys are taken; a subscription login is refused. On a Datalayer runtime the end
       user holds no key and Anthropic is not reached: the model calls are AWS Bedrock's, on
-      Datalayer's account, metered in credits. The user decided on 30 October 2026 to offer it to
-      customers on Datalayer that way. Counsel has not reviewed this entry's api_key_only reading
+      Datalayer's account, metered in credits. Datalayer offers it to
+      customers that way. Counsel has not reviewed this entry's api_key_only reading
       against that use.
   - harness: codex
     adapter: "@agentclientprotocol/codex-acp"
@@ -47,10 +46,9 @@ entries:
     note: >-
       Codex's authentication page (read 2026-10-15) recommends API keys for automation and
       device-code login for headless machines; a ChatGPT login needs a browser and is hidden with
-      NO_BROWSER=1 in the adapter. Only API keys are taken; a ChatGPT login is refused. The
-      Zed-scoped package was archived on 22 July 2026 and names this one. On a Datalayer runtime the
+      NO_BROWSER=1 in the adapter. Only API keys are taken; a ChatGPT login is refused. On a Datalayer runtime the
       end user holds no key and OpenAI is not reached: the model calls are AWS Bedrock's, on
-      Datalayer's account, metered in credits. The user decided on 30 October 2026 to offer it that
+      Datalayer's account, metered in credits. Datalayer offers it that
       way. Counsel has not reviewed this entry's api_key_only reading against that use, nor whether
       running Codex on another vendor's model fits OpenAI's terms.
   - harness: gemini-cli
@@ -61,7 +59,7 @@ entries:
     terms_source: https://developers.google.com/gemini-code-assist/resources/privacy-notice-gemini-code-assist-individuals
     credential: A Gemini API key (GEMINI_API_KEY), the person's own; or a Google login on a Code Assist Standard or Enterprise subscription
     served_to_third_parties: api_key_only
-    tier_restrictions: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier stopped being served on 18 June 2026); a Gemini API key otherwise
+    tier_restrictions: Gemini Code Assist Standard or Enterprise for a Google login (the individuals tier is not served); a Gemini API key otherwise
     binaries: Node 20 or later (engines.node >=20 on npm), git
     note: >-
       Google's notice (read 2026-10-15): "Starting June 18, 2026, Gemini Code Assist IDE
@@ -76,7 +74,7 @@ entries:
     terms_source: https://github.com/aaif-goose/goose/blob/main/LICENSE
     credential: The provider's key goose is configured with (GOOSE_PROVIDER); ANTHROPIC_API_KEY declared
     served_to_third_parties: permitted
-    binaries: The goose CLI (release v1.54.0 of 8 October 2026), git
+    binaries: The goose CLI (release v1.54.0), git
     note: >-
       Open source under Apache-2.0, no vendor terms of its own; the model provider's terms apply
       to the key. Launched as goose acp (documentation/docs/gdk/acp/index.md).
@@ -120,7 +118,7 @@ entries:
     note: >-
       Open source under MIT, no vendor terms of its own; the model provider's terms apply to the
       key. Launched as openhands acp (OpenHands-CLI README; docs.openhands.dev's ACP page);
-      resumes with --resume; reads skills from .agents/skills (.openhands/skills is legacy).
+      resumes with --resume; reads skills from .agents/skills.
   - harness: fast-agent
     adapter: fast-agent-acp
     version: 0.10.45
@@ -227,7 +225,7 @@ entries:
     terms_source: https://github.com/bubbuild/bub/blob/main/LICENSE
     credential: A provider key (BUB_API_KEY); its OpenAI Codex login is a subscription credential, refused for third parties
     served_to_third_parties: permitted
-    note: The bub-acp-server README documents bub acp (bub acp serve is deprecated); bub itself is 0.5.1 on PyPI.
+    note: The bub-acp-server README documents bub acp; bub itself is 0.5.1 on PyPI.
   - harness: claw-orchestrator
     tier: listed
     name: Claw Orchestrator
@@ -325,7 +323,7 @@ entries:
       running the CLI on each person's own credential.
   - harness: docker-agent
     tier: listed
-    name: Docker Agent (formerly cagent)
+    name: Docker Agent
     docs: https://docker.github.io/docker-agent/features/acp/
     adapter: docker-agent (Docker CLI plugin)
     version: "1.150.0"
@@ -557,7 +555,7 @@ entries:
     terms_source: https://github.com/QwenLM/qwen-code/blob/main/LICENSE
     credential: The configured provider's key (set with /auth)
     served_to_third_parties: permitted
-    note: The flag is now --acp, not --experimental-acp; the ACP registry adds --experimental-skills.
+    note: The flag is --acp; the ACP registry adds --experimental-skills.
   - harness: raven
     tier: listed
     name: Raven

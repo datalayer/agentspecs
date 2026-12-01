@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: the Traveller (the user, 15 November 2026). A travel companion: it finds
+# Agent: the Traveller. A travel companion: it finds
 # the transport, the stays, the restaurants and the things to do, then puts
 # them together into a practical itinerary — three options, each with a map,
 # a daily schedule, travel times, a budget with its total and the booking
@@ -15,8 +15,7 @@
 # Booking with approval, reservation changes, business-travel policies and
 # trip monitoring come later.
 #
-# Overture Maps (the user, 19 November 2026: "for traveller add also maps with
-# https://overturemaps.org/"): the gateway's `overture` toolset, open places
+# Overture Maps: the gateway's `overture` toolset, open places
 # with no key of Overture's (optional: the gateway takes a DATALAYER_API_KEY),
 # and show_trip_map, the options' places on a map over
 # Overture's open basemap. Google Maps stays for travel times, routes and the
@@ -82,33 +81,31 @@ skills:
   - datalayer-memory-search
   - datalayer-memory-list
   - datalayer-memory-delete
-# What it starts without (the user, 15 November 2026). Kiwi.com is anonymous,
+# What it starts without. Kiwi.com is anonymous,
 # so flights are always there. Booking.com needs the person's own partner
 # access (BOOKING_AFFILIATE_ID, BOOKING_DEMAND_API_KEY), Google Maps their own
 # key (GOOGLE_MAPS_API_KEY): each off without its secrets, and the agent says
-# what it cannot do. Crawling a page asks no key (25 November 2026). No `at_least_one`: with
+# what it cannot do. Crawling a page asks no key. No `at_least_one`: with
 # Kiwi.com alone it still plans the flights, the budget and the map links, and
-# says it could not check stays or places. Overture is optional too (the user,
-# 22 November 2026: "make the overture mcp server optional for traveller, we
-# need to show traveller for anonymous visitors"): it goes through the gateway,
+# says it could not check stays or places. Overture is optional too: it goes through the gateway,
 # which needs a DATALAYER_API_KEY; without one the Traveller still starts, and
 # says it could not check restaurants and sights.
 optional:
   mcp_servers:
     - overture:0.0.1
     # Belgium's transport now — train, bus and tram disruptions, Brussels road
-    # events, Blue-bike stations — through the gateway (the user, 28 November 2026).
+    # events, Blue-bike stations — through the gateway.
     - belgium-transport:0.0.1
     - booking-com:0.0.1
     - google-maps:0.0.1
-# The cards the person is shown (15 November 2026): the data checked by the
+# The cards the person is shown: the data checked by the
 # runtime (agent_runtimes.tools.cards), each tool bringing the UI plugin
 # that draws it.
 backend_tools:
   - show-trip-options:0.0.1
   - show-itinerary:0.0.1
   - show-trip-budget:0.0.1
-  # The options' places on a map, over Overture Maps' open basemap (19 November 2026).
+  # The options' places on a map, over Overture Maps' open basemap.
   - show-trip-map:0.0.1
 environment_name: ai-agents-env
 icon: paper-airplane
@@ -148,16 +145,16 @@ codemode:
   enabled: false
 # Its own UI.
 ui:
-  # In the chat's title bar (18 November 2026): the trip, the travellers drop-down and the options ready,
+  # In the chat's title bar: the trip, the travellers drop-down and the options ready,
   # set by the agent with its frontend tool, run in the page.
   - plugin: trip-header
-  # A short notice from an edge of the chat (18 November 2026), run in the page.
+  # A short notice from an edge of the chat, run in the page.
   - plugin: notices
-  # Its Composer, full screen from the toolbar (21 November 2026): its Canvas,
+  # Its Composer, full screen from the toolbar: its Canvas,
   # its spec and its Python, read only.
   - plugin: composer-portal
   - plugin: public-library
-# The tools run in the page (18 November 2026): a notice.
+# The tools run in the page: a notice.
 frontend_tools:
   - public-library:0.0.1
   - notices:0.0.1
@@ -226,7 +223,7 @@ system_prompt: >-
 
 policy:
   shield:
-    # The web, and nothing else (the user, 15 November 2026): any public
+    # The web, and nothing else: any public
     # address on ports 80 and 443 (agent-shield 0.2.21's '*:port'), never
     # another port, never a private, link-local, metadata, loopback, CGNAT or
     # cluster address. Kiwi.com, Booking.com, Google Maps and the pages

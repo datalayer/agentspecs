@@ -336,7 +336,7 @@ SCENES = {
 
 
 class TestScenes:
-    """A scene is a team (decided 2026-10-07).
+    """A scene is a team.
 
     One member allowed, none refused; each member its role; the team its
     shared context; each link its protocol, fitting who is asked.
@@ -406,7 +406,7 @@ class TestScenes:
         )
         assert team.context.sharing is TeamSharing.OWN_TURNS
         assert team.referenced_frames() == ["datalayer:0.0.1", "sales-pipeline"]
-        # The Frames compose as a Cog's do.
+        # The Frames compose as an agent's do.
         assert compose_frames(team.referenced_frames()).frames == ["datalayer", "sales-pipeline"]
         with pytest.raises(ValueError, match="named twice"):
             TeamSpec(**_minimal(context={"frames": ["datalayer", "datalayer:0.0.1"]}))

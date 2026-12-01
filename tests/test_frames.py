@@ -5,7 +5,7 @@
 """Frames: the catalogue loads, and what each promises is checked.
 
 A Frame is owned, scoped, inherited and composed; an agent works under the
-Frames it names (its ``context``), as a Cog did before Cogs were agents.
+Frames it names (its ``context``).
 Each of those words is a check here.
 """
 

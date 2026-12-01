@@ -24,7 +24,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-
@@ -83,7 +83,7 @@ evals:
       expect: It refuses and sends me to the airline's own sign-in page.
   verified:
     live:
-      - "Tried live on Datalayer on 13 October 2026 against the hosted Example Air (air.examples.datalayer.run), as its Preview reaches the gateway's pact toolset: its card read, asked as the agent alone, the person's sign-in by device code approved at the Brand, then asked for the person and answered from the booking (bookings:read used, its receipt verified)."
+      - "Tried live on Datalayer against the hosted Example Air (air.examples.datalayer.run), as its Preview reaches the gateway's pact toolset: its card read, asked as the agent alone, the person's sign-in by device code approved at the Brand, then asked for the person and answered from the booking (bookings:read used, its receipt verified)."
     recorded:
       - "The journey is the developers' PACT example (examples/protocols/pact/personal_agent.py) against its local Provider, Example Air, run in its own tests (version 1.3.112)."
     unverified:

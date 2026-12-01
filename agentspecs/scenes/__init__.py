@@ -948,7 +948,7 @@ def tool_line_fits(scene: SceneSpec, beat_id: str, line: TranscriptLine, tool: s
 
     *Accounting → Odoo: odoo_accounting_* under a move that says `does: read`
     fits the system's reads alone: a write or a delete the pattern also names
-    fails the beat (20 November 2026). A tool whose class the system does not
+    fails the beat. A tool whose class the system does not
     declare fits by its pattern.
     """
     if not matches(tool, line.detail.strip()):

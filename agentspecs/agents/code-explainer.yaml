@@ -39,7 +39,7 @@ owner: Datalayer <info@datalayer.io>
 extends: coding-agent-opencode:0.0.1
 # Offered, though the agent it extends is not.
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 system_prompt_append: >-
   You explain code. You are lent one repository, the workspace you run in,

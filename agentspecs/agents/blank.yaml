@@ -18,7 +18,7 @@ description: >
 tags:
   - workflow
 
-# Enabled, out of the pickers (the user, 14 November 2026): /agents/new, the chats, the
+# Enabled, out of the pickers: /agents/new, the chats, the
 # assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
 # Runnable by id, and an agent naming it runs with nothing to set up.
 enabled: true

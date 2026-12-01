@@ -12,9 +12,6 @@
 #
 # It runs on a runtime, where its connection is, and answers over A2A at
 # `/api/v1/a2a/agents/crop-monitoring/`: the person's page talks to it there.
-#
-# Its application (agentspecs 0.4.x, `apps/crop-monitoring.yaml`) is folded in
-# here: an application is an agent now.
 
 schema: agent/v1
 id: crop-monitoring
@@ -44,7 +41,7 @@ delegable:
   - id: data.analyse
 
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 model: "bedrock:us.anthropic.claude-sonnet-5-5"

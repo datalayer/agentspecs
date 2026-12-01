@@ -63,7 +63,7 @@ class BattleArena(str, Enum):
     A game is played in one and decided by its score (`pong`, `invaders`). A
     race or a challenge may name one too, as the visual the contestants work
     in: a `deck` each builds slide by slide, a `sheet` each fills cell by
-    cell (the user, 6 November 2026).
+    cell.
     """
 
     PONG = "pong"
@@ -119,8 +119,8 @@ class BattleContestant(_Strict):
     decision_model: str = Field(
         default="",
         description=(
-            "A game's contestant played by a decision model, `provider:name` of one answering typed decisions "
-            "(the user, 10 November 2026): the page asks it a choice on what the arena shows its side and makes "
+            "A game's contestant played by a decision model, `provider:name` of one answering typed decisions: "
+            "the page asks it a choice on what the arena shows its side and makes "
             "the move it chooses; its agent gives the face and does not play"
         ),
     )
@@ -193,7 +193,7 @@ class BattleReferee(_Strict):
 
 
 class BattleEval(_Strict):
-    """An eval of the catalogue that confirms a contestant's result (the user, 7 November 2026).
+    """An eval of the catalogue that confirms a contestant's result.
 
     Run on every contestant once the referee has a verdict, with `config` as
     the evaluator reads it (`expected_output`, `max_duration_ms`, a `rubric`

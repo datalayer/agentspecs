@@ -6,7 +6,7 @@
 # Read from the plugin's registration in agent-runtimes (src/apps/plugins/stripe-checkout):
 # its Slots, Contributions, Commands and Contribution Points are what the
 # reactor registers for it, held to it by agent-runtimes' ui-specs test.
-# Brought by the stripe MCP server (the user, 15 November 2026), drawn with
+# Brought by the stripe MCP server, drawn with
 # the A2UI renderer.
 
 id: "stripe-checkout"

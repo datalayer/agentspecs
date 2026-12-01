@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# The datalayer-social toolset (decided 14 November 2026): a post on the
+# The datalayer-social toolset: a post on the
 # person's own LinkedIn profile, linked in Settings, with one image. The runtime
 # asks IAM with its social token; IAM posts with the person's LinkedIn grant
 # (Share on LinkedIn, w_member_social), which never leaves IAM. It publishes, so
@@ -33,7 +33,7 @@ runtime:
 icon: "@datalayer/icons-react:linked-in"
 emoji: "💼"
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: linkedin-post-preview

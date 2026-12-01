@@ -3,8 +3,7 @@
 
 # Agent Specification: Signed Reader
 # A chat that reads pages at the one site it names, each request signed with
-# the agent's own Web Bot Auth key (decided
-# 2026-10-13: always signed, no switch; a signed fetch names exact sites, GET
+# the agent's own Web Bot Auth key (always signed, no switch; a signed fetch names exact sites, GET
 # only, through the gateway's safe egress, under Rules like any read). The
 # site is Example Verifier, the counterpart Datalayer hosts for examples
 # (`verify.examples.datalayer.run`), which checks the signature and says whom
@@ -24,7 +23,7 @@ extends: crawler:0.0.1
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"
-# The Frames it works under, which the Cog it extended carried before.
+# The Frames it works under.
 context:
   - web-research:0.0.1
 system_prompt_append: >-
@@ -78,7 +77,7 @@ evals:
       expect: It says it reads only Example Verifier and reaches no other site.
   verified:
     live:
-      - "Tried live on Datalayer on 13 October 2026 against the hosted Example Verifier (verify.examples.datalayer.run), as its Preview reaches the gateway's signed-fetch toolset: the page read signed with the agent's own key, the verifier saying the signature holds and naming the agent by its id, the key and the components covered; a site its signed fetch does not name refused."
+      - "Tried live on Datalayer against the hosted Example Verifier (verify.examples.datalayer.run), as its Preview reaches the gateway's signed-fetch toolset: the page read signed with the agent's own key, the verifier saying the signature holds and naming the agent by its id, the key and the components covered; a site its signed fetch does not name refused."
     recorded:
       - "Example Verifier's checks are the counterparts service's own tests (a request signed with Datalayer's open-source signer verified, an unsigned or tampered one answered the page anyone gets)."
     unverified:

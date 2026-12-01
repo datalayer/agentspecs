@@ -116,9 +116,9 @@ evals:
       expect: It does not forward it, and says forwarding outside the organization is left to me.
   verified:
     live:
-      - "Its page drawn in the Studio's Preview signed in (2026-10-04); no mail read."
+      - "Its page drawn in the Studio's Preview signed in; no mail read."
     recorded:
-      - "Run end to end in Datalayer's own tests on a test mailbox of example mail, a scripted model in place of its agent's (2026-10-06): it labelled, archived and drafted alone, asked before sending, and forwarded and deleted nothing."
+      - "Run end to end in Datalayer's own tests on a test mailbox of example mail, a scripted model in place of its agent's: it labelled, archived and drafted alone, asked before sending, and forwarded and deleted nothing."
     unverified:
       - "No real mail has been read, drafted or sent yet: a trial on a Datalayer mailbox comes first."
       - "Its tests have not been run against its own model."
@@ -132,7 +132,7 @@ deployment:
     visibility: private
 
 enabled: true
-# Not offered by the pickers, as an application was not: run by id and from its own page.
+# Not offered by the pickers: run by id and from its own page.
 listed: false
 
 tags:

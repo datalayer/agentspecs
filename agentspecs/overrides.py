@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""Overriding an agent on stage (the user, 7 November 2026).
+"""Overriding an agent on stage.
 
 A Battle's contestant and a scene's cast member put an agent of the
 catalogue on stage as it is. With `overrides`, they say what this one plays
