@@ -388,3 +388,18 @@ def test_a_ref_and_an_object_naming_the_same_server_are_one_entry() -> None:
 def test_system_prompt_append_needs_a_parent() -> None:
     with pytest.raises(AgentError, match="said over the agent it extends"):
         parse_agent({"id": "t", "name": "T", "system_prompt_append": "And more."})
+
+
+def test_a_saved_spec_extends_the_catalogue_spec_of_its_own_id() -> None:
+    parent = {"id": "accountant", "name": "Accountant", "system_prompt": "Reconcile."}
+    saved = {"id": "accountant", "extends": "accountant", "name": "My accountant"}
+    resolved = resolve_spec(saved, {"accountant": parent}, {})
+    assert resolved["name"] == "My accountant"
+    assert resolved["system_prompt"] == "Reconcile."
+
+
+def test_a_catalogue_spec_extending_itself_is_a_cycle() -> None:
+    looped = {"id": "a", "extends": "b"}
+    other = {"id": "b", "extends": "a"}
+    with pytest.raises(Exception, match="Circular spec inheritance"):
+        resolve_spec(looped, {"a": looped, "b": other}, {})

@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.1
+
+- A saved spec may extend the catalogue spec whose id it carries (`id: accountant`, `extends: accountant`): a cycle is a catalogue spec met twice on the way up.
+
 ## 0.5.0
 
 - **One Agent spec.** The application spec and the Cogs are merged into the agent's (`schema: agent/v1`, `extends`): an application is an agent. The five applications that carried a seed agent fold into it; the shopper's and the marketer's are `shop-at-online-shop` and `marketer-campaigns`; `renamed_from_apps.json` says each former id. The Cog specs are gone, duplicates of agent specs.

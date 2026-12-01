@@ -165,7 +165,11 @@ def resolve_spec(
     """
     seen = _seen or ()
     identity = str(spec.get("id") or "")
-    if identity in seen:
+    # A cycle is a catalogue spec met twice on the way up. A spec of its own
+    # (a saved one) may carry the id of the catalogue spec it extends: it is
+    # not that spec, and the walk starts at its parent.
+    walked = identity if specs.get(identity) is spec else ""
+    if walked and walked in seen:
         chain = " → ".join([*seen, identity])
         raise CompositionError(f"Circular spec inheritance: {chain}")
     if len(seen) >= MAX_EXTENDS_DEPTH:
@@ -183,7 +187,7 @@ def resolve_spec(
     parent_ref = spec.get("extends")
     if parent_ref:
         parent = _lookup(str(parent_ref), specs, "Parent spec")
-        parent_resolved = resolve_spec(parent, specs, fragments, _seen=(*seen, identity))
+        parent_resolved = resolve_spec(parent, specs, fragments, _seen=(*seen, walked) if walked else seen)
         # The parent is applied over this spec's fragments, so what the parent
         # chain says with `!replace` and `!remove` reaches them too. Resolving
         # the parent consumed those markers; they are read again from the
