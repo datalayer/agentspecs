@@ -57,9 +57,13 @@ def _frame(identity: str, **fields) -> dict:
 
 class TestTheFrameCatalogue:
     def test_it_holds_the_frames_the_agents_need(self):
-        assert {"datalayer", "web-research", "sales-pipeline", "board-reporting", "customer-research"} <= set(
-            FRAME_CATALOGUE
-        )
+        assert {
+            "datalayer",
+            "web-research",
+            "sales-pipeline",
+            "board-reporting",
+            "customer-research",
+        } <= set(FRAME_CATALOGUE)
         assert len(list_frames()) == len(FRAME_CATALOGUE)
 
     def test_a_frame_is_found_by_id_and_by_versioned_reference(self):
@@ -82,7 +86,9 @@ class TestTheFrameCatalogue:
             ("mcp_servers", "mcp-servers"),
         ):
             for ref in getattr(frame, field):
-                assert ref in _ids(folder), f"{frame.id}: {field} names {ref!r}, which is not in {folder}"
+                assert ref in _ids(folder), (
+                    f"{frame.id}: {field} names {ref!r}, which is not in {folder}"
+                )
         if frame.extends:
             assert frame.extends in _ids("frames")
 
@@ -127,7 +133,11 @@ class TestAFrameInherits:
         assert set(company.terminology) < set(resolved.terminology)
         assert [guard.id for guard in resolved.guards][0] == "no-secrets"
         # Its own identity, not its parent's.
-        assert (resolved.id, resolved.scope, resolved.owner) == (written.id, written.scope, written.owner)
+        assert (resolved.id, resolved.scope, resolved.owner) == (
+            written.id,
+            written.scope,
+            written.owner,
+        )
         assert frame_lineage("web-research") == ["datalayer"]
         assert frame_lineage("datalayer") == []
 
@@ -141,12 +151,23 @@ class TestAFrameInherits:
 
     def test_a_term_and_a_guard_of_the_child_win(self):
         frames = {
-            "p": _frame("p", terminology={"Deal": "old", "Lead": "kept"}, guards=[{"id": "g", "category": "expert", "description": "old", "required": True}]),
-            "c": _frame("c", extends="p", terminology={"Deal": "new"}, guards=[{"id": "g", "category": "expert", "description": "new", "required": False}]),
+            "p": _frame(
+                "p",
+                terminology={"Deal": "old", "Lead": "kept"},
+                guards=[{"id": "g", "category": "expert", "description": "old", "required": True}],
+            ),
+            "c": _frame(
+                "c",
+                extends="p",
+                terminology={"Deal": "new"},
+                guards=[{"id": "g", "category": "expert", "description": "new", "required": False}],
+            ),
         }
         resolved = resolve_frame(frames["c"], frames)
         assert resolved["terminology"] == {"Deal": "new", "Lead": "kept"}
-        assert resolved["guards"] == [{"id": "g", "category": "expert", "description": "new", "required": False}]
+        assert resolved["guards"] == [
+            {"id": "g", "category": "expert", "description": "new", "required": False}
+        ]
 
     def test_a_cycle_is_refused_by_name(self):
         frames = {"a": _frame("a", extends="b"), "b": _frame("b", extends="a")}
@@ -197,8 +218,18 @@ class TestFramesCompose:
     def test_a_shared_parent_contributes_once_so_a_sibling_does_not_undo_an_override(self):
         guard = {"id": "g", "category": "expert", "required": True}
         frames = {
-            "p": _frame("p", terminology={"Deal": "the parent's"}, guards=[{**guard, "description": "the parent's"}], rules=["r"]),
-            "a": _frame("a", extends="p", terminology={"Deal": "a's"}, guards=[{**guard, "description": "a's"}]),
+            "p": _frame(
+                "p",
+                terminology={"Deal": "the parent's"},
+                guards=[{**guard, "description": "the parent's"}],
+                rules=["r"],
+            ),
+            "a": _frame(
+                "a",
+                extends="p",
+                terminology={"Deal": "a's"},
+                guards=[{**guard, "description": "a's"}],
+            ),
             "b": _frame("b", extends="p", terminology={"Lead": "b's"}),
         }
         context = compose_frames(["a", "b"], frames)
@@ -218,7 +249,15 @@ class TestFramesCompose:
         text = render_frames(compose_frames(["web-research"]))
         assert text.startswith("## Frames")
         assert "Web Research Frame — owned by Datalayer Research" in text
-        for title in ("### Rules", "### Terminology", "### Goals", "### Style", "### Norms", "### Process", "### Guards"):
+        for title in (
+            "### Rules",
+            "### Terminology",
+            "### Goals",
+            "### Style",
+            "### Norms",
+            "### Process",
+            "### Guards",
+        ):
             assert title in text
         assert "**sources-cited** (source-grounding, required)" in text
         assert "1. Restate the question" in text
@@ -246,11 +285,17 @@ class TestAgentsUnderFrames:
         cogs = renamed_ids()["cogs"]
         for identity in ("bookkeeping-desk", "web-research", "travel-desk"):
             agent = get_agent(identity)
-            assert agent.extends == "crawler:0.0.1" and "web-research:0.0.1" in agent.context, identity
-        assert set(cogs["cog-sales-pipeline-board-report"]["frames"]) <= set(get_agent("pipeline-report").context)
+            assert agent.extends == "crawler:0.0.1" and "web-research:0.0.1" in agent.context, (
+                identity
+            )
+        assert set(cogs["cog-sales-pipeline-board-report"]["frames"]) <= set(
+            get_agent("pipeline-report").context
+        )
         assert "customer-research:0.0.1" in get_agent("customer-interview").context
 
-    @pytest.mark.parametrize("agent", [a for a in AGENT_CATALOGUE.values() if a.context], ids=lambda a: a.id)
+    @pytest.mark.parametrize(
+        "agent", [a for a in AGENT_CATALOGUE.values() if a.context], ids=lambda a: a.id
+    )
     def test_every_frame_an_agent_names_exists_and_composes(self, agent):
         context = compose_frames(agent.context)
         assert context.frames
@@ -265,7 +310,12 @@ class TestExtensionOverFragments:
     def test_a_parent_that_replaces_a_list_replaces_what_a_fragment_brought(self):
         specs = {
             "parent": {"id": "parent", "backend_tools": ["!replace", "parent-tool:0.0.1"]},
-            "child": {"id": "child", "extends": "parent", "includes": ["f"], "backend_tools": ["child-tool:0.0.1"]},
+            "child": {
+                "id": "child",
+                "extends": "parent",
+                "includes": ["f"],
+                "backend_tools": ["child-tool:0.0.1"],
+            },
         }
         resolved = resolve_spec(specs["child"], specs, self.FRAGMENTS)
         assert resolved["backend_tools"] == ["parent-tool:0.0.1", "child-tool:0.0.1"]
@@ -299,8 +349,12 @@ class TestExtensionOverFragments:
             "child": {"id": "child", "extends": "parent", "includes": ["f"]},
             "other": {"id": "other", "extends": "bare", "includes": ["f"]},
         }
-        assert resolve_spec(specs["child"], specs, fragments)["backend_tools"] == ["fragment-tool:0.0.1"]
-        assert resolve_spec(specs["other"], specs, fragments)["backend_tools"] == ["only-tool:0.0.1"]
+        assert resolve_spec(specs["child"], specs, fragments)["backend_tools"] == [
+            "fragment-tool:0.0.1"
+        ]
+        assert resolve_spec(specs["other"], specs, fragments)["backend_tools"] == [
+            "only-tool:0.0.1"
+        ]
 
     def test_without_a_marker_a_fragment_and_a_parent_both_contribute(self):
         specs = {
@@ -308,7 +362,11 @@ class TestExtensionOverFragments:
             "child": {"id": "child", "extends": "parent", "includes": ["f"]},
         }
         resolved = resolve_spec(specs["child"], specs, self.FRAGMENTS)
-        assert resolved["backend_tools"] == ["fragment-tool:0.0.1", "shared:0.0.1", "parent-tool:0.0.1"]
+        assert resolved["backend_tools"] == [
+            "fragment-tool:0.0.1",
+            "shared:0.0.1",
+            "parent-tool:0.0.1",
+        ]
 
 
 # ---------------------------------------------------------------------------

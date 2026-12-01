@@ -12,16 +12,29 @@ from pydantic import ValidationError
 from agentspecs.agents import AGENT_CATALOGUE, AgentCommerceMerchant, AgentSpec
 
 BASE = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}
-STORE = {"id": "store", "protocol": "ucp", "merchant": "store.example", "access": "write",
-         "limit": {"amount": "12.50", "currency": "USD"}}
+STORE = {
+    "id": "store",
+    "protocol": "ucp",
+    "merchant": "store.example",
+    "access": "write",
+    "limit": {"amount": "12.50", "currency": "USD"},
+}
 
 
 def test_a_merchant_is_a_domain_a_protocol_a_level_and_a_limit_to_buy():
-    spec = AgentSpec.model_validate({**BASE, "protocols": ["ucp"], "commerce": {"merchants": [STORE]}})
+    spec = AgentSpec.model_validate(
+        {**BASE, "protocols": ["ucp"], "commerce": {"merchants": [STORE]}}
+    )
     [merchant] = spec.commerce.merchants
-    assert (merchant.protocol.value, merchant.merchant, merchant.access.value) == ("ucp", "store.example", "write")
+    assert (merchant.protocol.value, merchant.merchant, merchant.access.value) == (
+        "ucp",
+        "store.example",
+        "write",
+    )
     assert merchant.limit.minor_units == 1250
-    browse = AgentCommerceMerchant.model_validate({"id": "s", "protocol": "acp", "merchant": "outfitters.example"})
+    browse = AgentCommerceMerchant.model_validate(
+        {"id": "s", "protocol": "acp", "merchant": "outfitters.example"}
+    )
     assert browse.access.value == "read" and browse.limit is None
 
 
@@ -48,7 +61,11 @@ def test_a_merchant_is_refused(change, why):
     "commerce,protocols,why",
     [
         ({"merchants": [STORE, {**STORE, "merchant": "other.example"}]}, ["ucp"], "same id"),
-        ({"merchants": [STORE, {**STORE, "id": "again", "protocol": "acp"}]}, ["ucp", "acp"], "same merchant twice"),
+        (
+            {"merchants": [STORE, {**STORE, "id": "again", "protocol": "acp"}]},
+            ["ucp", "acp"],
+            "same merchant twice",
+        ),
         ({"merchants": [STORE]}, [], "add 'ucp' to `protocols`"),
         ({"merchants": [{**STORE, "protocol": "acp"}]}, ["ucp"], "add 'acp' to `protocols`"),
     ],
@@ -63,6 +80,17 @@ def test_the_shopping_desk_buys_at_a_test_store_asking_first():
     # On since drilled live at the hosted test merchants.
     assert agent.protocols == ["ucp", "acp"] and agent.enabled
     store, outfitters = agent.commerce.merchants
-    assert (store.merchant, store.limit.amount, store.limit.currency) == ("store.examples.datalayer.run", "50", "USD")
-    assert (outfitters.protocol.value, outfitters.merchant) == ("acp", "outfitters.examples.datalayer.run")
-    assert {rule.behaviour.value for rule in agent.rules if "buy" in [str(getattr(t, "value", t)) for t in rule.targets]} <= {"ask_first"}
+    assert (store.merchant, store.limit.amount, store.limit.currency) == (
+        "store.examples.datalayer.run",
+        "50",
+        "USD",
+    )
+    assert (outfitters.protocol.value, outfitters.merchant) == (
+        "acp",
+        "outfitters.examples.datalayer.run",
+    )
+    assert {
+        rule.behaviour.value
+        for rule in agent.rules
+        if "buy" in [str(getattr(t, "value", t)) for t in rule.targets]
+    } <= {"ask_first"}

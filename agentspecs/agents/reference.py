@@ -45,9 +45,12 @@ def type_of(prop: Mapping[str, Any]) -> str:
     if kind == "object":
         extra = prop.get("additionalProperties")
         return f"mapping of {type_of(extra)}" if isinstance(extra, dict) else "mapping"
-    return {"string": "text", "integer": "integer", "number": "number", "boolean": "true or false"}.get(
-        str(kind), str(kind or "any")
-    )
+    return {
+        "string": "text",
+        "integer": "integer",
+        "number": "number",
+        "boolean": "true or false",
+    }.get(str(kind), str(kind or "any"))
 
 
 def _default(prop: Mapping[str, Any]) -> str:
@@ -137,7 +140,12 @@ EXTRA_EXAMPLES: Dict[str, Any] = {
         "gates": ["low-confidence-review"],
     },
     "system_prompt_prepend": "You work for the support team of Example Corp.",
-    "voice": {"enabled": True, "output": "on_request", "voice": "kokoro-af-heart", "language": "en-US"},
+    "voice": {
+        "enabled": True,
+        "output": "on_request",
+        "voice": "kokoro-af-heart",
+        "language": "en-US",
+    },
     "memory_config": {"vector_store": "faiss"},
     "capabilities": [{"type": "budget", "max_cost_usd": 2}],
     "avatar": "@datalayer/icons-react:AstronautIcon",
@@ -215,7 +223,16 @@ def reference_markdown(schema: Optional[Mapping[str, Any]] = None) -> str:
         "",
     ]
     for name, value in examples().items():
-        lines += [f"### `{name}`", "", "```yaml", yaml.dump({name: value}, Dumper=_ExampleDumper, sort_keys=False, allow_unicode=True).rstrip(), "```", ""]
+        lines += [
+            f"### `{name}`",
+            "",
+            "```yaml",
+            yaml.dump(
+                {name: value}, Dumper=_ExampleDumper, sort_keys=False, allow_unicode=True
+            ).rstrip(),
+            "```",
+            "",
+        ]
     objects = {name: spec for name, spec in definitions.items() if spec.get("properties")}
     choices = {name: spec for name, spec in definitions.items() if "enum" in spec}
     if objects:

@@ -34,8 +34,11 @@ DEMOS = {
 }
 
 #: The agents that say an interface, with rules and tests: the examples this file holds to account.
-APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
-
+APPS = {
+    identity: spec
+    for identity, spec in AGENT_CATALOGUE.items()
+    if "interface" in spec.model_fields_set
+}
 
 
 def agent(agent_id: str) -> dict:
@@ -71,13 +74,18 @@ def test_a_paragraph_with_words_beside_its_links_is_a_paragraph():
     (block,) = presentation_blocks("Read [the guide](/docs/guide) first.")
     assert block.kind == "paragraph"
     # Emphasis inside a sentence is not a note, nor is bold.
-    assert [block.kind for block in presentation_blocks("It *never* posts.\n\n**Bold.**")] == ["paragraph", "paragraph"]
+    assert [block.kind for block in presentation_blocks("It *never* posts.\n\n**Bold.**")] == [
+        "paragraph",
+        "paragraph",
+    ]
 
 
 def test_html_headings_and_length_are_refused():
     assert presentation_problems("A paragraph.\n\n- An item") == []
     assert presentation_problems("") == []
-    assert presentation_problems("<script>alert(1)</script>") == ["a presentation is Markdown: raw HTML is refused"]
+    assert presentation_problems("<script>alert(1)</script>") == [
+        "a presentation is Markdown: raw HTML is refused"
+    ]
     assert presentation_problems("# Marketer\n\nPlans.") == [
         "a presentation has no heading: its name and its emoji are the heading above it"
     ]
@@ -86,13 +94,20 @@ def test_html_headings_and_length_are_refused():
     ]
     assert tagline_problems("Plans, drafts, reads the replies") == []
     assert tagline_problems("a\nb") == ["a tagline is one line"]
-    assert tagline_problems("a" * (TAGLINE_MAX + 1)) == [f"a tagline is {TAGLINE_MAX} characters at most, this one is {TAGLINE_MAX + 1}"]
+    assert tagline_problems("a" * (TAGLINE_MAX + 1)) == [
+        f"a tagline is {TAGLINE_MAX} characters at most, this one is {TAGLINE_MAX + 1}"
+    ]
 
 
 def test_the_appspec_takes_a_presentation_and_refuses_html():
     agent = parse_agent({**raw(), "presentation": "\nWhat it is.\n\n- Does this\n\n"})
     assert agent.presentation == "What it is.\n\n- Does this"
-    assert parse_agent({key: value for key, value in raw().items() if key != "presentation"}).presentation == ""
+    assert (
+        parse_agent(
+            {key: value for key, value in raw().items() if key != "presentation"}
+        ).presentation
+        == ""
+    )
     with pytest.raises(AgentError, match="raw HTML is refused"):
         parse_agent({**raw(), "presentation": "<b>Bold</b>"})
     with pytest.raises(AgentError, match="has no heading"):

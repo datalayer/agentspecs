@@ -53,7 +53,11 @@ HOME_SCENES = {
     "sales-and-accounting": ("sales", ["accounting"], "odoo-accounting"),
     "month-end-close": ("month-end-close", ["month-end-close"], "odoo-accounting"),
     "crop-monitoring": ("crop-monitoring", ["crop-monitoring"], "earthdata"),
-    "disaster-assessment": ("event-response", ["disaster-assessment", "change-detection"], "earthdata"),
+    "disaster-assessment": (
+        "event-response",
+        ["disaster-assessment", "change-detection"],
+        "earthdata",
+    ),
 }
 
 
@@ -75,13 +79,26 @@ def _minimal_cast(**overrides: Any) -> Dict[str, Any]:
         "name": "Pair",
         "emoji": "\U0001f3ad",
         "cast": [
-            {"member": "front", "agent": "sales:0.0.1", "role": "initiator", "runs_in": "browser",
-             "talks_to": [{"member": "books", "over": "a2a"}], "persona": {"name": "Front"}},
+            {
+                "member": "front",
+                "agent": "sales:0.0.1",
+                "role": "initiator",
+                "runs_in": "browser",
+                "talks_to": [{"member": "books", "over": "a2a"}],
+                "persona": {"name": "Front"},
+            },
             {"member": "books", "agent": "accounting:0.0.1", "runs_in": "runtime"},
         ],
         "script": [
-            {"id": "one", "cue": {"say": "Hello?"}, "expect": "An answer.",
-             "moves": [{"who": "front", "asks": "books", "over": "a2a"}, {"who": "front", "answers": "words"}]},
+            {
+                "id": "one",
+                "cue": {"say": "Hello?"},
+                "expect": "An answer.",
+                "moves": [
+                    {"who": "front", "asks": "books", "over": "a2a"},
+                    {"who": "front", "answers": "words"},
+                ],
+            },
         ],
         "deployment": {"addresses": {"books": "BOOKS_A2A_URL"}},
     }
@@ -97,7 +114,12 @@ def _minimal_cast(**overrides: Any) -> Dict[str, Any]:
 DEMO_SCENES = (*HOME_SCENES, "coding-agent-behind-the-shield", "buy-from-a-shop")
 
 #: The Personal Agent Protocol's Stages, scripted.
-POPPY_STAGES = ("poppy-a-person-and-a-company", "poppy-approve-once", "poppy-your-application-a-company", "poppy-two-companies")
+POPPY_STAGES = (
+    "poppy-a-person-and-a-company",
+    "poppy-approve-once",
+    "poppy-your-application-a-company",
+    "poppy-two-companies",
+)
 #: The other protocols' Stages, scripted.
 PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-business")
 
@@ -106,8 +128,13 @@ def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
     assert set(SCENE_CATALOGUE) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
     assert get_scene("sales-and-accounting:0.0.1") is SCENE_CATALOGUE["sales-and-accounting"]
     assert get_scene("no-such-scene") is None
-    assert [scene.id for scene in list_scenes("earthdata")] == ["crop-monitoring", "disaster-assessment"]
-    assert [scene.id for scene in scenes_staging("disaster-assessment:0.0.1")] == ["disaster-assessment"]
+    assert [scene.id for scene in list_scenes("earthdata")] == [
+        "crop-monitoring",
+        "disaster-assessment",
+    ]
+    assert [scene.id for scene in scenes_staging("disaster-assessment:0.0.1")] == [
+        "disaster-assessment"
+    ]
     for scene in SCENE_CATALOGUE.values():
         assert scene.schema_ == SCENE_SCHEMA
         assert scene_problems(scene) == [], scene.id
@@ -131,7 +158,9 @@ def test_every_scene_has_a_face_of_its_own() -> None:
         assert all(members), scene.id
         assert scene.emoji not in members, scene.id
         # Nor the face of an agent a team has as a member.
-        whole = {ref.split(":")[0] for team in list_teams() for ref in team.referenced_agent_members()}
+        whole = {
+            ref.split(":")[0] for team in list_teams() for ref in team.referenced_agent_members()
+        }
         assert scene.emoji not in {AGENT_CATALOGUE[identity].emoji for identity in whole}, scene.id
 
 
@@ -144,7 +173,9 @@ def test_the_four_scenes_stage_their_teams() -> None:
         # The cast is the team's, with a persona and a brief each.
         cast = scene.cast_of()
         assert [member.member for member in cast] == [member.id for member in team.agents], scene_id
-        assert all(member.persona.name and member.persona.line and member.brief for member in cast), scene_id
+        assert all(
+            member.persona.name and member.persona.line and member.brief for member in cast
+        ), scene_id
         # The setting: one system, what it holds, and the line under the title.
         assert [item.id for item in scene.setting.systems] == [system], scene_id
         assert scene.setting.systems[0].shown_as and scene.setting.systems[0].holds, scene_id
@@ -155,8 +186,14 @@ def test_the_four_scenes_stage_their_teams() -> None:
         assert scene.cues() == [item.text for item in front.suggestions], scene_id
         for beat in scene.script:
             assert beat.moves and beat.narration and beat.shown, (scene_id, beat.id)
-            assert any(move.who == entry and not move.asks for move in beat.moves), (scene_id, beat.id)
-            assert any(move.over is TeamProtocol.MCP and move.tool for move in beat.moves), (scene_id, beat.id)
+            assert any(move.who == entry and not move.asks for move in beat.moves), (
+                scene_id,
+                beat.id,
+            )
+            assert any(move.over is TeamProtocol.MCP and move.tool for move in beat.moves), (
+                scene_id,
+                beat.id,
+            )
         # Stage directions place every member; the entry's balloon opens first.
         assert set(scene.stage.positions) == {member.id for member in team.agents}, scene_id
         assert scene.stage.opens_first == entry and scene.stage.rests_after, scene_id
@@ -164,10 +201,15 @@ def test_the_four_scenes_stage_their_teams() -> None:
         assert scene.audience.who is Watchers.VISITORS, scene_id
         assert scene.audience.ceiling_per_ask > 0 and scene.audience.asks_a_day > 0, scene_id
         # A rehearsal of every beat, each starting with the audience and ending on an answer.
-        assert [item.beat for item in scene.rehearsal.beats] == [beat.id for beat in scene.script], scene_id
+        assert [item.beat for item in scene.rehearsal.beats] == [
+            beat.id for beat in scene.script
+        ], scene_id
         for item in scene.rehearsal.beats:
             lines = item.parsed()
-            assert lines[0].who == "You" and lines[-1].is_answer and item.within, (scene_id, item.beat)
+            assert lines[0].who == "You" and lines[-1].is_answer and item.within, (
+                scene_id,
+                item.beat,
+            )
         assert scene.rehearsal.verified.unverified, scene_id
         # Every member on a runtime has the variable its address is read from, as the page names it.
         assert list(scene.deployment.addresses) == on_runtime, scene_id
@@ -219,7 +261,12 @@ def test_a_coding_agent_acts_in_its_workspace_behind_the_shield() -> None:
     assert "Change a file" in edit.must_say
     # A member that runs no harness has no workspace to act in.
     sales = raw("sales-and-accounting")
-    beats = [{"beat": "open-invoices", "lines": ["You → Sales", "Accounting → its workspace: Read README.md"]}]
+    beats = [
+        {
+            "beat": "open-invoices",
+            "lines": ["You → Sales", "Accounting → its workspace: Read README.md"],
+        }
+    ]
     assert problems(rehearsal={**sales["rehearsal"], "beats": beats}) == [
         "The rehearsal of 'open-invoices' has 'Accounting' act in its workspace, and it runs no harness: "
         "only a coding agent's steps are lines there."
@@ -244,7 +291,9 @@ def test_each_scene_of_the_home_page_answers_four_kinds() -> None:
         shown = {kind for beat in SCENE_CATALOGUE[scene_id].script for kind in beat.shown}
         assert wanted <= shown, scene_id
         # The approval is answered by a member that only reads: it is asked, not done.
-        [approval] = [beat for beat in SCENE_CATALOGUE[scene_id].script if AnswerKind.APPROVAL in beat.shown]
+        [approval] = [
+            beat for beat in SCENE_CATALOGUE[scene_id].script if AnswerKind.APPROVAL in beat.shown
+        ]
         assert all(move.does in (None, ActionClass.READ) for move in approval.moves), scene_id
     assert parse_line("Accounting: an approval").kind is AnswerKind.APPROVAL
     assert parse_line("Crop Monitoring: sources").kind is AnswerKind.SOURCES
@@ -263,7 +312,9 @@ def test_a_scene_writes_the_document_it_was_read_from() -> None:
     for scene_id, scene in SCENE_CATALOGUE.items():
         document = dump_scene(scene)
         assert list(document)[0] == "schema" and document["schema"] == SCENE_SCHEMA
-        assert "version" not in document and "pace" not in document.get("stage", {}).get("transcript", {})
+        assert "version" not in document and "pace" not in document.get("stage", {}).get(
+            "transcript", {}
+        )
         again = parse_scene(document)
         assert again == scene and dump_scene(again) == document, scene_id
         # The file says nothing the spec does not read back.
@@ -271,7 +322,9 @@ def test_a_scene_writes_the_document_it_was_read_from() -> None:
 
 
 def test_another_schema_or_an_unknown_key_is_refused_in_a_sentence() -> None:
-    with pytest.raises(SceneError, match="schema: schema 'agent.scene/v2' is not one this package reads"):
+    with pytest.raises(
+        SceneError, match="schema: schema 'agent.scene/v2' is not one this package reads"
+    ):
         parse_scene({**raw("month-end-close"), "schema": "agent.scene/v2"})
     with pytest.raises(SceneError, match="month-end-close: curtain is not a field of the spec"):
         parse_scene({**raw("month-end-close"), "curtain": "red"})
@@ -283,29 +336,50 @@ def test_another_schema_or_an_unknown_key_is_refused_in_a_sentence() -> None:
         parse_scene({**raw("month-end-close"), "script": [{"id": "x", "cue": {}, "expect": "y"}]})
     with pytest.raises(SceneError, match="answers the audience: say what kind of answer"):
         parse_scene(
-            {**raw("month-end-close"), "script": [{"id": "x", "cue": {"say": "?"}, "expect": "y", "moves": [{"who": "a"}]}]}
+            {
+                **raw("month-end-close"),
+                "script": [
+                    {"id": "x", "cue": {"say": "?"}, "expect": "y", "moves": [{"who": "a"}]}
+                ],
+            }
         )
     with pytest.raises(SceneError, match="a tool is asked over mcp"):
         parse_scene(
             {
                 **raw("month-end-close"),
                 "script": [
-                    {"id": "x", "cue": {"say": "?"}, "expect": "y",
-                     "moves": [{"who": "a", "asks": "b", "over": "a2a", "tool": "t"}]}
+                    {
+                        "id": "x",
+                        "cue": {"say": "?"},
+                        "expect": "y",
+                        "moves": [{"who": "a", "asks": "b", "over": "a2a", "tool": "t"}],
+                    }
                 ],
             }
         )
     with pytest.raises(SceneError, match="rests_after"):
         parse_scene({**raw("month-end-close"), "stage": {"rests_after": "ten minutes"}})
     with pytest.raises(SceneError, match="is read from a variable"):
-        parse_scene({**raw("month-end-close"), "deployment": {"addresses": {"month-end-close": "http://x"}}})
+        parse_scene(
+            {**raw("month-end-close"), "deployment": {"addresses": {"month-end-close": "http://x"}}}
+        )
     with pytest.raises(SceneError, match="is neither an ask"):
-        parse_scene({**raw("month-end-close"), "rehearsal": {"beats": [{"beat": "accruals", "lines": ["hello"]}]}})
+        parse_scene(
+            {
+                **raw("month-end-close"),
+                "rehearsal": {"beats": [{"beat": "accruals", "lines": ["hello"]}]},
+            }
+        )
 
 
 def test_the_transcript_grammar_is_read() -> None:
     asked = parse_line("Sales → Accounting")
-    assert (asked.who, asked.whom, asked.detail, asked.is_answer) == ("Sales", "Accounting", "", False)
+    assert (asked.who, asked.whom, asked.detail, asked.is_answer) == (
+        "Sales",
+        "Accounting",
+        "",
+        False,
+    )
     tool = parse_line("Accounting → Odoo: odoo_accounting_*")
     assert (tool.whom, tool.detail) == ("Odoo", "odoo_accounting_*")
     answer = parse_line("Accounting: a table")
@@ -316,9 +390,20 @@ def test_the_transcript_grammar_is_read() -> None:
 def test_the_json_schema_is_the_one_beside_the_specs() -> None:
     schema = json_schema()
     assert schema["title"] == "Scene spec" and schema["additionalProperties"] is False
-    assert {"schema", "id", "name", "emoji", "team", "cast", "setting", "script", "stage", "audience", "rehearsal", "deployment"} <= set(
-        schema["properties"]
-    )
+    assert {
+        "schema",
+        "id",
+        "name",
+        "emoji",
+        "team",
+        "cast",
+        "setting",
+        "script",
+        "stage",
+        "audience",
+        "rehearsal",
+        "deployment",
+    } <= set(schema["properties"])
     assert schema["properties"]["schema"]["const"] == SCENE_SCHEMA
     assert "as" in schema["$defs"]["SceneSystem"]["properties"]
     assert json.loads(SCHEMA_PATH.read_text())["$id"].endswith(f"{SCENE_SCHEMA}.json")
@@ -333,17 +418,32 @@ def test_the_stage_says_its_backdrop_and_is_drawn_as_the_studio_when_it_says_non
     assert dump_scene(hero)["stage"]["backdrop"] == "hero"
     assert scene_problems(hero) == []
     # A scene that says no backdrop is drawn as every scene was before it existed.
-    unsaid = parse_scene({**sales, "stage": {key: value for key, value in sales["stage"].items() if key != "backdrop"}})
+    unsaid = parse_scene(
+        {
+            **sales,
+            "stage": {key: value for key, value in sales["stage"].items() if key != "backdrop"},
+        }
+    )
     assert unsaid.stage.backdrop is Backdrop.STUDIO
     assert "backdrop" not in dump_scene(unsaid)["stage"]
     # The demo scenes play on the hero backdrop; every other scene keeps the studio.
     for scene in SCENE_CATALOGUE.values():
         wanted = Backdrop.HERO if scene.id in DEMO_SCENES else Backdrop.STUDIO
         assert scene.stage.backdrop is wanted, scene.id
-    with pytest.raises(SceneError, match="stage.backdrop: Input should be 'studio', 'hero', 'plain', 'space', 'minimal' or 'orb'"):
+    with pytest.raises(
+        SceneError,
+        match="stage.backdrop: Input should be 'studio', 'hero', 'plain', 'space', 'minimal' or 'orb'",
+    ):
         parse_scene({**raw("sales-and-accounting"), "stage": {"backdrop": "neon"}})
     schema = json_schema()
-    assert schema["$defs"]["Backdrop"]["enum"] == ["studio", "hero", "plain", "space", "minimal", "orb"]
+    assert schema["$defs"]["Backdrop"]["enum"] == [
+        "studio",
+        "hero",
+        "plain",
+        "space",
+        "minimal",
+        "orb",
+    ]
     assert schema["$defs"]["SceneStage"]["properties"]["backdrop"]["default"] == "studio"
 
 
@@ -373,7 +473,10 @@ def test_a_cast_written_inline_makes_a_team() -> None:
     assert team.links() == [("front", "books", TeamProtocol.A2A)]
     cast = scene.cast_of()
     # A persona is filled from the agent when the cast says nothing.
-    assert [(member.persona.name, member.persona.face) for member in cast] == [("Front", "\U0001f4bc"), ("Accounting", "\U0001f9fe")]
+    assert [(member.persona.name, member.persona.face) for member in cast] == [
+        ("Front", "\U0001f4bc"),
+        ("Accounting", "\U0001f9fe"),
+    ]
     # The entry is the initiator unless said.
     assert parse_scene(_minimal_cast(entry="books")).entry_of() == "books"
     # A cast that makes no team says why, in the team's words.
@@ -396,8 +499,9 @@ def test_a_team_the_catalogue_does_not_have_is_a_problem() -> None:
 def test_a_cast_member_not_in_the_team_is_refused() -> None:
     document = raw("sales-and-accounting")
     document["cast"].append({"member": "marketing", "persona": {"name": "Marketing"}})
-    assert "The cast names 'marketing', which is not a member of the team 'sales-and-accounting'." in scene_problems(
-        parse_scene(document)
+    assert (
+        "The cast names 'marketing', which is not a member of the team 'sales-and-accounting'."
+        in scene_problems(parse_scene(document))
     )
     # On a staged team, a cast member says its persona and its brief, nothing of what it is.
     document = raw("sales-and-accounting")
@@ -409,7 +513,9 @@ def test_a_cast_member_not_in_the_team_is_refused() -> None:
 
 
 def test_a_scene_wearing_a_members_face_is_refused() -> None:
-    assert problems(emoji="\U0001f9fe") == ["The scene wears \U0001f9fe, a member's face: a scene has a face of its own."]
+    assert problems(emoji="\U0001f9fe") == [
+        "The scene wears \U0001f9fe, a member's face: a scene has a face of its own."
+    ]
 
 
 def test_the_setting_names_systems_the_cast_reaches() -> None:
@@ -442,17 +548,24 @@ def test_a_move_is_by_a_cast_member_to_one_it_may_ask() -> None:
         return scene_problems(parse_scene(document))
 
     front = {"who": "sales", "answers": "words"}
-    assert beat({"who": "nobody", "answers": "words"}, front) == ["Beat 'x': 'nobody' moves, and is not in the cast."]
+    assert beat({"who": "nobody", "answers": "words"}, front) == [
+        "Beat 'x': 'nobody' moves, and is not in the cast."
+    ]
     assert beat({"who": "sales", "asks": "sales", "over": "mcp"}, front) == [
         "Beat 'x': 'sales' asks 'sales' over mcp, which is not a system of the scene."
     ]
     assert beat({"who": "sales", "asks": "odoo", "over": "a2a"}, front) == [
         "Beat 'x': 'sales' asks 'odoo' over a2a, a system: a system is asked over mcp."
     ]
-    assert beat({"who": "sales", "asks": "odoo", "over": "mcp", "tool": "odoo_accounting_list_invoices"}, front) == [
+    assert beat(
+        {"who": "sales", "asks": "odoo", "over": "mcp", "tool": "odoo_accounting_list_invoices"},
+        front,
+    ) == [
         "Beat 'x': 'sales' asks 'odoo' (odoo-accounting), which it reaches through no connection."
     ]
-    assert beat({"who": "sales", "asks": "marketing"}, front) == ["Beat 'x': 'sales' asks 'marketing', which is not in the cast."]
+    assert beat({"who": "sales", "asks": "marketing"}, front) == [
+        "Beat 'x': 'sales' asks 'marketing', which is not in the cast."
+    ]
     assert beat({"who": "accounting", "asks": "sales", "over": "a2a"}, front) == [
         "Beat 'x': 'accounting' asks 'sales', which the team does not have it talk to."
     ]
@@ -461,13 +574,37 @@ def test_a_move_is_by_a_cast_member_to_one_it_may_ask() -> None:
         "Beat 'x': its cue is answered by nobody — no move is the entry's ('sales')."
     ]
     # A tool no connection offers, one the server does not have, and one asked to read that writes.
-    assert beat({"who": "accounting", "asks": "Odoo", "over": "mcp", "tool": "odoo_accounting_nothing"}, front) == [
+    assert beat(
+        {"who": "accounting", "asks": "Odoo", "over": "mcp", "tool": "odoo_accounting_nothing"},
+        front,
+    ) == [
         "Beat 'x': 'accounting' asks 'Odoo' for 'odoo_accounting_nothing', which odoo-accounting does not offer."
     ]
     assert beat(
-        {"who": "accounting", "asks": "odoo", "over": "mcp", "tool": "odoo_accounting_post_invoice", "does": "read"}, front
-    ) == ["Beat 'x': 'accounting' asks 'odoo' for 'odoo_accounting_post_invoice' to read, and it writes."]
-    assert beat({"who": "accounting", "asks": "odoo", "over": "mcp", "tool": "odoo_accounting_*", "does": "read"}, front) == []
+        {
+            "who": "accounting",
+            "asks": "odoo",
+            "over": "mcp",
+            "tool": "odoo_accounting_post_invoice",
+            "does": "read",
+        },
+        front,
+    ) == [
+        "Beat 'x': 'accounting' asks 'odoo' for 'odoo_accounting_post_invoice' to read, and it writes."
+    ]
+    assert (
+        beat(
+            {
+                "who": "accounting",
+                "asks": "odoo",
+                "over": "mcp",
+                "tool": "odoo_accounting_*",
+                "does": "read",
+            },
+            front,
+        )
+        == []
+    )
 
 
 def test_a_tool_a_connection_does_not_offer_is_refused() -> None:
@@ -476,7 +613,11 @@ def test_a_tool_a_connection_does_not_offer_is_refused() -> None:
 
     accounting = AGENT_CATALOGUE["accounting"]
     narrowed = accounting.model_copy(
-        update={"mcp_servers": [AgentConnection(server="odoo-accounting:0.0.1", only=["odoo_accounting_list_*"])]}
+        update={
+            "mcp_servers": [
+                AgentConnection(server="odoo-accounting:0.0.1", only=["odoo_accounting_list_*"])
+            ]
+        }
     )
     AGENT_CATALOGUE["accounting"] = narrowed
     try:
@@ -497,7 +638,9 @@ def test_a_tool_a_connection_does_not_offer_is_refused() -> None:
 def test_a_branch_goes_on_to_a_beat_of_the_script() -> None:
     document = raw("sales-and-accounting")
     document["script"][0]["branch"][0]["then"] = "curtain"
-    assert scene_problems(parse_scene(document)) == ["Beat 'open-invoices': its branch goes on to 'curtain', which is no beat."]
+    assert scene_problems(parse_scene(document)) == [
+        "Beat 'open-invoices': its branch goes on to 'curtain', which is no beat."
+    ]
     document["script"][0]["branch"][0]["then"] = "largest-balance"
     assert scene_problems(parse_scene(document)) == []
 
@@ -514,21 +657,39 @@ def test_visitors_need_every_runtime_member_at_an_address() -> None:
         "Visitors may watch, and 'accounting' runs on a runtime with no address: deployment.addresses names none for it."
     ]
     assert problems(deployment={}, audience={"who": "signed-in"}) == []
-    assert problems(deployment={"addresses": {"sales": "SALES_URL", "ghost": "GHOST_URL", "accounting": "A_URL"}}) == [
+    assert problems(
+        deployment={
+            "addresses": {"sales": "SALES_URL", "ghost": "GHOST_URL", "accounting": "A_URL"}
+        }
+    ) == [
         "'sales' runs in the browser: it has no address.",
         "An address is read for 'ghost', which is not in the cast.",
     ]
 
 
 def test_the_rehearsal_names_the_script_and_the_stage() -> None:
-    assert problems(rehearsal={"beats": [{"beat": "curtain"}, {"beat": "open-invoices"}, {"beat": "open-invoices"}]}) == [
+    assert problems(
+        rehearsal={
+            "beats": [{"beat": "curtain"}, {"beat": "open-invoices"}, {"beat": "open-invoices"}]
+        }
+    ) == [
         "The rehearsal names the beat 'curtain', which is not in the script.",
         "The rehearsal names the beat 'open-invoices' twice.",
     ]
-    assert problems(rehearsal={"beats": [{"beat": "open-invoices", "lines": ["Sales → Marketing", "Odoo: words"]}]}) == [
+    assert problems(
+        rehearsal={
+            "beats": [{"beat": "open-invoices", "lines": ["Sales → Marketing", "Odoo: words"]}]
+        }
+    ) == [
         "The rehearsal of 'open-invoices' names 'Marketing', which is not on stage.",
     ]
-    assert problems(rehearsal={"beats": [{"beat": "open-invoices", "lines": ["Accounting → Odoo: odoo_accounting_nothing"]}]}) == [
+    assert problems(
+        rehearsal={
+            "beats": [
+                {"beat": "open-invoices", "lines": ["Accounting → Odoo: odoo_accounting_nothing"]}
+            ]
+        }
+    ) == [
         "The rehearsal of 'open-invoices' expects 'odoo_accounting_nothing', which odoo-accounting does not offer.",
     ]
     assert problems(rehearsal={"recording": {"path": "sales-and-accounting/not-kept.json"}}) == [
@@ -549,7 +710,9 @@ def _folder_with(problems_in: Dict[str, Any]) -> pathlib.Path:
     import tempfile
 
     folder = pathlib.Path(tempfile.mkdtemp())
-    (folder / "sales-and-accounting.yaml").write_text(yaml.safe_dump({**raw("sales-and-accounting"), **problems_in}, allow_unicode=True))
+    (folder / "sales-and-accounting.yaml").write_text(
+        yaml.safe_dump({**raw("sales-and-accounting"), **problems_in}, allow_unicode=True)
+    )
     return folder
 
 
@@ -558,7 +721,10 @@ def test_the_rehearsal_that_was_played_is_kept_beside_the_specs(tmp_path: pathli
 
     # None was played: nothing, not a pass.
     assert scene_played("sales-and-accounting", tmp_path) is None
-    assert played_path("sales-and-accounting:0.0.1", tmp_path) == tmp_path / "sales-and-accounting" / "rehearsal.json"
+    assert (
+        played_path("sales-and-accounting:0.0.1", tmp_path)
+        == tmp_path / "sales-and-accounting" / "rehearsal.json"
+    )
     played = ScenePlayed(
         at="2026-10-08T18:39:08+00:00",
         passed=False,
@@ -576,7 +742,9 @@ def test_the_rehearsal_that_was_played_is_kept_beside_the_specs(tmp_path: pathli
     with pytest.raises(Exception, match="state"):
         ScenePlayed(at="now", passed=True, says="", beats=[{"beat": "b", "state": "done"}])
     path.write_text('{"passed": true}')
-    with pytest.raises(SceneError, match="rehearsal.json of 'sales-and-accounting' is not a rehearsal's result"):
+    with pytest.raises(
+        SceneError, match="rehearsal.json of 'sales-and-accounting' is not a rehearsal's result"
+    ):
         scene_played("sales-and-accounting", tmp_path)
     path.write_text("not json")
     with pytest.raises(SceneError, match="is not a rehearsal's result"):
@@ -590,18 +758,30 @@ def test_the_rehearsal_that_was_played_is_kept_beside_the_specs(tmp_path: pathli
 def test_a_recording_is_a_transcript_kept_beside_the_specs(tmp_path: pathlib.Path) -> None:
     from agentspecs.scenes import recording_path, scene_recording
 
-    assert recording_path("sales-and-accounting:0.0.1", tmp_path) == tmp_path / "sales-and-accounting" / "recording.json"
+    assert (
+        recording_path("sales-and-accounting:0.0.1", tmp_path)
+        == tmp_path / "sales-and-accounting" / "recording.json"
+    )
     assert scene_recording("sales-and-accounting", tmp_path) is None
     path = recording_path("sales-and-accounting", tmp_path)
     path.parent.mkdir(parents=True)
-    line = {"key": "s1:asked", "at": 1, "from": "You", "to": "Sales", "kind": "asked", "text": "Hello?"}
+    line = {
+        "key": "s1:asked",
+        "at": 1,
+        "from": "You",
+        "to": "Sales",
+        "kind": "asked",
+        "text": "Hello?",
+    }
     path.write_text(json.dumps({"version": 1, "scene": "sales-and-accounting", "lines": [line]}))
     assert scene_recording("sales-and-accounting", tmp_path)["lines"] == [line]
     path.write_text(json.dumps({"version": 2, "lines": [line]}))
     with pytest.raises(SceneError, match="is not a transcript of version 1"):
         scene_recording("sales-and-accounting", tmp_path)
     path.write_text(json.dumps({"version": 1, "lines": [{**line, "kind": "sang"}]}))
-    with pytest.raises(SceneError, match="Line 1 of the recording of 'sales-and-accounting' is not a line"):
+    with pytest.raises(
+        SceneError, match="Line 1 of the recording of 'sales-and-accounting' is not a line"
+    ):
         scene_recording("sales-and-accounting", tmp_path)
     path.write_text(json.dumps({"version": 1, "lines": []}))
     with pytest.raises(SceneError, match="holds no lines"):
@@ -611,7 +791,13 @@ def test_a_recording_is_a_transcript_kept_beside_the_specs(tmp_path: pathlib.Pat
 def test_a_scene_spec_is_a_pydantic_model_a_host_can_build() -> None:
     scene = SceneSpec(id="solo", name="Solo", emoji="\U0001f3ad", team="month-end-close:0.0.2")
     assert scene.team_of().id == "month-end-close" and scene.cues() == []
-    assert dump_scene(scene) == {"schema": SCENE_SCHEMA, "id": "solo", "name": "Solo", "emoji": "\U0001f3ad", "team": "month-end-close:0.0.2"}
+    assert dump_scene(scene) == {
+        "schema": SCENE_SCHEMA,
+        "id": "solo",
+        "name": "Solo",
+        "emoji": "\U0001f3ad",
+        "team": "month-end-close:0.0.2",
+    }
 
 
 # --- a scripted scene ------------------------------------------------
@@ -635,7 +821,11 @@ def _scripted(**overrides: Any) -> Dict[str, Any]:
                 "from": "shop",
                 "to": "ada",
                 "says": "Asks Ada to sign in at the shop itself.",
-                "card": {"kind": "sign-in", "title": "Sign in at The Shop", "rows": [["Where", "shop.example"]]},
+                "card": {
+                    "kind": "sign-in",
+                    "title": "Sign in at The Shop",
+                    "rows": [["Where", "shop.example"]],
+                },
                 "how": "The shop asks; nothing is typed here.",
                 "turn": {"yes": "Sign in"},
             },
@@ -648,7 +838,10 @@ def _scripted(**overrides: Any) -> Dict[str, Any]:
 
 def test_a_scripted_scene_names_its_actors_and_writes_its_lines_and_stages_no_team() -> None:
     scene = parse_scene(_scripted())
-    assert scene.kind is SceneKind.SCRIPTED and [line.from_ for line in scene.lines] == ["ada", "shop"]
+    assert scene.kind is SceneKind.SCRIPTED and [line.from_ for line in scene.lines] == [
+        "ada",
+        "shop",
+    ]
     assert scene_problems(scene) == [] and scene_setup(scene) == []
     with pytest.raises(SceneError, match="is scripted: it stages no team"):
         scene.team_of()
@@ -659,9 +852,26 @@ def test_a_scripted_scene_names_its_actors_and_writes_its_lines_and_stages_no_te
         ({"cast": [{"member": "front", "agent": "order-desk"}]}, "it has no `cast`"),
         ({"lines": []}, "names its `actors` and writes its `lines`"),
         ({"live": " "}, "runs on Datalayer today"),
-        ({"lines": [{"from": "bob", "says": "Hello."}]}, "names 'bob', who is not among the actors"),
-        ({"lines": [{"from": "ada", "says": "No.", "turn": {"yes": "Yes", "no": "No"}}]}, "says what follows a no"),
-        ({"lines": [{"from": "ada", "says": "A card.", "card": {"kind": "done", "title": "Done", "rows": [["only"]]}}]}, "a label and a value"),
+        (
+            {"lines": [{"from": "bob", "says": "Hello."}]},
+            "names 'bob', who is not among the actors",
+        ),
+        (
+            {"lines": [{"from": "ada", "says": "No.", "turn": {"yes": "Yes", "no": "No"}}]},
+            "says what follows a no",
+        ),
+        (
+            {
+                "lines": [
+                    {
+                        "from": "ada",
+                        "says": "A card.",
+                        "card": {"kind": "done", "title": "Done", "rows": [["only"]]},
+                    }
+                ]
+            },
+            "a label and a value",
+        ),
     ):
         with pytest.raises(SceneError, match=re.escape(says)):
             parse_scene(_scripted(**overrides))
@@ -696,13 +906,18 @@ def test_the_protocol_stages_are_scripted_from_the_test_counterparts() -> None:
     # The business: one permission of the two it asks for, and its receipt in the record.
     [sign_in] = [line for line in business.lines if line.turn]
     assert sign_in.card.kind.value == "sign-in" and not sign_in.turn.no
-    assert "See your bookings and their status" in sign_in.card.lines[0] and "Change the date of a booking" in sign_in.card.lines[0]
+    assert (
+        "See your bookings and their status" in sign_in.card.lines[0]
+        and "Change the date of a booking" in sign_in.card.lines[0]
+    )
     assert business.lines[-1].card.kind.value == "record"
     assert [scene.id for scene in list_scenes("ucp")] == ["ucp-a-purchase-approved"]
     assert [scene.id for scene in list_scenes("pact")] == ["pact-a-personal-agent-at-a-business"]
 
 
-def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one_of_the_catalogue() -> None:
+def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one_of_the_catalogue() -> (
+    None
+):
     """A cast member plays its agent with what `overrides` says differently."""
     from pydantic import ValidationError as _ValidationError
 
@@ -717,7 +932,14 @@ def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one
     said = scene.cast[0].model_copy(update={"overrides": {"model": "nobody:x"}})
     changed = scene.model_copy(update={"cast": [said, *scene.cast[1:]]})
     assert any("not a model of the catalogue" in problem for problem in scene_problems(changed))
-    fine = scene.model_copy(update={"cast": [scene.cast[0].model_copy(update={"overrides": {"model": "alibaba:qwen-max"}}), *scene.cast[1:]]})
+    fine = scene.model_copy(
+        update={
+            "cast": [
+                scene.cast[0].model_copy(update={"overrides": {"model": "alibaba:qwen-max"}}),
+                *scene.cast[1:],
+            ]
+        }
+    )
     assert not any("model" in problem for problem in scene_problems(fine))
     # Resolved, the cast carries what was said of it.
     assert fine.cast_of()[0].overrides == {"model": "alibaba:qwen-max"}
@@ -737,9 +959,17 @@ def test_a_rehearsal_tool_line_fits_only_tools_of_its_move_s_class() -> None:
     for beat in ("payment-reminders", "largest-balance"):
         [rehearsed] = [item for item in scene.rehearsal.beats if item.beat == beat]
         [line] = [line for line in rehearsed.parsed() if line.detail.startswith("odoo_accounting_")]
-        for read in ("odoo_accounting_aged_balance", "odoo_accounting_list_invoices", "odoo_accounting_list_open_balances"):
+        for read in (
+            "odoo_accounting_aged_balance",
+            "odoo_accounting_list_invoices",
+            "odoo_accounting_list_open_balances",
+        ):
             assert tool_line_fits(scene, beat, line, read), (beat, read)
-        for other in ("odoo_accounting_post_invoice", "odoo_accounting_delete_draft", "odoo_accounting_create_draft_invoice"):
+        for other in (
+            "odoo_accounting_post_invoice",
+            "odoo_accounting_delete_draft",
+            "odoo_accounting_create_draft_invoice",
+        ):
             assert not tool_line_fits(scene, beat, line, other), (beat, other)
         # The pattern still decides: a read of another server's is not this line's.
         assert not tool_line_fits(scene, beat, line, "search_earth_datasets")
@@ -751,7 +981,9 @@ def test_a_tool_line_whose_pattern_names_no_tool_of_its_move_s_class_is_refused(
     for beat in rehearsal["beats"]:
         if beat["beat"] == "payment-reminders":
             beat["lines"] = [
-                "Accounting → Odoo: odoo_accounting_delete_*" if line.startswith("Accounting → Odoo") else line
+                "Accounting → Odoo: odoo_accounting_delete_*"
+                if line.startswith("Accounting → Odoo")
+                else line
                 for line in beat["lines"]
             ]
     found = problems(rehearsal=rehearsal)

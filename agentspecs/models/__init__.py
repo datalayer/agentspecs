@@ -24,8 +24,12 @@ class ModelPricing(BaseModel):
     price (a model with no output charge); a missing key is not.
     """
 
-    input_usd_per_million: float = Field(..., ge=0, allow_inf_nan=False, description="Dollars per million input tokens")
-    output_usd_per_million: float = Field(..., ge=0, allow_inf_nan=False, description="Dollars per million output tokens")
+    input_usd_per_million: float = Field(
+        ..., ge=0, allow_inf_nan=False, description="Dollars per million input tokens"
+    )
+    output_usd_per_million: float = Field(
+        ..., ge=0, allow_inf_nan=False, description="Dollars per million output tokens"
+    )
 
 
 #: What a model can be trusted with. ``decisions`` is a typed-decision model
@@ -34,7 +38,16 @@ class ModelPricing(BaseModel):
 #: answer in the same shape, whose probabilities are what it says they are.
 #: ``embeddings`` is an embedding model (texts in, vectors out — Titan, what an
 #: agent's memories are embedded with): it runs no chat and answers no decision.
-MODEL_CAPABILITIES = ("chat", "tools", "codemode", "vision", "thinking", "decisions", "decider", "embeddings")
+MODEL_CAPABILITIES = (
+    "chat",
+    "tools",
+    "codemode",
+    "vision",
+    "thinking",
+    "decisions",
+    "decider",
+    "embeddings",
+)
 
 #: Which Cloudflare endpoint a model is asked at — a product, not a kind of
 #: model. ``workers-ai``: Workers AI's own endpoint
@@ -59,25 +72,56 @@ REQUEST_LOGGING = ("none", "gateway")
 class AIModel(BaseModel):
     """Specification for an AI model."""
 
-    id: str = Field(..., description="Unique model identifier (e.g., 'anthropic:claude-sonnet-4-5-20250514')")
+    id: str = Field(
+        ..., description="Unique model identifier (e.g., 'anthropic:claude-sonnet-4-5-20250514')"
+    )
     name: str = Field(..., description="Display name for the model")
     description: str = Field(default="", description="Model description")
-    provider: str = Field(..., description="Provider id (anthropic, openai, bedrock, azure-openai, alibaba, cloudflare, openrouter, ollama): one of the model-providers specs")
-    provider_url: Optional[str] = Field(default=None, description="The page on the provider's website that describes this model")
+    provider: str = Field(
+        ...,
+        description="Provider id (anthropic, openai, bedrock, azure-openai, alibaba, cloudflare, openrouter, ollama): one of the model-providers specs",
+    )
+    provider_url: Optional[str] = Field(
+        default=None, description="The page on the provider's website that describes this model"
+    )
     default: bool = Field(default=False, description="Whether this is the default model")
     available: bool = Field(
         default=False,
         description="Whether this model is offered to a person choosing one. The catalogue is what the platform knows how to talk to; this is what it is worth offering today. Without the distinction a picker lists twenty-six models, most of them superseded, and the choice becomes a chore rather than a help.",
     )
-    required_env_vars: List[str] = Field(default_factory=list, description="Required environment variable names")
-    tokens_limit: Optional[int] = Field(default=None, description="Maximum output tokens the model can generate in a single run")
-    capabilities: List[str] = Field(default_factory=list, description="What the model can be trusted with: chat, tools, codemode, vision, thinking, decisions, decider, embeddings")
-    billing: Optional[str] = Field(default=None, description="How the provider bills it, when worth telling: 'standard' or 'credits'")
-    route: Optional[str] = Field(default=None, description="Which Cloudflare endpoint the model is asked at: 'workers-ai' (Workers AI's own endpoint) or 'ai-gateway' (through the account's AI Gateway). Set on every Cloudflare model, on no other")
-    context_window: Optional[int] = Field(default=None, description="The tokens a request may carry, input and output together")
-    zero_data_retention: Optional[bool] = Field(default=None, description="Whether the model's provider keeps nothing of a request once it is answered. Says nothing of the route: see request_logging")
-    request_logging: Optional[str] = Field(default=None, description="Where the route keeps a log of the requests it carries: 'none', or 'gateway' (AI Gateway's request logs)")
-    pricing: Optional[ModelPricing] = Field(default=None, description="The provider's list price per million tokens, when a service meters by it")
+    required_env_vars: List[str] = Field(
+        default_factory=list, description="Required environment variable names"
+    )
+    tokens_limit: Optional[int] = Field(
+        default=None, description="Maximum output tokens the model can generate in a single run"
+    )
+    capabilities: List[str] = Field(
+        default_factory=list,
+        description="What the model can be trusted with: chat, tools, codemode, vision, thinking, decisions, decider, embeddings",
+    )
+    billing: Optional[str] = Field(
+        default=None,
+        description="How the provider bills it, when worth telling: 'standard' or 'credits'",
+    )
+    route: Optional[str] = Field(
+        default=None,
+        description="Which Cloudflare endpoint the model is asked at: 'workers-ai' (Workers AI's own endpoint) or 'ai-gateway' (through the account's AI Gateway). Set on every Cloudflare model, on no other",
+    )
+    context_window: Optional[int] = Field(
+        default=None, description="The tokens a request may carry, input and output together"
+    )
+    zero_data_retention: Optional[bool] = Field(
+        default=None,
+        description="Whether the model's provider keeps nothing of a request once it is answered. Says nothing of the route: see request_logging",
+    )
+    request_logging: Optional[str] = Field(
+        default=None,
+        description="Where the route keeps a log of the requests it carries: 'none', or 'gateway' (AI Gateway's request logs)",
+    )
+    pricing: Optional[ModelPricing] = Field(
+        default=None,
+        description="The provider's list price per million tokens, when a service meters by it",
+    )
 
 
 def _load_model_specs(models_dir: Optional[Path] = None) -> List[AIModel]:
@@ -90,11 +134,17 @@ def _load_model_specs(models_dir: Optional[Path] = None) -> List[AIModel]:
             spec = AIModel(**data)
             unknown = [c for c in spec.capabilities if c not in MODEL_CAPABILITIES]
             if unknown:
-                raise ValueError(f"{yaml_file.name}: unknown capabilities {unknown}; the vocabulary is {list(MODEL_CAPABILITIES)}")
+                raise ValueError(
+                    f"{yaml_file.name}: unknown capabilities {unknown}; the vocabulary is {list(MODEL_CAPABILITIES)}"
+                )
             if spec.route is not None and spec.route not in MODEL_ROUTES:
-                raise ValueError(f"{yaml_file.name}: unknown route {spec.route!r}; one of {list(MODEL_ROUTES)}")
+                raise ValueError(
+                    f"{yaml_file.name}: unknown route {spec.route!r}; one of {list(MODEL_ROUTES)}"
+                )
             if spec.request_logging is not None and spec.request_logging not in REQUEST_LOGGING:
-                raise ValueError(f"{yaml_file.name}: unknown request_logging {spec.request_logging!r}; one of {list(REQUEST_LOGGING)}")
+                raise ValueError(
+                    f"{yaml_file.name}: unknown request_logging {spec.request_logging!r}; one of {list(REQUEST_LOGGING)}"
+                )
             _check_route(yaml_file.name, spec)
             specs.append(spec)
     return specs
@@ -105,15 +155,23 @@ def _check_route(file_name: str, spec: "AIModel") -> None:
     ``route``, and the three agree; a model of any other provider carries none."""
     if spec.provider != "cloudflare":
         if spec.route is not None:
-            raise ValueError(f"{file_name}: route is Cloudflare's; a {spec.provider} model carries none")
+            raise ValueError(
+                f"{file_name}: route is Cloudflare's; a {spec.provider} model carries none"
+            )
         return
     flavour = spec.id.split(":", 1)[1].split("/", 1)[0] if ":" in spec.id else ""
     if flavour not in ROUTE_FLAVOURS:
-        raise ValueError(f"{file_name}: a Cloudflare id is cloudflare:<wrk|gtw>/<vendor>/<model>, not {spec.id!r}")
+        raise ValueError(
+            f"{file_name}: a Cloudflare id is cloudflare:<wrk|gtw>/<vendor>/<model>, not {spec.id!r}"
+        )
     if spec.route != ROUTE_FLAVOURS[flavour]:
-        raise ValueError(f"{file_name}: id flavour {flavour!r} means route {ROUTE_FLAVOURS[flavour]!r}, the spec says {spec.route!r}")
+        raise ValueError(
+            f"{file_name}: id flavour {flavour!r} means route {ROUTE_FLAVOURS[flavour]!r}, the spec says {spec.route!r}"
+        )
     if not file_name.startswith(f"cloudflare-{flavour}-"):
-        raise ValueError(f"{file_name}: a {flavour} model's file is named cloudflare-{flavour}-*.yaml")
+        raise ValueError(
+            f"{file_name}: a {flavour} model's file is named cloudflare-{flavour}-*.yaml"
+        )
 
 
 def _check_providers(specs: List[AIModel]) -> None:
@@ -123,7 +181,9 @@ def _check_providers(specs: List[AIModel]) -> None:
     known = {provider.id for provider in MODEL_PROVIDER_CATALOGUE}
     for spec in specs:
         if spec.provider not in known:
-            raise ValueError(f"{spec.id}: provider {spec.provider!r} has no spec under model-providers/ (known: {sorted(known)})")
+            raise ValueError(
+                f"{spec.id}: provider {spec.provider!r} has no spec under model-providers/ (known: {sorted(known)})"
+            )
 
 
 def _build_enum() -> type:

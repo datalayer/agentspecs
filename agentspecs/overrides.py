@@ -30,13 +30,19 @@ def check_overrides(overrides: Mapping[str, Any], who: str) -> Dict[str, Any]:
     checked: Dict[str, Any] = {}
     for key, value in overrides.items():
         if key not in OVERRIDABLE:
-            raise ValueError(f"{who} overrides {key!r}; an agent's {', '.join(OVERRIDABLE)} may be overridden, nothing else")
+            raise ValueError(
+                f"{who} overrides {key!r}; an agent's {', '.join(OVERRIDABLE)} may be overridden, nothing else"
+            )
         if key in ("model", "instructions"):
             if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"{who} overrides {key!r} with {value!r}; it is a sentence, never empty")
+                raise ValueError(
+                    f"{who} overrides {key!r} with {value!r}; it is a sentence, never empty"
+                )
             checked[key] = " ".join(value.split()) if key == "instructions" else value.strip()
         else:
-            if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
+            if not isinstance(value, list) or not all(
+                isinstance(item, str) and item.strip() for item in value
+            ):
                 raise ValueError(f"{who} overrides {key!r} with {value!r}; it is a list of names")
             checked[key] = [item.strip() for item in value]
     return checked

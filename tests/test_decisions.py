@@ -103,4 +103,3 @@ def test_every_shipped_agent_keeps_the_rule():
         if agent_decisions(flat) is not None:
             deciders.append(agent["id"])
     assert "chat-agent" in deciders and "decide" in deciders
-

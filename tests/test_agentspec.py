@@ -26,8 +26,8 @@ from agentspecs.actions import (
     ActionClass,
     ActionError,
     classes_from,
-    forwards_outside,
     classes_of,
+    forwards_outside,
     is_comparable,
     is_pattern,
     is_read_only,
@@ -42,7 +42,6 @@ from agentspecs.actions import (
     tool_specs,
 )
 from agentspecs.agents import (
-    resolve_agent,
     AGENT_CATALOGUE,
     AGENT_SCHEMA,
     ASSISTANT_AVATAR_ID,
@@ -55,16 +54,16 @@ from agentspecs.agents import (
     AgentError,
     AgentKind,
     AgentSpec,
-    PapSignIn,
     BalloonDisplay,
-    command_prompt,
     Behaviour,
+    Layout,
+    PapSignIn,
     ThemeMode,
     ThemeVariant,
-    Layout,
     agent_problems,
     agent_setup,
     behaviour_for,
+    command_prompt,
     dump_agent,
     get_agent,
     json_schema,
@@ -72,6 +71,7 @@ from agentspecs.agents import (
     load_agents,
     parse_agent,
     press_problems,
+    resolve_agent,
     schema_text,
     strictest,
     tool_behaviours,
@@ -82,7 +82,11 @@ from agentspecs.agents import (
 AGENTS_DIR = pathlib.Path(__file__).parent.parent / "agentspecs" / "agents"
 
 #: The agents that say an interface, with rules and tests: the examples this file holds to account.
-APPS = {identity: spec for identity, spec in AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
+APPS = {
+    identity: spec
+    for identity, spec in AGENT_CATALOGUE.items()
+    if "interface" in spec.model_fields_set
+}
 WITH_INTERFACE = set(APPS)
 
 
@@ -368,7 +372,11 @@ def test_the_catalogue_has_one_application_of_each_kind() -> None:
     assert get_agent("web-research") is AGENT_CATALOGUE["web-research"]
     assert get_agent("web-research:0.0.1") is AGENT_CATALOGUE["web-research"]
     assert get_agent("nope") is None
-    assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in WITH_INTERFACE] == ["aws-steward-agent", "inbox-triage", "pipeline-report"]
+    assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in WITH_INTERFACE] == [
+        "aws-steward-agent",
+        "inbox-triage",
+        "pipeline-report",
+    ]
 
 
 def test_every_application_resolves_its_references() -> None:
@@ -524,9 +532,9 @@ def test_an_application_survives_being_written_and_read_again() -> None:
 
     for identity, found in APPS.items():
         assert said(parse_agent(dump_agent(found))) == said(found), identity
-        assert said(parse_agent(yaml.safe_load(yaml.safe_dump(dump_agent(found))))) == said(found), (
-            identity
-        )
+        assert said(parse_agent(yaml.safe_load(yaml.safe_dump(dump_agent(found))))) == said(
+            found
+        ), identity
 
 
 def test_its_address_shows_only_its_avatar_when_said() -> None:
@@ -535,7 +543,10 @@ def test_its_address_shows_only_its_avatar_when_said() -> None:
     alone = agent(deployment={"hosted": {"slug": "desk", "avatar_alone": True}})
     assert alone.deployment.hosted.avatar_alone is True
     assert dump_agent(alone)["deployment"]["hosted"]["avatar_alone"] is True
-    assert "avatar_alone" not in dump_agent(agent(deployment={"hosted": {"slug": "desk"}}))["deployment"]["hosted"]
+    assert (
+        "avatar_alone"
+        not in dump_agent(agent(deployment={"hosted": {"slug": "desk"}}))["deployment"]["hosted"]
+    )
 
 
 def test_the_host_page_passes_values_and_offers_functions_each_decided_by_a_rule() -> None:
@@ -553,7 +564,11 @@ def test_the_host_page_passes_values_and_offers_functions_each_decided_by_a_rule
     ruled = agent(
         deployment={"embedded": {"mode": "assistant", "host": host}},
         rules=[
-            {"action": "Read what the page says", "applies_to": "host_context", "behaviour": "do_it"},
+            {
+                "action": "Read what the page says",
+                "applies_to": "host_context",
+                "behaviour": "do_it",
+            },
             {"action": "Open a ticket", "applies_to": "host_open_ticket", "behaviour": "ask_first"},
         ],
     )
@@ -570,7 +585,10 @@ def test_the_host_page_passes_values_and_offers_functions_each_decided_by_a_rule
     for wrong, said in [
         ({"functions": [{"name": "Open Ticket", "description": "x"}]}, "as a host function"),
         ({"functions": [{"name": "x", "description": " "}]}, "says what it does"),
-        ({"functions": [{"name": "x", "description": "x", "parameters": {"type": "string"}}]}, "type: object"),
+        (
+            {"functions": [{"name": "x", "description": "x", "parameters": {"type": "string"}}]},
+            "type: object",
+        ),
         ({"context": ["user", "user"]}, "named once each"),
     ]:
         with pytest.raises(AgentError, match=said):
@@ -587,7 +605,13 @@ def test_an_application_acting_in_each_users_name_takes_only_a_signed_user() -> 
     assert "user" not in dump_agent(claimed)["deployment"]["embedded"]["host"]
     signed = agent(
         deployment={"embedded": {"host": {"context": ["user"], "user": "signed"}}},
-        rules=[{"action": "Read what the page says", "applies_to": "host_context", "behaviour": "do_it"}],
+        rules=[
+            {
+                "action": "Read what the page says",
+                "applies_to": "host_context",
+                "behaviour": "do_it",
+            }
+        ],
     )
     assert signed.deployment.embedded.host.signed_user is True
     assert dump_agent(signed)["deployment"]["embedded"]["host"]["user"] == "signed"
@@ -620,7 +644,9 @@ def test_what_an_example_is_tried_on_is_published_with_it() -> None:
         found = AGENT_CATALOGUE[identity]
         assert found.decision is not None
         assert len(found.samples.alternatives) >= 2, identity
-        weighted = {c.name for c in found.decision.criteria if c.kind.value == "metric" and c.weight > 0}
+        weighted = {
+            c.name for c in found.decision.criteria if c.kind.value == "metric" and c.weight > 0
+        }
         for alternative in found.samples.alternatives:
             assert alternative.evidence.strip(), identity
             assert weighted <= set(alternative.metrics), (identity, alternative.name)
@@ -695,9 +721,15 @@ def test_a_test_can_be_a_short_conversation() -> None:
     [
         ({"expect": "x"}, "one message (ask) or has a conversation (turns)"),
         ({"ask": "Hi", "turns": [{"say": "Hi"}], "expect": "x"}, "not both"),
-        ({"turns": [{"say": "Hi", "press": "save"}], "expect": "x"}, "says, chooses or presses one thing"),
+        (
+            {"turns": [{"say": "Hi", "press": "save"}], "expect": "x"},
+            "says, chooses or presses one thing",
+        ),
         ({"turns": [{}], "expect": "x"}, "says, chooses or presses one thing"),
-        ({"turns": [{"say": "Hi", "payload": {"a": 1}}], "expect": "x"}, "a payload goes with an action pressed"),
+        (
+            {"turns": [{"say": "Hi", "payload": {"a": 1}}], "expect": "x"},
+            "a payload goes with an action pressed",
+        ),
         ({"turns": [{"press": "save it"}], "expect": "x"}, "press"),
         (
             {"turns": [{"say": "Hi"}], "expect": "x", "files": [{"name": "a.csv", "text": "a"}]},
@@ -764,7 +796,10 @@ def test_an_example_is_told_what_its_tests_ask() -> None:
 @pytest.mark.parametrize(
     ("samples", "says"),
     [
-        ({"alternatives": [{"name": "A", "evidence": "x", "metrics": {"Price": 1}}]}, "two sample alternatives"),
+        (
+            {"alternatives": [{"name": "A", "evidence": "x", "metrics": {"Price": 1}}]},
+            "two sample alternatives",
+        ),
         (
             {"alternatives": [{"name": "A", "evidence": "x", "metrics": {"Price": 1}}] * 2},
             "has a name of its own",
@@ -945,24 +980,39 @@ PAP_JOURNEYS = {
 #: The journeys drilled live at the hosted Manzanita, and switched on:
 #: Shop Concierge (nobody at the test company), Live Shop Chat (replies read whole), Returns Desk (returns and
 #: repairs only through the company's API) and Bookkeeping Desk (no hosted counterpart) say why not.
-PAP_JOURNEYS_LIVE = {"order-desk", "order-tracker", "returns-desk", "shop-concierge", "sign-in-desk"}
+PAP_JOURNEYS_LIVE = {
+    "order-desk",
+    "order-tracker",
+    "returns-desk",
+    "shop-concierge",
+    "sign-in-desk",
+}
 
 
 def test_the_seven_pap_journeys_are_examples_saying_they_are_recorded() -> None:
     """Each recorded Poppy trace is a Studio example, off until run live."""
     journeys = {**PAP_JOURNEYS, "order-desk": "user-with-a-company"}
     assert sorted(journeys.values()) == [
-        "account-tokens", "conversation-control", "conversation-streaming", "mediated-sign-in",
-        "operations", "two-companies", "user-with-a-company",
+        "account-tokens",
+        "conversation-control",
+        "conversation-streaming",
+        "mediated-sign-in",
+        "operations",
+        "two-companies",
+        "user-with-a-company",
     ]
     for identity, trace in journeys.items():
         found = AGENT_CATALOGUE[identity]
         assert found.protocols == ["poppy"] and found.pap is not None, identity
         # account-tokens is said in a Maker's words: a token is a builder's word.
         said = "of a sign-in kept for each person" if trace == "account-tokens" else trace
-        assert any(f"recorded journey {said}" in line for line in found.evals.verified.recorded), identity
+        assert any(f"recorded journey {said}" in line for line in found.evals.verified.recorded), (
+            identity
+        )
         # On since drilled live at the hosted Manzanita; the others say why not.
-        assert (bool(found.evals.verified.live) and found.enabled) is (identity in PAP_JOURNEYS_LIVE), identity
+        assert (bool(found.evals.verified.live) and found.enabled) is (
+            identity in PAP_JOURNEYS_LIVE
+        ), identity
         assert found.enabled or found.unavailable_because.strip().endswith("."), identity
         if identity != "order-desk":
             assert 3 <= len(found.evals.cases) <= 5 and len(found.suggestions) == 3, identity
@@ -1172,7 +1222,9 @@ def test_an_avatar_is_a_3d_model_its_default_or_one_at_an_address() -> None:
     at = agent(interface={"avatar": {"kind": "model3d", "url": url}})
     assert dump_agent(at)["interface"] == {"avatar": {"kind": "model3d", "url": url}}
     assert parse_agent(yaml.safe_load(yaml.safe_dump(dump_agent(at)))) == at
-    assert DEFAULT_AVATAR_MODEL_URL.startswith("https://") and DEFAULT_AVATAR_MODEL_URL.endswith(".glb")
+    assert DEFAULT_AVATAR_MODEL_URL.startswith("https://") and DEFAULT_AVATAR_MODEL_URL.endswith(
+        ".glb"
+    )
     model = json_schema()["$defs"]["Model3DAvatar"]
     assert model["properties"]["kind"]["const"] == "model3d"
     assert model["additionalProperties"] is False
@@ -1211,16 +1263,36 @@ def test_an_application_names_the_theme_it_runs_in_by_default() -> None:
     assert plain.interface.theme is None
     assert "interface" not in dump_agent(plain)
     assert [variant.value for variant in ThemeVariant] == [
-        "datalayer", "spatial", "lovely", "matrix", "earth", "sand", "ivory", "sun", "agent", "vscode",
+        "datalayer",
+        "spatial",
+        "lovely",
+        "matrix",
+        "earth",
+        "sand",
+        "ivory",
+        "sun",
+        "agent",
+        "vscode",
     ]
     assert [mode.value for mode in ThemeMode] == ["light", "dark", "auto"]
-    for theme in ({"variant": "earth"}, {"variant": "matrix", "mode": "dark"}, {"variant": "agent", "mode": "auto"}):
+    for theme in (
+        {"variant": "earth"},
+        {"variant": "matrix", "mode": "dark"},
+        {"variant": "agent", "mode": "auto"},
+    ):
         said = agent(interface={"theme": theme})
         assert said.interface.theme is not None
         assert said.interface.theme.variant == ThemeVariant(theme["variant"])
         assert dump_agent(said)["interface"] == {"theme": theme}
         assert parse_agent(dump_agent(said)) == said
-    for wrong in ({"variant": "neon"}, {"variant": "Earth"}, {}, {"variant": "sun", "mode": "night"}, {"variant": "sun", "accent": "sky"}, "earth"):
+    for wrong in (
+        {"variant": "neon"},
+        {"variant": "Earth"},
+        {},
+        {"variant": "sun", "mode": "night"},
+        {"variant": "sun", "accent": "sky"},
+        "earth",
+    ):
         with pytest.raises(AgentError, match="interface.theme"):
             agent(interface={"theme": wrong})
 
@@ -1231,7 +1303,11 @@ def test_an_application_declares_slash_commands_for_its_composer() -> None:
     assert plain.interface.commands == []
     assert "interface" not in dump_agent(plain)
     commands = [
-        {"name": "summarise", "description": "Summarise what was said", "prompt": "Summarise: {input}"},
+        {
+            "name": "summarise",
+            "description": "Summarise what was said",
+            "prompt": "Summarise: {input}",
+        },
         {"name": "draft-reply", "description": "Draft a reply", "prompt": "Draft a short reply."},
     ]
     said = agent(interface={"commands": commands})
@@ -1273,11 +1349,17 @@ def test_an_application_declares_the_actions_of_its_code_typed() -> None:
         "required": ["insight"],
     }
     said = agent(interface={"actions": [{"name": "save", "payload": insight}, {"name": "finish"}]})
-    assert dump_agent(said)["interface"]["actions"] == [{"name": "save", "payload": insight}, {"name": "finish"}]
+    assert dump_agent(said)["interface"]["actions"] == [
+        {"name": "save", "payload": insight},
+        {"name": "finish"},
+    ]
     save, finish = said.interface.actions
     assert save.payload_refused({"insight": "x", "quote": "y"}) is None
     assert save.payload_refused({"quote": "y"}) == "it needs insight"
-    assert save.payload_refused({"insight": "x", "secret": "s"}) == "it takes insight, quote, not secret"
+    assert (
+        save.payload_refused({"insight": "x", "secret": "s"})
+        == "it takes insight, quote, not secret"
+    )
     assert finish.payload_refused({}) is None
     assert finish.payload_refused({"secret": "s"}) == "it takes nothing, and was given secret"
     for wrong in (
@@ -1319,14 +1401,22 @@ def test_an_application_declares_mode_switches_whose_option_goes_with_every_run(
             "label": "Depth",
             "options": [
                 {"id": "quick", "label": "Quick", "instructions": "Answer in two sentences."},
-                {"id": "thorough", "label": "Thorough", "description": "Longer", "instructions": "Cite sources."},
+                {
+                    "id": "thorough",
+                    "label": "Thorough",
+                    "description": "Longer",
+                    "instructions": "Cite sources.",
+                },
             ],
             "default": "thorough",
         },
         {
             "id": "tone",
             "label": "Tone",
-            "options": [{"id": "plain", "label": "Plain"}, {"id": "warm", "label": "Warm", "instructions": "Be warm."}],
+            "options": [
+                {"id": "plain", "label": "Plain"},
+                {"id": "warm", "label": "Warm", "instructions": "Be warm."},
+            ],
         },
     ]
     said = agent(interface={"modes": modes})
@@ -1336,7 +1426,10 @@ def test_an_application_declares_mode_switches_whose_option_goes_with_every_run(
     assert ui.mode_choice() == {"depth": "thorough", "tone": "plain"}
     assert ui.mode_choice({"tone": "warm"}) == {"depth": "thorough", "tone": "warm"}
     assert ui.mode_effect() == ("Cite sources.", None)
-    assert ui.mode_effect({"depth": "quick", "tone": "warm"}) == ("Answer in two sentences.\n\nBe warm.", None)
+    assert ui.mode_effect({"depth": "quick", "tone": "warm"}) == (
+        "Answer in two sentences.\n\nBe warm.",
+        None,
+    )
     for chosen, sentence in (
         ({"speed": "fast"}, "no mode 'speed'"),
         ({"depth": "deep"}, "no option 'deep'"),
@@ -1352,7 +1445,10 @@ def test_an_application_declares_mode_switches_whose_option_goes_with_every_run(
         [{"id": "depth", "label": "Depth", "options": two, "default": "c"}],
         [{"id": "Depth", "label": "Depth", "options": two}],
         [{"id": "depth", "label": "", "options": two}],
-        [{"id": "depth", "label": "Depth", "options": two}, {"id": "depth", "label": "Again", "options": two}],
+        [
+            {"id": "depth", "label": "Depth", "options": two},
+            {"id": "depth", "label": "Again", "options": two},
+        ],
         [{"id": "depth", "label": "Depth", "options": [{**option, "colour": "red"}, two[1]]}],
         [
             {"id": "one", "label": "One", "options": [{**option, "model": "m1"}, two[1]]},
@@ -1368,13 +1464,21 @@ def test_an_application_says_what_a_person_may_send_without_being_asked() -> Non
     plain = agent()
     assert plain.interface.uploads is None
     uploads = {
-        "kinds": [{"type": "image/*", "max_mb": 5}, {"type": "application/pdf"}, {"type": ".csv", "max_mb": 1.5}],
+        "kinds": [
+            {"type": "image/*", "max_mb": 5},
+            {"type": "application/pdf"},
+            {"type": ".csv", "max_mb": 1.5},
+        ],
         "max_files": 2,
     }
     said = agent(interface={"uploads": uploads})
     assert dump_agent(said)["interface"] == {
         "uploads": {
-            "kinds": [{"type": "image/*", "max_mb": 5}, {"type": "application/pdf"}, {"type": ".csv", "max_mb": 1.5}],
+            "kinds": [
+                {"type": "image/*", "max_mb": 5},
+                {"type": "application/pdf"},
+                {"type": ".csv", "max_mb": 1.5},
+            ],
             "max_files": 2,
         }
     }
@@ -1415,7 +1519,10 @@ def test_a_mode_runs_on_a_model_of_the_catalogue() -> None:
     from agentspecs.models import list_models
 
     known = list_models()[0].id
-    options = [{"id": "fast", "label": "Fast", "model": known}, {"id": "slow", "label": "Slow", "model": "no-such-model"}]
+    options = [
+        {"id": "fast", "label": "Fast", "model": known},
+        {"id": "slow", "label": "Slow", "model": "no-such-model"},
+    ]
     said = agent(interface={"modes": [{"id": "speed", "label": "Speed", "options": options}]})
     assert said.interface.mode_effect() == ("", known)
     assert said.interface.mode_effect({"speed": "slow"}) == ("", "no-such-model")
@@ -1440,7 +1547,9 @@ def test_an_agent_offers_several_profiles_each_with_its_own_suggestions() -> Non
             "label": "Sales",
             "description": "Plans and prices",
             "model": "no-such-model",
-            "suggestions": [{"text": "What does it cost?", "summary": "Pricing", "category": "Plans"}],
+            "suggestions": [
+                {"text": "What does it cost?", "summary": "Pricing", "category": "Plans"}
+            ],
         },
     ]
     said = agent(suggestions=suggestions, interface={"profiles": profiles})
@@ -1454,7 +1563,9 @@ def test_an_agent_offers_several_profiles_each_with_its_own_suggestions() -> Non
     assert [item.summary for item in said.suggestions_for("sales")] == ["Pricing"]
     with pytest.raises(ValueError, match="no profile 'buyer'"):
         ui.profile_choice("buyer")
-    assert any("'sales'" in problem and "'no-such-model'" in problem for problem in agent_problems(said))
+    assert any(
+        "'sales'" in problem and "'no-such-model'" in problem for problem in agent_problems(said)
+    )
     one = {"id": "a", "label": "A"}
     for wrong in (
         [one],
@@ -1491,7 +1602,11 @@ def test_settings_are_drawn_with_the_nine_inputs() -> None:
             "note": {"type": "string", "title": "Note"},
             "cc": {"type": "boolean", "title": "Copy me"},
             "start": {"type": "string", "format": "date", "title": "Start"},
-            "regions": {"type": "array", "uniqueItems": True, "items": {"type": "string", "enum": ["eu", "us"]}},
+            "regions": {
+                "type": "array",
+                "uniqueItems": True,
+                "items": {"type": "string", "enum": ["eu", "us"]},
+            },
             "tone": {"type": "string", "enum": ["warm", "dry"]},
             "tags": {"type": "array", "items": {"type": "string"}},
         },
@@ -1510,7 +1625,10 @@ def test_settings_are_drawn_with_the_nine_inputs() -> None:
     assert parse_agent(dump_agent(said)) == said
     assert set(FORM_WIDGETS) >= {"range", "switch", "radio", "tags", "checkboxes", "textarea"}
     for wrong, sentence in (
-        ({"seats": {"ui:widget": "switch"}}, "'seats' is drawn with 'switch', which draws a `boolean`"),
+        (
+            {"seats": {"ui:widget": "switch"}},
+            "'seats' is drawn with 'switch', which draws a `boolean`",
+        ),
         ({"note": {"ui:widget": "range"}}, "is a slider"),
         ({"plan": {"ui:widget": "tags"}}, "draws an `array` of `string` items"),
         ({"tone": {"ui:widget": "dial"}}, "is no widget"),
@@ -1526,7 +1644,9 @@ def test_settings_are_drawn_with_the_nine_inputs() -> None:
     from agentspecs.agents import form_problems
 
     assert form_problems({"id": "f", "schema": settings, "ui": ui}) == []
-    assert form_problems({"id": "f", "schema": settings, "ui": {"live": {"ui:widget": "range"}}}) == [
+    assert form_problems(
+        {"id": "f", "schema": settings, "ui": {"live": {"ui:widget": "range"}}}
+    ) == [
         "The form 'f''s field 'live' is drawn with 'range', which is a slider: "
         "a `number` or an `integer` with a `minimum` and a `maximum`."
     ]
@@ -1555,7 +1675,11 @@ def test_an_application_is_translated_in_its_spec() -> None:
         ],
         "profiles": [
             {"id": "a", "label": "Support"},
-            {"id": "b", "label": "Sales", "suggestions": [{"text": "Prices?", "summary": "Pricing"}]},
+            {
+                "id": "b",
+                "label": "Sales",
+                "suggestions": [{"text": "Prices?", "summary": "Pricing"}],
+            },
         ],
         "settings": {
             "type": "object",
@@ -1571,7 +1695,9 @@ def test_an_application_is_translated_in_its_spec() -> None:
                 "categories": {"Billing": "Facturation"},
                 "settings": {"tone": {"title": "Ton", "options": {"warm": "Chaleureux"}}},
                 "commands": {"sum": "Résumer"},
-                "modes": {"depth": {"label": "Profondeur", "options": {"quick": {"label": "Rapide"}}}},
+                "modes": {
+                    "depth": {"label": "Profondeur", "options": {"quick": {"label": "Rapide"}}}
+                },
                 "profiles": {"b": {"label": "Ventes"}},
             },
             "pt-BR": {"welcome_message": "Olá"},
@@ -1595,7 +1721,11 @@ def test_an_application_is_translated_in_its_spec() -> None:
     )
     assert french.commands[0].description == "Résumer"
     assert french.commands[0].prompt == "Summarise. {input}"
-    assert (french.modes[0].label, french.modes[0].options[0].label, french.modes[0].options[1].label) == (
+    assert (
+        french.modes[0].label,
+        french.modes[0].options[0].label,
+        french.modes[0].options[1].label,
+    ) == (
         "Profondeur",
         "Rapide",
         "Deep",
@@ -1614,10 +1744,16 @@ def test_an_application_is_translated_in_its_spec() -> None:
         ({"fr": {"suggestions": {"Nope": {"summary": "Non"}}}}, "the suggestion 'Nope'"),
         ({"fr": {"categories": {"Nope": "Non"}}}, "the category 'Nope'"),
         ({"fr": {"settings": {"size": {"title": "Taille"}}}}, "the setting 'size'"),
-        ({"fr": {"settings": {"tone": {"options": {"cold": "Froid"}}}}}, "the value 'cold' of 'tone'"),
+        (
+            {"fr": {"settings": {"tone": {"options": {"cold": "Froid"}}}}},
+            "the value 'cold' of 'tone'",
+        ),
         ({"fr": {"commands": {"nope": "Non"}}}, "the command 'nope'"),
         ({"fr": {"modes": {"speed": {}}}}, "the mode 'speed'"),
-        ({"fr": {"modes": {"depth": {"options": {"slow": {"label": "Lent"}}}}}}, "the option 'slow' of 'depth'"),
+        (
+            {"fr": {"modes": {"depth": {"options": {"slow": {"label": "Lent"}}}}}},
+            "the option 'slow' of 'depth'",
+        ),
         ({"fr": {"profiles": {"c": {"label": "C"}}}}, "the profile 'c'"),
         ({"fr": {"greeting": "Salut"}}, "greeting"),
     ):
@@ -1632,7 +1768,8 @@ def test_an_application_is_translated_in_its_spec() -> None:
     assert support.translated(["fr-FR"]).id == "support-desk"
     assert support.translated(["ja"]) is support
     written_in_french = agent(
-        welcome_message="Bonjour", interface={"language": "fr", "translations": {"en": {"welcome_message": "Hello"}}}
+        welcome_message="Bonjour",
+        interface={"language": "fr", "translations": {"en": {"welcome_message": "Hello"}}},
     )
     assert written_in_french.translated(["en-GB"]).welcome_message == "Hello"
     assert written_in_french.translated(["fr"]).welcome_message == "Bonjour"
@@ -1657,23 +1794,52 @@ def test_an_application_is_translated_in_its_spec() -> None:
             "is not one of its `contents`",
         ),
         (
-            {"contents": ["Prices"], "samples": {"documents": [{"name": "Prices", "file": "a/p.csv", "text": "x"}]}},
+            {
+                "contents": ["Prices"],
+                "samples": {"documents": [{"name": "Prices", "file": "a/p.csv", "text": "x"}]},
+            },
             "without a folder",
         ),
         (
-            {"samples": {"alternatives": [{"name": "A", "evidence": "x"}, {"name": "B", "evidence": "y"}]}},
+            {
+                "samples": {
+                    "alternatives": [{"name": "A", "evidence": "x"}, {"name": "B", "evidence": "y"}]
+                }
+            },
             "sample alternatives are a decision's",
         ),
         (
-            {"evals": {"cases": [{"ask": "a", "expect": "b", "files": [{"name": "in/a.csv", "text": "x"}]}]}},
+            {
+                "evals": {
+                    "cases": [
+                        {"ask": "a", "expect": "b", "files": [{"name": "in/a.csv", "text": "x"}]}
+                    ]
+                }
+            },
             "without a folder",
         ),
         (
-            {"evals": {"cases": [{"ask": "a", "expect": "b", "files": [{"name": "a.csv", "text": "x"}] * 2}]}},
+            {
+                "evals": {
+                    "cases": [
+                        {"ask": "a", "expect": "b", "files": [{"name": "a.csv", "text": "x"}] * 2}
+                    ]
+                }
+            },
             "two files of a test have the same name",
         ),
         (
-            {"evals": {"cases": [{"ask": "a", "expect": "b", "files": [{"name": "a.csv", "text": "x" * 120_001}]}]}},
+            {
+                "evals": {
+                    "cases": [
+                        {
+                            "ask": "a",
+                            "expect": "b",
+                            "files": [{"name": "a.csv", "text": "x" * 120_001}],
+                        }
+                    ]
+                }
+            },
             "at most 120,000",
         ),
         ({"mcp_servers": [{"server": "tavily"}, {"server": "tavily:0.0.1"}]}, "same server twice"),
@@ -1883,7 +2049,9 @@ def test_writing_through_a_server_nobody_classed_is_a_problem() -> None:
 
 def test_a_directory_whose_application_does_not_resolve_is_refused(tmp_path: pathlib.Path) -> None:
     (tmp_path / "broken.yaml").write_text(
-        yaml.safe_dump({"id": "broken", "name": "Broken", "kind": "chat", "extends": "no-such-agent"})
+        yaml.safe_dump(
+            {"id": "broken", "name": "Broken", "kind": "chat", "extends": "no-such-agent"}
+        )
     )
     with pytest.raises(AgentError, match="There is no agent named"):
         load_agents(tmp_path)
@@ -1924,7 +2092,10 @@ def test_an_application_chooses_its_avatar_and_banner_as_a_person_does() -> None
     assert (plain.avatar, plain.banner) == ("", "")
     assert "avatar" not in dump_agent(plain) and "banner" not in dump_agent(plain)
     chosen = agent(avatar=" @datalayer/icons-react:AstronautIcon ", banner="SvgTutorialsHero")
-    assert (chosen.avatar, chosen.banner) == ("@datalayer/icons-react:AstronautIcon", "SvgTutorialsHero")
+    assert (chosen.avatar, chosen.banner) == (
+        "@datalayer/icons-react:AstronautIcon",
+        "SvgTutorialsHero",
+    )
     assert agent(avatar="emoji:🚀").avatar == "emoji:🚀"
     written = list(dump_agent(chosen))
     # Beside its emoji, in the order the spec declares them.
@@ -1934,7 +2105,12 @@ def test_an_application_chooses_its_avatar_and_banner_as_a_person_does() -> None
     pattern = re.compile(json_schema()["properties"]["avatar"]["pattern"])
     for kept in ("@datalayer/icons-react:AstronautIcon", "", " emoji:🚀 ", "emoji:👩‍💻"):
         assert pattern.match(kept), kept
-    for refused in ("AstronautIcon", "an astronaut", "emoji:mail", "@datalayer/icons-react:Astronaut"):
+    for refused in (
+        "AstronautIcon",
+        "an astronaut",
+        "emoji:mail",
+        "@datalayer/icons-react:Astronaut",
+    ):
         assert not pattern.match(refused), refused
     banner = re.compile(json_schema()["properties"]["banner"]["pattern"])
     assert banner.match("SvgTutorialsHero") and not banner.match("svg-terms-hero")
@@ -2063,7 +2239,9 @@ def test_a_forward_outside_the_organization_publishes() -> None:
     send = "google-workspace.send_gmail_message"
     mailbox = {"user_google_email": "eric@datalayer.io"}
     # A reply, to anybody, is a send.
-    assert classes_of(send, {**mailbox, "to": "client@acme.com", "thread_id": "t1"}) == (ActionClass.SEND,)
+    assert classes_of(send, {**mailbox, "to": "client@acme.com", "thread_id": "t1"}) == (
+        ActionClass.SEND,
+    )
     # A forward inside the organization is a send.
     inside = {**mailbox, "to": "Ana <ana@datalayer.io>", "forward_message_id": "m1"}
     assert classes_of(send, inside) == (ActionClass.SEND,)
@@ -2075,9 +2253,15 @@ def test_a_forward_outside_the_organization_publishes() -> None:
     ):
         assert classes_of(send, outside) == (ActionClass.SEND, ActionClass.PUBLISH), outside
     # Fails closed: a forward that does not say its mailbox is outside.
-    assert forwards_outside("google-workspace", "send_gmail_message", {"to": "ana@datalayer.io", "forward_message_id": "m1"})
+    assert forwards_outside(
+        "google-workspace",
+        "send_gmail_message",
+        {"to": "ana@datalayer.io", "forward_message_id": "m1"},
+    )
     # Another tool, or no call, is not told anything.
-    assert not forwards_outside("google-workspace", "draft_gmail_message", {**inside, "to": "x@y.z"})
+    assert not forwards_outside(
+        "google-workspace", "draft_gmail_message", {**inside, "to": "x@y.z"}
+    )
     assert classes_of(send) == (ActionClass.SEND,)
 
 
@@ -2085,17 +2269,30 @@ def test_inbox_triage_forwards_outside_nothing_and_leaves_it_to_me() -> None:
     triage = AGENT_CATALOGUE["inbox-triage"]
     send = "google-workspace.send_gmail_message"
     mailbox = {"user_google_email": "eric@datalayer.io"}
-    assert behaviour_for(triage, send, arguments={**mailbox, "to": "client@acme.com", "thread_id": "t"}) is Behaviour.ASK_FIRST
+    assert (
+        behaviour_for(
+            triage, send, arguments={**mailbox, "to": "client@acme.com", "thread_id": "t"}
+        )
+        is Behaviour.ASK_FIRST
+    )
     forward = {**mailbox, "forward_message_id": "m1"}
-    assert behaviour_for(triage, send, arguments={**forward, "to": "ana@datalayer.io"}) is Behaviour.ASK_FIRST
-    assert behaviour_for(triage, send, arguments={**forward, "to": "lawyer@firm.com"}) is Behaviour.LEAVE_TO_ME
+    assert (
+        behaviour_for(triage, send, arguments={**forward, "to": "ana@datalayer.io"})
+        is Behaviour.ASK_FIRST
+    )
+    assert (
+        behaviour_for(triage, send, arguments={**forward, "to": "lawyer@firm.com"})
+        is Behaviour.LEAVE_TO_ME
+    )
     # Its rules say the four behaviours, with the defaults of the plan.
     said = {rule.action: rule.behaviour for rule in triage.rules}
     assert said["Label and archive a message"] is Behaviour.DO_IT
     assert said["Draft a reply"] is Behaviour.DO_IT
     assert said["Send a message"] is Behaviour.ASK_FIRST
     assert said["Delete anything"] is Behaviour.LEAVE_TO_ME
-    assert said["Forward outside the organization, share or publish anything"] is Behaviour.LEAVE_TO_ME
+    assert (
+        said["Forward outside the organization, share or publish anything"] is Behaviour.LEAVE_TO_ME
+    )
     # When a message arrives, it is told what to do.
     [arrives] = [trigger for trigger in triage.triggers if trigger.event == "email_received"]
     assert "Send nothing yourself" in arrives.prompt
@@ -2204,7 +2401,9 @@ def test_the_schema_names_the_fields_as_the_yaml_does() -> None:
         "voice",
         "code_tools",
     } <= set(schema["properties"])
-    assert not {"agent", "connections", "tests", "instructions", "tools", "team"} & set(schema["properties"])
+    assert not {"agent", "connections", "tests", "instructions", "tools", "team"} & set(
+        schema["properties"]
+    )
     assert "as" in schema["$defs"]["AgentConnection"]["properties"]
     assert schema["additionalProperties"] is False
     # A validator outside Python refuses another version too.
@@ -2232,7 +2431,9 @@ def test_the_reference_says_every_field_and_is_the_one_in_the_docs() -> None:
     # …and the ones written for the reference are ones the spec accepts.
     from agentspecs.agents.reference import EXTRA_EXAMPLES
 
-    base = yaml.safe_load((Path(agentspecs.agents.__file__).parent / "web-research.yaml").read_text())
+    base = yaml.safe_load(
+        (Path(agentspecs.agents.__file__).parent / "web-research.yaml").read_text()
+    )
     for key, value in EXTRA_EXAMPLES.items():
         document = {**base, key: value}
         if key in ("pap", "pact", "a2a"):
@@ -2266,7 +2467,11 @@ def test_outputs_are_plain_text_alone_unless_said() -> None:
 def test_accounting_answers_in_markdown_a_notebook_and_components() -> None:
     accounting = get_agent("accounting")
     assert accounting is not None
-    assert accounting.interface.outputs == ["text/markdown", "application/x-ipynb+json", "application/json+a2ui"]
+    assert accounting.interface.outputs == [
+        "text/markdown",
+        "application/x-ipynb+json",
+        "application/json+a2ui",
+    ]
     assert agent_problems(accounting) == []
     # Written back as it was read.
     assert dump_agent(accounting)["interface"]["outputs"] == [
@@ -2281,7 +2486,13 @@ def test_the_scenes_members_answer_with_components_of_the_catalog() -> None:
     from agentspecs.agents import output_media_types
 
     assert "application/json+a2ui" in output_media_types()
-    for member in ("accounting", "month-end-close", "crop-monitoring", "disaster-assessment", "change-detection"):
+    for member in (
+        "accounting",
+        "month-end-close",
+        "crop-monitoring",
+        "disaster-assessment",
+        "change-detection",
+    ):
         outputs = AGENT_CATALOGUE[member].interface.outputs
         assert outputs[0] == "text/markdown" and "application/json+a2ui" in outputs, member
 
@@ -2331,7 +2542,9 @@ def test_a_track_decides_the_retention_and_keeps_its_items_besides() -> None:
     assert kept.track == "financial-reporting"
     assert kept.days == get_track("financial-reporting").retention_days == 2555
     assert kept.include[0] == "conversations"
-    assert {"actions", "approvals", "checks", "decisions", "outputs", "sources"} <= set(kept.include)
+    assert {"actions", "approvals", "checks", "decisions", "outputs", "sources"} <= set(
+        kept.include
+    )
     # Every item a Track keeps is one a Track may include, kept as a record item.
     assert set(TRACK_KEEPS) <= {item.value for item in TrackItem}
     record_items = {item.value for item in agentspecs.agents.RecordItem}
@@ -2370,16 +2583,21 @@ def test_a_form_asks_named_fields() -> None:
             }
         )
 
-    seats = {"type": "object", "required": ["seats"], "properties": {"seats": {"type": "integer", "minimum": 1}}}
+    seats = {
+        "type": "object",
+        "required": ["seats"],
+        "properties": {"seats": {"type": "integer", "minimum": 1}},
+    }
     assert agent_problems(page({"schema": seats})) == []
-    assert agent_problems(page({})) == ["The form 'quote' has no fields: its schema is the JSON Schema of what it asks."]
+    assert agent_problems(page({})) == [
+        "The form 'quote' has no fields: its schema is the JSON Schema of what it asks."
+    ]
     assert agent_problems(page({"schema": {"type": "string"}})) == [
         "The form 'quote' asks for no named field: its schema is an object with properties."
     ]
     assert agent_problems(page({"schema": {**seats, "required": ["seats", "reason"]}})) == [
         "The form 'quote' requires 'reason', which it does not ask."
     ]
-
 
 
 def test_settings_are_a_form() -> None:
@@ -2391,11 +2609,23 @@ def test_settings_are_a_form() -> None:
     assert spec.interface.settings["properties"]["tone"] == tone
     assert agent(interface={}).interface.settings is None
     with pytest.raises(AgentError, match="not a list of settings"):
-        agent(interface={"settings": [{"id": "tone", "type": "select", "label": "Tone", "options": ["warm", "dry"]}]})
+        agent(
+            interface={
+                "settings": [
+                    {"id": "tone", "type": "select", "label": "Tone", "options": ["warm", "dry"]}
+                ]
+            }
+        )
     with pytest.raises(AgentError, match="The form 'settings' asks for no named field"):
         agent(interface={"settings": {"type": "object", "properties": {}}})
-    with pytest.raises(AgentError, match="The form 'settings' requires 'depth', which it does not ask"):
-        agent(interface={"settings": {"type": "object", "required": ["depth"], "properties": {"tone": tone}}})
+    with pytest.raises(
+        AgentError, match="The form 'settings' requires 'depth', which it does not ask"
+    ):
+        agent(
+            interface={
+                "settings": {"type": "object", "required": ["depth"], "properties": {"tone": tone}}
+            }
+        )
 
 
 def test_the_catalogue_settings_are_forms() -> None:
@@ -2405,10 +2635,16 @@ def test_the_catalogue_settings_are_forms() -> None:
 
     from agentspecs.agents import list_agents
 
-    with_settings = {spec.id: spec.interface.settings for spec in list_agents() if spec.interface.settings}
-    assert {"quote-calculator", "support-desk", "web-research", "customer-interview", "report-from-a-file"} <= set(
-        with_settings
-    )
+    with_settings = {
+        spec.id: spec.interface.settings for spec in list_agents() if spec.interface.settings
+    }
+    assert {
+        "quote-calculator",
+        "support-desk",
+        "web-research",
+        "customer-interview",
+        "report-from-a-file",
+    } <= set(with_settings)
     for identity, form in with_settings.items():
         for name, field in form["properties"].items():
             assert field.get("title"), f"{identity}: {name} has no title"
@@ -2426,19 +2662,29 @@ def test_an_application_declares_tools_of_its_own_that_the_rules_decide() -> Non
     lookup = {
         "name": "lookup_order",
         "description": "Find an order by its number.",
-        "parameters": {"type": "object", "properties": {"number": {"type": "string"}}, "required": ["number"]},
+        "parameters": {
+            "type": "object",
+            "properties": {"number": {"type": "string"}},
+            "required": ["number"],
+        },
         "does": ["read"],
     }
     refund = {"name": "refund", "description": "Refund an order.", "does": ["write", "buy"]}
     said = agent(code_tools=[lookup, refund])
     assert dump_agent(said)["code_tools"] == [lookup, refund]
     assert parse_agent(dump_agent(said)) == said
-    assert said.tool("refund") is not None and said.tool("refund").parameters == {"type": "object", "properties": {}}
+    assert said.tool("refund") is not None and said.tool("refund").parameters == {
+        "type": "object",
+        "properties": {},
+    }
     # What it does decides it, as a tool of the catalogue's classes does.
     assert behaviour_for(said, "lookup_order") is Behaviour.DO_IT
     assert behaviour_for(said, "refund") is Behaviour.ASK_FIRST
     # A rule names it by its name alone, and is not refused.
-    ruled = agent(code_tools=[refund], rules=[{"action": "Refund", "applies_to": ["refund"], "behaviour": "do_it"}])
+    ruled = agent(
+        code_tools=[refund],
+        rules=[{"action": "Refund", "applies_to": ["refund"], "behaviour": "do_it"}],
+    )
     assert behaviour_for(ruled, "refund") is Behaviour.DO_IT
     assert agent_problems(ruled) == []
     unknown = agent(rules=[{"action": "Refund", "applies_to": ["refund"], "behaviour": "do_it"}])
@@ -2465,7 +2711,14 @@ def test_an_application_declares_checks_and_tests_written_in_its_code() -> None:
     plain = agent()
     assert plain.checks.code == []
     check = {"name": "no_prices", "on": "answer", "description": "It never quotes a price."}
-    said = agent(checks={"code": [check, {"name": "small_refunds", "on": "tool_call", "description": "Refunds stay small."}]})
+    said = agent(
+        checks={
+            "code": [
+                check,
+                {"name": "small_refunds", "on": "tool_call", "description": "Refunds stay small."},
+            ]
+        }
+    )
     assert dump_agent(said)["checks"]["code"][0] == check
     assert parse_agent(dump_agent(said)) == said
     assert [item.on.value for item in said.checks.code] == ["answer", "tool_call"]
@@ -2475,7 +2728,11 @@ def test_an_application_declares_checks_and_tests_written_in_its_code() -> None:
         agent(checks={"code": [{**check, "description": ""}]})
     with pytest.raises(AgentError, match="two checks of its code have the same name"):
         agent(checks={"code": [check, check]})
-    case = {"ask": "Interview me.", "expect": "It never asks a leading question.", "code": "no_leading_question"}
+    case = {
+        "ask": "Interview me.",
+        "expect": "It never asks a leading question.",
+        "code": "no_leading_question",
+    }
     tested = agent(evals={"cases": [case, {"ask": "Hi", "expect": "It greets."}]})
     assert dump_agent(tested)["evals"]["cases"] == [case, {"ask": "Hi", "expect": "It greets."}]
     assert tested.evals.cases[1].code == ""
@@ -2495,8 +2752,19 @@ PAGE = {
     "inputs": {
         "type": "object",
         "properties": {
-            "seats": {"type": "integer", "title": "Seats", "minimum": 1, "maximum": 1000, "default": 10},
-            "plan": {"type": "string", "title": "Plan", "enum": ["Team", "Business"], "default": "Team"},
+            "seats": {
+                "type": "integer",
+                "title": "Seats",
+                "minimum": 1,
+                "maximum": 1000,
+                "default": 10,
+            },
+            "plan": {
+                "type": "string",
+                "title": "Plan",
+                "enum": ["Team", "Business"],
+                "default": "Team",
+            },
         },
         "required": ["seats"],
     },
@@ -2504,7 +2772,11 @@ PAGE = {
     "outputs": [
         {"name": "total", "title": "Total"},
         {"name": "lines", "component": "Table", "props": {"columns": ["item", "amount"]}},
-        {"name": "by_month", "component": "Chart", "props": {"kind": "bar", "x": "month", "y": "amount"}},
+        {
+            "name": "by_month",
+            "component": "Chart",
+            "props": {"kind": "bar", "x": "month", "y": "amount"},
+        },
     ],
 }
 
@@ -2517,10 +2789,21 @@ def test_a_widget_has_a_page_of_inputs_and_outputs() -> None:
     assert isinstance(page, AgentPage)
     assert page.function == "quote" and page.live is True
     assert [output.component for output in page.outputs] == ["Text", "Table", "Chart"]
-    assert dump_agent(said)["interface"]["page"]["outputs"][0] == {"name": "total", "title": "Total"}
+    assert dump_agent(said)["interface"]["page"]["outputs"][0] == {
+        "name": "total",
+        "title": "Total",
+    }
     assert parse_agent(dump_agent(said)) == said
-    assert PAGE_OUTPUT_COMPONENTS == {"Text": "text", "Image": "url", "Table": "rows", "Chart": "points"}
-    assert agent(kind="widget", interface={"page": {**PAGE, "live": False}}).interface.page.live is False
+    assert PAGE_OUTPUT_COMPONENTS == {
+        "Text": "text",
+        "Image": "url",
+        "Table": "rows",
+        "Chart": "points",
+    }
+    assert (
+        agent(kind="widget", interface={"page": {**PAGE, "live": False}}).interface.page.live
+        is False
+    )
 
 
 def test_a_page_is_refused_in_sentences() -> None:
@@ -2530,9 +2813,15 @@ def test_a_page_is_refused_in_sentences() -> None:
     for wrong, sentence in (
         (outputs(), "at least 1 item"),
         (outputs({"name": "a"}, {"name": "a"}), "two outputs of its page have the same name"),
-        (outputs({"name": "a", "component": "Video"}), "an output is one of Text, Image, Table, Chart"),
+        (
+            outputs({"name": "a", "component": "Video"}),
+            "an output is one of Text, Image, Table, Chart",
+        ),
         (outputs({"name": "a", "component": "Table"}), "is a Table without 'columns'"),
-        (outputs({"name": "a", "component": "Chart", "props": {"kind": "bar"}}), "without 'x', 'y'"),
+        (
+            outputs({"name": "a", "component": "Chart", "props": {"kind": "bar"}}),
+            "without 'x', 'y'",
+        ),
         (outputs({"name": "a", "props": {"text": "x"}}), "what it shows is its value"),
         (outputs({"name": "a b"}), "should match pattern"),
         ({**PAGE, "inputs": {"type": "object", "properties": {}}}, "asks for no named field"),
@@ -2541,7 +2830,9 @@ def test_a_page_is_refused_in_sentences() -> None:
     ):
         with pytest.raises(AgentError, match=re.escape(sentence)):
             agent(kind="widget", interface={"page": wrong})
-    with pytest.raises(AgentError, match="a page of inputs and outputs is a widget's: a chat agent has none"):
+    with pytest.raises(
+        AgentError, match="a page of inputs and outputs is a widget's: a chat agent has none"
+    ):
         agent(interface={"page": PAGE})
     settings = {"type": "object", "properties": {"plan": {"type": "string"}}}
     with pytest.raises(AgentError, match="'plan' is both a setting and an input of its page"):
@@ -2579,7 +2870,12 @@ def test_a_component_its_developer_wrote_is_its_own_and_reviewed_as_the_catalogs
             "surface": {
                 "components": [
                     {"id": "root", "component": "Column", "children": ["load"]},
-                    {"id": "load", "component": "Gauge", "label": "Load", "value": {"path": "/load"}},
+                    {
+                        "id": "load",
+                        "component": "Gauge",
+                        "label": "Load",
+                        "value": {"path": "/load"},
+                    },
                 ]
             },
         }
@@ -2590,7 +2886,9 @@ def test_a_component_its_developer_wrote_is_its_own_and_reviewed_as_the_catalogs
     assert parse_agent(dump_agent(said)) == said
     entry = gauge.catalog_entry("0.0.1")
     assert entry["id"] == "Gauge" and entry["category"] == "custom" and entry["standard"] is False
-    assert entry["bindings"] == {"shows": ["value"], "sends": ["chosen"]} and entry["events"] == ["send"]
+    assert entry["bindings"] == {"shows": ["value"], "sends": ["chosen"]} and entry["events"] == [
+        "send"
+    ]
     # Another agent does not have it: the catalog is not opened.
     assert agent_problems(agent(interface={"components": ["Gauge"]})) == [
         "There is no component named 'Gauge' in the catalog."
@@ -2599,7 +2897,9 @@ def test_a_component_its_developer_wrote_is_its_own_and_reviewed_as_the_catalogs
     surface = {"components": [{"id": "root", "component": "Column", "children": ["load"]}, wrong]}
     assert agent_problems(
         agent(interface={"custom_components": [GAUGE], "layout": "split", "surface": surface})
-    ) == ["The surface's 'load' is a Gauge its schema refuses: it has no property 'colour'; 'most' is number; it needs 'label'."]
+    ) == [
+        "The surface's 'load' is a Gauge its schema refuses: it has no property 'colour'; 'most' is number; it needs 'label'."
+    ]
 
 
 def test_a_component_its_developer_wrote_is_refused_in_sentences() -> None:
@@ -2611,7 +2911,10 @@ def test_a_component_its_developer_wrote_is_refused_in_sentences() -> None:
         ({"name": "gauge"}, "should match pattern"),
         ({"source": "../gauge.js"}, "is a file of the agent's folder, named by its path in it"),
         ({"source": "/srv/gauge.js"}, "is a file of the agent's folder, named by its path in it"),
-        ({"source": "components/../../gauge.js"}, "is a file of the agent's folder, named by its path in it"),
+        (
+            {"source": "components/../../gauge.js"},
+            "is a file of the agent's folder, named by its path in it",
+        ),
         ({"source": "gauge.css"}, "a `.js` or `.mjs` file inside the folder"),
         ({"source": "http://elements.example.com/gauge.js"}, "is loaded over `https://`"),
         ({"source": "javascript:alert(1)"}, "is loaded over `https://`"),
@@ -2621,7 +2924,10 @@ def test_a_component_its_developer_wrote_is_refused_in_sentences() -> None:
         ({"props": props(id={"type": "string"})}, "cannot have a property named 'id'"),
         ({"props": props(tone={"enum": []})}, "an `enum` of words"),
         ({"props": props(most={"type": "number", "default": "x"})}, "default for 'most' is number"),
-        ({"props": {**props(), "required": ["label"]}}, "requires 'label', which its props do not have"),
+        (
+            {"props": {**props(), "required": ["label"]}},
+            "requires 'label', which its props do not have",
+        ),
         ({"shows": ["label"]}, "both has the property 'label' and binds through it"),
         ({"sends": ["action"]}, "cannot bind through 'action'"),
         ({"shows": ["value", "value"]}, "shows the same binding twice"),
@@ -2643,25 +2949,39 @@ def test_a_component_of_the_applications_folder_is_named_by_its_path_in_it() -> 
 
 def test_a_widgets_page_shows_an_output_with_a_component_of_its_own() -> None:
     gauge = {"name": "load", "component": "Gauge", "props": {"label": "Load"}}
-    said = agent(kind="widget", interface={"custom_components": [GAUGE], "page": {**PAGE, "outputs": [gauge]}})
+    said = agent(
+        kind="widget",
+        interface={"custom_components": [GAUGE], "page": {**PAGE, "outputs": [gauge]}},
+    )
     assert said.interface.page.outputs[0].component == "Gauge"
     for output, sentence in (
-        ({"name": "load", "component": "Dial"}, "is drawn with 'Dial': an output is one of Text, Image, Table, Chart or"),
+        (
+            {"name": "load", "component": "Dial"},
+            "is drawn with 'Dial': an output is one of Text, Image, Table, Chart or",
+        ),
         ({"name": "load", "component": "Gauge"}, "is a Gauge its schema refuses: it needs 'label'"),
         ({"name": "load", "component": "Gauge", "props": {"label": 3}}, "'label' is string"),
     ):
         with pytest.raises(AgentError, match=re.escape(sentence)):
-            agent(kind="widget", interface={"custom_components": [GAUGE], "page": {**PAGE, "outputs": [output]}})
+            agent(
+                kind="widget",
+                interface={"custom_components": [GAUGE], "page": {**PAGE, "outputs": [output]}},
+            )
     blind = {**GAUGE, "shows": [], "example": {"label": "Load"}}
     with pytest.raises(AgentError, match="which shows nothing"):
-        agent(kind="widget", interface={"custom_components": [blind], "page": {**PAGE, "outputs": [gauge]}})
+        agent(
+            kind="widget",
+            interface={"custom_components": [blind], "page": {**PAGE, "outputs": [gauge]}},
+        )
 
 
 def test_a_lent_repository_is_a_public_url_at_one_commit() -> None:
     explainer = agentspecs.agents.AGENT_CATALOGUE["code-explainer"]
     lent = explainer.permissions.computer.repository
     assert lent is not None and lent.url.startswith("https://") and len(lent.revision) == 40
-    document = yaml.safe_load(pathlib.Path(agentspecs.agents.__file__).with_name("code-explainer.yaml").read_text())
+    document = yaml.safe_load(
+        pathlib.Path(agentspecs.agents.__file__).with_name("code-explainer.yaml").read_text()
+    )
     for repository, said in (
         ({"url": "git@github.com:a/b.git", "revision": lent.revision}, "https://"),
         ({"url": lent.url, "revision": "main"}, "full commit sha"),
@@ -2745,9 +3065,15 @@ def test_the_demos_that_read_live_services_say_so_and_invent_nothing() -> None:
     assert "odoo_accounting_" in accountant and "Harbor & Pine" not in accountant
     assert "Never create, post, reconcile or delete" in accountant
     assert "search_catalog" in AGENT_CATALOGUE["shopper-anonymous-shared"].system_prompt_append
-    assert "search_earth_datagranules" in AGENT_CATALOGUE["terra-anonymous-shared"].system_prompt_append
+    assert (
+        "search_earth_datagranules"
+        in AGENT_CATALOGUE["terra-anonymous-shared"].system_prompt_append
+    )
     assert "search-flight" in AGENT_CATALOGUE["traveller-anonymous-shared"].system_prompt_append
-    assert "overture_search_places" in AGENT_CATALOGUE["traveller-anonymous-shared"].system_prompt_append
+    assert (
+        "overture_search_places"
+        in AGENT_CATALOGUE["traveller-anonymous-shared"].system_prompt_append
+    )
 
 
 def test_the_traveller_demo_finds_real_places_with_overture_in_any_city() -> None:

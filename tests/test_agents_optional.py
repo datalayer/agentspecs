@@ -41,16 +41,22 @@ def test_optional_names_the_agents_own_servers_and_skills():
         for ref in optional.get("skills") or []:
             assert ref in skills, f"{name}: optional skill {ref} is not among its skills"
         for ref in optional.get("backend_tools") or []:
-            assert ref in tools, f"{name}: optional backend tool {ref} is not among its backend_tools"
+            assert ref in tools, (
+                f"{name}: optional backend tool {ref} is not among its backend_tools"
+            )
             spec = yaml.safe_load((ROOT / "backend-tools" / f"{_base(ref)}.yaml").read_text())
-            assert spec.get("linked_accounts"), f"{name}: an optional backend tool is set up by a linked account"
+            assert spec.get("linked_accounts"), (
+                f"{name}: an optional backend tool is set up by a linked account"
+            )
         entries = (
             list(optional.get("mcp_servers") or [])
             + list(optional.get("skills") or [])
             + list(optional.get("backend_tools") or [])
         )
         for group in optional.get("at_least_one") or []:
-            assert isinstance(group, list) and len(group) >= 2, f"{name}: a group names two entries or more"
+            assert isinstance(group, list) and len(group) >= 2, (
+                f"{name}: a group names two entries or more"
+            )
             for ref in group:
                 assert entries.count(ref) == 1, f"{name}: {ref} in a group names one optional entry"
 
@@ -133,7 +139,9 @@ def test_every_agent_that_names_tavily_may_start_without_it():
     Every agent that names the server lists it optional: started whenever the key
     is there, left out without it or on an engine whose sandbox holds no secret.
     """
-    naming = [name for name, agent in _agents() if "tavily:0.0.1" in (agent.get("mcp_servers") or [])]
+    naming = [
+        name for name, agent in _agents() if "tavily:0.0.1" in (agent.get("mcp_servers") or [])
+    ]
     # 31: the five agents that folded their application reach what it named, tavily not among it.
     assert len(naming) == 31
     assert {"crawler", "web-researcher-codemode", "web-researcher", "web-researcher"} <= set(naming)
@@ -168,7 +176,9 @@ def test_linkedin_through_iam_and_its_browser_server():
     assert "social-post-linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
     for agent in ("marketer-campaigns", "marketer-anonymous-shared"):
         spec = yaml.safe_load((ROOT / "agents" / f"{agent}.yaml").read_text())
-        assert "linkedin:0.0.1" not in [c.get("server") for c in spec.get("mcp_servers") or [] if isinstance(c, dict)]
+        assert "linkedin:0.0.1" not in [
+            c.get("server") for c in spec.get("mcp_servers") or [] if isinstance(c, dict)
+        ]
         assert "LinkedIn" in spec["description"], agent
     linkedin = yaml.safe_load((ROOT / "mcp-servers" / "linkedin.yaml").read_text())
     assert linkedin["envvars"] == []
@@ -189,7 +199,13 @@ def test_the_linkedin_session_cookie_says_which_cookie_to_copy():
     assert "`li_at`" in said and "AQED" in said
     for other in ("JSESSIONID", "bcookie", "bscookie", "liap", "lidc"):
         assert other in said
-    for step in ("Chrome or Edge", "Application › Storage › Cookies", "Firefox", "Storage › Cookies", "Value"):
+    for step in (
+        "Chrome or Edge",
+        "Application › Storage › Cookies",
+        "Firefox",
+        "Storage › Cookies",
+        "Value",
+    ):
         assert step in said
     assert "sign out" in said and "about a year" in said and "password" in said
     assert spec["registrationUrl"] == "https://www.linkedin.com"
@@ -239,7 +255,13 @@ def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
     marketer = dict(_agents())["marketer"]
     servers = [_base(ref) for ref in marketer["mcp_servers"]]
     assert "bluesky" not in servers
-    assert "bluesky:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())["mcp_servers"] if isinstance(c, dict)]
+    assert "bluesky:0.0.1" not in [
+        c.get("server")
+        for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())[
+            "mcp_servers"
+        ]
+        if isinstance(c, dict)
+    ]
     assert (ROOT / "mcp-servers" / "bluesky.yaml").exists()
     for tool, action, approval in (
         ("social-read-bluesky", "read", "auto"),
@@ -261,7 +283,13 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
     """X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
     marketer = dict(_agents())["marketer"]
     assert "x" not in [_base(ref) for ref in marketer["mcp_servers"]]
-    assert "x:0.0.1" not in [c.get("server") for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())["mcp_servers"] if isinstance(c, dict)]
+    assert "x:0.0.1" not in [
+        c.get("server")
+        for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())[
+            "mcp_servers"
+        ]
+        if isinstance(c, dict)
+    ]
     assert (ROOT / "mcp-servers" / "x.yaml").exists()
     for tool, action, approval in (
         ("social-read-x", "read", "auto"),
@@ -276,7 +304,9 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
         assert spec["linked_accounts"] == ["x"] and "envvars" not in spec
         assert spec["runtime"]["package"] == "agent_runtimes.tools.social"
     (budget,) = [entry["api_budget"] for entry in marketer["guardrails"] if "api_budget" in entry]
-    assert budget["id"] == "x-api-budget" and budget["provider"] == "X" and budget["currency"] == "USD"
+    assert (
+        budget["id"] == "x-api-budget" and budget["provider"] == "X" and budget["currency"] == "USD"
+    )
     # X's pay-per-use prices (docs.x.com/x-api/getting-started/pricing, November 2026).
     assert budget["prices"] == {
         "post_read": 0.005,
@@ -285,7 +315,11 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
         "create_post": 0.015,
         "create_post_with_url": 0.200,
     }
-    assert budget["budgets"] == {"per_person_daily": 0.5, "per_person_monthly": 5.0, "platform_monthly": 100.0}
+    assert budget["budgets"] == {
+        "per_person_daily": 0.5,
+        "per_person_monthly": 5.0,
+        "platform_monthly": 100.0,
+    }
     assert budget["results"]["most"] == 20
     # Every X tool the Marketer carries is priced, each in a unit of the table.
     x_tools = {"read_x", "post_to_x", "reply_on_x", "like_on_x", "repost_on_x"}
@@ -294,7 +328,10 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
         read["unit"] for read in budget["tools"]["read_x"]["reads"].values()
     }
     assert units - {None} <= set(budget["prices"])
-    assert "X_BEARER_TOKEN" not in yaml.safe_dump(marketer["optional"]) and "read_x" in marketer["system_prompt"]
+    assert (
+        "X_BEARER_TOKEN" not in yaml.safe_dump(marketer["optional"])
+        and "read_x" in marketer["system_prompt"]
+    )
 
 
 def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
@@ -304,10 +341,19 @@ def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
     # DATALAYER_API_KEY), so that an anonymous visitor is shown the Traveller.
     # Belgian transport through the gateway, optional like Overture.
     assert traveller["mcp_servers"] == [
-        "kiwi:0.0.1", "overture:0.0.1", "belgium-transport:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1",
+        "kiwi:0.0.1",
+        "overture:0.0.1",
+        "belgium-transport:0.0.1",
+        "booking-com:0.0.1",
+        "google-maps:0.0.1",
     ]
     assert traveller["optional"] == {
-        "mcp_servers": ["overture:0.0.1", "belgium-transport:0.0.1", "booking-com:0.0.1", "google-maps:0.0.1"],
+        "mcp_servers": [
+            "overture:0.0.1",
+            "belgium-transport:0.0.1",
+            "booking-com:0.0.1",
+            "google-maps:0.0.1",
+        ],
     }
     assert "could not check restaurants and sights" in " ".join(traveller["system_prompt"].split())
     for skill in ("travel-planning:0.0.1", "fare-and-stay-comparison:0.0.1", "dining:0.0.1"):
@@ -321,7 +367,10 @@ def test_the_traveller_plans_with_kiwi_and_starts_without_booking_and_maps():
     assert servers["kiwi"]["envvars"] == [] and servers["kiwi"]["headers"] == {}
     assert servers["kiwi"]["actions"]["tools"]["search-flight"] == "read"
     assert servers["google-maps"]["envvars"] == ["GOOGLE_MAPS_API_KEY:0.0.1"]
-    assert servers["booking-com"]["envvars"] == ["BOOKING_AFFILIATE_ID:0.0.1", "BOOKING_DEMAND_API_KEY:0.0.1"]
+    assert servers["booking-com"]["envvars"] == [
+        "BOOKING_AFFILIATE_ID:0.0.1",
+        "BOOKING_DEMAND_API_KEY:0.0.1",
+    ]
     for name in ("GOOGLE_MAPS_API_KEY", "BOOKING_AFFILIATE_ID", "BOOKING_DEMAND_API_KEY"):
         assert (ROOT / "env-vars" / f"{name}.yaml").exists(), name
     prompt = " ".join(traveller["system_prompt"].split())
@@ -337,7 +386,10 @@ def test_the_marketer_mails_the_person_alone_through_datalayer():
     assert spec["module"] == "datalayer_skills.skills.email"
     assert spec["dependencies"] == ["datalayer-skills>=0.6.0"]
     assert "envvars" not in spec
-    assert "datalayer-email" in marketer["system_prompt"] and "to\n  them alone" not in marketer["system_prompt"]
+    assert (
+        "datalayer-email" in marketer["system_prompt"]
+        and "to\n  them alone" not in marketer["system_prompt"]
+    )
 
 
 def test_the_marketer_finds_stock_pictures_when_the_person_has_a_key():
@@ -366,5 +418,7 @@ def test_the_marketer_finds_stock_pictures_when_the_person_has_a_key():
         declared = yaml.safe_load((ROOT / "env-vars" / f"{name}.yaml").read_text())
         assert (declared["id"], declared["version"]) == (name, version)
     # Only the Marketer carries it: its firewall opens the web, the others' name their hosts.
-    carriers = [name for name, agent in _agents() if "image-stock:0.0.1" in (agent.get("skills") or [])]
+    carriers = [
+        name for name, agent in _agents() if "image-stock:0.0.1" in (agent.get("skills") or [])
+    ]
     assert carriers == ["marketer"]

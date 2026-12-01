@@ -70,7 +70,9 @@ def test_an_exact_egress_agent_names_hosts_on_443_and_no_wildcard(name):
 
 
 def test_the_accountant_reaches_its_odoo_through_the_gateway_and_terra_nasa():
-    accountant = yaml.safe_load((AGENTS_DIR / "accountant.yaml").read_text())["policy"]["shield"]["egress"]
+    accountant = yaml.safe_load((AGENTS_DIR / "accountant.yaml").read_text())["policy"]["shield"][
+        "egress"
+    ]
     assert "mcp.datalayer.run:443" in accountant
     assert not any("odoo" in entry for entry in accountant)
     terra = yaml.safe_load((AGENTS_DIR / "terra.yaml").read_text())["policy"]["shield"]["egress"]
@@ -148,7 +150,9 @@ def test_the_firewall_schema_is_agent_shields_own_verbatim():
         return tuple(int(piece) for piece in version.split(".")[:3])
 
     if parts(installed) < parts(policies.SHIELD_FIREWALL_SCHEMA_SOURCE_VERSION):
-        pytest.skip(f"the carried firewall schema is agent-shield {policies.SHIELD_FIREWALL_SCHEMA_SOURCE_VERSION}'s")
+        pytest.skip(
+            f"the carried firewall schema is agent-shield {policies.SHIELD_FIREWALL_SCHEMA_SOURCE_VERSION}'s"
+        )
     carried = json.loads(policies.SHIELD_FIREWALL_SCHEMA_PATH.read_text())
     assert carried == firewall.firewall_json_schema()
     # And every agent's rules are ones the package's own model takes.

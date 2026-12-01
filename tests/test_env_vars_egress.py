@@ -28,7 +28,9 @@ PLACEHOLDER = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
 def _specs(kind: str) -> dict[str, dict]:
-    return {path.stem: yaml.safe_load(path.read_text()) for path in sorted((ROOT / kind).glob("*.yaml"))}
+    return {
+        path.stem: yaml.safe_load(path.read_text()) for path in sorted((ROOT / kind).glob("*.yaml"))
+    }
 
 
 def _egress() -> dict[str, dict]:
@@ -50,7 +52,11 @@ def test_an_egress_names_hosts_a_header_and_a_prefix_and_nothing_else():
 
 def test_the_variables_that_say_where_they_are_sent():
     assert _egress() == {
-        "GITHUB_TOKEN": {"hosts": ["api.github.com"], "header": "Authorization", "prefix": "Bearer "},
+        "GITHUB_TOKEN": {
+            "hosts": ["api.github.com"],
+            "header": "Authorization",
+            "prefix": "Bearer ",
+        },
     }
 
 

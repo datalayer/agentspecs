@@ -316,9 +316,7 @@ class TeamMember(BaseModel):
     )
     name: str = Field(
         default="",
-        description=(
-            "Display name. Falls back to the agent it names, then to `id`."
-        ),
+        description=("Display name. Falls back to the agent it names, then to `id`."),
     )
     role: TeamRole = Field(
         default=TeamRole.CONTRIBUTOR,
@@ -384,7 +382,14 @@ class TeamMember(BaseModel):
                     f"member {self.id!r} is a harness: its tools are its own and the "
                     "Shield lends it the team's MCP, never `tools` or `mcpServer`"
                 )
-        if not self.ref and not self.agent and not self.server and not self.harness and not self.name and not self.goal:
+        if (
+            not self.ref
+            and not self.agent
+            and not self.server
+            and not self.harness
+            and not self.name
+            and not self.goal
+        ):
             raise ValueError(
                 f"member {self.id!r} needs a `ref` into the agent catalogue, an "
                 f"`agent` from the agent catalogue, a `server` from the MCP "
@@ -413,7 +418,11 @@ class TeamMember(BaseModel):
     @property
     def display_name(self) -> str:
         """What to show a person: the name, what it references, or the id."""
-        return self.name or (self.ref or self.agent or self.server or self.harness).split(":")[0] or self.id
+        return (
+            self.name
+            or (self.ref or self.agent or self.server or self.harness).split(":")[0]
+            or self.id
+        )
 
 
 class TeamSupervisor(BaseModel):
@@ -655,8 +664,7 @@ class TeamSpec(BaseModel):
             raise ValueError(f"team {self.id!r} enters at {self.entry!r}, which is not a member")
         if self.entry in servers:
             raise ValueError(
-                f"team {self.id!r} enters at {self.entry!r}, a server: "
-                "a person talks to an agent"
+                f"team {self.id!r} enters at {self.entry!r}, a server: a person talks to an agent"
             )
         for member in self.agents:
             for link in member.talks_to:
@@ -673,7 +681,9 @@ class TeamSpec(BaseModel):
         self.execution_order()
         return self
 
-    def _link_fits(self, member: TeamMember, link: TeamLink, ids: set, servers: set, harnesses: set) -> None:
+    def _link_fits(
+        self, member: TeamMember, link: TeamLink, ids: set, servers: set, harnesses: set
+    ) -> None:
         """A link names another member of the team, over the protocol that fits it."""
         if link.member not in ids:
             raise ValueError(

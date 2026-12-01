@@ -105,8 +105,12 @@ class BattleContestant(_Strict):
     """One side of a Battle: a scene of the catalogue played whole, or one agent."""
 
     id: str = Field(..., description="Its id in the Battle: `blue`, `red`, `left`…")
-    name: str = Field(default="", description="The name the audience sees; the id, capitalised, when unsaid")
-    scene: str = Field(default="", description="A scene of the catalogue, `id` or `id:version`, played whole")
+    name: str = Field(
+        default="", description="The name the audience sees; the id, capitalised, when unsaid"
+    )
+    scene: str = Field(
+        default="", description="A scene of the catalogue, `id` or `id:version`, played whole"
+    )
     agent: str = Field(default="", description="An agent of the catalogue, `id` or `id:version`")
     runs_in: Optional[Literal["browser", "runtime"]] = Field(
         default=None, description="For an agent: where it runs; a scene's cast says it"
@@ -188,7 +192,9 @@ class BattleReferee(_Strict):
         if self.decides_by is BattleDecision.MEASURE and not self.measure:
             raise ValueError("a referee that decides by `measure` names the Guard that measures")
         if self.decides_by is not BattleDecision.MEASURE and self.measure:
-            raise ValueError(f"a referee that decides by `{self.decides_by.value}` names no measure")
+            raise ValueError(
+                f"a referee that decides by `{self.decides_by.value}` names no measure"
+            )
         return self
 
 
@@ -201,8 +207,14 @@ class BattleEval(_Strict):
     evals all pass, else the result shows what failed and no winner.
     """
 
-    eval: str = Field(..., description="An eval of the catalogue, `id` or `id:version`: `contains`, `max-duration`, `llm-judge`…")
-    config: Dict[str, Any] = Field(default_factory=dict, description="What the evaluator is given: `expected_output`, `max_duration_ms`, `rubric`, `threshold`")
+    eval: str = Field(
+        ...,
+        description="An eval of the catalogue, `id` or `id:version`: `contains`, `max-duration`, `llm-judge`…",
+    )
+    config: Dict[str, Any] = Field(
+        default_factory=dict,
+        description="What the evaluator is given: `expected_output`, `max_duration_ms`, `rubric`, `threshold`",
+    )
     says: str = Field(default="", description="What passing confirms, in a sentence")
 
     @field_validator("says")
@@ -226,7 +238,9 @@ class BattleSpec(_Strict):
     description: str = Field(default="", description="What the Battle shows")
     variant: BattleVariant = Field(..., description="`race`, `game` or `challenge`")
     goal: str = Field(..., description="What every contestant is told, in the same words")
-    clock_seconds: int = Field(..., description=f"How long it may run, at least {MIN_CLOCK_SECONDS}")
+    clock_seconds: int = Field(
+        ..., description=f"How long it may run, at least {MIN_CLOCK_SECONDS}"
+    )
     contestants: List[BattleContestant] = Field(..., description="Two or more")
     referee: BattleReferee = Field(..., description="How the winner is decided")
     arena: Optional[BattleArena] = Field(
@@ -254,7 +268,9 @@ class BattleSpec(_Strict):
     @classmethod
     def _a_clock(cls, seconds: int) -> int:
         if seconds < MIN_CLOCK_SECONDS:
-            raise ValueError(f"a Battle's clock is at least {MIN_CLOCK_SECONDS} seconds, not {seconds}")
+            raise ValueError(
+                f"a Battle's clock is at least {MIN_CLOCK_SECONDS} seconds, not {seconds}"
+            )
         return seconds
 
     @field_validator("contestants")
@@ -276,7 +292,9 @@ class BattleSpec(_Strict):
                 f"not `{self.referee.decides_by.value}`"
             )
         if self.variant is BattleVariant.GAME and self.arena is None:
-            raise ValueError("a game names its arena: " + ", ".join(arena.value for arena in SCORED_ARENAS))
+            raise ValueError(
+                "a game names its arena: " + ", ".join(arena.value for arena in SCORED_ARENAS)
+            )
         if self.variant is BattleVariant.GAME and self.arena not in SCORED_ARENAS:
             raise ValueError(
                 f"a game is played in an arena that keeps a score, {', '.join(sorted(a.value for a in SCORED_ARENAS))}; "
@@ -306,7 +324,9 @@ def _check_references(battle: BattleSpec) -> None:
 
     def versioned(ref: str, found: Any, what: str) -> None:
         if found is None:
-            raise BattleError(f"battle {battle.id!r} names {what} {ref!r}, which is not in the catalogue")
+            raise BattleError(
+                f"battle {battle.id!r} names {what} {ref!r}, which is not in the catalogue"
+            )
         base, _, version = ref.rpartition(":")
         if base and "." in version and found.version != version:
             raise BattleError(
@@ -318,7 +338,9 @@ def _check_references(battle: BattleSpec) -> None:
             versioned(contestant.scene, get_scene(contestant.scene), "a scene")
         else:
             versioned(contestant.agent, get_agent(contestant.agent), "an agent")
-        said = override_model_problem(contestant.overrides, f"battle {battle.id!r}'s contestant {contestant.id!r}")
+        said = override_model_problem(
+            contestant.overrides, f"battle {battle.id!r}'s contestant {contestant.id!r}"
+        )
         if said:
             raise BattleError(said)
         if contestant.decision_model:
@@ -371,7 +393,9 @@ def load_raw_battles(directory: Optional[Path] = None) -> Dict[str, Dict[str, An
 
 def load_battles(directory: Optional[Path] = None, check: bool = True) -> Dict[str, BattleSpec]:
     """Every Battle of a directory, validated; with `check`, its references too."""
-    battles = {identity: BattleSpec(**battle) for identity, battle in load_raw_battles(directory).items()}
+    battles = {
+        identity: BattleSpec(**battle) for identity, battle in load_raw_battles(directory).items()
+    }
     if check:
         for battle in battles.values():
             _check_references(battle)
@@ -389,7 +413,11 @@ def get_battle(battle_id: str) -> Optional[BattleSpec]:
 
 def list_battles(variant: Optional[BattleVariant] = None) -> List[BattleSpec]:
     """Every Battle, or those of one variant."""
-    return [battle for battle in BATTLE_CATALOGUE.values() if variant is None or battle.variant is variant]
+    return [
+        battle
+        for battle in BATTLE_CATALOGUE.values()
+        if variant is None or battle.variant is variant
+    ]
 
 
 __all__ = [

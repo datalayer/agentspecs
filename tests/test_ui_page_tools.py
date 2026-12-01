@@ -85,7 +85,12 @@ PAGE_UIS = {
     "page-react-flow": (
         "functional-analyst",
         "functional-analyst-anonymous-shared",
-        ["reactFlowListShapes", "reactFlowInsertShape", "reactFlowLinkShapes", "reactFlowMoveShape"],
+        [
+            "reactFlowListShapes",
+            "reactFlowInsertShape",
+            "reactFlowLinkShapes",
+            "reactFlowMoveShape",
+        ],
     ),
 }
 
@@ -115,7 +120,11 @@ def test_a_page_ui_goes_in_the_conversation_and_hands_its_tools_with_the_chats_e
     # In the conversation by default; in a side panel where an agent places it.
     assert [p.value for p in spec.placements] == ["message", "right", "left"]
     assert spec.header is None
-    assert sorted(spec.contributions.points) == ["agent.chat.extras", "reactor.ui.renderer", "reactor.ui.toolBinding"]
+    assert sorted(spec.contributions.points) == [
+        "agent.chat.extras",
+        "reactor.ui.renderer",
+        "reactor.ui.toolBinding",
+    ]
 
 
 @pytest.mark.parametrize("ui_id", sorted(PAGE_UIS))
@@ -125,7 +134,17 @@ def test_a_page_tool_set_names_its_tools_and_nothing_else(ui_id):
     assert tools["toolset"] == PAGE_UIS[ui_id][2]
     assert "page" in tools["tags"] and "frontend" in tools["tags"]
     # The handlers are the page's: a set carries no code, no address and no schema of its own.
-    assert set(tools) == {"id", "version", "name", "description", "tags", "enabled", "toolset", "icon", "emoji"}
+    assert set(tools) == {
+        "id",
+        "version",
+        "name",
+        "description",
+        "tags",
+        "enabled",
+        "toolset",
+        "icon",
+        "emoji",
+    }
 
 
 @pytest.mark.parametrize("ui_id", sorted(PAGE_UIS))
@@ -162,7 +181,9 @@ def test_only_the_agents_that_name_a_page_ui_name_its_set():
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
         for ui_id in PAGE_UIS:
-            assert (ui_id in sets) == (ui_id in plugins), f"{path.stem}: {ui_id} is named on one side only"
+            assert (ui_id in sets) == (ui_id in plugins), (
+                f"{path.stem}: {ui_id} is named on one side only"
+            )
 
 
 @pytest.mark.parametrize("ui_id", sorted(PAGE_UIS))
@@ -193,7 +214,10 @@ def test_the_public_demo_has_it_and_builds_from_its_example_only(ui_id):
 
 
 def test_the_accountant_reads_before_it_writes_over_the_persons_cells():
-    for spec in (raw("agents", "accountant")["system_prompt"], raw("agents", "accountant-anonymous-shared")["system_prompt_append"]):
+    for spec in (
+        raw("agents", "accountant")["system_prompt"],
+        raw("agents", "accountant-anonymous-shared")["system_prompt_append"],
+    ):
         said = " ".join(spec.split())
         assert "sheetReadRange before" in said
         assert "=SUM(" in said
@@ -264,5 +288,8 @@ def test_a_sheet_is_built_a_step_a_response(where):
     assert "Build the sheet in as few responses as you can" in said, name
     assert "making all the calls of a step together in one response" in said, name
     assert "sheetCreate and sheetWriteRange in one response" in said, name
-    assert f"then sheetFormatRange, sidePanelOpen if the panel is closed, and {header} in the next" in said, name
+    assert (
+        f"then sheetFormatRange, sidePanelOpen if the panel is closed, and {header} in the next"
+        in said
+    ), name
     assert "Keep single calls for later edits" in said, name

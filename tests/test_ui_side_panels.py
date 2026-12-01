@@ -118,12 +118,16 @@ def test_what_may_go_in_a_side_panel_says_so():
     assert refused == [
         "The UI plugin Trial balance ('trial-balance') does not go in the chat's right: in its message only."
     ]
-    assert ui.ui_choices_problems(
-        [{"plugin": "page-deck", "placement": "right", "tab": "Slides"}], to_ship=True
-    ) == []
-    assert "names a `tab`" in ui.ui_choices_problems(
-        [{"plugin": "chat", "tab": "Conversation"}], to_ship=True
-    )[0]
+    assert (
+        ui.ui_choices_problems(
+            [{"plugin": "page-deck", "placement": "right", "tab": "Slides"}], to_ship=True
+        )
+        == []
+    )
+    assert (
+        "names a `tab`"
+        in ui.ui_choices_problems([{"plugin": "chat", "tab": "Conversation"}], to_ship=True)[0]
+    )
 
 
 @pytest.mark.parametrize(
@@ -200,7 +204,9 @@ def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
     # The Analyst's demo now opens the live notebook and uses its cell tools.
     analyst_demo = raw("agents", "data-analyst-anonymous-shared")
     # Since e9fb357 the notebook is a tab of the right panel, beside the conversation.
-    assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo["ui"]
+    assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo[
+        "ui"
+    ]
     assert analyst_demo["interface"]["layout"] == "chat"
     analyst_words = " ".join(analyst_demo["system_prompt_append"].split())
     assert "notebookReadAllCells" in analyst_words and "notebookInsertCell" in analyst_words
@@ -276,7 +282,13 @@ def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
         " ".join(agent["system_prompt"].split()),
         " ".join(demo["system_prompt_append"].split()),
     ):
-        for tool in ("spacesList", "spacesListItems", "spacesListItemsOfType", "spacesOpenItem", "spacesSaveItem"):
+        for tool in (
+            "spacesList",
+            "spacesListItems",
+            "spacesListItemsOfType",
+            "spacesOpenItem",
+            "spacesSaveItem",
+        ):
             assert tool in words, f"{agent_id} is not told {tool}"
         assert "Document tab" in words
 
@@ -289,4 +301,6 @@ def test_only_the_agents_that_name_spaces_name_its_ui():
             continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
-        assert ("spaces" in sets) == ("spaces" in plugins), f"{path.stem}: spaces is named on one side only"
+        assert ("spaces" in sets) == ("spaces" in plugins), (
+            f"{path.stem}: spaces is named on one side only"
+        )

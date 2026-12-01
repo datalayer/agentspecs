@@ -41,17 +41,30 @@ PROVIDER_VIA = ("ai-inference", "direct")
 class ModelProvider(BaseModel):
     """Specification for a model provider."""
 
-    id: str = Field(..., description="Provider id, what a model spec's `provider` names (e.g. 'anthropic')")
+    id: str = Field(
+        ..., description="Provider id, what a model spec's `provider` names (e.g. 'anthropic')"
+    )
     version: str = Field(default="0.0.1", description="Specification version")
     name: str = Field(..., description="Display name")
-    description: str = Field(default="", description="What the provider is, and what is worth knowing before choosing it")
+    description: str = Field(
+        default="", description="What the provider is, and what is worth knowing before choosing it"
+    )
     website: str = Field(default="", description="The provider's product page")
     docs_url: str = Field(default="", description="The provider's documentation")
     terms_url: str = Field(default="", description="The terms of service a call is made under")
     privacy_url: str = Field(default="", description="The provider's privacy policy")
-    data_usage_url: Optional[str] = Field(default=None, description="What the provider says about the data a request carries (retention, training), when it has a page for it")
-    hosting: str = Field(default="cloud", description="Where the model runs: 'cloud' (the provider's) or 'local' (the user's machine)")
-    via: str = Field(..., description="How a runtime's call reaches the provider: 'ai-inference' (through Datalayer's inference service, which holds the account, metered in credits) or 'direct' (the agent calls the provider itself with the person's own key, the models' required_env_vars)")
+    data_usage_url: Optional[str] = Field(
+        default=None,
+        description="What the provider says about the data a request carries (retention, training), when it has a page for it",
+    )
+    hosting: str = Field(
+        default="cloud",
+        description="Where the model runs: 'cloud' (the provider's) or 'local' (the user's machine)",
+    )
+    via: str = Field(
+        ...,
+        description="How a runtime's call reaches the provider: 'ai-inference' (through Datalayer's inference service, which holds the account, metered in credits) or 'direct' (the agent calls the provider itself with the person's own key, the models' required_env_vars)",
+    )
 
 
 def _load_provider_specs(providers_dir: Optional[Path] = None) -> List[ModelProvider]:
@@ -62,11 +75,17 @@ def _load_provider_specs(providers_dir: Optional[Path] = None) -> List[ModelProv
             data = yaml.safe_load(f) or {}
         spec = ModelProvider(**data)
         if spec.hosting not in PROVIDER_HOSTING:
-            raise ValueError(f"{yaml_file.name}: unknown hosting {spec.hosting!r}; one of {list(PROVIDER_HOSTING)}")
+            raise ValueError(
+                f"{yaml_file.name}: unknown hosting {spec.hosting!r}; one of {list(PROVIDER_HOSTING)}"
+            )
         if spec.via not in PROVIDER_VIA:
-            raise ValueError(f"{yaml_file.name}: unknown via {spec.via!r}; one of {list(PROVIDER_VIA)}")
+            raise ValueError(
+                f"{yaml_file.name}: unknown via {spec.via!r}; one of {list(PROVIDER_VIA)}"
+            )
         if spec.id != yaml_file.stem:
-            raise ValueError(f"{yaml_file.name}: the file is named for id {yaml_file.stem!r}, the spec says {spec.id!r}")
+            raise ValueError(
+                f"{yaml_file.name}: the file is named for id {yaml_file.stem!r}, the spec says {spec.id!r}"
+            )
         specs.append(spec)
     return specs
 

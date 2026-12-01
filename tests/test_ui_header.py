@@ -79,11 +79,16 @@ def test_a_header_ui_is_calm_named_and_set_by_its_own_tool(plugin):
     # drop-downs with every run.
     assert spec.contributions.slots == ["agent.chatHeader"]
     choices = [item for item in header.items if item.kind is ui.UiHeaderItemKind.CHOICE]
-    assert spec.contributions.points == ["agent.chat.extras", *(["agent.runProps"] if choices else [])]
+    assert spec.contributions.points == [
+        "agent.chat.extras",
+        *(["agent.runProps"] if choices else []),
+    ]
 
 
 def test_the_three_kinds_and_the_four_displays_are_all_shown_by_a_seed_agent():
-    items = [item for _, header in HEADERS.values() for item in ui.UI_CATALOGUE[header].header.items]
+    items = [
+        item for _, header in HEADERS.values() for item in ui.UI_CATALOGUE[header].header.items
+    ]
     assert {item.kind for item in items} == set(ui.UiHeaderItemKind)
     assert {item.display for item in items if item.display} == set(ui.UiHeaderDisplay)
 
@@ -120,13 +125,22 @@ def test_the_tool_takes_one_argument_per_item_it_sets():
     assert list(parameters["properties"]) == ["basket", "budget", "approval"]
     basket = parameters["properties"]["basket"]
     assert list(basket["properties"]) == ["value", "label", "tone", "visible"]
-    assert basket["properties"]["tone"]["enum"] == ["neutral", "accent", "success", "attention", "danger"]
+    assert basket["properties"]["tone"]["enum"] == [
+        "neutral",
+        "accent",
+        "success",
+        "attention",
+        "danger",
+    ]
     assert list(parameters["properties"]["approval"]["properties"]) == ["label", "tone", "visible"]
     assert parameters["properties"]["budget"]["enum"] == ["none", "50", "100", "250"]
     meter = ui.header_tool_parameters(ui.UI_CATALOGUE["earth-header"].header)["properties"]["cloud"]
     assert list(meter["properties"]) == ["value", "max", "label", "tone", "visible"]
     # A button is set by nobody.
-    assert "profile" not in ui.header_tool_parameters(ui.UI_CATALOGUE["notebook-header"].header)["properties"]
+    assert (
+        "profile"
+        not in ui.header_tool_parameters(ui.UI_CATALOGUE["notebook-header"].header)["properties"]
+    )
 
 
 def test_a_choice_is_told_to_the_agent_in_a_sentence():
@@ -148,16 +162,35 @@ def test_a_choice_is_told_to_the_agent_in_a_sentence():
     "spec,why",
     [
         ({**_good(), "placements": ["footer", "header"]}, "its first placement is `header`"),
-        ({**_good(), "header": {**_good()["header"], "tool": "set_basket"}}, "is named 'set_shop_header'"),
-        ({**_good(), "header": {**_good()["header"], "tool": None, "when": None}}, "names the frontend tool"),
-        ({**_good(), "header": {**_good()["header"], "items": _good()["header"]["items"] * 2}}, "at most 3"),
+        (
+            {**_good(), "header": {**_good()["header"], "tool": "set_basket"}},
+            "is named 'set_shop_header'",
+        ),
+        (
+            {**_good(), "header": {**_good()["header"], "tool": None, "when": None}},
+            "names the frontend tool",
+        ),
+        (
+            {**_good(), "header": {**_good()["header"], "items": _good()["header"]["items"] * 2}},
+            "at most 3",
+        ),
         (_with_item({"id": "Basket"}), "not a header item id"),
         (_with_item({"display": None}), "does not say how it is drawn"),
         (_with_item({"unit": "%"}), "is no meter"),
         (_with_item({"message": "Hello"}), "takes no `message`"),
         (_with_item({"default": "75"}, 1), "not one of its options"),
         (_with_item({"options": [{"id": "a", "label": "A"}]}, 1), "two options at least"),
-        (_with_item({"says": None, "default": None, "options": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}]}, 1), "tells the agent nothing"),
+        (
+            _with_item(
+                {
+                    "says": None,
+                    "default": None,
+                    "options": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}],
+                },
+                1,
+            ),
+            "tells the agent nothing",
+        ),
         (_with_item({"kind": "action"}, 2), "takes no `display`"),
         (_with_item({"kind": "action", "display": None}, 2), "says nothing"),
         (_with_item({"colour": "red"}), "Extra inputs"),
@@ -169,8 +202,16 @@ def test_a_header_refuses(spec, why):
 
 
 def test_a_header_of_buttons_alone_takes_no_tool():
-    button = {"id": "go", "kind": "action", "label": "Go", "description": "Asks to go.", "message": "Go."}
+    button = {
+        "id": "go",
+        "kind": "action",
+        "label": "Go",
+        "description": "Asks to go.",
+        "message": "Go.",
+    }
     alone = {**_good(), "supersedes": [], "header": {"items": [button]}}
     assert ui.UiSpec.model_validate(alone).header.tool is None
     with pytest.raises(ValidationError, match="takes no `tool`"):
-        ui.UiSpec.model_validate({**alone, "header": {"tool": "set_shop_header", "items": [button]}})
+        ui.UiSpec.model_validate(
+            {**alone, "header": {"tool": "set_shop_header", "items": [button]}}
+        )

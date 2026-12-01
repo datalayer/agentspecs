@@ -207,7 +207,9 @@ class SessionLine(_Strict):
     harness: Optional[str] = Field(description="Its harness when the agent is one; null otherwise")
     owner: Owner
     state: SessionState
-    turns: int = Field(ge=0, description="The person's turns in the file: up to the last complete one")
+    turns: int = Field(
+        ge=0, description="The person's turns in the file: up to the last complete one"
+    )
     title: str = Field(max_length=TITLE_LIMIT)
     archived: bool
     lineage: Lineage
@@ -249,7 +251,9 @@ class EntryLine(_Strict):
     @classmethod
     def _a_kind(cls, value: str) -> str:
         if value not in ENTRY_KINDS:
-            raise ValueError(f"the record does not have the kind {value!r}: one of {', '.join(ENTRY_KINDS)}")
+            raise ValueError(
+                f"the record does not have the kind {value!r}: one of {', '.join(ENTRY_KINDS)}"
+            )
         return value
 
 
@@ -336,7 +340,9 @@ def parse_line(value: Any, *, line: int = 1) -> Line:
     if model is EntryLine:
         kind = value.get("kind")
         if kind not in ENTRY_KINDS:
-            raise SessionFileError(refusal("unknown_kind", line=line, kind=kind, kinds=", ".join(ENTRY_KINDS)))
+            raise SessionFileError(
+                refusal("unknown_kind", line=line, kind=kind, kinds=", ".join(ENTRY_KINDS))
+            )
         if not str(value.get("at") or "").strip():
             raise SessionFileError(refusal("entry_without_at", line=line))
     try:
@@ -348,7 +354,11 @@ def parse_line(value: Any, *, line: int = 1) -> Line:
 def within_caps(size: int, entries: int) -> Optional[str]:
     """The sentence that refuses a file over the caps, or ``None``."""
     if size > MAX_BYTES or entries > MAX_ENTRIES:
-        return refusal("too_large", entries=f"{entries:,}".replace(",", " "), megabytes=round(size / (1024 * 1024)))
+        return refusal(
+            "too_large",
+            entries=f"{entries:,}".replace(",", " "),
+            megabytes=round(size / (1024 * 1024)),
+        )
     return None
 
 
@@ -356,7 +366,11 @@ def json_schema() -> Dict[str, object]:
     """The JSON Schema of a line of the file: one of the three."""
     defs: Dict[str, Any] = {}
     one_of = []
-    for name, model in (("SessionLine", SessionLine), ("EntryLine", EntryLine), ("TeamLine", TeamLine)):
+    for name, model in (
+        ("SessionLine", SessionLine),
+        ("EntryLine", EntryLine),
+        ("TeamLine", TeamLine),
+    ):
         schema = model.model_json_schema(ref_template="#/$defs/{model}")
         defs.update(schema.pop("$defs", {}))
         defs[name] = schema

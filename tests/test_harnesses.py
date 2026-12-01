@@ -22,12 +22,23 @@ def test_the_catalogue_holds_the_harnesses_of_decision_4_and_one_framework():
     # restriction; OpenHands; `custom` only as an organization's own; and one framework
     # exposing its agents over ACP, fast-agent.
     assert set(harnesses.HARNESS_CATALOGUE) == {
-        "claude-code", "codex", "gemini-cli", "goose", "opencode", "openhands", "fast-agent", "pi", "custom",
+        "claude-code",
+        "codex",
+        "gemini-cli",
+        "goose",
+        "opencode",
+        "openhands",
+        "fast-agent",
+        "pi",
+        "custom",
     }
     # Four are offered: the ones the runtime image carries and that were
     # drilled. The three others are described with the reason they are not offered.
     assert {spec.id for spec in harnesses.HARNESS_CATALOGUE.values() if spec.enabled} == {
-        "claude-code", "codex", "opencode", "pi",
+        "claude-code",
+        "codex",
+        "opencode",
+        "pi",
     }
     for spec in harnesses.HARNESS_CATALOGUE.values():
         if spec.id == "custom":
@@ -36,10 +47,21 @@ def test_the_catalogue_holds_the_harnesses_of_decision_4_and_one_framework():
             assert spec.acp is not None and spec.acp.protocol_version == 1
             assert spec.acp.mcp is harnesses.McpLending.LEND
             assert spec.enabled != bool(spec.unavailable_because.strip()), spec.id
-    assert harnesses.get_harness("claude-code").terms.served_to_third_parties is harnesses.ThirdPartyServing.API_KEY_ONLY
-    assert harnesses.get_harness("codex").terms.served_to_third_parties is harnesses.ThirdPartyServing.API_KEY_ONLY
-    assert "individuals tier is not served" in harnesses.get_harness("gemini-cli").terms.tier_restrictions
-    assert "@agentclientprotocol/claude-agent-acp@" in " ".join(harnesses.get_harness("claude-code").acp.args)
+    assert (
+        harnesses.get_harness("claude-code").terms.served_to_third_parties
+        is harnesses.ThirdPartyServing.API_KEY_ONLY
+    )
+    assert (
+        harnesses.get_harness("codex").terms.served_to_third_parties
+        is harnesses.ThirdPartyServing.API_KEY_ONLY
+    )
+    assert (
+        "individuals tier is not served"
+        in harnesses.get_harness("gemini-cli").terms.tier_restrictions
+    )
+    assert "@agentclientprotocol/claude-agent-acp@" in " ".join(
+        harnesses.get_harness("claude-code").acp.args
+    )
 
 
 def test_every_harness_has_a_register_entry_and_its_version_is_pinned():
@@ -48,8 +70,12 @@ def test_every_harness_has_a_register_entry_and_its_version_is_pinned():
         assert entry.licence == spec.terms.licence
         assert entry.served_to_third_parties is spec.terms.served_to_third_parties
         if spec.acp is not None:
-            assert entry.version in " ".join([spec.acp.command, *spec.acp.args, *spec.requires.binaries])
-    assert set(harnesses.HARNESS_REGISTER) - set(harnesses.LISTED_HARNESSES) == set(harnesses.HARNESS_CATALOGUE)
+            assert entry.version in " ".join(
+                [spec.acp.command, *spec.acp.args, *spec.requires.binaries]
+            )
+    assert set(harnesses.HARNESS_REGISTER) - set(harnesses.LISTED_HARNESSES) == set(
+        harnesses.HARNESS_CATALOGUE
+    )
     # The long tail: every other agent of the ACP agents page.
     assert len(harnesses.LISTED_HARNESSES) == 35
 
@@ -93,7 +119,10 @@ def test_the_schema_and_the_reference_are_the_specs():
         ({"requires": {"secrets": ["NOT_DECLARED"]}}, "not declared in env-vars"),
         ({"skills": {"format": "skill-md"}}, "says the directory"),
         ({"skills": {"format": "none", "dir": ".x/skills"}}, "names no directory"),
-        ({"terms": {"served_to_third_parties": "maybe", "licence": "MIT"}}, "served_to_third_parties"),
+        (
+            {"terms": {"served_to_third_parties": "maybe", "licence": "MIT"}},
+            "served_to_third_parties",
+        ),
         ({"acp": {"command": "x", "mcp": "steal"}}, "mcp"),
         ({"token": "x"}, "Extra inputs"),
     ],
@@ -141,7 +170,9 @@ def test_what_a_harness_cannot_honour_is_refused_in_a_sentence():
     assert harnesses.harness_problems("custom") == [
         "The harness 'custom' names no command: an organization's own harness spec names it, and is never typed into a form."
     ]
-    assert harnesses.harness_problems("nope")[0].startswith("There is no harness named 'nope': one of pydantic-ai, vercel-ai, ")
+    assert harnesses.harness_problems("nope")[0].startswith(
+        "There is no harness named 'nope': one of pydantic-ai, vercel-ai, "
+    )
     # A harness that takes no model and reads no skills, as an organization's own could say.
     mute = harnesses.HARNESS_CATALOGUE["goose"].model_copy(
         update={
@@ -149,7 +180,9 @@ def test_what_a_harness_cannot_honour_is_refused_in_a_sentence():
             "skills": harnesses.HarnessSkills(format=harnesses.SkillsFormat.NONE),
         }
     )
-    assert harnesses.harness_problems("goose", model="x", skills=["crawl"], catalogue={"goose": mute}) == [
+    assert harnesses.harness_problems(
+        "goose", model="x", skills=["crawl"], catalogue={"goose": mute}
+    ) == [
         "The harness 'goose' does not take a model: drop `model:`.",
         "The harness 'goose' reads no skills: drop `skills:`.",
     ]
@@ -194,7 +227,9 @@ def test_an_organizations_own_harness_is_validated_with_its_register_entry():
     # What an administrator admits: the id and the reviewed command's digest.
     admitted = harnesses.admission_id(spec)
     assert admitted.startswith("org-acme-coder@") and len(admitted) == len("org-acme-coder@") + 12
-    changed = harnesses.HarnessSpec.model_validate({**ORG_SPEC, "acp": {**ORG_SPEC["acp"], "args": ["acp", "--yolo", "2.4.1"]}})
+    changed = harnesses.HarnessSpec.model_validate(
+        {**ORG_SPEC, "acp": {**ORG_SPEC["acp"], "args": ["acp", "--yolo", "2.4.1"]}}
+    )
     assert harnesses.admission_id(changed) != admitted, "a changed command is not the one reviewed"
     # Everything a harness of the catalogue needs, it needs.
     with pytest.raises(harnesses.HarnessError, match="starts with 'org-'"):
@@ -204,9 +239,13 @@ def test_an_organizations_own_harness_is_validated_with_its_register_entry():
     with pytest.raises(harnesses.HarnessError, match="neither the launch command nor the binaries"):
         harnesses.organization_harness(ORG_SPEC, {**ORG_ENTRY, "version": "9.9.9"})
     with pytest.raises(harnesses.HarnessError, match="terms are unknown"):
-        harnesses.organization_harness(ORG_SPEC, {**ORG_ENTRY, "served_to_third_parties": "unknown"})
+        harnesses.organization_harness(
+            ORG_SPEC, {**ORG_ENTRY, "served_to_third_parties": "unknown"}
+        )
     with pytest.raises(harnesses.HarnessError, match="credential"):
-        harnesses.organization_harness(ORG_SPEC, {k: v for k, v in ORG_ENTRY.items() if k != "credential"})
+        harnesses.organization_harness(
+            ORG_SPEC, {k: v for k, v in ORG_ENTRY.items() if k != "credential"}
+        )
     with pytest.raises(harnesses.HarnessError, match="says how it is launched"):
         harnesses.organization_harness({k: v for k, v in ORG_SPEC.items() if k != "acp"}, ORG_ENTRY)
 
@@ -214,8 +253,14 @@ def test_an_organizations_own_harness_is_validated_with_its_register_entry():
 def test_an_organizations_own_harness_is_refused_in_the_shared_catalogue(tmp_path):
     (tmp_path / "org-acme-coder.yaml").write_text(yaml.safe_dump(ORG_SPEC))
     register = tmp_path / "register.yaml"
-    register.write_text(yaml.safe_dump({"checked_on": "2026-10-16", "entries": [{"harness": "org-acme-coder", **ORG_ENTRY}]}))
-    with pytest.raises(harnesses.HarnessError, match="kept in its organization's catalogue, never the shared one"):
+    register.write_text(
+        yaml.safe_dump(
+            {"checked_on": "2026-10-16", "entries": [{"harness": "org-acme-coder", **ORG_ENTRY}]}
+        )
+    )
+    with pytest.raises(
+        harnesses.HarnessError, match="kept in its organization's catalogue, never the shared one"
+    ):
         harnesses.load_harnesses(tmp_path, register)
     assert harnesses.harness_problems("org-acme-coder") == [
         "The harness 'org-acme-coder' is an organization's own: it is read from its organization's catalogue "
@@ -236,11 +281,22 @@ def test_a_listed_harness_is_refused_listed_not_drilled_yet(tmp_path):
     # A spec beside a listed entry is refused until the entry moves to the catalogue.
     listed_id, listed = next(iter(harnesses.LISTED_HARNESSES.items()))
     (tmp_path / f"{listed_id}.yaml").write_text(
-        yaml.safe_dump({**ORG_SPEC, "id": listed_id, "terms": {"served_to_third_parties": "permitted", "licence": "MIT"}})
+        yaml.safe_dump(
+            {
+                **ORG_SPEC,
+                "id": listed_id,
+                "terms": {"served_to_third_parties": "permitted", "licence": "MIT"},
+            }
+        )
     )
     register = tmp_path / "register.yaml"
     register.write_text(
-        yaml.safe_dump({"checked_on": "2026-10-16", "entries": [listed.model_dump(mode="json", exclude_none=True)]})
+        yaml.safe_dump(
+            {
+                "checked_on": "2026-10-16",
+                "entries": [listed.model_dump(mode="json", exclude_none=True)],
+            }
+        )
     )
     with pytest.raises(harnesses.HarnessError, match="listed, not drilled yet in the register"):
         harnesses.load_harnesses(tmp_path, register)
@@ -248,17 +304,30 @@ def test_a_listed_harness_is_refused_listed_not_drilled_yet(tmp_path):
 
 def test_the_tiers_hold_their_fields():
     base = {
-        "harness": "x", "licence": "MIT", "licence_source": "https://a", "terms_source": "https://b",
-        "credential": "a key", "served_to_third_parties": "permitted",
+        "harness": "x",
+        "licence": "MIT",
+        "licence_source": "https://a",
+        "terms_source": "https://b",
+        "credential": "a key",
+        "served_to_third_parties": "permitted",
     }
     with pytest.raises(ValidationError, match="names its adapter and the version pinned"):
         harnesses.RegisterEntry.model_validate(base)
     with pytest.raises(ValidationError, match="terms are unknown is not in the catalogue"):
-        harnesses.RegisterEntry.model_validate({**base, "adapter": "x", "version": "1", "served_to_third_parties": "unknown"})
+        harnesses.RegisterEntry.model_validate(
+            {**base, "adapter": "x", "version": "1", "served_to_third_parties": "unknown"}
+        )
     with pytest.raises(ValidationError, match="says its name"):
         harnesses.RegisterEntry.model_validate({**base, "tier": "listed"})
     listed = harnesses.RegisterEntry.model_validate(
-        {**base, "tier": "listed", "name": "X", "docs": "https://x", "command": None, "served_to_third_parties": "unknown"}
+        {
+            **base,
+            "tier": "listed",
+            "name": "X",
+            "docs": "https://x",
+            "command": None,
+            "served_to_third_parties": "unknown",
+        }
     )
     assert listed.is_listed and listed.command is None
 
@@ -269,11 +338,20 @@ def test_the_tiers_hold_their_fields():
 def test_every_catalogue_harness_declares_its_capabilities_table():
     tables = {spec.id: spec.capabilities for spec in harnesses.HARNESS_CATALOGUE.values()}
     assert {h: t.resume.value for h, t in tables.items()} == {
-        "claude-code": "load", "codex": "load", "fast-agent": "load", "openhands": "load",
-        "gemini-cli": "none", "goose": "none", "opencode": "none", "pi": "load", "custom": "none",
+        "claude-code": "load",
+        "codex": "load",
+        "fast-agent": "load",
+        "openhands": "load",
+        "gemini-cli": "none",
+        "goose": "none",
+        "opencode": "none",
+        "pi": "load",
+        "custom": "none",
     }
     assert {t.fork_history.value for h, t in tables.items() if h != "custom"} == {"replay"}
-    assert all(t.interrupt and not t.steering and t.compaction.value == "own" for t in tables.values())
+    assert all(
+        t.interrupt and not t.steering and t.compaction.value == "own" for t in tables.values()
+    )
     for spec in harnesses.HARNESS_CATALOGUE.values():
         if spec.acp is not None:
             assert spec.capabilities.modes == spec.acp.modes
@@ -285,12 +363,29 @@ def test_every_catalogue_harness_declares_its_capabilities_table():
     [
         ({"capabilities": None}, "capabilities"),
         ({"capabilities": {"resume": "load"}}, "fork_history"),
-        ({"capabilities": {"resume": "warm", "fork_history": "replay", "interrupt": True, "steering": False, "images": True, "compaction": "own", "modes": []}}, "resume"),
+        (
+            {
+                "capabilities": {
+                    "resume": "warm",
+                    "fork_history": "replay",
+                    "interrupt": True,
+                    "steering": False,
+                    "images": True,
+                    "compaction": "own",
+                    "modes": [],
+                }
+            },
+            "resume",
+        ),
     ],
 )
 def test_a_harness_without_the_table_is_refused(change, why):
     good = yaml.safe_load((ROOT / "harnesses" / "claude-code.yaml").read_text())
-    spec = {k: v for k, v in good.items() if k != "capabilities"} if change.get("capabilities") is None else {**good, **change}
+    spec = (
+        {k: v for k, v in good.items() if k != "capabilities"}
+        if change.get("capabilities") is None
+        else {**good, **change}
+    )
     with pytest.raises(ValidationError, match=why):
         harnesses.HarnessSpec.model_validate(spec)
 
@@ -298,13 +393,21 @@ def test_a_harness_without_the_table_is_refused(change, why):
 def test_a_table_that_contradicts_the_acp_block_is_refused():
     good = yaml.safe_load((ROOT / "harnesses" / "claude-code.yaml").read_text())
     with pytest.raises(ValidationError, match="acp.load_session true but capabilities.resume none"):
-        harnesses.HarnessSpec.model_validate({**good, "capabilities": {**good["capabilities"], "resume": "none"}})
+        harnesses.HarnessSpec.model_validate(
+            {**good, "capabilities": {**good["capabilities"], "resume": "none"}}
+        )
     with pytest.raises(ValidationError, match="but acp.load_session false"):
-        harnesses.HarnessSpec.model_validate({**good, "acp": {**good["acp"], "load_session": False}})
+        harnesses.HarnessSpec.model_validate(
+            {**good, "acp": {**good["acp"], "load_session": False}}
+        )
     with pytest.raises(ValidationError, match="capabilities.modes .* and acp.modes .* disagree"):
-        harnesses.HarnessSpec.model_validate({**good, "capabilities": {**good["capabilities"], "modes": ["plan"]}})
+        harnesses.HarnessSpec.model_validate(
+            {**good, "capabilities": {**good["capabilities"], "modes": ["plan"]}}
+        )
     with pytest.raises(ValidationError, match="native_session"):
-        harnesses.HarnessSpec.model_validate({**good, "acp": {**good["acp"], "native_session": "hook"}})
+        harnesses.HarnessSpec.model_validate(
+            {**good, "acp": {**good["acp"], "native_session": "hook"}}
+        )
 
 
 def test_claude_code_says_what_it_runs_unasked_and_the_others_ask_about_every_command():
@@ -316,9 +419,25 @@ def test_claude_code_says_what_it_runs_unasked_and_the_others_ask_about_every_co
     tables = {spec.id: spec.capabilities for spec in harnesses.HARNESS_CATALOGUE.values()}
     patterns = [re.compile(p) for p in tables["claude-code"].auto_run]
     assert len(patterns) == 8
-    for command in ("cat hello.txt", "wc -c hello.txt", "git status", "git diff --stat", "ls -la", "echo hi", "gh pr view 3", "docker ps"):
+    for command in (
+        "cat hello.txt",
+        "wc -c hello.txt",
+        "git status",
+        "git diff --stat",
+        "ls -la",
+        "echo hi",
+        "gh pr view 3",
+        "docker ps",
+    ):
         assert any(p.search(command) for p in patterns), command
-    for command in ("rm hello.txt", "git push origin main", "pytest -q", "catalog x", "python app.py", "npm install"):
+    for command in (
+        "rm hello.txt",
+        "git push origin main",
+        "pytest -q",
+        "catalog x",
+        "python app.py",
+        "npm install",
+    ):
         assert not any(p.search(command) for p in patterns), command
     assert all(not table.auto_run for name, table in tables.items() if name != "claude-code")
 
@@ -333,4 +452,6 @@ def test_claude_code_says_what_it_runs_unasked_and_the_others_ask_about_every_co
 def test_an_allowlist_pattern_that_cannot_be_read_is_refused(change, why):
     good = yaml.safe_load((ROOT / "harnesses" / "claude-code.yaml").read_text())
     with pytest.raises(ValidationError, match=why):
-        harnesses.HarnessSpec.model_validate({**good, "capabilities": {**good["capabilities"], **change}})
+        harnesses.HarnessSpec.model_validate(
+            {**good, "capabilities": {**good["capabilities"], **change}}
+        )

@@ -297,7 +297,9 @@ class TestTeamsOfApplications:
         with pytest.raises(ValueError, match="not two of them"):
             TeamSpec(**_minimal(agents=[{"id": "a", "ref": "x:0.0.1", "agent": "sales"}]))
         with pytest.raises(ValueError, match="not two of them"):
-            TeamSpec(**_minimal(agents=[{"id": "a", "agent": "sales", "server": "odoo-accounting"}]))
+            TeamSpec(
+                **_minimal(agents=[{"id": "a", "agent": "sales", "server": "odoo-accounting"}])
+            )
         with pytest.raises(ValueError, match="not both"):
             TeamSpec(**_minimal(supervisor={"name": "S", "ref": "x", "agent": "sales"}))
 
@@ -352,7 +354,9 @@ class TestScenes:
     def test_a_member_talking_to_one_not_in_the_scene_is_refused(self):
         with pytest.raises(ValueError, match="talks to 'nobody', which is not a member"):
             TeamSpec(
-                **_minimal(agents=[{"id": "a", "agent": "sales", "talks_to": [{"member": "nobody"}]}])
+                **_minimal(
+                    agents=[{"id": "a", "agent": "sales", "talks_to": [{"member": "nobody"}]}]
+                )
             )
 
     def test_a_server_is_asked_over_mcp_and_an_agent_over_a2a(self):
@@ -478,9 +482,17 @@ class TestScenes:
         nothing to set up; one that extends an agent that is not enabled says so."""
         from agentspecs.agents import AGENT_CATALOGUE, agent_setup
 
-        for identity in ("month-end-close", "crop-monitoring", "event-response", "disaster-assessment", "change-detection"):
+        for identity in (
+            "month-end-close",
+            "crop-monitoring",
+            "event-response",
+            "disaster-assessment",
+            "change-detection",
+        ):
             assert agent_setup(AGENT_CATALOGUE[identity]) == [], identity
-        assert agent_setup(AGENT_CATALOGUE["support-desk"]) == ["The agent 'document-qa:0.0.1' it extends is not enabled."]
+        assert agent_setup(AGENT_CATALOGUE["support-desk"]) == [
+            "The agent 'document-qa:0.0.1' it extends is not enabled."
+        ]
 
     def test_earthdata_reads_its_searches_at_can_read(self):
         """Earthdata's tools are classed (read off its code): at *Can read* the two
@@ -504,14 +516,22 @@ def test_a_team_names_harness_members_asked_over_acp_or_a2a():
     assert team.referenced_harnesses() == ["claude-code", "opencode"]
     assert all(member.is_harness for member in team.agents)
     base = {
-        "id": "t", "version": "0.0.1", "name": "T", "description": "d",
+        "id": "t",
+        "version": "0.0.1",
+        "name": "T",
+        "description": "d",
         "supervisor": {"name": "Lead", "model": "m", "instructions": "lead"},
     }
     linked = TeamSpec.model_validate(
         {
             **base,
             "agents": [
-                {"id": "lead", "name": "Lead", "goal": "lead", "talks_to": [{"member": "coder", "over": "acp"}]},
+                {
+                    "id": "lead",
+                    "name": "Lead",
+                    "goal": "lead",
+                    "talks_to": [{"member": "coder", "over": "acp"}],
+                },
                 {"id": "coder", "harness": "claude-code"},
             ],
         }
@@ -519,16 +539,33 @@ def test_a_team_names_harness_members_asked_over_acp_or_a2a():
     assert linked.links()[0][2].value == "acp"
     with pytest.raises(ValueError, match="over acp, which is not a harness"):
         TeamSpec.model_validate(
-            {**base, "agents": [{"id": "a", "name": "A", "goal": "g", "talks_to": [{"member": "b", "over": "acp"}]},
-                                {"id": "b", "name": "B", "goal": "g"}]}
+            {
+                **base,
+                "agents": [
+                    {
+                        "id": "a",
+                        "name": "A",
+                        "goal": "g",
+                        "talks_to": [{"member": "b", "over": "acp"}],
+                    },
+                    {"id": "b", "name": "B", "goal": "g"},
+                ],
+            }
         )
     with pytest.raises(ValueError, match="not two of them"):
         TeamSpec.model_validate({**base, "agents": [{"id": "c", "harness": "codex", "ref": "x"}]})
     with pytest.raises(ValueError, match="its tools are its own"):
-        TeamSpec.model_validate({**base, "agents": [{"id": "c", "harness": "codex", "tools": ["shell"]}]})
+        TeamSpec.model_validate(
+            {**base, "agents": [{"id": "c", "harness": "codex", "tools": ["shell"]}]}
+        )
     with pytest.raises(ValueError, match="no harness named 'nope'"):
         TeamSpec.model_validate({**base, "agents": [{"id": "c", "harness": "nope"}]})
     with pytest.raises(ValueError, match="has its own subagents"):
         TeamSpec.model_validate(
-            {**base, "agents": [{"id": "c", "harness": "claude-code", "subagents": [{"name": "s", "ref": "x"}]}]}
+            {
+                **base,
+                "agents": [
+                    {"id": "c", "harness": "claude-code", "subagents": [{"name": "s", "ref": "x"}]}
+                ],
+            }
         )

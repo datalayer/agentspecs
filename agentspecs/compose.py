@@ -86,12 +86,14 @@ def merge_lists(parent: list[Any], child: list[Any]) -> list[Any]:
         if isinstance(entry, str) and entry.startswith(REMOVE_PREFIX)
     }
     additions = [
-        entry
-        for entry in child
-        if not (isinstance(entry, str) and entry.startswith(REMOVE_PREFIX))
+        entry for entry in child if not (isinstance(entry, str) and entry.startswith(REMOVE_PREFIX))
     ]
     merged = merge_onto(list(parent), additions)
-    return [entry for entry in merged if _identity(entry)[1] not in removals or _identity(entry)[0] == "value"]
+    return [
+        entry
+        for entry in merged
+        if _identity(entry)[1] not in removals or _identity(entry)[0] == "value"
+    ]
 
 
 def merge_keyed(parent: list[Any], child: list[Any], key: str) -> list[Any]:
@@ -121,21 +123,15 @@ def merge_spec(parent: dict[str, Any], child: dict[str, Any]) -> dict[str, Any]:
         if value is None:
             merged.pop(field, None)
         elif field in KEYED_FIELDS and isinstance(value, list):
-            merged[field] = merge_keyed(
-                list(inherited or []), value, KEYED_FIELDS[field]
-            )
+            merged[field] = merge_keyed(list(inherited or []), value, KEYED_FIELDS[field])
         elif isinstance(value, list):
             merged[field] = merge_lists(
                 list(inherited) if isinstance(inherited, list) else [], value
             )
         elif field == "system_prompt_prepend":
-            merged["system_prompt"] = (
-                f"{value}\n\n{parent.get('system_prompt', '')}".strip()
-            )
+            merged["system_prompt"] = f"{value}\n\n{parent.get('system_prompt', '')}".strip()
         elif field == "system_prompt_append":
-            merged["system_prompt"] = (
-                f"{parent.get('system_prompt', '')}\n\n{value}".strip()
-            )
+            merged["system_prompt"] = f"{parent.get('system_prompt', '')}\n\n{value}".strip()
         else:
             merged[field] = merge_onto(inherited, value) if field in parent else value
 
@@ -182,16 +178,12 @@ def resolve_spec(
 
     for include in spec.get("includes") or []:
         fragment = _lookup(str(include), fragments, "Fragment")
-        resolved = merge_spec(
-            resolved, {k: v for k, v in fragment.items() if k != "id"}
-        )
+        resolved = merge_spec(resolved, {k: v for k, v in fragment.items() if k != "id"})
 
     parent_ref = spec.get("extends")
     if parent_ref:
         parent = _lookup(str(parent_ref), specs, "Parent spec")
-        parent_resolved = resolve_spec(
-            parent, specs, fragments, _seen=(*seen, identity)
-        )
+        parent_resolved = resolve_spec(parent, specs, fragments, _seen=(*seen, identity))
         # The parent is applied over this spec's fragments, so what the parent
         # chain says with `!replace` and `!remove` reaches them too. Resolving
         # the parent consumed those markers; they are read again from the
@@ -235,9 +227,7 @@ def _list_directives(
                 replaced.add(field)
             for entry in entries:
                 if isinstance(entry, str) and entry.startswith(REMOVE_PREFIX):
-                    removed.setdefault(field, set()).add(
-                        _key_of(entry[len(REMOVE_PREFIX) :])
-                    )
+                    removed.setdefault(field, set()).add(_key_of(entry[len(REMOVE_PREFIX) :]))
 
     current: Optional[dict[str, Any]] = spec
     for _ in range(MAX_EXTENDS_DEPTH + 1):
@@ -245,9 +235,7 @@ def _list_directives(
             break
         read(current)
         for include in current.get("includes") or []:
-            fragment = fragments.get(_key_of(str(include))) or fragments.get(
-                str(include)
-            )
+            fragment = fragments.get(_key_of(str(include))) or fragments.get(str(include))
             if fragment is not None:
                 read(fragment)
         parent_ref = current.get("extends")

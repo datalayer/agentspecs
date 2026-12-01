@@ -6,7 +6,13 @@
 
 import pytest
 
-from agentspecs.agents import AGENT_CATALOGUE, AgentError, agent_problems, parse_agent, resolve_agent
+from agentspecs.agents import (
+    AGENT_CATALOGUE,
+    AgentError,
+    agent_problems,
+    parse_agent,
+    resolve_agent,
+)
 
 
 def _desk(voice: object) -> object:
@@ -21,7 +27,19 @@ def test_every_agent_that_says_a_voice_says_one_of_the_catalogue():
 
 
 def test_a_voice_of_the_catalogue_speaking_its_language_is_taken():
-    assert agent_problems(_desk({"enabled": True, "output": "always", "voice": "kokoro-ff-siwis", "language": "fr-FR"})) == []
+    assert (
+        agent_problems(
+            _desk(
+                {
+                    "enabled": True,
+                    "output": "always",
+                    "voice": "kokoro-ff-siwis",
+                    "language": "fr-FR",
+                }
+            )
+        )
+        == []
+    )
     # Unsaid, the voice is the language's first: nothing to check.
     assert agent_problems(_desk({"enabled": True})) == []
 
@@ -30,7 +48,10 @@ def test_a_voice_of_the_catalogue_speaking_its_language_is_taken():
     "block, said",
     [
         ({"enabled": True, "voice": "kokoro-lessac"}, "There is no voice named 'kokoro-lessac'"),
-        ({"enabled": True, "voice": "kokoro-ff-siwis", "language": "en-US"}, "does not speak en-US"),
+        (
+            {"enabled": True, "voice": "kokoro-ff-siwis", "language": "en-US"},
+            "does not speak en-US",
+        ),
     ],
 )
 def test_a_voice_the_catalogue_refuses_is_said(block, said):
@@ -51,4 +72,3 @@ def test_a_wrong_voice_is_refused_in_a_sentence(block, said):
     with pytest.raises(AgentError, match="^desk: ") as raised:
         _desk(block)
     assert said in str(raised.value)
-

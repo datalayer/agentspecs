@@ -10,13 +10,12 @@ holding it always with show_trip_map, and the map plugin both bring.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import yaml
 
 from agentspecs.actions import classes_of, connection_tool_classes, server_specs
-
 from agentspecs.mcp_servers import MCP_SERVERS_DIR
-
-from pathlib import Path
 
 ROOT = Path(MCP_SERVERS_DIR).parent
 TOOLS = ("overture_search_places", "overture_place_details", "overture_place_categories")
@@ -39,7 +38,9 @@ def test_the_server_is_the_gateways_overture_toolset() -> None:
 
 def test_its_tools_only_read_as_a_connection_and_on_the_gateway() -> None:
     for tool in TOOLS:
-        assert [str(getattr(c, "value", c)) for c in connection_tool_classes("overture", tool)] == ["read"]
+        assert [str(getattr(c, "value", c)) for c in connection_tool_classes("overture", tool)] == [
+            "read"
+        ]
         assert [str(getattr(c, "value", c)) for c in classes_of(f"datalayer.{tool}")] == ["read"]
     assert set(server_specs()["overture"]["actions"]["tools"]) == set(TOOLS)
 
@@ -58,7 +59,11 @@ def test_the_traveller_holds_it_optional_with_its_map() -> None:
 
 def test_the_map_card_and_its_plugin() -> None:
     tool = _spec("backend-tools", "show-trip-map")
-    assert tool["runtime"] == {"language": "python", "package": "agent_runtimes.tools.cards", "method": "show_trip_map"}
+    assert tool["runtime"] == {
+        "language": "python",
+        "package": "agent_runtimes.tools.cards",
+        "method": "show_trip_map",
+    }
     assert tool["action"] == "read"
     assert [ui["plugin"] for ui in tool["ui"]] == ["trip-map"]
     plugin = _spec("ui", "trip-map")

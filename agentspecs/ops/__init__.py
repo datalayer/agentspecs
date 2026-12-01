@@ -64,7 +64,9 @@ class OpTrigger(str, Enum):
 class OpSupervisor(BaseModel):
     """What coordinates the agents of an Op."""
 
-    model: str = Field(..., description="The model that supervises, as the model catalogue names it")
+    model: str = Field(
+        ..., description="The model that supervises, as the model catalogue names it"
+    )
     instructions: str = Field(
         default="",
         description="How the agents are sequenced, and what is done when something unexpected happens",
@@ -74,10 +76,18 @@ class OpSupervisor(BaseModel):
 class OpGuards(BaseModel):
     """The Guards of an Op, by the stage they run at."""
 
-    preflight: List[str] = Field(default_factory=list, description="Is this Op allowed and properly configured?")
-    in_flight: List[str] = Field(default_factory=list, description="Is the work staying within policy and bounds?")
-    post_run: List[str] = Field(default_factory=list, description="Is the output correct, safe and ready for action?")
-    continuous: List[str] = Field(default_factory=list, description="Is quality improving, degrading or drifting?")
+    preflight: List[str] = Field(
+        default_factory=list, description="Is this Op allowed and properly configured?"
+    )
+    in_flight: List[str] = Field(
+        default_factory=list, description="Is the work staying within policy and bounds?"
+    )
+    post_run: List[str] = Field(
+        default_factory=list, description="Is the output correct, safe and ready for action?"
+    )
+    continuous: List[str] = Field(
+        default_factory=list, description="Is quality improving, degrading or drifting?"
+    )
 
     def by_stage(self) -> Dict[GuardStage, List[str]]:
         """The Guards, by stage."""
@@ -104,9 +114,7 @@ class OpSpec(BaseModel):
     description: str = Field(default="", description="The outcome the Op produces")
     owner: str = Field(..., description="The person or the group accountable for the outcome")
     goal: str = Field(default="", description="What a run is asked to achieve")
-    agents: List[str] = Field(
-        ..., description="The agents that do the work, `id` or `id:version`"
-    )
+    agents: List[str] = Field(..., description="The agents that do the work, `id` or `id:version`")
     frames: List[str] = Field(
         default_factory=list,
         description="Frames applied at the workflow level, beyond what its agents carry (their `context`)",

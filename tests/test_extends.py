@@ -53,7 +53,13 @@ def test_ui_plugins_are_summed_agents_first() -> None:
 
 
 def test_a_same_plugin_is_the_childs_in_place() -> None:
-    agent = {"ui": [{"plugin": "books-header"}, {"plugin": "page-sheet", "placement": "right", "tab": "Sheet"}, {"plugin": "notices"}]}
+    agent = {
+        "ui": [
+            {"plugin": "books-header"},
+            {"plugin": "page-sheet", "placement": "right", "tab": "Sheet"},
+            {"plugin": "notices"},
+        ]
+    }
     app = {"ui": [{"plugin": "chat"}, {"plugin": "page-sheet", "placement": "left"}]}
     merged = merge_app_onto_agent(agent, app)
     # Replaced whole, where the agent's stood: the agent's `tab` is not carried.
@@ -93,7 +99,11 @@ def test_suggestions_are_summed_each_once() -> None:
     app = {"suggestions": [{"text": "Present it"}, {"text": "Print it"}]}
     merged = merge_app_onto_agent(agent, app)
     # No identity key: the same object is the same suggestion.
-    assert merged["suggestions"] == [{"text": "Draft a deck"}, {"text": "Present it"}, {"text": "Print it"}]
+    assert merged["suggestions"] == [
+        {"text": "Draft a deck"},
+        {"text": "Present it"},
+        {"text": "Print it"},
+    ]
 
 
 def test_objects_are_known_by_id_then_name() -> None:
@@ -116,7 +126,13 @@ def test_mappings_merge_by_the_same_rule() -> None:
 
 
 def test_scalars_are_the_childs_unless_it_says_nothing() -> None:
-    agent = {"id": "deck-writer", "name": "Deck Writer", "model": "bedrock:a", "goal": "Decks", "enabled": False}
+    agent = {
+        "id": "deck-writer",
+        "name": "Deck Writer",
+        "model": "bedrock:a",
+        "goal": "Decks",
+        "enabled": False,
+    }
     app = {"id": "deck-maker", "name": "Deck Maker", "model": "", "goal": "  ", "enabled": True}
     merged = merge_app_onto_agent(agent, app)
     assert merged["id"] == "deck-maker"
@@ -153,7 +169,15 @@ def test_deck_maker_over_the_deck_writer() -> None:
     flat = resolve_agent(written)
     # The Deck Writer lists no UI plugin: Deck Maker is drawn with its own.
     assert [choice.plugin for choice in flat.ui] == ["chat"]
-    assert flat.tags == ["personal-assistant", "agent-worker", "decks", "presentations", "reactor", "example", "battle"]
+    assert flat.tags == [
+        "personal-assistant",
+        "agent-worker",
+        "decks",
+        "presentations",
+        "reactor",
+        "example",
+        "battle",
+    ]
     assert flat.model == parent["model"]
     assert flat.id == "deck-maker" and flat.name == "Deck Maker"
     assert flat.emoji == written.emoji
@@ -206,7 +230,6 @@ def test_an_agent_extends_another_under_its_own_frames() -> None:
     assert resolve_agent(written).skills[: len(parent["skills"])] == parent["skills"]
 
 
-
 def test_an_agent_that_extends_nothing_is_itself() -> None:
     agent = parse_agent({"id": "t", "name": "T", "system_prompt": "Hello"})
     assert parent_of(agent) is None
@@ -221,18 +244,26 @@ def test_every_agent_of_the_catalogue_is_said_over_its_parent() -> None:
         flat = resolve_agent(written)
         plugins = [choice.plugin for choice in flat.ui]
         assert len(plugins) == len(set(plugins)), identity
-        assert plugins[: len(parent.get("ui") or [])] == [choice["plugin"] for choice in parent.get("ui") or []], identity
+        assert plugins[: len(parent.get("ui") or [])] == [
+            choice["plugin"] for choice in parent.get("ui") or []
+        ], identity
         assert flat.id == written.id and flat.kind == written.kind, identity
 
 
 def test_the_same_object_is_known_whatever_the_order_of_its_keys() -> None:
     agent = {"suggestions": [{"text": "Present it", "emoji": "🎬"}]}
     app = {"suggestions": [{"emoji": "🎬", "text": "Present it"}]}
-    assert merge_app_onto_agent(agent, app)["suggestions"] == [{"emoji": "🎬", "text": "Present it"}]
+    assert merge_app_onto_agent(agent, app)["suggestions"] == [
+        {"emoji": "🎬", "text": "Present it"}
+    ]
 
 
 def test_null_resets_what_the_agent_says() -> None:
-    agent = {"memory": "mem0", "ui": [{"plugin": "books-header"}], "policy": {"shield": {"egress": ["*"]}, "kept": True}}
+    agent = {
+        "memory": "mem0",
+        "ui": [{"plugin": "books-header"}],
+        "policy": {"shield": {"egress": ["*"]}, "kept": True},
+    }
     app = {"memory": None, "ui": None, "policy": {"shield": None}}
     assert merge_app_onto_agent(agent, app) == {"policy": {"kept": True}}
 
@@ -244,7 +275,9 @@ def test_an_empty_list_adds_nothing() -> None:
 
 
 def test_an_agent_keeps_null_apart_from_unsaid() -> None:
-    agent = parse_agent({"id": "m", "name": "M", "extends": "marketer:0.0.1", "memory": None, "ui": None})
+    agent = parse_agent(
+        {"id": "m", "name": "M", "extends": "marketer:0.0.1", "memory": None, "ui": None}
+    )
     assert agent.resets == ["memory", "ui"]
     assert agent.memory == "" and agent.ui == []
     # Written back as it was said.
@@ -272,7 +305,12 @@ def test_memory_tags_protocols_and_empty_texts_are_inherited() -> None:
 
 
 def test_a_public_demo_resets_its_parents_memory() -> None:
-    for identity in ("marketer-anonymous-shared", "shopper-anonymous-shared", "terra-anonymous-shared", "traveller-anonymous-shared"):
+    for identity in (
+        "marketer-anonymous-shared",
+        "shopper-anonymous-shared",
+        "terra-anonymous-shared",
+        "traveller-anonymous-shared",
+    ):
         written = get_agent(identity)
         assert written is not None and "memory" in written.resets, identity
         assert resolve_agent(written).memory == "", identity
@@ -282,27 +320,57 @@ def test_a_decision_is_said_over_its_parent_too() -> None:
     written = get_agent("data-quality")
     parent = parent_of(written)
     assert written is not None and parent is not None and written.kind.value == "decision"
-    assert [c.plugin for c in resolve_agent(written).ui] == [c["plugin"] for c in parent["ui"]] + ["app-page"]
+    assert [c.plugin for c in resolve_agent(written).ui] == [c["plugin"] for c in parent["ui"]] + [
+        "app-page"
+    ]
 
 
 def test_a_childs_lists_add_up_ui_included() -> None:
-    parent = {"id": "p", "ui": [{"plugin": "books-header"}, {"plugin": "page-sheet", "tab": "Sheet"}], "skills": ["crawl:0.0.1"]}
-    child = {"id": "c", "extends": "p", "ui": [{"plugin": "page-sheet", "placement": "left"}, {"plugin": "notices"}], "skills": ["pdf:0.0.1"]}
+    parent = {
+        "id": "p",
+        "ui": [{"plugin": "books-header"}, {"plugin": "page-sheet", "tab": "Sheet"}],
+        "skills": ["crawl:0.0.1"],
+    }
+    child = {
+        "id": "c",
+        "extends": "p",
+        "ui": [{"plugin": "page-sheet", "placement": "left"}, {"plugin": "notices"}],
+        "skills": ["pdf:0.0.1"],
+    }
     resolved = resolve_spec(child, {"p": parent, "c": child}, {})
-    assert resolved["ui"] == [{"plugin": "books-header"}, {"plugin": "page-sheet", "placement": "left"}, {"plugin": "notices"}]
+    assert resolved["ui"] == [
+        {"plugin": "books-header"},
+        {"plugin": "page-sheet", "placement": "left"},
+        {"plugin": "notices"},
+    ]
     assert resolved["skills"] == ["crawl:0.0.1", "pdf:0.0.1"]
 
 
 def test_a_childs_markers_still_replace_and_remove() -> None:
     parent = {"ui": [{"plugin": "books-header"}, {"plugin": "notices"}], "tags": ["a", "b"]}
     assert merge_spec(parent, {"ui": ["!remove notices"]})["ui"] == [{"plugin": "books-header"}]
-    assert merge_spec(parent, {"ui": ["!replace", {"plugin": "chat"}]})["ui"] == [{"plugin": "chat"}]
+    assert merge_spec(parent, {"ui": ["!replace", {"plugin": "chat"}]})["ui"] == [
+        {"plugin": "chat"}
+    ]
     assert merge_spec(parent, {"tags": ["!remove a", "c"]})["tags"] == ["b", "c"]
 
 
 def test_a_child_resets_with_null_and_merges_mappings() -> None:
-    parent = {"memory": "mem0", "ui": [{"plugin": "x"}], "policy": {"shield": {"egress": ["a.com"]}, "kept": True}, "description": "Parent"}
-    merged = merge_spec(parent, {"memory": None, "ui": None, "policy": {"shield": {"egress": ["b.com"]}}, "description": ""})
+    parent = {
+        "memory": "mem0",
+        "ui": [{"plugin": "x"}],
+        "policy": {"shield": {"egress": ["a.com"]}, "kept": True},
+        "description": "Parent",
+    }
+    merged = merge_spec(
+        parent,
+        {
+            "memory": None,
+            "ui": None,
+            "policy": {"shield": {"egress": ["b.com"]}},
+            "description": "",
+        },
+    )
     assert "memory" not in merged and "ui" not in merged
     assert merged["policy"] == {"shield": {"egress": ["a.com", "b.com"]}, "kept": True}
     assert merged["description"] == "Parent"
@@ -311,7 +379,10 @@ def test_a_child_resets_with_null_and_merges_mappings() -> None:
 def test_a_ref_and_an_object_naming_the_same_server_are_one_entry() -> None:
     parent = {"mcp_servers": ["earthdata:0.0.1", "tavily:0.0.1"]}
     child = {"mcp_servers": [{"server": "earthdata:0.0.1", "access": "write"}]}
-    assert merge_spec(parent, child)["mcp_servers"] == [{"server": "earthdata:0.0.1", "access": "write"}, "tavily:0.0.1"]
+    assert merge_spec(parent, child)["mcp_servers"] == [
+        {"server": "earthdata:0.0.1", "access": "write"},
+        "tavily:0.0.1",
+    ]
 
 
 def test_system_prompt_append_needs_a_parent() -> None:

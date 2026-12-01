@@ -215,7 +215,9 @@ def test_a_provider_file_is_named_for_its_id(tmp_path):
     (tmp_path / "other.yaml").write_text('id: "other"\nname: Other\nhosting: cloud\n')
     with pytest.raises(Exception, match="via"):
         _load_provider_specs(tmp_path)
-    (tmp_path / "other.yaml").write_text('id: "other"\nname: Other\nhosting: cloud\nvia: carrier-pigeon\n')
+    (tmp_path / "other.yaml").write_text(
+        'id: "other"\nname: Other\nhosting: cloud\nvia: carrier-pigeon\n'
+    )
     with pytest.raises(ValueError, match="carrier-pigeon"):
         _load_provider_specs(tmp_path)
 

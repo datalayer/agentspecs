@@ -52,10 +52,30 @@ import json
 import re
 from enum import Enum
 from pathlib import Path
-from typing import Annotated, Any, Dict, List, Literal, Mapping, Optional, Sequence, Tuple, Union, get_args
+from typing import (
+    Annotated,
+    Any,
+    Dict,
+    List,
+    Literal,
+    Mapping,
+    Optional,
+    Sequence,
+    Tuple,
+    Union,
+    get_args,
+)
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 from pydantic.json_schema import SkipJsonSchema
 
 from ..actions import (
@@ -107,9 +127,7 @@ ASSISTANT_AVATAR_ID = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 #: The 3D model an avatar of kind ``model3d`` shows when it names no ``url``:
 #: RobotExpressive, by Tomás Laulhé (Quaternius), CC0 1.0, with Don McCurdy's
 #: facial morph targets, from the three.js repository at r170, served by jsDelivr.
-DEFAULT_AVATAR_MODEL_URL = (
-    "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
-)
+DEFAULT_AVATAR_MODEL_URL = "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
 
 #: What a 3D avatar's ``url`` may be: an https address of a glTF model.
 AVATAR_MODEL_URL = r"https://[^\s]+\.(?:glb|gltf)(?:[?#][^\s]*)?"
@@ -307,7 +325,9 @@ class AgentConnection(_Strict):
 
 _PAP_DOMAIN = re.compile(r"^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 _PAP_SCOPE = re.compile(r"^[\x21\x23-\x5b\x5d-\x7e]{1,128}$")
-_PAP_EXTENSION = re.compile(r"^(?:[a-z][a-z0-9_-]{0,63}|[a-z0-9.-]+\.[a-z]{2,63}/[a-z0-9_.-]{1,64})$")
+_PAP_EXTENSION = re.compile(
+    r"^(?:[a-z][a-z0-9_-]{0,63}|[a-z0-9.-]+\.[a-z]{2,63}/[a-z0-9_.-]{1,64})$"
+)
 
 
 #: The Personal Agent Protocol profiles Datalayer speaks: `draft-01` names
@@ -378,7 +398,9 @@ class AgentPapConnection(_Strict):
     """
 
     id: str = Field(..., description="Stable within the agent: `orders`")
-    company: str = Field(..., description="The company's domain, as discovery takes it: `example.com`")
+    company: str = Field(
+        ..., description="The company's domain, as discovery takes it: `example.com`"
+    )
     access: Access = Field(default=Access.READ, description="How far: `read`, or `write`")
     acts_as: ActsAs = Field(
         default=ActsAs.USER,
@@ -396,7 +418,9 @@ class AgentPapConnection(_Strict):
             "offers is read from its issuer (`grant_types_supported`, Mediated from its `poppy.json`)"
         ),
     )
-    extensions: List[str] = Field(default_factory=list, description="Extensions it uses: `operations`")
+    extensions: List[str] = Field(
+        default_factory=list, description="Extensions it uses: `operations`"
+    )
 
     @field_validator("id")
     @classmethod
@@ -428,9 +452,13 @@ class AgentPapConnection(_Strict):
     @model_validator(mode="after")
     def _coherent(self) -> "AgentPapConnection":
         if not self.interfaces or len(set(self.interfaces)) != len(self.interfaces):
-            raise ValueError(f"the connection {self.id!r} reaches the company in at least one way, each once")
+            raise ValueError(
+                f"the connection {self.id!r} reaches the company in at least one way, each once"
+            )
         if not self.sign_in or len(set(self.sign_in)) != len(self.sign_in):
-            raise ValueError(f"the connection {self.id!r} accepts at least one sign-in mode, each once")
+            raise ValueError(
+                f"the connection {self.id!r} accepts at least one sign-in mode, each once"
+            )
         if PapInterface.WEB in self.interfaces:
             raise ValueError(
                 f"the connection {self.id!r} cannot browse the company's website yet: "
@@ -541,7 +569,9 @@ class AgentPapReference(_Strict):
     """One place an alternative points to: an OpenAPI operation, an MCP tool, or a page."""
 
     type: PapReferenceType = Field(description="`openapi`, `mcp` or `web`")
-    url: str = Field(description="Its HTTPS URL: the API's or server's the company lists, or the page")
+    url: str = Field(
+        description="Its HTTPS URL: the API's or server's the company lists, or the page"
+    )
     operation_id: Optional[str] = Field(default=None, description="For `openapi`: the operation")
     tool: Optional[str] = Field(default=None, description="For `mcp`: the tool")
 
@@ -572,9 +602,12 @@ class AgentPapAlternative(_Strict):
     """Another way to do an excluded task (Poppy draft 0.3 §8.2): instructions, references, or both."""
 
     instructions: Optional[str] = Field(
-        default=None, description="What the person or their agent can do instead, at most 2000 characters"
+        default=None,
+        description="What the person or their agent can do instead, at most 2000 characters",
     )
-    references: List[AgentPapReference] = Field(default_factory=list, description="Where to do it instead")
+    references: List[AgentPapReference] = Field(
+        default_factory=list, description="Where to do it instead"
+    )
 
     @field_validator("instructions")
     @classmethod
@@ -594,7 +627,9 @@ class AgentPapExcludedTask(_Strict):
     """A task the company chose not to offer through the protocol (Poppy draft 0.3 §8.1)."""
 
     task: str = Field(description="The task, as a person says it, at most 200 characters")
-    alternative: Optional[AgentPapAlternative] = Field(default=None, description="Another way to do it")
+    alternative: Optional[AgentPapAlternative] = Field(
+        default=None, description="Another way to do it"
+    )
 
     @field_validator("task")
     @classmethod
@@ -616,8 +651,12 @@ class AgentPapCompany(_Strict):
     versions it serves are the platform's, never an Agentspec's.
     """
 
-    enabled: bool = Field(default=False, description="Whether it publishes itself as a company at Ship")
-    signed_out: bool = Field(default=True, description="Whether a personal agent may ask before signing in")
+    enabled: bool = Field(
+        default=False, description="Whether it publishes itself as a company at Ship"
+    )
+    signed_out: bool = Field(
+        default=True, description="Whether a personal agent may ask before signing in"
+    )
     sign_in_disabled: bool = Field(
         default=False,
         description=(
@@ -657,14 +696,19 @@ class AgentPapCompany(_Strict):
         ),
     )
     scopes: List[AgentPapCompanyScope] = Field(
-        default_factory=list, description="The scopes it offers, each with what it allows and its hints"
+        default_factory=list,
+        description="The scopes it offers, each with what it allows and its hints",
     )
     excluded_tasks: List[AgentPapExcludedTask] = Field(
         default_factory=list,
         description="Tasks it does not offer through the protocol, each with another way when there is one",
     )
-    extensions: List[str] = Field(default_factory=list, description="Extensions it offers: `operations`")
-    personal_agents: PapAgents = Field(default=PapAgents.ANY, description="`any`, or `registered` only")
+    extensions: List[str] = Field(
+        default_factory=list, description="Extensions it offers: `operations`"
+    )
+    personal_agents: PapAgents = Field(
+        default=PapAgents.ANY, description="`any`, or `registered` only"
+    )
     registered_agents: List[str] = Field(
         default_factory=list,
         description="The personal agents it accepts when `registered` only: each one's `client_id` URL",
@@ -729,11 +773,19 @@ class AgentPapCompany(_Strict):
         if not self.interfaces or len(set(self.interfaces)) != len(self.interfaces):
             raise ValueError("a company is reached in at least one way, each once")
         if self.web_unscoped and PapInterface.WEB not in self.interfaces:
-            raise ValueError("a website that gives the account's full access is offered: add the `web` interface")
+            raise ValueError(
+                "a website that gives the account's full access is offered: add the `web` interface"
+            )
         if self.web_disabled and PapInterface.WEB in self.interfaces:
-            raise ValueError("a company asking personal agents not to use its website does not offer `web`")
-        if self.web_disabled and not {PapInterface.AGENT, PapInterface.OPENAPI} & set(self.interfaces):
-            raise ValueError("a company asking personal agents not to use its website offers `agent` or `openapi`")
+            raise ValueError(
+                "a company asking personal agents not to use its website does not offer `web`"
+            )
+        if self.web_disabled and not {PapInterface.AGENT, PapInterface.OPENAPI} & set(
+            self.interfaces
+        ):
+            raise ValueError(
+                "a company asking personal agents not to use its website offers `agent` or `openapi`"
+            )
         if self.personal_agents is PapAgents.REGISTERED and not self.registered_agents:
             raise ValueError("a company for registered personal agents names at least one")
         if self.registered_agents and self.personal_agents is not PapAgents.REGISTERED:
@@ -769,8 +821,7 @@ class AgentPactConnection(_Strict):
     access: Access = Field(
         default=Access.READ,
         description=(
-            "How far: `read` (asks as the agent alone), "
-            "or `write` (also for the person, delegated)"
+            "How far: `read` (asks as the agent alone), or `write` (also for the person, delegated)"
         ),
     )
     scopes: List[str] = Field(
@@ -818,7 +869,13 @@ def _https_url(value: str, what: str) -> str:
     from urllib.parse import urlsplit  # noqa: PLC0415
 
     parts = urlsplit(value)
-    if parts.scheme != "https" or not parts.hostname or parts.fragment or parts.username or parts.query:
+    if (
+        parts.scheme != "https"
+        or not parts.hostname
+        or parts.fragment
+        or parts.username
+        or parts.query
+    ):
         raise ValueError(f"`{value}` is not {what}: an HTTPS URL")
     return value
 
@@ -855,7 +912,9 @@ class AgentPactBusiness(_Strict):
     every answer under their delegation carries a signed receipt.
     """
 
-    enabled: bool = Field(default=False, description="Whether it is published as a business at Ship")
+    enabled: bool = Field(
+        default=False, description="Whether it is published as a business at Ship"
+    )
     brand: str = Field(
         default="",
         description="The Brand's name on its card: the agent's `owner` when unsaid",
@@ -892,7 +951,9 @@ class AgentPactBusiness(_Strict):
     @model_validator(mode="after")
     def _coherent(self) -> "AgentPactBusiness":
         if self.enabled and not self.registered_agents:
-            raise ValueError("a business accepts the personal agents its Maker registered: name at least one")
+            raise ValueError(
+                "a business accepts the personal agents its Maker registered: name at least one"
+            )
         issuers = [agent.issuer for agent in self.registered_agents]
         if len(set(issuers)) != len(issuers):
             raise ValueError("a personal agent is registered twice")
@@ -906,7 +967,9 @@ class AgentPact(_Strict):
     connections: List[AgentPactConnection] = Field(
         default_factory=list, description="Businesses, over PACT"
     )
-    business: AgentPactBusiness = Field(default_factory=AgentPactBusiness, description="As a business")
+    business: AgentPactBusiness = Field(
+        default_factory=AgentPactBusiness, description="As a business"
+    )
 
     @model_validator(mode="after")
     def _distinct(self) -> "AgentPact":
@@ -943,7 +1006,9 @@ class AgentPair(_Strict):
     @classmethod
     def _an_id(cls, value: str) -> str:
         if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", value):
-            raise ValueError(f"cannot use {value!r} as a pair's id: lower-case letters, digits and hyphens")
+            raise ValueError(
+                f"cannot use {value!r} as a pair's id: lower-case letters, digits and hyphens"
+            )
         return value
 
 
@@ -968,7 +1033,9 @@ class AgentSpendLimit(_Strict):
     @classmethod
     def _an_amount(cls, value: str) -> str:
         if not _AMOUNT.fullmatch(value) or float(value) <= 0:
-            raise ValueError(f"{value!r} is not an amount: more than zero, at most two decimals, as `50` or `12.50`")
+            raise ValueError(
+                f"{value!r} is not an amount: more than zero, at most two decimals, as `50` or `12.50`"
+            )
         return value
 
     @field_validator("currency")
@@ -1023,7 +1090,9 @@ class AgentCommerceMerchant(_Strict):
     @classmethod
     def _a_domain(cls, value: str) -> str:
         if not _PAP_DOMAIN.fullmatch(value):
-            raise ValueError(f"{value!r} is not a merchant's domain: only the domain, as `example.com`")
+            raise ValueError(
+                f"{value!r} is not a merchant's domain: only the domain, as `example.com`"
+            )
         return value
 
     @model_validator(mode="after")
@@ -1033,7 +1102,9 @@ class AgentCommerceMerchant(_Strict):
                 f"the agent may buy at {self.merchant}: say the most one purchase may cost there (`limit`)"
             )
         if self.access is Access.READ and self.limit is not None:
-            raise ValueError(f"the agent only reads at {self.merchant}: a spending limit says nothing there")
+            raise ValueError(
+                f"the agent only reads at {self.merchant}: a spending limit says nothing there"
+            )
         return self
 
 
@@ -1068,7 +1139,9 @@ class AgentSignedFetchSite(_Strict):
     """
 
     id: str = Field(..., description="Stable within the agent: `example-verifier`")
-    site: str = Field(..., description="The site's domain, exactly: `verify.examples.datalayer.run`")
+    site: str = Field(
+        ..., description="The site's domain, exactly: `verify.examples.datalayer.run`"
+    )
 
     @field_validator("id")
     @classmethod
@@ -1089,7 +1162,8 @@ class AgentSignedFetch(_Strict):
     """Signed fetch: the sites it reads pages of, signed with its Web Bot Auth key."""
 
     sites: List[AgentSignedFetchSite] = Field(
-        default_factory=list, description="Sites, each by its exact domain: read with GET only, every request signed"
+        default_factory=list,
+        description="Sites, each by its exact domain: read with GET only, every request signed",
     )
 
     @model_validator(mode="after")
@@ -1105,7 +1179,9 @@ class AgentSignedFetch(_Strict):
 
 
 #: Names an A2A extension's params may not take: a card is public, a credential never goes on it.
-_A2A_SECRET_PARAM = re.compile(r"(?i)(secret|token|password|passwd|api[_-]?key|private[_-]?key|credential|bearer)")
+_A2A_SECRET_PARAM = re.compile(
+    r"(?i)(secret|token|password|passwd|api[_-]?key|private[_-]?key|credential|bearer)"
+)
 #: Datalayer's own A2A extensions, published by the runtime itself (orchestration, face).
 _A2A_DATALAYER_EXTENSIONS = "https://datalayer.ai/extensions/"
 
@@ -1144,7 +1220,8 @@ class AgentA2AExtension(_Strict):
         description="Whether a client must support it to talk to the agent at all",
     )
     params: Dict[str, Any] = Field(
-        default_factory=dict, description="Its parameters on the card, as the extension defines them; public"
+        default_factory=dict,
+        description="Its parameters on the card, as the extension defines them; public",
     )
 
     @field_validator("uri")
@@ -1154,7 +1231,12 @@ class AgentA2AExtension(_Strict):
 
         parts = urlsplit(value)
         if not (
-            (parts.scheme == "https" and parts.hostname and not parts.username and not parts.fragment)
+            (
+                parts.scheme == "https"
+                and parts.hostname
+                and not parts.username
+                and not parts.fragment
+            )
             or (parts.scheme == "urn" and parts.path)
         ):
             raise ValueError(f"{value!r} is not an extension URI: an `https://` URL or a `urn:`")
@@ -1175,7 +1257,8 @@ class AgentA2A(_Strict):
     """A2A: what the agent's Agent Card says beside its name and skill."""
 
     extensions: List[AgentA2AExtension] = Field(
-        default_factory=list, description="Extensions its card advertises, besides the runtime's own"
+        default_factory=list,
+        description="Extensions its card advertises, besides the runtime's own",
     )
 
     @model_validator(mode="after")
@@ -1195,9 +1278,12 @@ class AgentPap(_Strict):
     """
 
     profile: Optional[PapProfile] = Field(
-        default=None, description="The Personal Agent Protocol profile it is written for: `draft-01`"
+        default=None,
+        description="The Personal Agent Protocol profile it is written for: `draft-01`",
     )
-    connections: List[AgentPapConnection] = Field(default_factory=list, description="Companies, as a personal agent")
+    connections: List[AgentPapConnection] = Field(
+        default_factory=list, description="Companies, as a personal agent"
+    )
     company: AgentPapCompany = Field(default_factory=AgentPapCompany, description="As a company")
 
     @field_validator("profile", mode="before")
@@ -1233,7 +1319,9 @@ class AgentRule(_Strict):
             "`delete`, `publish`), or named tools (`server.tool`, or a tool id)"
         ),
     )
-    behaviour: Behaviour = Field(..., description="`do_it`, `if_asked`, `ask_first` or `leave_to_me`")
+    behaviour: Behaviour = Field(
+        ..., description="`do_it`, `if_asked`, `ask_first` or `leave_to_me`"
+    )
 
     @field_validator("action")
     @classmethod
@@ -1260,7 +1348,9 @@ class AgentRule(_Strict):
     @model_validator(mode="after")
     def _applies_to_something(self) -> "AgentRule":
         if not self.targets or any(not str(item).strip() for item in self.targets):
-            raise ValueError(f"the rule {self.action!r} applies to a class of action or to named tools")
+            raise ValueError(
+                f"the rule {self.action!r} applies to a class of action or to named tools"
+            )
         if len(set(self.targets)) != len(self.targets):
             raise ValueError(f"the rule {self.action!r} names the same thing twice")
         return self
@@ -1352,7 +1442,8 @@ class AgentModeOption(_Strict):
     label: str = Field(..., min_length=1, description="What the switch says")
     description: str = Field(default="", description="What it changes, in a sentence")
     instructions: str = Field(
-        default="", description="What the agent is told besides its instructions, in every run in this mode"
+        default="",
+        description="What the agent is told besides its instructions, in every run in this mode",
     )
     model: Optional[str] = Field(
         default=None, description="The model a run in this mode runs on, in place of the agent's"
@@ -1362,10 +1453,16 @@ class AgentModeOption(_Strict):
 class AgentMode(_Strict):
     """A mode switch in the composer: the person picks one of its options."""
 
-    id: str = Field(..., pattern=rf"^{MODE_ID}$", description="Its id, the key a run says its option under")
+    id: str = Field(
+        ..., pattern=rf"^{MODE_ID}$", description="Its id, the key a run says its option under"
+    )
     label: str = Field(..., min_length=1, description="What the switch is called")
-    options: List[AgentModeOption] = Field(..., min_length=2, description="Its positions, two at least")
-    default: Optional[str] = Field(default=None, description="The option it starts on; the first when unsaid")
+    options: List[AgentModeOption] = Field(
+        ..., min_length=2, description="Its positions, two at least"
+    )
+    default: Optional[str] = Field(
+        default=None, description="The option it starts on; the first when unsaid"
+    )
 
     @model_validator(mode="after")
     def _options_are_distinct(self) -> "AgentMode":
@@ -1373,7 +1470,9 @@ class AgentMode(_Strict):
         if len(set(ids)) != len(ids):
             raise ValueError(f"two options of the mode {self.id!r} have the same id")
         if self.default is not None and self.default not in ids:
-            raise ValueError(f"the mode {self.id!r} starts on {self.default!r}, which is not one of its options")
+            raise ValueError(
+                f"the mode {self.id!r} starts on {self.default!r}, which is not one of its options"
+            )
         return self
 
     def option(self, option_id: Optional[str] = None) -> AgentModeOption:
@@ -1395,14 +1494,20 @@ class AgentProfile(_Strict):
     agent's.
     """
 
-    id: str = Field(..., pattern=rf"^{MODE_ID}$", description="Its id, what a conversation says it is with")
+    id: str = Field(
+        ..., pattern=rf"^{MODE_ID}$", description="Its id, what a conversation says it is with"
+    )
     label: str = Field(..., min_length=1, description="What the person picks it by")
-    description: str = Field(default="", description="What it is for, in a sentence, beside its label")
+    description: str = Field(
+        default="", description="What it is for, in a sentence, beside its label"
+    )
     instructions: str = Field(
-        default="", description="What the agent is told besides its instructions, in every run with this profile"
+        default="",
+        description="What the agent is told besides its instructions, in every run with this profile",
     )
     model: Optional[str] = Field(
-        default=None, description="The model it runs on, in place of the agent's; a mode's model wins over it"
+        default=None,
+        description="The model it runs on, in place of the agent's; a mode's model wins over it",
     )
     suggestions: List[AgentSuggestion] = Field(
         default_factory=list,
@@ -1420,7 +1525,10 @@ SETTING_INPUTS: Dict[str, Tuple[str, str]] = {
     "TextInput": ("a `string`", "text (its own), or textarea"),
     "Checkbox": ("a `boolean`", "checkbox (its own)"),
     "DatePicker": ("a `string` of `format: date`", "date (its own)"),
-    "MultiSelect": ("an `array` of `uniqueItems` whose `items` have an `enum`", "select (its own), or checkboxes"),
+    "MultiSelect": (
+        "an `array` of `uniqueItems` whose `items` have an `enum`",
+        "select (its own), or checkboxes",
+    ),
     "RadioGroup": ("a field with an `enum`", "radio"),
     "Tags": ("an `array` of `string` items without an `enum`", "tags"),
 }
@@ -1464,7 +1572,11 @@ def _widget_refusal(widget: str, field: Mapping[str, Any]) -> Optional[str]:
     if widget == "date":
         return None if kind == "string" else "draws a `string` of `format: date`"
     if widget == "checkboxes":
-        return None if kind == "array" and "enum" in items else "draws an `array` whose `items` have an `enum`"
+        return (
+            None
+            if kind == "array" and "enum" in items
+            else "draws an `array` whose `items` have an `enum`"
+        )
     if widget == "tags":
         if kind == "array" and items.get("type") == "string" and "enum" not in items:
             return None
@@ -1487,7 +1599,9 @@ def form_ui_problems(said: str, schema: Mapping[str, Any], ui: Any) -> List[str]
         if name == "ui:order":
             unknown = [item for item in options or [] if item != "*" and item not in fields]
             if not isinstance(options, list) or unknown:
-                problems.append(f"{said} orders fields it does not ask: {', '.join(map(repr, unknown)) or options!r}.")
+                problems.append(
+                    f"{said} orders fields it does not ask: {', '.join(map(repr, unknown)) or options!r}."
+                )
             continue
         if str(name).startswith("ui:"):
             continue
@@ -1499,11 +1613,17 @@ def form_ui_problems(said: str, schema: Mapping[str, Any], ui: Any) -> List[str]
             continue
         wrong = [key for key in options if not str(key).startswith("ui:") and key != "items"]
         if wrong:
-            problems.append(f"{said}'s field {name!r} is drawn with `ui:` options, not {', '.join(map(repr, wrong))}.")
+            problems.append(
+                f"{said}'s field {name!r} is drawn with `ui:` options, not {', '.join(map(repr, wrong))}."
+            )
         widget = options.get("ui:widget")
         if widget is None:
             continue
-        refusal = _widget_refusal(str(widget), fields[name]) if isinstance(fields[name], Mapping) else None
+        refusal = (
+            _widget_refusal(str(widget), fields[name])
+            if isinstance(fields[name], Mapping)
+            else None
+        )
         if refusal:
             problems.append(f"{said}'s field {name!r} is drawn with {widget!r}, which {refusal}.")
     return problems
@@ -1569,7 +1689,9 @@ class AgentModeTranslation(_Strict):
     """A mode in another language."""
 
     label: str = Field(default="", description="What the switch is called")
-    options: Dict[str, AgentOptionTranslation] = Field(default_factory=dict, description="Its options, by id")
+    options: Dict[str, AgentOptionTranslation] = Field(
+        default_factory=dict, description="Its options, by id"
+    )
 
 
 class AgentProfileTranslation(_Strict):
@@ -1595,13 +1717,21 @@ class AgentTranslation(_Strict):
     suggestions: Dict[str, AgentSuggestionTranslation] = Field(
         default_factory=dict, description="Its suggestions and its profiles', by their label"
     )
-    categories: Dict[str, str] = Field(default_factory=dict, description="The suggestions' categories, by their words")
+    categories: Dict[str, str] = Field(
+        default_factory=dict, description="The suggestions' categories, by their words"
+    )
     settings: Dict[str, AgentFieldTranslation] = Field(
         default_factory=dict, description="The fields of its settings, by name"
     )
-    commands: Dict[str, str] = Field(default_factory=dict, description="Its commands' descriptions, by name")
-    modes: Dict[str, AgentModeTranslation] = Field(default_factory=dict, description="Its modes, by id")
-    profiles: Dict[str, AgentProfileTranslation] = Field(default_factory=dict, description="Its profiles, by id")
+    commands: Dict[str, str] = Field(
+        default_factory=dict, description="Its commands' descriptions, by name"
+    )
+    modes: Dict[str, AgentModeTranslation] = Field(
+        default_factory=dict, description="Its modes, by id"
+    )
+    profiles: Dict[str, AgentProfileTranslation] = Field(
+        default_factory=dict, description="Its profiles, by id"
+    )
 
 
 class AgentSurface(_Strict):
@@ -1653,13 +1783,17 @@ CUSTOM_RESERVED_NAMES = ("id", "component", "action", "weight", "visible_when", 
 #: Where a custom component's module is loaded from: an address
 #: served over HTTPS, or this machine (`localhost`, `127.0.0.1`) while it is
 #: being written.
-CUSTOM_SOURCE = re.compile(r"(?:https://[A-Za-z0-9.-]+(?::\d+)?|http://(?:localhost|127\.0\.0\.1)(?::\d+)?)/\S*")
+CUSTOM_SOURCE = re.compile(
+    r"(?:https://[A-Za-z0-9.-]+(?::\d+)?|http://(?:localhost|127\.0\.0\.1)(?::\d+)?)/\S*"
+)
 
 #: A custom component's module as a file of the agent's folder:
 #: its path in the folder, a `.js` or `.mjs` file inside it — no
 #: absolute path, no `..`. Packaged with the agent (`agent specs
 #: package`), it is served by the server its package is installed beside.
-CUSTOM_FILE = re.compile(r"(?:\./)?(?:[A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\.m?js")
+CUSTOM_FILE = re.compile(
+    r"(?:\./)?(?:[A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\.m?js"
+)
 
 #: A Subresource Integrity hash: the module as it was reviewed, and no other.
 INTEGRITY = re.compile(r"sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}")
@@ -1677,7 +1811,11 @@ _JSON_TYPES: Dict[str, Tuple[type, ...]] = {
 def _value_refused(name: str, field: Mapping[str, Any], value: Any) -> Optional[str]:
     """Why a value is not one a property of a custom component takes, or None."""
     if "enum" in field:
-        return None if value in field["enum"] else f"{name!r} is one of {', '.join(map(repr, field['enum']))}"
+        return (
+            None
+            if value in field["enum"]
+            else f"{name!r} is one of {', '.join(map(repr, field['enum']))}"
+        )
     kind = field.get("type")
     takes = _JSON_TYPES.get(str(kind), ())
     if isinstance(value, bool) and kind != "boolean":
@@ -1687,7 +1825,9 @@ def _value_refused(name: str, field: Mapping[str, Any], value: Any) -> Optional[
     return None
 
 
-def custom_props_refused(component: "AgentCustomComponent", props: Mapping[str, Any], bound: Sequence[str] = ()) -> List[str]:
+def custom_props_refused(
+    component: "AgentCustomComponent", props: Mapping[str, Any], bound: Sequence[str] = ()
+) -> List[str]:
     """What a custom component's schema refuses of the properties given, in sentences.
 
     ``bound`` are the properties given elsewhere — bound to what the
@@ -1700,7 +1840,11 @@ def custom_props_refused(component: "AgentCustomComponent", props: Mapping[str, 
             refused = _value_refused(name, fields[name], value)
             if refused:
                 problems.append(refused)
-    missing = [name for name in component.props.get("required") or [] if name not in props and name not in bound]
+    missing = [
+        name
+        for name in component.props.get("required") or []
+        if name not in props and name not in bound
+    ]
     problems += [f"it needs {name!r}" for name in missing]
     return problems
 
@@ -1721,7 +1865,9 @@ class AgentCustomComponent(_Strict):
         pattern=rf"^{CUSTOM_COMPONENT_NAME}$",
         description="Its name on a surface, as a catalog component's (`Gauge`); none of the catalog's own",
     )
-    description: str = Field(..., min_length=1, description="What it is for, in a sentence: what the palette says")
+    description: str = Field(
+        ..., min_length=1, description="What it is for, in a sentence: what the palette says"
+    )
     props: Dict[str, Any] = Field(
         default_factory=lambda: {"type": "object", "properties": {}},
         description=(
@@ -1755,9 +1901,12 @@ class AgentCustomComponent(_Strict):
             "a module that differs is not drawn. Any module at the address when unsaid"
         ),
     )
-    height: int = Field(default=240, ge=40, le=2000, description="Its height on the page, in pixels")
+    height: int = Field(
+        default=240, ge=40, le=2000, description="Its height on the page, in pixels"
+    )
     example: Optional[Dict[str, Any]] = Field(
-        default=None, description="A configuration of it its schema accepts: what the palette previews"
+        default=None,
+        description="A configuration of it its schema accepts: what the palette previews",
     )
 
     @field_validator("source")
@@ -1780,7 +1929,9 @@ class AgentCustomComponent(_Strict):
     @classmethod
     def _integrity_is_a_hash(cls, integrity: str) -> str:
         if integrity and not INTEGRITY.fullmatch(integrity):
-            raise ValueError(f"{integrity!r} is no Subresource Integrity hash: `sha384-` and the hash in base64")
+            raise ValueError(
+                f"{integrity!r} is no Subresource Integrity hash: `sha384-` and the hash in base64"
+            )
         return integrity
 
     @model_validator(mode="after")
@@ -1790,7 +1941,9 @@ class AgentCustomComponent(_Strict):
             raise ValueError(f"{said} is a component of the catalog: name yours otherwise")
         schema = self.props
         if schema.get("type") != "object" or not isinstance(schema.get("properties"), Mapping):
-            raise ValueError(f"{said}'s props are the JSON Schema of an object, with its `properties`")
+            raise ValueError(
+                f"{said}'s props are the JSON Schema of an object, with its `properties`"
+            )
         fields: Mapping[str, Any] = schema["properties"]
         for name, field in fields.items():
             if not re.fullmatch(CODE_NAME, name) or name in CUSTOM_RESERVED_NAMES:
@@ -1799,8 +1952,14 @@ class AgentCustomComponent(_Strict):
                 raise ValueError(f"{said}'s property {name!r} is not a schema")
             if "enum" in field:
                 values = field["enum"]
-                if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
-                    raise ValueError(f"{said}'s property {name!r} is an `enum` of words, one at least")
+                if (
+                    not isinstance(values, list)
+                    or not values
+                    or not all(isinstance(v, str) for v in values)
+                ):
+                    raise ValueError(
+                        f"{said}'s property {name!r} is an `enum` of words, one at least"
+                    )
             elif field.get("type") not in CUSTOM_PROPERTY_TYPES:
                 raise ValueError(
                     f"{said}'s property {name!r} is typed {field.get('type')!r}: "
@@ -1812,7 +1971,9 @@ class AgentCustomComponent(_Strict):
                     raise ValueError(f"{said}'s default for {refused}")
         missing = [name for name in schema.get("required") or [] if name not in fields]
         if missing:
-            raise ValueError(f"{said} requires {', '.join(map(repr, missing))}, which its props do not have")
+            raise ValueError(
+                f"{said} requires {', '.join(map(repr, missing))}, which its props do not have"
+            )
         for name in [*self.shows, *self.sends]:
             if not re.fullmatch(CODE_NAME, name) or name in CUSTOM_RESERVED_NAMES:
                 raise ValueError(f"{said} cannot bind through {name!r}")
@@ -1822,7 +1983,11 @@ class AgentCustomComponent(_Strict):
             if len(set(bindings)) != len(bindings):
                 raise ValueError(f"{said} {what} the same binding twice")
         if self.example is not None:
-            given = {key: value for key, value in self.example.items() if key not in {*self.shows, *self.sends}}
+            given = {
+                key: value
+                for key, value in self.example.items()
+                if key not in {*self.shows, *self.sends}
+            }
             problems = custom_props_refused(self, given)
             if problems:
                 raise ValueError(f"{said}'s example is refused: {'; '.join(problems)}")
@@ -1848,7 +2013,12 @@ class AgentCustomComponent(_Strict):
 #: What a page's output may be drawn with, and the property of each
 #: that shows its value: a Text its words, an Image its address, a Table its
 #: rows, a Chart its points.
-PAGE_OUTPUT_COMPONENTS: Dict[str, str] = {"Text": "text", "Image": "url", "Table": "rows", "Chart": "points"}
+PAGE_OUTPUT_COMPONENTS: Dict[str, str] = {
+    "Text": "text",
+    "Image": "url",
+    "Table": "rows",
+    "Chart": "points",
+}
 
 
 class AgentPageOutput(_Strict):
@@ -1876,7 +2046,11 @@ class AgentPageOutput(_Strict):
     @model_validator(mode="after")
     def _drawn(self) -> "AgentPageOutput":
         shows = PAGE_OUTPUT_COMPONENTS.get(self.component)
-        if shows is None and re.fullmatch(CUSTOM_COMPONENT_NAME, self.component) and not component_named(self.component):
+        if (
+            shows is None
+            and re.fullmatch(CUSTOM_COMPONENT_NAME, self.component)
+            and not component_named(self.component)
+        ):
             # A component of the agent's own: checked by its interface, which declares it.
             return self
         if shows is None:
@@ -1909,7 +2083,9 @@ class AgentPage(_Strict):
     place. Without its file nothing runs it, and validation says so.
     """
 
-    function: str = Field(..., pattern=rf"^{CODE_NAME}$", description="The function of its code that runs the page")
+    function: str = Field(
+        ..., pattern=rf"^{CODE_NAME}$", description="The function of its code that runs the page"
+    )
     inputs: Dict[str, Any] = Field(
         ...,
         description=(
@@ -1922,7 +2098,9 @@ class AgentPage(_Strict):
         description="How its inputs are drawn, as `interface.settings_ui` draws the settings: a uiSchema by field name",
     )
     outputs: List[AgentPageOutput] = Field(
-        ..., min_length=1, description="What it shows for its inputs, in order, each at `/outputs/<name>`"
+        ...,
+        min_length=1,
+        description="What it shows for its inputs, in order, each at `/outputs/<name>`",
     )
     live: bool = Field(
         default=True,
@@ -1957,7 +2135,9 @@ class AgentAction(_Strict):
     is checked against this schema before its code runs.
     """
 
-    name: str = Field(..., pattern=rf"^{CODE_NAME}$", description="Its name, as its button presses it")
+    name: str = Field(
+        ..., pattern=rf"^{CODE_NAME}$", description="Its name, as its button presses it"
+    )
     description: str = Field(default="", description="What it does, in a sentence")
     payload: Optional[Dict[str, Any]] = Field(
         default=None,
@@ -1971,7 +2151,9 @@ class AgentAction(_Strict):
     @classmethod
     def _not_the_page(cls, name: str) -> str:
         if name == PAGE_FUNCTION_ACTION:
-            raise ValueError(f"{name!r} is what runs its page (`@app.page`): name the action otherwise")
+            raise ValueError(
+                f"{name!r} is what runs its page (`@app.page`): name the action otherwise"
+            )
         return name
 
     @field_validator("payload")
@@ -1980,7 +2162,9 @@ class AgentAction(_Strict):
         if payload is None:
             return None
         if payload.get("type") != "object" or not isinstance(payload.get("properties", {}), dict):
-            raise ValueError("an action's `payload` is the JSON Schema of an object, its fields its properties")
+            raise ValueError(
+                "an action's `payload` is the JSON Schema of an object, its fields its properties"
+            )
         return payload
 
     def payload_refused(self, payload: Mapping[str, Any]) -> Optional[str]:
@@ -2092,7 +2276,9 @@ class AgentVoice(_Strict):
     answer the conversation shows: the text stays the truth.
     """
 
-    enabled: bool = Field(default=False, description="Whether it has a voice at all; off unless said")
+    enabled: bool = Field(
+        default=False, description="Whether it has a voice at all; off unless said"
+    )
     input: VoiceInput = Field(
         default=VoiceInput.PUSH_TO_TALK,
         description=(
@@ -2121,6 +2307,7 @@ class AgentVoice(_Strict):
         description="Where its speech runs: `auto`, `device` (the person's browser) or `server` (Datalayer's)",
     )
 
+
 #: A media type as an output names it: `type/subtype`, lowercase, no parameters.
 MEDIA_TYPE = re.compile(r"[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*")
 
@@ -2132,7 +2319,9 @@ MAX_UPLOAD_MB = 25
 
 #: A kind of file a person may send: a media type (`application/pdf`), a family of
 #: them (`image/*`), or an extension (`.csv`).
-UPLOAD_KIND = re.compile(r"(?:[a-z0-9][a-z0-9.+-]*/(?:\*|[a-z0-9][a-z0-9.+-]*)|\.[a-z0-9][a-z0-9_+-]*)")
+UPLOAD_KIND = re.compile(
+    r"(?:[a-z0-9][a-z0-9.+-]*/(?:\*|[a-z0-9][a-z0-9.+-]*)|\.[a-z0-9][a-z0-9_+-]*)"
+)
 
 
 def upload_kind_takes(kind: str, name: str, media_type: str) -> bool:
@@ -2175,7 +2364,9 @@ class AgentUploads(_Strict):
     kinds: List[AgentUploadKind] = Field(
         ..., min_length=1, description="The kinds of file it takes, each with its largest size"
     )
-    max_files: int = Field(default=5, ge=1, le=20, description="The most files sent with one message")
+    max_files: int = Field(
+        default=5, ge=1, le=20, description="The most files sent with one message"
+    )
 
     @model_validator(mode="after")
     def _kinds_are_distinct(self) -> "AgentUploads":
@@ -2186,7 +2377,9 @@ class AgentUploads(_Strict):
 
     def kind_of(self, name: str, media_type: str) -> Optional[AgentUploadKind]:
         """The first of its kinds that takes a file, or None."""
-        return next((kind for kind in self.kinds if upload_kind_takes(kind.type, name, media_type)), None)
+        return next(
+            (kind for kind in self.kinds if upload_kind_takes(kind.type, name, media_type)), None
+        )
 
     def refusal(self, app_name: str, name: str, media_type: str, size: int) -> Optional[str]:
         """Why a file is refused, in a sentence; None when it is taken."""
@@ -2238,7 +2431,9 @@ class Model3DAvatar(_Strict):
     @classmethod
     def _is_a_model_address(cls, url: str) -> str:
         if url and not re.fullmatch(AVATAR_MODEL_URL, url):
-            raise ValueError("a 3D avatar's `url` is the https address of a `.glb` or `.gltf` model")
+            raise ValueError(
+                "a 3D avatar's `url` is the https address of a `.glb` or `.gltf` model"
+            )
         return url
 
 
@@ -2257,7 +2452,9 @@ def translated_suggestion(item: AgentSuggestion, words: AgentTranslation) -> Age
 class AgentInterface(_Strict):
     """What the user sees, beside its welcome message, its suggestions and its voice."""
 
-    layout: Optional[Layout] = Field(default=None, description="`chat`, `page` or `split`; the kind's own when unsaid")
+    layout: Optional[Layout] = Field(
+        default=None, description="`chat`, `page` or `split`; the kind's own when unsaid"
+    )
     accent: Optional[Accent] = Field(
         default=None,
         description=(
@@ -2347,7 +2544,9 @@ class AgentInterface(_Strict):
             "a JSON Schema, its module's address; placed, shown and drawn as the catalog's own"
         ),
     )
-    surface: Optional[AgentSurface] = Field(default=None, description="The component tree, when there is one")
+    surface: Optional[AgentSurface] = Field(
+        default=None, description="The component tree, when there is one"
+    )
     page: Optional[AgentPage] = Field(
         default=None,
         description=(
@@ -2417,7 +2616,9 @@ class AgentInterface(_Strict):
     @classmethod
     def _is_an_avatar(cls, value: Any) -> Any:
         # Said in one sentence, rather than as each shape of the union it is not.
-        if isinstance(value, str) and not (len(value) <= 64 and re.fullmatch(ASSISTANT_AVATAR_ID, value)):
+        if isinstance(value, str) and not (
+            len(value) <= 64 and re.fullmatch(ASSISTANT_AVATAR_ID, value)
+        ):
             raise ValueError(
                 "an avatar is named by the id a plugin contributes it under, lowercase words joined "
                 "by a hyphen (`paperclip`, `acme-owl`), or is a 3D model, `{kind: model3d, url}`"
@@ -2430,7 +2631,9 @@ class AgentInterface(_Strict):
                 )
             url = value.get("url", "")
             if not isinstance(url, str) or (url and not re.fullmatch(AVATAR_MODEL_URL, url)):
-                raise ValueError("a 3D avatar's `url` is the https address of a `.glb` or `.gltf` model")
+                raise ValueError(
+                    "a 3D avatar's `url` is the https address of a `.glb` or `.gltf` model"
+                )
         return value
 
     @field_validator("settings", mode="before")
@@ -2461,7 +2664,9 @@ class AgentInterface(_Strict):
             raise ValueError("two modes have the same id")
         choosing = [mode.id for mode in self.modes if any(option.model for option in mode.options)]
         if len(choosing) > 1:
-            raise ValueError(f"only one mode chooses the model a run runs on, not {', '.join(choosing)}")
+            raise ValueError(
+                f"only one mode chooses the model a run runs on, not {', '.join(choosing)}"
+            )
         if self.settings_ui is not None:
             if self.settings is None:
                 raise ValueError("`settings_ui` draws the settings' fields: say `settings` first")
@@ -2482,7 +2687,9 @@ class AgentInterface(_Strict):
 
     def custom_component(self, name: str) -> Optional[AgentCustomComponent]:
         """A component its developer wrote, by name, or None."""
-        return next((component for component in self.custom_components if component.name == name), None)
+        return next(
+            (component for component in self.custom_components if component.name == name), None
+        )
 
     def _custom_components_hold(self) -> None:
         """Its own components are named once, and its page's outputs drawn by one are given what it needs."""
@@ -2505,18 +2712,24 @@ class AgentInterface(_Strict):
                 )
             problems = custom_props_refused(component, output.props)
             if problems:
-                raise ValueError(f"the output {output.name!r} is a {output.component} its schema refuses: {'; '.join(problems)}")
+                raise ValueError(
+                    f"the output {output.name!r} is a {output.component} its schema refuses: {'; '.join(problems)}"
+                )
 
     def _translations_hold(self) -> None:
         """Every translation is of a language, and of something the agent says."""
         if not LANGUAGE_TAG.match(self.language):
-            raise ValueError(f"{self.language!r} is no language as BCP 47 tags it: `en`, `fr`, `pt-BR`")
+            raise ValueError(
+                f"{self.language!r} is no language as BCP 47 tags it: `en`, `fr`, `pt-BR`"
+            )
         seen: Dict[str, str] = {}
         fields = dict((self.settings or {}).get("properties") or {})
         modes = {mode.id: mode for mode in self.modes}
         for tag, translation in self.translations.items():
             if not LANGUAGE_TAG.match(tag):
-                raise ValueError(f"the translation {tag!r} is of no language as BCP 47 tags it: `fr`, `pt-BR`")
+                raise ValueError(
+                    f"the translation {tag!r} is of no language as BCP 47 tags it: `fr`, `pt-BR`"
+                )
             if tag.lower() == self.language.lower():
                 raise ValueError(f"its own words are in {self.language!r}: no translation into it")
             if tag.lower() in seen:
@@ -2525,19 +2738,37 @@ class AgentInterface(_Strict):
             said = f"The translation {tag!r}"
             unknown = [
                 *(f"the setting {name!r}" for name in translation.settings if name not in fields),
-                *(f"the command {name!r}" for name in translation.commands if self.command(name) is None),
+                *(
+                    f"the command {name!r}"
+                    for name in translation.commands
+                    if self.command(name) is None
+                ),
                 *(f"the mode {name!r}" for name in translation.modes if name not in modes),
-                *(f"the profile {name!r}" for name in translation.profiles if self.profile(name) is None),
+                *(
+                    f"the profile {name!r}"
+                    for name in translation.profiles
+                    if self.profile(name) is None
+                ),
             ]
             for mode_id, mode in translation.modes.items():
                 if mode_id in modes:
                     ids = {option.id for option in modes[mode_id].options}
-                    unknown += [f"the option {option!r} of {mode_id!r}" for option in mode.options if option not in ids]
+                    unknown += [
+                        f"the option {option!r} of {mode_id!r}"
+                        for option in mode.options
+                        if option not in ids
+                    ]
             for name, field in translation.settings.items():
                 values = _enum_values(fields.get(name))
-                unknown += [f"the value {value!r} of {name!r}" for value in field.options if value not in values]
+                unknown += [
+                    f"the value {value!r} of {name!r}"
+                    for value in field.options
+                    if value not in values
+                ]
             if unknown:
-                raise ValueError(f"{said} translates what the agent does not say: {', '.join(unknown)}")
+                raise ValueError(
+                    f"{said} translates what the agent does not say: {', '.join(unknown)}"
+                )
 
     def profile(self, profile_id: str) -> Optional[AgentProfile]:
         """A profile by id, or None."""
@@ -2564,15 +2795,30 @@ class AgentInterface(_Strict):
         labels = {item.label for item in suggestions}
         labels |= {item.label for profile in self.profiles for item in profile.suggestions}
         categories = {item.category for item in suggestions if item.category}
-        categories |= {item.category for profile in self.profiles for item in profile.suggestions if item.category}
+        categories |= {
+            item.category
+            for profile in self.profiles
+            for item in profile.suggestions
+            if item.category
+        }
         problems = []
         for tag, translation in self.translations.items():
             unknown = [
-                *(f"the suggestion {label!r}" for label in translation.suggestions if label not in labels),
-                *(f"the category {name!r}" for name in translation.categories if name not in categories),
+                *(
+                    f"the suggestion {label!r}"
+                    for label in translation.suggestions
+                    if label not in labels
+                ),
+                *(
+                    f"the category {name!r}"
+                    for name in translation.categories
+                    if name not in categories
+                ),
             ]
             if unknown:
-                problems.append(f"The translation {tag!r} translates what the agent does not say: {', '.join(unknown)}")
+                problems.append(
+                    f"The translation {tag!r} translates what the agent does not say: {', '.join(unknown)}"
+                )
         return problems
 
     def translated(self, preferred: Sequence[str]) -> "AgentInterface":
@@ -2600,16 +2846,25 @@ class AgentInterface(_Strict):
         return self.model_copy(
             update={
                 "commands": [
-                    command.model_copy(update={"description": words.commands.get(command.name) or command.description})
+                    command.model_copy(
+                        update={
+                            "description": words.commands.get(command.name) or command.description
+                        }
+                    )
                     for command in self.commands
                 ],
                 "modes": modes,
                 "profiles": [
                     profile.model_copy(
                         update={
-                            "label": (words.profiles.get(profile.id) and words.profiles[profile.id].label)
+                            "label": (
+                                words.profiles.get(profile.id) and words.profiles[profile.id].label
+                            )
                             or profile.label,
-                            "description": (words.profiles.get(profile.id) and words.profiles[profile.id].description)
+                            "description": (
+                                words.profiles.get(profile.id)
+                                and words.profiles[profile.id].description
+                            )
                             or profile.description,
                             "suggestions": [starter(item) for item in profile.suggestions],
                         }
@@ -2641,7 +2896,9 @@ class AgentInterface(_Strict):
             mode = known.get(mode_id)
             if mode is None:
                 raise ValueError(f"There is no mode {mode_id!r}.")
-            if not isinstance(option_id, str) or option_id not in {option.id for option in mode.options}:
+            if not isinstance(option_id, str) or option_id not in {
+                option.id for option in mode.options
+            }:
                 raise ValueError(f"The mode {mode_id!r} has no option {option_id!r}.")
         return {mode.id: mode.option(chosen.get(mode.id)).id for mode in self.modes}
 
@@ -2649,7 +2906,9 @@ class AgentInterface(_Strict):
         """What a run in the modes chosen is told, and the model it runs on (None: the agent's)."""
         choice = self.mode_choice(chosen)
         options = [mode.option(choice[mode.id]) for mode in self.modes]
-        instructions = "\n\n".join(option.instructions.strip() for option in options if option.instructions.strip())
+        instructions = "\n\n".join(
+            option.instructions.strip() for option in options if option.instructions.strip()
+        )
         model = next((option.model for option in options if option.model), None)
         return instructions, model
 
@@ -2707,7 +2966,9 @@ def _with_option_names(
     drawn = json.loads(json.dumps(ui or {}))
     for name, field in named.items():
         values = _enum_values(settings["properties"].get(name))
-        drawn.setdefault(name, {})["ui:enumNames"] = [field.options.get(value, value) for value in values]
+        drawn.setdefault(name, {})["ui:enumNames"] = [
+            field.options.get(value, value) for value in values
+        ]
     return drawn
 
 
@@ -2795,7 +3056,9 @@ class AgentTestCase(_Strict):
     still says it in words: without its file, the case is judged by them.
     """
 
-    ask: str = Field(default="", description="What it is asked, in one message; none when it has turns")
+    ask: str = Field(
+        default="", description="What it is asked, in one message; none when it has turns"
+    )
     turns: List[AgentTestTurn] = Field(
         default_factory=list,
         description=(
@@ -2820,9 +3083,13 @@ class AgentTestCase(_Strict):
     @model_validator(mode="after")
     def _asked_once(self) -> "AgentTestCase":
         if bool(self.ask.strip()) == bool(self.turns):
-            raise ValueError("a test asks one message (ask) or has a conversation (turns), not both")
+            raise ValueError(
+                "a test asks one message (ask) or has a conversation (turns), not both"
+            )
         if self.turns and self.files:
-            raise ValueError("a test's files go with the message it asks: a conversation's turns take none")
+            raise ValueError(
+                "a test's files go with the message it asks: a conversation's turns take none"
+            )
         names = [file.name for file in self.files]
         if len(set(names)) != len(names):
             raise ValueError("two files of a test have the same name")
@@ -2854,7 +3121,9 @@ class AgentEvalSuite(_Strict):
     """A suite it is evaluated on, as the agents' cards list it: a name, a category, its size."""
 
     name: str = Field(..., min_length=1, description="Its name")
-    category: str = Field(default="", description="What it measures: `coding`, `reasoning`, `safety`…")
+    category: str = Field(
+        default="", description="What it measures: `coding`, `reasoning`, `safety`…"
+    )
     task_count: int = Field(default=0, ge=0, description="How many tasks it has")
 
 
@@ -2867,7 +3136,9 @@ class AgentEvals(_Strict):
         le=1,
         description="The share of tests that has to pass for the agent to be ready",
     )
-    evalset: str = Field(default="", description="An evalset its runs validate against, when one is chosen")
+    evalset: str = Field(
+        default="", description="An evalset its runs validate against, when one is chosen"
+    )
     cases: List[AgentTestCase] = Field(default_factory=list, description="Its test conversations")
     verified: AgentVerified = Field(
         default_factory=lambda: AgentVerified(),
@@ -2908,16 +3179,24 @@ def retention_days(keep_for: str) -> int:
     """A retention as days: `90_days`, `18_months`, `1_years`."""
     matched = _RETENTION.match(keep_for.strip())
     if matched is None:
-        raise AgentError(f"cannot read the retention {keep_for!r}: write `90_days`, `18_months` or `1_years`")
+        raise AgentError(
+            f"cannot read the retention {keep_for!r}: write `90_days`, `18_months` or `1_years`"
+        )
     return int(matched.group("count")) * _DAYS[matched.group("unit").rstrip("s")]
 
 
 class AgentRecord(_Strict):
     """What is kept of what the agent did, and for how long."""
 
-    keep_for: str = Field(default="1_years", description="How long: `90_days`, `18_months`, `1_years`")
+    keep_for: str = Field(
+        default="1_years", description="How long: `90_days`, `18_months`, `1_years`"
+    )
     include: List[RecordItem] = Field(
-        default_factory=lambda: [RecordItem.CONVERSATIONS, RecordItem.ACTIONS, RecordItem.APPROVALS],
+        default_factory=lambda: [
+            RecordItem.CONVERSATIONS,
+            RecordItem.ACTIONS,
+            RecordItem.APPROVALS,
+        ],
         description="What is kept",
     )
     suggest_tests: bool = Field(
@@ -3009,9 +3288,13 @@ class AgentCodeCheck(_Strict):
     runs it, and validation says so.
     """
 
-    name: str = Field(..., pattern=rf"^{CODE_NAME}$", description="The function of its code that checks, by name")
+    name: str = Field(
+        ..., pattern=rf"^{CODE_NAME}$", description="The function of its code that checks, by name"
+    )
     on: CheckStage = Field(..., description="`answer` or `tool_call`: where it runs")
-    description: str = Field(..., min_length=1, description="What it checks, in a sentence a person reads")
+    description: str = Field(
+        ..., min_length=1, description="What it checks, in a sentence a person reads"
+    )
 
 
 class AgentChecks(_Strict):
@@ -3035,9 +3318,13 @@ class AgentCodeTool(_Strict):
     """
 
     name: str = Field(
-        ..., pattern=rf"^{CODE_NAME}$", description="Its name: what the agent calls, and a rule names"
+        ...,
+        pattern=rf"^{CODE_NAME}$",
+        description="Its name: what the agent calls, and a rule names",
     )
-    description: str = Field(..., min_length=1, description="What it does, for the agent: when to call it")
+    description: str = Field(
+        ..., min_length=1, description="What it does, for the agent: when to call it"
+    )
     parameters: Dict[str, Any] = Field(
         default_factory=lambda: {"type": "object", "properties": {}},
         description="The JSON Schema of its arguments, an object; none when unsaid",
@@ -3051,8 +3338,12 @@ class AgentCodeTool(_Strict):
     @field_validator("parameters")
     @classmethod
     def _is_an_object(cls, parameters: Dict[str, Any]) -> Dict[str, Any]:
-        if parameters.get("type") != "object" or not isinstance(parameters.get("properties", {}), dict):
-            raise ValueError("a tool's `parameters` are the JSON Schema of an object, its arguments its properties")
+        if parameters.get("type") != "object" or not isinstance(
+            parameters.get("properties", {}), dict
+        ):
+            raise ValueError(
+                "a tool's `parameters` are the JSON Schema of an object, its arguments its properties"
+            )
         return parameters
 
     @field_validator("does")
@@ -3099,7 +3390,9 @@ class AgentRepository(_Strict):
     @classmethod
     def _pinned(cls, revision: str) -> str:
         if not _FULL_SHA.match(revision):
-            raise ValueError("a lent repository is checked out at a full commit sha, never at a branch")
+            raise ValueError(
+                "a lent repository is checked out at a full commit sha, never at a branch"
+            )
         return revision
 
 
@@ -3117,8 +3410,12 @@ class AgentComputer(_Strict):
 class AgentPermissions(_Strict):
     """What the agent may reach beside its connections. Nothing, unless said."""
 
-    spaces: List[AgentSpaceGrant] = Field(default_factory=list, description="The Spaces it reads or writes")
-    computer: AgentComputer = Field(default_factory=AgentComputer, description="Its computer: browse, files, shell")
+    spaces: List[AgentSpaceGrant] = Field(
+        default_factory=list, description="The Spaces it reads or writes"
+    )
+    computer: AgentComputer = Field(
+        default_factory=AgentComputer, description="Its computer: browse, files, shell"
+    )
 
     @model_validator(mode="after")
     def _grants_a_space_once(self) -> "AgentPermissions":
@@ -3174,11 +3471,15 @@ class HostedDeployment(_Strict):
     @classmethod
     def _is_a_slug(cls, slug: str) -> str:
         if slug and not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?", slug):
-            raise ValueError(f"cannot use {slug!r} in an address: lower-case letters, digits and hyphens")
+            raise ValueError(
+                f"cannot use {slug!r} in an address: lower-case letters, digits and hyphens"
+            )
         return slug
 
 
-_ORIGIN = re.compile(r"^https://[A-Za-z0-9.-]+(?::\d+)?$|^http://(?:localhost|127\.0\.0\.1)(?::\d+)?$")
+_ORIGIN = re.compile(
+    r"^https://[A-Za-z0-9.-]+(?::\d+)?$|^http://(?:localhost|127\.0\.0\.1)(?::\d+)?$"
+)
 
 
 _HOST_NAME = re.compile(r"^[a-z][a-z0-9_]{0,62}$")
@@ -3206,7 +3507,9 @@ class HostFunction(_Strict):
     @classmethod
     def _is_a_name(cls, name: str) -> str:
         if not _HOST_NAME.match(name):
-            raise ValueError(f"cannot use {name!r} as a host function: lower-case letters, digits and `_`")
+            raise ValueError(
+                f"cannot use {name!r} as a host function: lower-case letters, digits and `_`"
+            )
         return name
 
     @field_validator("description")
@@ -3259,9 +3562,12 @@ class HostBridge(_Strict):
     """
 
     context: List[str] = Field(
-        default_factory=list, description="The host's values it reads: `user`, `page`, or names of the host's own"
+        default_factory=list,
+        description="The host's values it reads: `user`, `page`, or names of the host's own",
     )
-    functions: List[HostFunction] = Field(default_factory=list, description="The host's functions it may call")
+    functions: List[HostFunction] = Field(
+        default_factory=list, description="The host's functions it may call"
+    )
     user: HostUser = Field(
         default=HostUser.CLAIMED,
         description=(
@@ -3275,7 +3581,9 @@ class HostBridge(_Strict):
     def _are_names(cls, context: List[str]) -> List[str]:
         for name in context:
             if not _HOST_NAME.match(name):
-                raise ValueError(f"cannot use {name!r} as a value of the host: lower-case letters, digits and `_`")
+                raise ValueError(
+                    f"cannot use {name!r} as a value of the host: lower-case letters, digits and `_`"
+                )
         if len(set(context)) != len(context):
             raise ValueError("the host's values are named once each")
         return context
@@ -3295,16 +3603,21 @@ class HostBridge(_Strict):
     @property
     def tools(self) -> List[str]:
         """The tools the agent is given for the host."""
-        return ([HOST_CONTEXT_TOOL] if self.context else []) + [host_tool(f.name) for f in self.functions]
+        return ([HOST_CONTEXT_TOOL] if self.context else []) + [
+            host_tool(f.name) for f in self.functions
+        ]
 
 
 class EmbeddedDeployment(_Strict):
     """The agent inside another product's page."""
 
-    mode: EmbedMode = Field(default=EmbedMode.INLINE, description="`inline`, `bubble`, `panel` or `assistant`")
+    mode: EmbedMode = Field(
+        default=EmbedMode.INLINE, description="`inline`, `bubble`, `panel` or `assistant`"
+    )
     origins: List[str] = Field(default_factory=list, description="The origins allowed to embed it")
     host: Optional[HostBridge] = Field(
-        default=None, description="What the host page passes it and the functions of the host it may call"
+        default=None,
+        description="What the host page passes it and the functions of the host it may call",
     )
 
     @field_validator("origins")
@@ -3322,7 +3635,9 @@ class AgentDeployment(_Strict):
     """Where the agent goes."""
 
     hosted: Optional[HostedDeployment] = Field(default=None, description="At an address of its own")
-    embedded: Optional[EmbeddedDeployment] = Field(default=None, description="Inside another product")
+    embedded: Optional[EmbeddedDeployment] = Field(
+        default=None, description="Inside another product"
+    )
 
 
 # --- a worker's own ---------------------------------------------------------------------
@@ -3348,7 +3663,9 @@ class AgentTrigger(_Strict):
 
     @model_validator(mode="after")
     def _says_when(self) -> "AgentTrigger":
-        needs = {TriggerType.SCHEDULE: "cron", TriggerType.EVENT: "event", TriggerType.ONCE: "at"}[self.type]
+        needs = {TriggerType.SCHEDULE: "cron", TriggerType.EVENT: "event", TriggerType.ONCE: "at"}[
+            self.type
+        ]
         if not getattr(self, needs).strip():
             raise ValueError(f"a {self.type.value} trigger says its `{needs}`")
         if self.type is TriggerType.SCHEDULE and len(self.cron.split()) != 5:
@@ -3372,11 +3689,21 @@ class AgentCriterion(_Strict):
     """What an alternative is weighed on."""
 
     name: str = Field(..., description="Its name")
-    kind: CriterionKind = Field(default=CriterionKind.METRIC, description="`metric`, `noul`, `choice`, `score`")
+    kind: CriterionKind = Field(
+        default=CriterionKind.METRIC, description="`metric`, `noul`, `choice`, `score`"
+    )
     weight: float = Field(default=1, ge=0, description="How much it counts")
-    instructions: str = Field(default="", description="What a decision model is asked, or how a metric is computed")
-    options: List[str] = Field(default_factory=list, description="For a choice or a score: from the worst to the best")
-    direction: str = Field(default="higher", pattern="^(higher|lower)$", description="Whether more counts for, or against")
+    instructions: str = Field(
+        default="", description="What a decision model is asked, or how a metric is computed"
+    )
+    options: List[str] = Field(
+        default_factory=list, description="For a choice or a score: from the worst to the best"
+    )
+    direction: str = Field(
+        default="higher",
+        pattern="^(higher|lower)$",
+        description="Whether more counts for, or against",
+    )
     measure: str = Field(
         default="",
         pattern="^(|pass_rate|cost_per_task|seconds_per_task)$",
@@ -3404,15 +3731,21 @@ class AgentDecision(_Strict):
 
     question: str = Field(..., description="The question it answers")
     alternatives: List[str] = Field(default_factory=list, description="What is chosen between")
-    criteria: List[AgentCriterion] = Field(default_factory=list, description="What each is weighed on")
+    criteria: List[AgentCriterion] = Field(
+        default_factory=list, description="What each is weighed on"
+    )
     min_confidence: float = Field(
         default=0,
         ge=0,
         le=1,
         description="An answer less confident than this is put to the reader",
     )
-    scenarios: List[AgentScenario] = Field(default_factory=list, description="Named sets of weights")
-    decision_model: str = Field(default="", description="The model that answers the decision's typed questions")
+    scenarios: List[AgentScenario] = Field(
+        default_factory=list, description="Named sets of weights"
+    )
+    decision_model: str = Field(
+        default="", description="The model that answers the decision's typed questions"
+    )
 
     @model_validator(mode="after")
     def _can_rank(self) -> "AgentDecision":
@@ -3448,7 +3781,9 @@ class AgentSampleDocument(_Strict):
     @classmethod
     def _is_a_file(cls, file: str) -> str:
         if not re.fullmatch(SAMPLE_FILE, file):
-            raise ValueError(f"a sample document's file is a name, without a folder: {file!r} is not one")
+            raise ValueError(
+                f"a sample document's file is a name, without a folder: {file!r} is not one"
+            )
         return file
 
 
@@ -3456,9 +3791,12 @@ class AgentSampleAlternative(_Strict):
     """An alternative a decision is tried on, and what is known about it."""
 
     name: str = Field(..., description="Its name")
-    evidence: str = Field(..., description="What is known about it: the text its typed questions are asked on")
+    evidence: str = Field(
+        ..., description="What is known about it: the text its typed questions are asked on"
+    )
     metrics: Dict[str, float] = Field(
-        default_factory=dict, description="What each metric criterion found for it, by the criterion's name"
+        default_factory=dict,
+        description="What each metric criterion found for it, by the criterion's name",
     )
 
 
@@ -3486,7 +3824,11 @@ def _x_pap(document: Optional[Mapping[str, Any]]) -> List[Tuple[str, Dict[str, A
         return []
     from ..openapi import openapi_operations  # noqa: PLC0415
 
-    return [(operation.operation_id, operation.pap) for operation in openapi_operations(document) if operation.pap]
+    return [
+        (operation.operation_id, operation.pap)
+        for operation in openapi_operations(document)
+        if operation.pap
+    ]
 
 
 #: What an operation's `x-pap` says: the Poppy operation, and the scope it needs.
@@ -3508,7 +3850,11 @@ def pap_operations(document: Optional[Mapping[str, Any]]) -> List[AgentPapOperat
         scope = pap.get("scope")
         if scope is not None:
             _pap_scope(str(scope))
-        found.append(AgentPapOperation.model_validate({key: pap[key] for key in ("action", "tool", "summary") if key in pap}))
+        found.append(
+            AgentPapOperation.model_validate(
+                {key: pap[key] for key in ("action", "tool", "summary") if key in pap}
+            )
+        )
     return found
 
 
@@ -3540,7 +3886,9 @@ class AgentSpec(_Strict):
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True, protected_namespaces=())
 
-    schema_: str = Field(default=AGENT_SCHEMA, alias="schema", description="The version of the spec itself")
+    schema_: str = Field(
+        default=AGENT_SCHEMA, alias="schema", description="The version of the spec itself"
+    )
     id: str = Field(..., description="Unique agent identifier")
     version: str = Field(default="0.0.1", description="Agent version")
     name: str = Field(..., description="Display name")
@@ -3548,9 +3896,14 @@ class AgentSpec(_Strict):
         default=AgentKind.CHAT, description="`chat` (when unsaid), `widget`, `decision` or `worker`"
     )
     description: str = Field(default="", description="What it does, in a sentence")
-    tagline: str = Field(default="", description="What it does on its own, in one line: under its name in a list")
+    tagline: str = Field(
+        default="", description="What it does on its own, in one line: under its name in a list"
+    )
     owner: str = Field(default="", description="Who answers for it")
-    domain: str = Field(default="", description="The domain it is grouped under in the gallery (`earth-observation`)")
+    domain: str = Field(
+        default="",
+        description="The domain it is grouped under in the gallery (`earth-observation`)",
+    )
 
     # --- what it builds on -------------------------------------------------------------
     extends: str = Field(
@@ -3562,7 +3915,8 @@ class AgentSpec(_Strict):
         ),
     )
     includes: List[str] = Field(
-        default_factory=list, description="Fragments whose capability it takes (`fragments/`), `id:version`"
+        default_factory=list,
+        description="Fragments whose capability it takes (`fragments/`), `id:version`",
     )
     system_prompt: str = Field(default="", description="Its system prompt")
     system_prompt_prepend: str = Field(
@@ -3570,19 +3924,21 @@ class AgentSpec(_Strict):
     )
     system_prompt_append: str = Field(
         default="",
-        description=(
-            "Said after the system prompt of the agent it extends"
-        ),
+        description=("Said after the system prompt of the agent it extends"),
     )
     system_prompt_codemode_addons: str = Field(
         default="", description="What its system prompt says besides when codemode is on"
     )
-    model: str = Field(default="", description="The model, when it is not the organization's default")
+    model: str = Field(
+        default="", description="The model, when it is not the organization's default"
+    )
     model_additionals: List[str] = Field(
         default_factory=list, description="Other models of the catalogue it may be switched to"
     )
     model_configuration: Optional[Dict[str, Any]] = Field(
-        default=None, alias="model_config", description="The model's configuration: `temperature`, `max_tokens`"
+        default=None,
+        alias="model_config",
+        description="The model's configuration: `temperature`, `max_tokens`",
     )
     inference_provider: Literal["local", "datalayer"] = Field(
         default="local",
@@ -3598,12 +3954,16 @@ class AgentSpec(_Strict):
             "or `{server, access, as, only}`"
         ),
     )
-    skills: List[str] = Field(default_factory=list, description="Skills of the catalogue, `id:version`")
+    skills: List[str] = Field(
+        default_factory=list, description="Skills of the catalogue, `id:version`"
+    )
     backend_tools: List[str] = Field(
-        default_factory=list, description="Backend tools of the catalogue (`backend-tools/`), `id:version`"
+        default_factory=list,
+        description="Backend tools of the catalogue (`backend-tools/`), `id:version`",
     )
     frontend_tools: List[str] = Field(
-        default_factory=list, description="Frontend tools of the catalogue (`frontend-tools/`): run on the page"
+        default_factory=list,
+        description="Frontend tools of the catalogue (`frontend-tools/`): run on the page",
     )
     frontend_render_tools: List[Dict[str, Any]] = Field(
         default_factory=list,
@@ -3616,11 +3976,15 @@ class AgentSpec(_Strict):
         ),
     )
     mcp_server_tools: List[Dict[str, Any]] = Field(
-        default_factory=list, description="Per-tool settings of its MCP servers' tools, their approvals"
+        default_factory=list,
+        description="Per-tool settings of its MCP servers' tools, their approvals",
     )
-    disable_tool_approvals: bool = Field(default=False, description="Whether its tool calls need no approval")
+    disable_tool_approvals: bool = Field(
+        default=False, description="Whether its tool calls need no approval"
+    )
     envvars: List[str] = Field(
-        default_factory=list, description="The secrets and variables it needs (`env-vars/`), `NAME:version`"
+        default_factory=list,
+        description="The secrets and variables it needs (`env-vars/`), `NAME:version`",
     )
     optional: Optional[AgentOptional] = Field(
         default=None,
@@ -3643,7 +4007,9 @@ class AgentSpec(_Strict):
         default_factory=list,
         description="The Frames it works under: the catalogue's, or its organization's own (`org-…`)",
     )
-    contents: List[str] = Field(default_factory=list, description="The documents and datasets it answers from")
+    contents: List[str] = Field(
+        default_factory=list, description="The documents and datasets it answers from"
+    )
     transport: str = Field(
         default="",
         description=(
@@ -3674,11 +4040,15 @@ class AgentSpec(_Strict):
         ),
     )
     pap: AgentPap = Field(
-        default_factory=AgentPap, description="Personal Agent Protocol: companies it works with, or being one"
+        default_factory=AgentPap,
+        description="Personal Agent Protocol: companies it works with, or being one",
     )
-    pact: AgentPact = Field(default_factory=AgentPact, description="PACT: businesses it asks for each person")
+    pact: AgentPact = Field(
+        default_factory=AgentPact, description="PACT: businesses it asks for each person"
+    )
     commerce: AgentCommerce = Field(
-        default_factory=AgentCommerce, description="UCP and ACP: merchants it shops at for each person"
+        default_factory=AgentCommerce,
+        description="UCP and ACP: merchants it shops at for each person",
     )
     signed_fetch: AgentSignedFetch = Field(
         default_factory=AgentSignedFetch,
@@ -3691,17 +4061,21 @@ class AgentSpec(_Strict):
     a2a: AgentA2A = Field(
         default_factory=AgentA2A, description="A2A: the extensions its Agent Card advertises"
     )
-    rules: List[AgentRule] = Field(default_factory=list, description="When it acts alone, and when it asks")
+    rules: List[AgentRule] = Field(
+        default_factory=list, description="When it acts alone, and when it asks"
+    )
     permissions: AgentPermissions = Field(
         default_factory=AgentPermissions,
         description="What else it may reach: Spaces, its computer. Nothing, unless said",
     )
 
-    welcome_message: str = Field(
-        default="", description="What it says first"
+    welcome_message: str = Field(default="", description="What it says first")
+    welcome_notebook: str = Field(
+        default="", description="A Jupyter notebook shown when it is created"
     )
-    welcome_notebook: str = Field(default="", description="A Jupyter notebook shown when it is created")
-    welcome_document: str = Field(default="", description="A Lexical document shown when it is created")
+    welcome_document: str = Field(
+        default="", description="A Lexical document shown when it is created"
+    )
     suggestions: List[AgentSuggestion] = Field(
         default_factory=list,
         description="First messages offered to the user",
@@ -3713,31 +4087,45 @@ class AgentSpec(_Strict):
             "(off unless said)"
         ),
     )
-    interface: AgentInterface = Field(default_factory=AgentInterface, description="What the user sees")
+    interface: AgentInterface = Field(
+        default_factory=AgentInterface, description="What the user sees"
+    )
     evals: AgentEvals = Field(
         default_factory=AgentEvals,
         description="How it is verified: its test conversations and its suites",
     )
-    record: AgentRecord = Field(default_factory=AgentRecord, description="What is kept of what it did")
-    checks: AgentChecks = Field(default_factory=AgentChecks, description="Optional checks from the catalogue")
-    deployment: AgentDeployment = Field(default_factory=AgentDeployment, description="Where it goes")
+    record: AgentRecord = Field(
+        default_factory=AgentRecord, description="What is kept of what it did"
+    )
+    checks: AgentChecks = Field(
+        default_factory=AgentChecks, description="Optional checks from the catalogue"
+    )
+    deployment: AgentDeployment = Field(
+        default_factory=AgentDeployment, description="Where it goes"
+    )
 
     triggers: List[AgentTrigger] = Field(
-        default_factory=list, description="What starts its work besides a person: a worker says one at least"
+        default_factory=list,
+        description="What starts its work besides a person: a worker says one at least",
     )
-    memory: str = Field(default="", description="A memory of the catalogue (`mem0`, `ephemeral`), when it remembers")
+    memory: str = Field(
+        default="", description="A memory of the catalogue (`mem0`, `ephemeral`), when it remembers"
+    )
     memory_config: Optional[Dict[str, Any]] = Field(
         default=None, description="Its memory backend's own configuration"
     )
     notifications: List[str] = Field(
-        default_factory=list, description="Where an approval reaches a person: channels of `notifications/`"
+        default_factory=list,
+        description="Where an approval reaches a person: channels of `notifications/`",
     )
     notification_addresses: Optional[Dict[str, Any]] = Field(
         default=None,
         description="Addresses its reports are sent to, `email` and `slack`",
     )
 
-    decision: Optional[AgentDecision] = Field(default=None, description="For a decision: what it decides")
+    decision: Optional[AgentDecision] = Field(
+        default=None, description="For a decision: what it decides"
+    )
     samples: AgentSamples = Field(
         default_factory=AgentSamples,
         description="What it is tried on before it is anybody's: published with it by Datalayer, read only",
@@ -3752,35 +4140,61 @@ class AgentSpec(_Strict):
     )
 
     # --- how it runs -------------------------------------------------------------------
-    harness: str = Field(default="pydantic-ai", description="Which agent framework turns its loop (`harnesses/`)")
-    runtime_engine: str = Field(
-        default="", description="What runs and hosts it (`runtime-engines/`); the catalogue's first when unsaid"
+    harness: str = Field(
+        default="pydantic-ai", description="Which agent framework turns its loop (`harnesses/`)"
     )
-    sandbox_variant: str = Field(default="", description="The sandbox its code runs in: `eval`, `jupyter-server`…")
-    environment_name: str = Field(default="", description="The runtime environment it is launched in")
-    identity: str = Field(default="", description="Who it acts as: an Identity of the catalogue (`identities/`)")
+    runtime_engine: str = Field(
+        default="",
+        description="What runs and hosts it (`runtime-engines/`); the catalogue's first when unsaid",
+    )
+    sandbox_variant: str = Field(
+        default="", description="The sandbox its code runs in: `eval`, `jupyter-server`…"
+    )
+    environment_name: str = Field(
+        default="", description="The runtime environment it is launched in"
+    )
+    identity: str = Field(
+        default="", description="Who it acts as: an Identity of the catalogue (`identities/`)"
+    )
     delegable: List[Dict[str, Any]] = Field(
         default_factory=list, description="The work it can be delegated, by capability id"
     )
-    subagents: Optional[Dict[str, Any]] = Field(default=None, description="The specialists it may delegate to")
-    codemode: Optional[Dict[str, Any]] = Field(default=None, description="Codemode: `enabled` and its settings")
+    subagents: Optional[Dict[str, Any]] = Field(
+        default=None, description="The specialists it may delegate to"
+    )
+    codemode: Optional[Dict[str, Any]] = Field(
+        default=None, description="Codemode: `enabled` and its settings"
+    )
     capabilities: Optional[List[Dict[str, Any]]] = Field(
         default=None, description="pydantic-ai capability configurations"
     )
-    guardrails: Optional[List[Dict[str, Any]]] = Field(default=None, description="Its guardrails, budgets included")
-    output: Optional[Dict[str, Any]] = Field(default=None, description="What it delivers: formats, a template")
-    advanced: Optional[Dict[str, Any]] = Field(
-        default=None, description="Limits: `cost_limit`, `time_limit`, `max_iterations`, `validation`"
+    guardrails: Optional[List[Dict[str, Any]]] = Field(
+        default=None, description="Its guardrails, budgets included"
     )
-    checkpoints: Optional[Dict[str, Any]] = Field(default=None, description="Conversation checkpoints")
+    output: Optional[Dict[str, Any]] = Field(
+        default=None, description="What it delivers: formats, a template"
+    )
+    advanced: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Limits: `cost_limit`, `time_limit`, `max_iterations`, `validation`",
+    )
+    checkpoints: Optional[Dict[str, Any]] = Field(
+        default=None, description="Conversation checkpoints"
+    )
     authorization_policy: str = Field(default="", description="Its authorization policy")
     policy: Optional[Dict[str, Any]] = Field(
         default=None, description="Its own ask of the Shield: `shield.egress`, `shield.ingress`"
     )
-    pre_hooks: Optional[Dict[str, Any]] = Field(default=None, description="Pre-launch hooks: `packages`, `sandbox`")
-    post_hooks: Optional[Dict[str, Any]] = Field(default=None, description="Post-stop hooks: `sandbox`")
+    pre_hooks: Optional[Dict[str, Any]] = Field(
+        default=None, description="Pre-launch hooks: `packages`, `sandbox`"
+    )
+    post_hooks: Optional[Dict[str, Any]] = Field(
+        default=None, description="Post-stop hooks: `sandbox`"
+    )
     tool_hooks: Optional[Dict[str, Any]] = Field(default=None, description="Per-tool-call hooks")
-    parameters: Optional[Dict[str, Any]] = Field(default=None, description="The JSON Schema of its launch parameters")
+    parameters: Optional[Dict[str, Any]] = Field(
+        default=None, description="The JSON Schema of its launch parameters"
+    )
 
     # --- whether it is offered, and how it looks -----------------------------------------
     enabled: bool = Field(default=True, description="Whether it is offered today")
@@ -3861,8 +4275,12 @@ class AgentSpec(_Strict):
         }
         if directives:
             data = {
-                **{key: [entry for entry in value if not _is_directive(entry)] if key in directives else value
-                   for key, value in data.items()},
+                **{
+                    key: [entry for entry in value if not _is_directive(entry)]
+                    if key in directives
+                    else value
+                    for key, value in data.items()
+                },
                 "directives": {**(data.get("directives") or {}), **directives},
             }
         nulls = [key for key, value in data.items() if value is None and key != "resets"]
@@ -3885,7 +4303,11 @@ class AgentSpec(_Strict):
     @classmethod
     def _is_a_face(cls, emoji: str) -> str:
         face = emoji.strip()
-        if not face or len(face) > 16 or any(character.isalnum() or character.isspace() for character in face):
+        if (
+            not face
+            or len(face) > 16
+            or any(character.isalnum() or character.isspace() for character in face)
+        ):
             raise ValueError("an agent's `emoji` is one emoji, its face")
         return face
 
@@ -3933,7 +4355,9 @@ class AgentSpec(_Strict):
     @classmethod
     def _is_an_id(cls, identity: str) -> str:
         if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", identity):
-            raise ValueError(f"cannot use {identity!r} as an id: lower-case letters, digits and hyphens")
+            raise ValueError(
+                f"cannot use {identity!r} as an id: lower-case letters, digits and hyphens"
+            )
         return identity
 
     @model_validator(mode="before")
@@ -3971,28 +4395,42 @@ class AgentSpec(_Strict):
                 "`x-pap` operations are a company's: enable `pap.company`, or remove `x-pap` from `openapi`"
             )
         if "operations" not in company.extensions:
-            raise ValueError("operations are offered with the `operations` extension: add it to `pap.company.extensions`")
+            raise ValueError(
+                "operations are offered with the `operations` extension: add it to `pap.company.extensions`"
+            )
         offered = set(company.scope_names())
         for operation in operations:
             scope = (operation_scope(self.openapi, operation.action) or "").strip()
             if scope and scope not in offered:
-                raise ValueError(f"the operation {operation.action!r} needs {scope!r}, a scope the company does not offer")
+                raise ValueError(
+                    f"the operation {operation.action!r} needs {scope!r}, a scope the company does not offer"
+                )
         # Through the company's own checks: one action each, one tool each.
         company.operations = list(operations)
-        AgentPapCompany.model_validate(company.model_dump(mode="json", by_alias=True) | {
-            "operations": [operation.model_dump(mode="json") for operation in operations]
-        })
+        AgentPapCompany.model_validate(
+            company.model_dump(mode="json", by_alias=True)
+            | {"operations": [operation.model_dump(mode="json") for operation in operations]}
+        )
         return self
 
     @model_validator(mode="after")
     def _publishes_skills_it_has(self) -> "AgentSpec":
-        if self.pap is not None and self.pap.company.enabled and self.pap.company.publish_skills and not self.skills:
-            raise ValueError("a company that publishes its skills to personal agents names skills to publish")
+        if (
+            self.pap is not None
+            and self.pap.company.enabled
+            and self.pap.company.publish_skills
+            and not self.skills
+        ):
+            raise ValueError(
+                "a company that publishes its skills to personal agents names skills to publish"
+            )
         return self
 
     @model_validator(mode="after")
     def _holds_together(self) -> "AgentSpec":
-        if not self.extends and (self.system_prompt_append.strip() or self.system_prompt_prepend.strip()):
+        if not self.extends and (
+            self.system_prompt_append.strip() or self.system_prompt_prepend.strip()
+        ):
             raise ValueError(
                 "`system_prompt_append` and `system_prompt_prepend` are said over the agent it extends: "
                 "say `extends`, or write its `system_prompt`"
@@ -4006,7 +4444,9 @@ class AgentSpec(_Strict):
         if self.kind is AgentKind.DECISION and self.decision is None:
             raise ValueError("a decision agent says what it decides, under `decision`")
         if self.kind is not AgentKind.DECISION and self.decision is not None:
-            raise ValueError(f"a {self.kind.value} agent decides nothing: remove `decision`, or make it a decision")
+            raise ValueError(
+                f"a {self.kind.value} agent decides nothing: remove `decision`, or make it a decision"
+            )
         page = self.interface.page
         if page is not None:
             if self.kind is not AgentKind.WIDGET:
@@ -4105,21 +4545,29 @@ class AgentSpec(_Strict):
                     f"add {protocol.id!r} to `protocols`."
                 )
         # The `commerce` block configures UCP and ACP, by each merchant's protocol.
-        for protocol_id in dict.fromkeys(merchant.protocol.value for merchant in self.commerce.merchants):
+        for protocol_id in dict.fromkeys(
+            merchant.protocol.value for merchant in self.commerce.merchants
+        ):
             if protocol_id not in self.protocols:
                 problems.append(
                     f"Its `commerce` block shops over {protocol_id.upper()}, which it does not list: "
                     f"add {protocol_id!r} to `protocols`."
                 )
-        problems += ui_choices_problems([choice.model_dump(exclude_none=True) for choice in self.ui], to_ship=self.enabled)
+        problems += ui_choices_problems(
+            [choice.model_dump(exclude_none=True) for choice in self.ui], to_ship=self.enabled
+        )
         # The Composer button is every chat's unless the agent leaves it out: never both.
-        if self.interface.composer_portal_disabled and any(choice.plugin == COMPOSER_PORTAL for choice in self.ui):
+        if self.interface.composer_portal_disabled and any(
+            choice.plugin == COMPOSER_PORTAL for choice in self.ui
+        ):
             problems.append(
                 f"It lists the UI plugin {COMPOSER_PORTAL!r} and leaves it out "
                 "(`interface.composer_portal_disabled`): say one."
             )
         # The plugins manager's button is every agent's unless it leaves it out: never both.
-        if self.interface.plugin_manager_disabled and any(choice.plugin == PLUGIN_MANAGER for choice in self.ui):
+        if self.interface.plugin_manager_disabled and any(
+            choice.plugin == PLUGIN_MANAGER for choice in self.ui
+        ):
             problems.append(
                 f"It lists the UI plugin {PLUGIN_MANAGER!r} and leaves it out "
                 "(`interface.plugin_manager_disabled`): say one."
@@ -4132,14 +4580,18 @@ class AgentSpec(_Strict):
         if self.pair is None:
             return
         if "pact" not in self.protocols:
-            raise ValueError(f"one of the pair {self.pair.id!r} speaks PACT: add 'pact' to `protocols`")
+            raise ValueError(
+                f"one of the pair {self.pair.id!r} speaks PACT: add 'pact' to `protocols`"
+            )
         if self.pair.role is PairRole.BUSINESS and not self.pact.business.scopes:
             raise ValueError(
                 f"the business of the pair {self.pair.id!r} says what a person may let its partner do: "
                 "`pact.business.scopes`"
             )
         if self.pair.role is PairRole.PERSONAL_AGENT and self.pact.business.enabled:
-            raise ValueError(f"the personal agent of the pair {self.pair.id!r} does not answer as a business")
+            raise ValueError(
+                f"the personal agent of the pair {self.pair.id!r} does not answer as a business"
+            )
 
     def _samples_hold_together(self) -> None:
         """What it is tried on is its own: its documents, its decision's criteria."""
@@ -4156,14 +4608,18 @@ class AgentSpec(_Strict):
         if not alternatives:
             return
         if self.decision is None:
-            raise ValueError(f"a {self.kind.value} agent decides nothing: sample alternatives are a decision's")
+            raise ValueError(
+                f"a {self.kind.value} agent decides nothing: sample alternatives are a decision's"
+            )
         if len(alternatives) < 2:
             raise ValueError("a decision is tried on two sample alternatives at least")
         names = [alternative.name.strip().lower() for alternative in alternatives]
         if any(not name for name in names) or len(set(names)) != len(names):
             raise ValueError("every sample alternative has a name of its own")
         metrics = {
-            criterion.name for criterion in self.decision.criteria if criterion.kind is CriterionKind.METRIC
+            criterion.name
+            for criterion in self.decision.criteria
+            if criterion.kind is CriterionKind.METRIC
         }
         weighted = {
             criterion.name
@@ -4172,13 +4628,19 @@ class AgentSpec(_Strict):
         }
         for alternative in alternatives:
             if not alternative.evidence.strip():
-                raise ValueError(f"say what is known about the sample alternative {alternative.name!r}")
+                raise ValueError(
+                    f"say what is known about the sample alternative {alternative.name!r}"
+                )
             unknown = sorted(set(alternative.metrics) - metrics)
             if unknown:
-                raise ValueError(f"{unknown[0]!r} is no metric criterion of the decision ({alternative.name!r})")
+                raise ValueError(
+                    f"{unknown[0]!r} is no metric criterion of the decision ({alternative.name!r})"
+                )
             missing = sorted(weighted - set(alternative.metrics))
             if missing:
-                raise ValueError(f"the sample alternative {alternative.name!r} says nothing of {missing[0]!r}")
+                raise ValueError(
+                    f"the sample alternative {alternative.name!r} says nothing of {missing[0]!r}"
+                )
 
     @property
     def layout(self) -> Layout:
@@ -4213,7 +4675,11 @@ class AgentSpec(_Strict):
     def suggestions_for(self, profile_id: Optional[str] = None) -> List[AgentSuggestion]:
         """The suggestions offered: the profile's, else the agent's."""
         profile = self.interface.profile_choice(profile_id)
-        return list(profile.suggestions) if profile is not None and profile.suggestions else list(self.suggestions)
+        return (
+            list(profile.suggestions)
+            if profile is not None and profile.suggestions
+            else list(self.suggestions)
+        )
 
     def tool(self, name: str) -> Optional[AgentCodeTool]:
         """Its own tool of that name, or None."""
@@ -4305,7 +4771,9 @@ def behaviour_for(
         connection = agent.connection(server)
         if connection is None or not connection.reaches(name):
             return Behaviour.LEAVE_TO_ME
-        if connection.access is Access.READ and any(item is not ActionClass.READ for item in possible):
+        if connection.access is Access.READ and any(
+            item is not ActionClass.READ for item in possible
+        ):
             return Behaviour.LEAVE_TO_ME
     by_class = {item: rule.behaviour for rule in agent.rules for item in rule.classes}
 
@@ -4465,7 +4933,11 @@ def form_problems(node: Mapping[str, Any]) -> List[str]:
     schema = node.get("schema")
     if not isinstance(schema, Mapping):
         return [f"{said} has no fields: its schema is the JSON Schema of what it asks."]
-    if schema.get("type") != "object" or not isinstance(schema.get("properties"), Mapping) or not schema["properties"]:
+    if (
+        schema.get("type") != "object"
+        or not isinstance(schema.get("properties"), Mapping)
+        or not schema["properties"]
+    ):
         return [f"{said} asks for no named field: its schema is an object with properties."]
     problems = []
     for name, field in schema["properties"].items():
@@ -4473,13 +4945,17 @@ def form_problems(node: Mapping[str, Any]) -> List[str]:
             problems.append(f"{said}'s field {name!r} is not a schema.")
     missing = [name for name in schema.get("required") or [] if name not in schema["properties"]]
     if missing:
-        problems.append(f"{said} requires {', '.join(repr(name) for name in missing)}, which it does not ask.")
+        problems.append(
+            f"{said} requires {', '.join(repr(name) for name in missing)}, which it does not ask."
+        )
     if node.get("ui") is not None:
         problems += form_ui_problems(said, schema, node["ui"])
     return problems
 
 
-def agent_problems(agent: AgentSpec, organization_frames: Optional[Sequence[str]] = None) -> List[str]:
+def agent_problems(
+    agent: AgentSpec, organization_frames: Optional[Sequence[str]] = None
+) -> List[str]:
     """What stops an agent from being used, in sentences; empty when nothing does.
 
     Every reference resolves, every rule applies to something the agent
@@ -4520,16 +4996,24 @@ def agent_problems(agent: AgentSpec, organization_frames: Optional[Sequence[str]
     for mode in agent.interface.modes:
         for option in mode.options:
             if option.model and get_model(option.model) is None:
-                problems.append(f"The mode {mode.id!r} runs {option.id!r} on {option.model!r}, which is no model.")
+                problems.append(
+                    f"The mode {mode.id!r} runs {option.id!r} on {option.model!r}, which is no model."
+                )
     for profile in agent.interface.profiles:
         if profile.model and get_model(profile.model) is None:
-            problems.append(f"The profile {profile.id!r} runs on {profile.model!r}, which is no model.")
+            problems.append(
+                f"The profile {profile.id!r} runs on {profile.model!r}, which is no model."
+            )
     if agent.decision is not None and agent.decision.decision_model:
         decider = get_model(agent.decision.decision_model)
         if decider is None:
-            problems.append(f"There is no model named {agent.decision.decision_model!r} to decide with.")
+            problems.append(
+                f"There is no model named {agent.decision.decision_model!r} to decide with."
+            )
         elif "decisions" not in decider.capabilities:
-            problems.append(f"The model {agent.decision.decision_model!r} does not answer typed decisions.")
+            problems.append(
+                f"The model {agent.decision.decision_model!r} does not answer typed decisions."
+            )
     # Its voice is one of the catalogue's, and speaks its language.
     voice = agent.voice
     if voice.enabled and voice.output is not VoiceOutput.OFF and voice.voice:
@@ -4556,7 +5040,11 @@ def agent_problems(agent: AgentSpec, organization_frames: Optional[Sequence[str]
             if custom is not None:
                 skip = {*CUSTOM_RESERVED_NAMES, *custom.shows, *custom.sends}
                 given = {key: value for key, value in node.items() if key not in skip}
-                bound = [key for key, value in given.items() if isinstance(value, Mapping) and "path" in value]
+                bound = [
+                    key
+                    for key, value in given.items()
+                    if isinstance(value, Mapping) and "path" in value
+                ]
                 refused = custom_props_refused(custom, given, bound)
                 if refused:
                     problems.append(
@@ -4596,7 +5084,9 @@ def agent_problems(agent: AgentSpec, organization_frames: Optional[Sequence[str]
                 if tool in host_tools or agent.tool(tool) is not None:
                     continue
                 if _id_of(name) not in _catalogue("backend-tools"):
-                    problems.append(f"The rule {rule.action!r} names the tool {tool!r}, which the catalogue does not have.")
+                    problems.append(
+                        f"The rule {rule.action!r} names the tool {tool!r}, which the catalogue does not have."
+                    )
             elif agent.connection(server) is None:
                 problems.append(
                     f"The rule {rule.action!r} names {tool!r}, and the agent is not connected to {server!r}."
@@ -4660,7 +5150,8 @@ def tool_behaviours(agent: AgentSpec) -> Dict[str, Behaviour]:
                 found = classes_from(value.get("class") if isinstance(value, dict) else value)
                 behaviours[ref] = (
                     Behaviour.LEAVE_TO_ME
-                    if connection.access is Access.READ and any(item is not ActionClass.READ for item in found)
+                    if connection.access is Access.READ
+                    and any(item is not ActionClass.READ for item in found)
                     else _by_classes(agent, found)
                 )
             else:
@@ -4698,7 +5189,9 @@ def tool_escalations(agent: AgentSpec) -> Dict[str, List[Dict[str, Any]]]:
                 arguments = {condition.argument: [values[0]] if condition.includes else values[0]}
                 then = behaviour_for(agent, ref, arguments=arguments)
                 if then is not plain:
-                    escalations.setdefault(ref, []).append({**condition.as_data(), "behaviour": then.value})
+                    escalations.setdefault(ref, []).append(
+                        {**condition.as_data(), "behaviour": then.value}
+                    )
     return escalations
 
 
@@ -4719,13 +5212,23 @@ def _sentences(error: ValidationError, identity: str) -> str:
     """A validation error as sentences a person can act on."""
     lines = []
     for issue in error.errors():
-        where = ".".join(str(part) for part in issue["loc"]).replace("schema_", "schema").replace("acts_as", "as")
+        where = (
+            ".".join(str(part) for part in issue["loc"])
+            .replace("schema_", "schema")
+            .replace("acts_as", "as")
+        )
         message = issue["msg"].removeprefix("Value error, ")
         if issue["type"] == "extra_forbidden":
             message = "is not a field of the spec"
         elif issue["type"] == "missing":
             message = "is missing"
-        lines.append(f"{where} {message}" if where and issue["type"] in ("extra_forbidden", "missing") else f"{where}: {message}" if where else message)
+        lines.append(
+            f"{where} {message}"
+            if where and issue["type"] in ("extra_forbidden", "missing")
+            else f"{where}: {message}"
+            if where
+            else message
+        )
     return f"{identity}: " + "; ".join(lines)
 
 
@@ -4735,7 +5238,9 @@ def load_agent(path: Path) -> AgentSpec:
     if isinstance(data.get("openapi"), str):
         document = (Path(path).parent / data["openapi"]).resolve()
         if not document.is_file():
-            raise AgentError(f"{data.get('id', path)}: openapi names {data['openapi']!r}, which is not a file beside it")
+            raise AgentError(
+                f"{data.get('id', path)}: openapi names {data['openapi']!r}, which is not a file beside it"
+            )
         data = {**data, "openapi": yaml.safe_load(document.read_text())}
     return parse_agent(data)
 
@@ -4746,7 +5251,9 @@ def load_raw_agents(directory: Optional[Path] = None) -> Dict[str, Dict[str, Any
     for path in sorted((directory or Path(__file__).parent).glob("*.yaml")):
         data = yaml.safe_load(path.read_text()) or {}
         if data.get("id") != path.stem:
-            raise AgentError(f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}")
+            raise AgentError(
+                f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}"
+            )
         raw[path.stem] = data
     return raw
 
@@ -4772,7 +5279,9 @@ def press_problems(agent: AgentSpec) -> List[str]:
                 continue
             refused = action.payload_refused(turn.payload)
             if refused:
-                problems.append(f"A test presses {turn.press!r} with what it does not take: {refused}.")
+                problems.append(
+                    f"A test presses {turn.press!r} with what it does not take: {refused}."
+                )
     return problems
 
 
@@ -4821,7 +5330,9 @@ def dump_agent(agent: AgentSpec) -> Dict[str, Any]:
         order = [field.alias or name for name, field in AgentSpec.model_fields.items()]
         data = {
             key: data.get(key, said.get(key))
-            for key in sorted({*data, *said}, key=lambda key: order.index(key) if key in order else len(order))
+            for key in sorted(
+                {*data, *said}, key=lambda key: order.index(key) if key in order else len(order)
+            )
         }
     # A server at its defaults is written as its ref alone.
     data["mcp_servers"] = [
@@ -4852,13 +5363,22 @@ def dump_agent(agent: AgentSpec) -> Dict[str, Any]:
         order = [field.alias or name for name, field in AgentSpec.model_fields.items()]
         data = {
             key: (None if key in agent.resets else data[key])
-            for key in sorted({*data, *agent.resets}, key=lambda key: order.index(key) if key in order else len(order))
+            for key in sorted(
+                {*data, *agent.resets},
+                key=lambda key: order.index(key) if key in order else len(order),
+            )
         }
     for key, entries in agent.directives.items():
         data[key] = [*entries, *(data.get(key) or [])]
     order = [field.alias or name for name, field in AgentSpec.model_fields.items()]
-    data = {key: data[key] for key in sorted(data, key=lambda key: order.index(key) if key in order else len(order))}
-    return {"schema": agent.schema_, **{key: value for key, value in data.items() if key != "schema"}}
+    data = {
+        key: data[key]
+        for key in sorted(data, key=lambda key: order.index(key) if key in order else len(order))
+    }
+    return {
+        "schema": agent.schema_,
+        **{key: value for key, value in data.items() if key != "schema"},
+    }
 
 
 def _sorted(value: Any) -> Any:

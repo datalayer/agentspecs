@@ -116,9 +116,13 @@ class FrameGuard(BaseModel):
     says whether the output counts before the Guard has passed.
     """
 
-    id: str = Field(..., description="Identity within the Frame, and across the Frames it is merged with")
+    id: str = Field(
+        ..., description="Identity within the Frame, and across the Frames it is merged with"
+    )
     category: GuardCategory = Field(..., description="What kind of check it is")
-    description: str = Field(..., description="What is checked, written so that a person or an agent can run it")
+    description: str = Field(
+        ..., description="What is checked, written so that a person or an agent can run it"
+    )
     required: bool = Field(
         default=True,
         description="Whether the output counts only once this Guard has passed",
@@ -339,8 +343,12 @@ class FrameContext(BaseModel):
         default_factory=list,
         description="Every Frame that contributed, the named ones and those they inherit from",
     )
-    names: Dict[str, str] = Field(default_factory=dict, description="The display name of each contributing Frame")
-    owners: Dict[str, str] = Field(default_factory=dict, description="Who answers for each contributing Frame")
+    names: Dict[str, str] = Field(
+        default_factory=dict, description="The display name of each contributing Frame"
+    )
+    owners: Dict[str, str] = Field(
+        default_factory=dict, description="Who answers for each contributing Frame"
+    )
     rules: List[str] = Field(default_factory=list)
     terminology: Dict[str, str] = Field(default_factory=dict)
     goals: List[str] = Field(default_factory=list)
@@ -429,7 +437,9 @@ def render_frames(context: FrameContext) -> str:
     ]
     for identity in context.lineage:
         owner = context.owners.get(identity)
-        lines.append(f"- {context.names.get(identity, identity)}" + (f" — owned by {owner}" if owner else ""))
+        lines.append(
+            f"- {context.names.get(identity, identity)}" + (f" — owned by {owner}" if owner else "")
+        )
 
     def section(title: str, entries: Iterable[str], *, numbered: bool = False) -> None:
         entries = [str(entry).strip() for entry in entries if str(entry).strip()]
@@ -440,7 +450,9 @@ def render_frames(context: FrameContext) -> str:
             lines.append(f"{position}. {entry}" if numbered else f"- {entry}")
 
     section("Rules", context.rules)
-    section("Terminology", [f"**{term}**: {meaning}" for term, meaning in context.terminology.items()])
+    section(
+        "Terminology", [f"**{term}**: {meaning}" for term, meaning in context.terminology.items()]
+    )
     section("Goals", context.goals)
     section("Style", context.style)
     section("Norms", context.norms)
@@ -457,7 +469,12 @@ def render_frames(context: FrameContext) -> str:
         ],
     )
     if context.guards:
-        lines.extend(["", "Check your output against every Guard before you hand it over, and say which you could not satisfy."])
+        lines.extend(
+            [
+                "",
+                "Check your output against every Guard before you hand it over, and say which you could not satisfy.",
+            ]
+        )
     return "\n".join(lines).strip() + "\n"
 
 
@@ -482,7 +499,9 @@ def load_raw_frames(directory: Optional[Path] = None) -> Dict[str, Dict[str, Any
     for path in sorted(folder.glob("*.yaml")):
         data = yaml.safe_load(path.read_text()) or {}
         if data.get("id") != path.stem:
-            raise FrameError(f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}")
+            raise FrameError(
+                f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}"
+            )
         if is_organization_frame(path.stem):
             raise FrameError(
                 f"{path.name}: an id starting with {ORGANIZATION_FRAME_PREFIX!r} is an organization's own Frame, "

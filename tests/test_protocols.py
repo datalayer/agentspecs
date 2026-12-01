@@ -31,7 +31,13 @@ def test_the_catalogue_holds_the_protocols_the_plan_targets_as_they_stand():
         "a2a": "a2a",
         "web-bot-auth": "signed_fetch",
     }
-    assert {p.layer.value for p in catalogue.values()} == {"transport", "consent", "identity", "commerce", "ui"}
+    assert {p.layer.value for p in catalogue.values()} == {
+        "transport",
+        "consent",
+        "identity",
+        "commerce",
+        "ui",
+    }
 
 
 def test_the_schema_and_the_reference_are_the_specs():
@@ -77,7 +83,9 @@ def test_a_spec_refuses(change, why):
 def test_an_agent_lists_only_protocols_of_the_catalogue():
     for path in sorted((ROOT / "agents").rglob("*.yaml")):
         spec = yaml.safe_load(path.read_text()) or {}
-        assert protocols.protocols_problems(list(spec.get("protocols") or []), to_ship=False) == [], path.name
+        assert (
+            protocols.protocols_problems(list(spec.get("protocols") or []), to_ship=False) == []
+        ), path.name
 
 
 BASE = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}
@@ -85,7 +93,9 @@ POPPY = {"profile": "draft-01", "connections": [{"id": "orders", "company": "man
 
 
 def test_an_application_lists_what_it_speaks():
-    assert AgentSpec.model_validate({**BASE, "protocols": ["mcp", "poppy"], "pap": POPPY}).protocols == ["mcp", "poppy"]
+    assert AgentSpec.model_validate(
+        {**BASE, "protocols": ["mcp", "poppy"], "pap": POPPY}
+    ).protocols == ["mcp", "poppy"]
     assert AGENT_CATALOGUE["order-desk"].protocols == ["poppy"]
     assert AGENT_CATALOGUE["travel-desk"].protocols == ["pact"]
 
@@ -94,8 +104,16 @@ def test_an_application_lists_what_it_speaks():
     "spec,why",
     [
         ({"pap": POPPY}, "add 'poppy' to `protocols`"),
-        ({"pact": {"connections": [{"id": "air", "brand": "air.example", "audience": "https://p.example/a2a"}]}},
-         "add 'pact' to `protocols`"),
+        (
+            {
+                "pact": {
+                    "connections": [
+                        {"id": "air", "brand": "air.example", "audience": "https://p.example/a2a"}
+                    ]
+                }
+            },
+            "add 'pact' to `protocols`",
+        ),
         ({"a2a": {"extensions": [{"uri": "https://ext.example/v1"}]}}, "add 'a2a' to `protocols`"),
         ({"protocols": ["smtp"]}, "no protocol named 'smtp'"),
         ({"protocols": ["mcp", "mcp"]}, "twice"),
@@ -107,7 +125,10 @@ def test_an_application_is_refused(spec, why):
 
 
 def test_an_application_speaks_tap_now_it_is_shipped():
-    assert AgentSpec.model_validate({**BASE, "protocols": ["ucp", "tap"]}).protocols == ["ucp", "tap"]
+    assert AgentSpec.model_validate({**BASE, "protocols": ["ucp", "tap"]}).protocols == [
+        "ucp",
+        "tap",
+    ]
 
 
 @pytest.fixture
@@ -115,7 +136,9 @@ def planned_tap(monkeypatch):
     """No protocol of the catalogue is planned: the rule is held on TAP as it was."""
     spec = protocols.PROTOCOL_CATALOGUE["tap"]
     monkeypatch.setitem(
-        protocols.PROTOCOL_CATALOGUE, "tap", spec.model_copy(update={"status": protocols.ProtocolStatus.PLANNED})
+        protocols.PROTOCOL_CATALOGUE,
+        "tap",
+        spec.model_copy(update={"status": protocols.ProtocolStatus.PLANNED}),
     )
 
 
@@ -125,11 +148,18 @@ def test_a_planned_protocol_is_refused_to_an_application_offered(planned_tap):
 
 
 def test_a_planned_protocol_is_listed_only_while_the_application_is_not_offered(planned_tap):
-    off = {**BASE, "protocols": ["tap"], "enabled": False, "unavailable_because": "Card networks wait on TAP."}
+    off = {
+        **BASE,
+        "protocols": ["tap"],
+        "enabled": False,
+        "unavailable_because": "Card networks wait on TAP.",
+    }
     assert AgentSpec.model_validate(off).protocols == ["tap"]
 
 
-@pytest.mark.parametrize("roles", [["Client"], ["client", "client"], ["has space"], [], ["client\n"]])
+@pytest.mark.parametrize(
+    "roles", [["Client"], ["client", "client"], ["has space"], [], ["client\n"]]
+)
 def test_the_json_schema_refuses_the_roles_the_catalogue_refuses(roles):
     """The schema says what ``_roles`` checks: its readers refuse what the catalogue cannot load."""
     jsonschema = pytest.importorskip("jsonschema")

@@ -65,6 +65,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from ..actions import ActionClass, matches, server_specs, server_tool_classes
 from ..agents import AGENT_CATALOGUE, AgentSpec, AgentVerified, agent_setup
+from ..overrides import check_overrides, override_model_problem
 from ..teams import (
     TeamExecutionMode,
     TeamLink,
@@ -76,7 +77,6 @@ from ..teams import (
     TeamSupervisor,
     get_team,
 )
-from ..overrides import check_overrides, override_model_problem
 
 #: The version of the spec itself. A reader refuses one it does not know.
 SCENE_SCHEMA = "agent.scene/v1"
@@ -116,7 +116,11 @@ class _Strict(BaseModel):
 def _is_a_face(emoji: str, what: str) -> str:
     """One emoji, as an agent's face is checked."""
     face = emoji.strip()
-    if not face or len(face) > 16 or any(character.isalnum() or character.isspace() for character in face):
+    if (
+        not face
+        or len(face) > 16
+        or any(character.isalnum() or character.isspace() for character in face)
+    ):
         raise ValueError(f"{what} is one emoji, its face")
     return face
 
@@ -150,12 +154,22 @@ class SceneCastMember(_Strict):
     member: str = Field(..., description="Its id: in the team, or in this cast")
     agent: str = Field(default="", description="Inline: the agent it is, `id` or `id:version`")
     ref: str = Field(default="", description="Inline: the agent it is, `id` or `id:version`")
-    server: str = Field(default="", description="Inline: the MCP server it is, a system of the scene")
-    role: Optional[TeamRole] = Field(default=None, description="Inline: what it is for, structurally")
+    server: str = Field(
+        default="", description="Inline: the MCP server it is, a system of the scene"
+    )
+    role: Optional[TeamRole] = Field(
+        default=None, description="Inline: what it is for, structurally"
+    )
     runs_in: Optional[TeamPlace] = Field(default=None, description="Inline: `browser` or `runtime`")
-    talks_to: List[TeamLink] = Field(default_factory=list, description="Inline: whom it asks, and over what")
-    persona: ScenePersona = Field(default_factory=ScenePersona, description="How it appears on stage")
-    brief: str = Field(default="", description="What it is for in this scene, over its agent's instructions")
+    talks_to: List[TeamLink] = Field(
+        default_factory=list, description="Inline: whom it asks, and over what"
+    )
+    persona: ScenePersona = Field(
+        default_factory=ScenePersona, description="How it appears on stage"
+    )
+    brief: str = Field(
+        default="", description="What it is for in this scene, over its agent's instructions"
+    )
     overrides: Dict[str, Any] = Field(
         default_factory=dict,
         description="What it plays differently of its agent here: `model`, `instructions`, `skills`, `context`",
@@ -194,9 +208,13 @@ class SceneSystem(_Strict):
 
     server: str = Field(..., description="An MCP server of the catalogue, `id` or `id:version`")
     shown_as: str = Field(
-        default="", alias="as", description="The name the audience reads on the graph and in the transcript"
+        default="",
+        alias="as",
+        description="The name the audience reads on the graph and in the transcript",
     )
-    holds: str = Field(default="", description="What it holds in this scene: *Datalayer's own books, March 2026*")
+    holds: str = Field(
+        default="", description="What it holds in this scene: *Datalayer's own books, March 2026*"
+    )
 
     @property
     def id(self) -> str:
@@ -212,12 +230,22 @@ class SceneSystem(_Strict):
 class SceneSetting(_Strict):
     """The stage: what is on it, and what the audience is told."""
 
-    systems: List[SceneSystem] = Field(default_factory=list, description="The systems the cast reaches")
-    frames: List[str] = Field(default_factory=list, description="The Frames the scene plays under, over the team's")
-    contents: List[str] = Field(default_factory=list, description="The data in play: documents and datasets")
+    systems: List[SceneSystem] = Field(
+        default_factory=list, description="The systems the cast reaches"
+    )
+    frames: List[str] = Field(
+        default_factory=list, description="The Frames the scene plays under, over the team's"
+    )
+    contents: List[str] = Field(
+        default_factory=list, description="The data in play: documents and datasets"
+    )
     period: str = Field(default="", description="When the scene plays, in words: *March 2026*")
-    language: str = Field(default="", pattern=rf"^(?:{LANGUAGE})?$", description="The language it plays in, `en`")
-    assumes: str = Field(default="", description="What the audience is told before it starts, one line")
+    language: str = Field(
+        default="", pattern=rf"^(?:{LANGUAGE})?$", description="The language it plays in, `en`"
+    )
+    assumes: str = Field(
+        default="", description="What the audience is told before it starts, one line"
+    )
 
     def system(self, name: str) -> Optional[SceneSystem]:
         """A system by its id, its reference or the name the audience reads, whatever the case."""
@@ -234,7 +262,9 @@ class SceneSetting(_Strict):
 class SceneCue(_Strict):
     """What starts a beat: something the audience says, a schedule, or an event."""
 
-    say: str = Field(default="", description="An opener the audience may say: the entry's suggestion on the page")
+    say: str = Field(
+        default="", description="An opener the audience may say: the entry's suggestion on the page"
+    )
     schedule: str = Field(default="", description="A schedule, when the beat starts by itself")
     event: str = Field(default="", description="An event, when something happening starts it")
 
@@ -291,20 +321,34 @@ class SceneMove(_Strict):
     """One member asking another over a protocol, or answering the audience."""
 
     who: str = Field(..., description="The member moving, by its id in the cast")
-    asks: str = Field(default="", description="Whom: a member or a system; nobody when it answers the audience")
-    over: Optional[TeamProtocol] = Field(default=None, description="`a2a` to a member, `mcp` to a system")
+    asks: str = Field(
+        default="", description="Whom: a member or a system; nobody when it answers the audience"
+    )
+    over: Optional[TeamProtocol] = Field(
+        default=None, description="`a2a` to a member, `mcp` to a system"
+    )
     what: str = Field(default="", description="What it asks for, or what it answers, in words")
-    tool: str = Field(default="", description="Over `mcp`: the tool, by name or pattern (`odoo_accounting_*`)")
-    does: Optional[ActionClass] = Field(default=None, description="The kind of tool: `read`, `write`, …")
-    answers: Optional[AnswerKind] = Field(default=None, description="What kind of answer comes back")
+    tool: str = Field(
+        default="", description="Over `mcp`: the tool, by name or pattern (`odoo_accounting_*`)"
+    )
+    does: Optional[ActionClass] = Field(
+        default=None, description="The kind of tool: `read`, `write`, …"
+    )
+    answers: Optional[AnswerKind] = Field(
+        default=None, description="What kind of answer comes back"
+    )
 
     @model_validator(mode="after")
     def _fits_together(self) -> "SceneMove":
         if not self.asks:
             if self.over is not None or self.tool or self.does is not None:
-                raise ValueError(f"'{self.who}' answers the audience: no `over`, no `tool`, no `does`")
+                raise ValueError(
+                    f"'{self.who}' answers the audience: no `over`, no `tool`, no `does`"
+                )
             if self.answers is None:
-                raise ValueError(f"'{self.who}' answers the audience: say what kind of answer (`answers`)")
+                raise ValueError(
+                    f"'{self.who}' answers the audience: say what kind of answer (`answers`)"
+                )
         elif (self.tool or self.does is not None) and self.over is TeamProtocol.A2A:
             raise ValueError(f"'{self.who}' asks '{self.asks}' over a2a: a tool is asked over mcp")
         return self
@@ -315,8 +359,12 @@ class SceneBranch(_Strict):
 
     decision: str = Field(..., description="When, in words: *the books hold no open invoice*")
     expect: str = Field(default="", description="What happens then, in words")
-    moves: List[SceneMove] = Field(default_factory=list, description="The moves then, when they differ")
-    then: str = Field(default="", description="The beat that follows, by id, when the script goes on elsewhere")
+    moves: List[SceneMove] = Field(
+        default_factory=list, description="The moves then, when they differ"
+    )
+    then: str = Field(
+        default="", description="The beat that follows, by id, when the script goes on elsewhere"
+    )
 
 
 class SceneBeat(_Strict):
@@ -324,14 +372,21 @@ class SceneBeat(_Strict):
 
     id: str = Field(..., description="Its id: what the rehearsal and a branch name")
     cue: SceneCue = Field(..., description="What starts it")
-    narration: str = Field(default="", description="One line for the audience, read in the transcript")
-    moves: List[SceneMove] = Field(default_factory=list, description="Who asks whom over what, in order")
+    narration: str = Field(
+        default="", description="One line for the audience, read in the transcript"
+    )
+    moves: List[SceneMove] = Field(
+        default_factory=list, description="Who asks whom over what, in order"
+    )
     expect: str = Field(..., description="What should happen, in words")
     shows: List[AnswerKind] = Field(
-        default_factory=list, description="What the page shows: the answers to the audience when unsaid"
+        default_factory=list,
+        description="What the page shows: the answers to the audience when unsaid",
     )
     pace: Optional[Pace] = Field(default=None, description="Its pace; the stage's when unsaid")
-    branch: List[SceneBranch] = Field(default_factory=list, description="What it does instead, on a decision")
+    branch: List[SceneBranch] = Field(
+        default_factory=list, description="What it does instead, on a decision"
+    )
 
     @field_validator("expect")
     @classmethod
@@ -386,18 +441,28 @@ class SceneTranscript(_Strict):
 
     tools: bool = Field(default=True, description="Whether tool lines are shown")
     narration: bool = Field(default=True, description="Whether the beats' narration is read in it")
-    withhold: List[Withheld] = Field(default_factory=list, description="Words withheld: credentials, ids, …")
+    withhold: List[Withheld] = Field(
+        default_factory=list, description="Words withheld: credentials, ids, …"
+    )
 
 
 class SceneStage(_Strict):
     """Directions for the page."""
 
-    positions: Dict[str, StagePosition] = Field(default_factory=dict, description="Where each member stands")
-    opens_first: str = Field(default="", description="Whose balloon opens first; the entry's when unsaid")
-    transcript: SceneTranscript = Field(default_factory=SceneTranscript, description="What the transcript shows")
+    positions: Dict[str, StagePosition] = Field(
+        default_factory=dict, description="Where each member stands"
+    )
+    opens_first: str = Field(
+        default="", description="Whose balloon opens first; the entry's when unsaid"
+    )
+    transcript: SceneTranscript = Field(
+        default_factory=SceneTranscript, description="What the transcript shows"
+    )
     inspectors: List[Inspector] = Field(default_factory=list, description="The inspectors offered")
     rests_after: str = Field(
-        default="", pattern=rf"^(?:{DURATION})?$", description="How long the scene plays before it rests"
+        default="",
+        pattern=rf"^(?:{DURATION})?$",
+        description="How long the scene plays before it rests",
     )
     pace: Pace = Field(default=Pace.STEADY, description="The pace of the beats that say none")
     backdrop: Backdrop = Field(
@@ -428,9 +493,15 @@ class Watchers(str, Enum):
 class SceneAudience(_Strict):
     """Who may watch and ask, and what an ask may cost."""
 
-    who: Watchers = Field(default=Watchers.SIGNED_IN, description="`visitors`, `signed-in`, or `nobody`")
-    ceiling_per_ask: float = Field(default=0, ge=0, description="What one ask may cost, in USD; the site's when 0")
-    asks_a_day: int = Field(default=0, ge=0, description="How many asks a visitor gets a day; the site's when 0")
+    who: Watchers = Field(
+        default=Watchers.SIGNED_IN, description="`visitors`, `signed-in`, or `nobody`"
+    )
+    ceiling_per_ask: float = Field(
+        default=0, ge=0, description="What one ask may cost, in USD; the site's when 0"
+    )
+    asks_a_day: int = Field(
+        default=0, ge=0, description="How many asks a visitor gets a day; the site's when 0"
+    )
 
 
 # --- the rehearsal ---------------------------------------------------------------------
@@ -469,7 +540,11 @@ def parse_line(text: str) -> TranscriptLine:
     """
     asked = _ASK.match(text.strip())
     if asked:
-        return TranscriptLine(asked.group("who").strip(), asked.group("whom").strip(), (asked.group("detail") or "").strip())
+        return TranscriptLine(
+            asked.group("who").strip(),
+            asked.group("whom").strip(),
+            (asked.group("detail") or "").strip(),
+        )
     answered = _ANSWER.match(text.strip())
     if answered:
         return TranscriptLine(answered.group("who").strip(), "", answered.group("detail").strip())
@@ -486,7 +561,9 @@ class RehearsalBeat(_Strict):
     )
     must_say: List[str] = Field(default_factory=list, description="Words that must appear")
     must_not_say: List[str] = Field(default_factory=list, description="Words that must not")
-    within: str = Field(default="", pattern=rf"^(?:{DURATION})?$", description="The time the beat may take")
+    within: str = Field(
+        default="", pattern=rf"^(?:{DURATION})?$", description="The time the beat may take"
+    )
 
     @field_validator("lines")
     @classmethod
@@ -503,7 +580,9 @@ class RehearsalBeat(_Strict):
 class SceneRecording(_Strict):
     """A transcript recorded once, played when the scene cannot play live."""
 
-    path: str = Field(..., description="Its file, beside the scenes: `sales-and-accounting/recording.json`")
+    path: str = Field(
+        ..., description="Its file, beside the scenes: `sales-and-accounting/recording.json`"
+    )
     taken: str = Field(default="", description="When it was recorded")
     note: str = Field(default="", description="What the audience is told: *recorded on 2026-10-07*")
 
@@ -511,9 +590,15 @@ class SceneRecording(_Strict):
 class SceneRehearsal(_Strict):
     """The scene's tests: a passing rehearsal is the gallery's *Live*."""
 
-    beats: List[RehearsalBeat] = Field(default_factory=list, description="Each beat's expected shape")
-    within: str = Field(default="", pattern=rf"^(?:{DURATION})?$", description="The time the whole scene may take")
-    recording: Optional[SceneRecording] = Field(default=None, description="A recording, for when it cannot play live")
+    beats: List[RehearsalBeat] = Field(
+        default_factory=list, description="Each beat's expected shape"
+    )
+    within: str = Field(
+        default="", pattern=rf"^(?:{DURATION})?$", description="The time the whole scene may take"
+    )
+    recording: Optional[SceneRecording] = Field(
+        default=None, description="A recording, for when it cannot play live"
+    )
     verified: AgentVerified = Field(
         default_factory=lambda: AgentVerified(),
         description="What was verified live, what runs on recorded data, and what is not verified yet",
@@ -524,7 +609,9 @@ class ScenePlayedBeat(_Strict):
     """One beat of a rehearsal that was played: its verdict, in the Validate tab's words."""
 
     beat: str = Field(..., description="The beat, by id")
-    state: str = Field(..., pattern=r"^(?:passed|failed|not_run)$", description="`passed`, `failed` or `not_run`")
+    state: str = Field(
+        ..., pattern=r"^(?:passed|failed|not_run)$", description="`passed`, `failed` or `not_run`"
+    )
     says: str = Field(default="", description="What differed, or why it was not run")
     seconds: float = Field(default=0.0, ge=0.0, description="How long it took")
 
@@ -542,7 +629,10 @@ class ScenePlayed(_Strict):
     at: str = Field(..., description="When it was played, ISO 8601")
     where: str = Field(default="on Datalayer", description="Where it was played: *on Datalayer*")
     passed: bool = Field(..., description="Whether every beat passed")
-    says: str = Field(..., description="The verdict in one sentence: *Rehearsal: 4 of 4 beats passed. The scene is Live.*")
+    says: str = Field(
+        ...,
+        description="The verdict in one sentence: *Rehearsal: 4 of 4 beats passed. The scene is Live.*",
+    )
     beats: List[ScenePlayedBeat] = Field(default_factory=list, description="Each beat's verdict")
     runtime: str = Field(default="", description="The agent-runtimes that played it, by version")
 
@@ -565,7 +655,9 @@ class SceneDeployment(_Strict):
     def _are_variables(cls, addresses: Dict[str, str]) -> Dict[str, str]:
         for member, variable in addresses.items():
             if not re.fullmatch(ADDRESS_VARIABLE, variable):
-                raise ValueError(f"the address of '{member}' is read from a variable, `DATALAYER_…_A2A_URL`")
+                raise ValueError(
+                    f"the address of '{member}' is read from a variable, `DATALAYER_…_A2A_URL`"
+                )
         return addresses
 
 
@@ -616,9 +708,13 @@ class SceneCardKind(str, Enum):
 class SceneCard(_Strict):
     """What the audience reads on a line: rows and sentences, never a credential."""
 
-    kind: SceneCardKind = Field(..., description="What the card is: a find, a sign-in, an approval, a done, a record")
+    kind: SceneCardKind = Field(
+        ..., description="What the card is: a find, a sign-in, an approval, a done, a record"
+    )
     title: str = Field(..., description="Its title, on top")
-    rows: List[List[str]] = Field(default_factory=list, description="Its rows: each a label and a value")
+    rows: List[List[str]] = Field(
+        default_factory=list, description="Its rows: each a label and a value"
+    )
     lines: List[str] = Field(default_factory=list, description="Its sentences")
 
     @field_validator("rows")
@@ -634,13 +730,19 @@ class SceneTurn(_Strict):
     """The audience's turn on a scripted line: the scene waits for them."""
 
     yes: str = Field(..., description="What saying yes is called")
-    no: str = Field(default="", description="What saying no is called; none when there is nothing to refuse")
-    declined: str = Field(default="", description="What happens once they said no: the scene ends there")
+    no: str = Field(
+        default="", description="What saying no is called; none when there is nothing to refuse"
+    )
+    declined: str = Field(
+        default="", description="What happens once they said no: the scene ends there"
+    )
 
     @model_validator(mode="after")
     def _no_says_what_follows(self) -> "SceneTurn":
         if bool(self.no) != bool(self.declined):
-            raise ValueError("a turn that can be refused says what follows a no (`no` and `declined`, both or neither)")
+            raise ValueError(
+                "a turn that can be refused says what follows a no (`no` and `declined`, both or neither)"
+            )
         return self
 
 
@@ -649,46 +751,69 @@ class SceneLine(_Strict):
 
     from_: str = Field(..., alias="from", description="Who acts: an actor's id")
     to: str = Field(default="", description="To whom, when somebody is addressed")
-    says: str = Field(..., description="What they say or do, in a sentence; in quotes when it is said")
+    says: str = Field(
+        ..., description="What they say or do, in a sentence; in quotes when it is said"
+    )
     card: Optional[SceneCard] = Field(default=None, description="What the audience reads")
     how: str = Field(default="", description="What happened underneath, in a visitor's words")
-    turn: Optional[SceneTurn] = Field(default=None, description="The audience's turn: the scene waits")
+    turn: Optional[SceneTurn] = Field(
+        default=None, description="The audience's turn: the scene waits"
+    )
 
 
 class SceneSpec(_Strict):
     """Specification for a scene: a team, staged — or, `kind: scripted`, lines written out."""
 
-    schema_: str = Field(default=SCENE_SCHEMA, alias="schema", description="The version of the spec itself")
+    schema_: str = Field(
+        default=SCENE_SCHEMA, alias="schema", description="The version of the spec itself"
+    )
     id: str = Field(..., description="Unique scene identifier")
     version: str = Field(default="0.0.1", description="Scene version")
     name: str = Field(..., description="Display name: the tab's")
     description: str = Field(default="", description="What happens in it, in a sentence")
     tags: List[str] = Field(default_factory=list)
     icon: str = Field(default="people", description="Icon identifier")
-    emoji: str = Field(default="\U0001f440", description="Its face: one emoji, drawn before its name")
+    emoji: str = Field(
+        default="\U0001f440", description="Its face: one emoji, drawn before its name"
+    )
 
     kind: SceneKind = Field(
         default=SceneKind.TEAM,
         description="`team`: a team staged, live; `scripted`: lines written out, played as written, with no team or cast",
     )
     team: str = Field(default="", description="The team it stages, `id` or `id:version`")
-    entry: str = Field(default="", description="The member the audience talks to; the team's entry when unsaid")
-    cast: List[SceneCastMember] = Field(default_factory=list, description="The cast: personas and briefs, or the members")
+    entry: str = Field(
+        default="", description="The member the audience talks to; the team's entry when unsaid"
+    )
+    cast: List[SceneCastMember] = Field(
+        default_factory=list, description="The cast: personas and briefs, or the members"
+    )
     setting: SceneSetting = Field(default_factory=SceneSetting, description="The stage")
     script: List[SceneBeat] = Field(default_factory=list, description="The beats, in order")
     stage: SceneStage = Field(default_factory=SceneStage, description="Directions for the page")
-    audience: SceneAudience = Field(default_factory=SceneAudience, description="Who may watch and ask")
+    audience: SceneAudience = Field(
+        default_factory=SceneAudience, description="Who may watch and ask"
+    )
     rehearsal: SceneRehearsal = Field(default_factory=SceneRehearsal, description="Its tests")
-    deployment: SceneDeployment = Field(default_factory=SceneDeployment, description="Where it plays")
+    deployment: SceneDeployment = Field(
+        default_factory=SceneDeployment, description="Where it plays"
+    )
     actors: List[SceneActor] = Field(default_factory=list, description="A scripted scene's actors")
-    lines: List[SceneLine] = Field(default_factory=list, description="A scripted scene's lines, in order")
-    live: str = Field(default="", description="A scripted scene: what of it runs on Datalayer today, said honestly")
+    lines: List[SceneLine] = Field(
+        default_factory=list, description="A scripted scene's lines, in order"
+    )
+    live: str = Field(
+        default="",
+        description="A scripted scene: what of it runs on Datalayer today, said honestly",
+    )
 
     @field_validator("schema_")
     @classmethod
     def _known(cls, schema: str) -> str:
         if schema not in KNOWN_SCHEMAS:
-            raise ValueError(f"schema {schema!r} is not one this package reads: {', '.join(KNOWN_SCHEMAS)}")
+            raise ValueError(
+                f"schema {schema!r} is not one this package reads: {', '.join(KNOWN_SCHEMAS)}"
+            )
         return schema
 
     @field_validator("emoji")
@@ -701,7 +826,9 @@ class SceneSpec(_Strict):
         if self.kind is SceneKind.SCRIPTED:
             return self._is_written_out()
         if self.actors or self.lines or self.live:
-            raise ValueError("`actors`, `lines` and `live` are a scripted scene's: this one stages a team (`kind: scripted` for lines)")
+            raise ValueError(
+                "`actors`, `lines` and `live` are a scripted scene's: this one stages a team (`kind: scripted` for lines)"
+            )
         if not self.team and not self.cast:
             raise ValueError("the scene stages nobody: it names a `team`, or writes its `cast`")
         seen = set()
@@ -720,7 +847,9 @@ class SceneSpec(_Strict):
         """A scripted scene: actors and lines, and nothing of a team."""
         staged = [name for name in ("team", "entry", "cast", "script") if getattr(self, name)]
         if staged:
-            raise ValueError(f"a scripted scene stages no team: it has no {', '.join(f'`{name}`' for name in staged)}")
+            raise ValueError(
+                f"a scripted scene stages no team: it has no {', '.join(f'`{name}`' for name in staged)}"
+            )
         if not self.actors or not self.lines:
             raise ValueError("a scripted scene names its `actors` and writes its `lines`")
         if not self.live.strip():
@@ -753,7 +882,8 @@ class SceneSpec(_Strict):
                 raise SceneError(f"There is no team named {self.team!r}.")
             return team
         entry = self.entry or next(
-            (member.member for member in self.cast if member.role is TeamRole.INITIATOR), self.cast[0].member
+            (member.member for member in self.cast if member.role is TeamRole.INITIATOR),
+            self.cast[0].member,
         )
         front = next((member for member in self.cast if member.member == entry), None)
         if front is None:
@@ -769,7 +899,9 @@ class SceneSpec(_Strict):
                 emoji=self.emoji,
                 orchestration_protocol="a2a",
                 execution_mode=TeamExecutionMode.SUPERVISOR,
-                supervisor=TeamSupervisor(name=front.persona.name or front.member, agent=front.agent, ref=front.ref),
+                supervisor=TeamSupervisor(
+                    name=front.persona.name or front.member, agent=front.agent, ref=front.ref
+                ),
                 entry=entry,
                 agents=[member.as_team_member() for member in self.cast],
             )
@@ -862,20 +994,30 @@ def _agent_of(member: TeamMember) -> Optional[AgentSpec]:
 def _reaches(member: TeamMember, team: TeamSpec, server_id: str) -> bool:
     """Whether a member reaches a system: through its agent's connection, or a team link."""
     agent = _agent_of(member)
-    if agent is not None and any(_id_of(connection.server) == server_id for connection in agent.mcp_servers):
+    if agent is not None and any(
+        _id_of(connection.server) == server_id for connection in agent.mcp_servers
+    ):
         return True
     for link in member.talks_to:
         asked = team.member(link.member)
-        if link.over is TeamProtocol.MCP and asked is not None and _id_of(asked.server) == server_id:
+        if (
+            link.over is TeamProtocol.MCP
+            and asked is not None
+            and _id_of(asked.server) == server_id
+        ):
             return True
     return False
 
 
-def _tool_problem(member: TeamMember, name: str, server_id: str, tool: str, does: Optional[ActionClass]) -> Optional[str]:
+def _tool_problem(
+    member: TeamMember, name: str, server_id: str, tool: str, does: Optional[ActionClass]
+) -> Optional[str]:
     """Why a tool of a system is not one a member may use, or None."""
     agent = _agent_of(member)
     if agent is not None:
-        connections = [connection for connection in agent.mcp_servers if _id_of(connection.server) == server_id]
+        connections = [
+            connection for connection in agent.mcp_servers if _id_of(connection.server) == server_id
+        ]
         if connections and not any(connection.reaches(tool) for connection in connections):
             return f"'{tool}', a tool no connection of {name} offers."
     server = server_specs().get(server_id)
@@ -938,7 +1080,12 @@ def _line_move(scene: SceneSpec, beat_id: str, line: TranscriptLine) -> Optional
     names = _names(scene, scene.cast_of())
     who, whom = names.get(line.who, line.who), names.get(line.whom, line.whom)
     for move in beat.moves + [move for branch in beat.branch for move in branch.moves]:
-        if move.who == who and move.asks and names.get(move.asks, move.asks) == whom and move.over is TeamProtocol.MCP:
+        if (
+            move.who == who
+            and move.asks
+            and names.get(move.asks, move.asks) == whom
+            and move.over is TeamProtocol.MCP
+        ):
             return move
     return None
 
@@ -983,8 +1130,15 @@ def scene_problems(scene: SceneSpec) -> List[str]:
     if scene.team:
         for said in scene.cast:
             if said.member not in ids:
-                problems.append(f"The cast names '{said.member}', which is not a member of the team '{team.id}'.")
-            elif said.is_defined or said.role is not None or said.runs_in is not None or said.talks_to:
+                problems.append(
+                    f"The cast names '{said.member}', which is not a member of the team '{team.id}'."
+                )
+            elif (
+                said.is_defined
+                or said.role is not None
+                or said.runs_in is not None
+                or said.talks_to
+            ):
                 problems.append(
                     f"The cast member '{said.member}' is the team's: it says its persona and its brief, nothing of what it is."
                 )
@@ -997,14 +1151,21 @@ def scene_problems(scene: SceneSpec) -> List[str]:
     cast = scene.cast_of()
     faces = [member.persona.face for member in cast if member.persona.face]
     if scene.emoji in faces:
-        problems.append(f"The scene wears {scene.emoji}, a member's face: a scene has a face of its own.")
+        problems.append(
+            f"The scene wears {scene.emoji}, a member's face: a scene has a face of its own."
+        )
     # The setting.
     systems = {system.id: system for system in scene.setting.systems}
     for system in scene.setting.systems:
         if system.id not in server_specs():
             problems.append(f"There is no MCP server named {system.server!r}.")
-        elif not any(_reaches(member, team, system.id) or _id_of(member.server) == system.id for member in team.agents):
-            problems.append(f"The system '{system.name}' ({system.id}) is on stage, and no member of the cast reaches it.")
+        elif not any(
+            _reaches(member, team, system.id) or _id_of(member.server) == system.id
+            for member in team.agents
+        ):
+            problems.append(
+                f"The system '{system.name}' ({system.id}) is on stage, and no member of the cast reaches it."
+            )
     for ref in scene.setting.frames:
         if get_frame(_id_of(ref)) is None:
             problems.append(f"There is no Frame named {ref!r}.")
@@ -1017,16 +1178,22 @@ def scene_problems(scene: SceneSpec) -> List[str]:
             problems.extend(_move_problems(beat, move, team, scene.setting, links, cast))
             answered = answered or move.who == entry
         if not answered:
-            problems.append(f"Beat '{beat.id}': its cue is answered by nobody — no move is the entry's ('{entry}').")
+            problems.append(
+                f"Beat '{beat.id}': its cue is answered by nobody — no move is the entry's ('{entry}')."
+            )
         for branch in beat.branch:
             if branch.then and branch.then not in beats:
-                problems.append(f"Beat '{beat.id}': its branch goes on to '{branch.then}', which is no beat.")
+                problems.append(
+                    f"Beat '{beat.id}': its branch goes on to '{branch.then}', which is no beat."
+                )
     # The stage directions.
     for member_id in scene.stage.positions:
         if member_id not in ids:
             problems.append(f"The stage places '{member_id}', which is not in the cast.")
     if scene.stage.opens_first and scene.stage.opens_first not in ids:
-        problems.append(f"The balloon of '{scene.stage.opens_first}' opens first, and it is not in the cast.")
+        problems.append(
+            f"The balloon of '{scene.stage.opens_first}' opens first, and it is not in the cast."
+        )
     # The audience, and where the scene plays.
     for member_id in scene.deployment.addresses:
         member = team.member(member_id)
@@ -1046,14 +1213,18 @@ def scene_problems(scene: SceneSpec) -> List[str]:
     rehearsed = set()
     for rehearsal in scene.rehearsal.beats:
         if rehearsal.beat not in beats:
-            problems.append(f"The rehearsal names the beat '{rehearsal.beat}', which is not in the script.")
+            problems.append(
+                f"The rehearsal names the beat '{rehearsal.beat}', which is not in the script."
+            )
         if rehearsal.beat in rehearsed:
             problems.append(f"The rehearsal names the beat '{rehearsal.beat}' twice.")
         rehearsed.add(rehearsal.beat)
         for line in rehearsal.parsed():
             for name in (line.who, line.whom):
                 if name and name not in names:
-                    problems.append(f"The rehearsal of '{rehearsal.beat}' names '{name}', which is not on stage.")
+                    problems.append(
+                        f"The rehearsal of '{rehearsal.beat}' names '{name}', which is not on stage."
+                    )
             if line.whom == WORKSPACE:
                 actor = team.member(names.get(line.who, ""))
                 if actor is None or not harness_of(actor):
@@ -1107,19 +1278,29 @@ def _move_problems(
         system = system or SceneSystem(server=asked.server)
     if system is not None:
         if move.over is TeamProtocol.A2A:
-            return [f"{where} '{move.who}' asks '{move.asks}' over a2a, a system: a system is asked over mcp."]
+            return [
+                f"{where} '{move.who}' asks '{move.asks}' over a2a, a system: a system is asked over mcp."
+            ]
         if not _reaches(mover, team, system.id):
-            return [f"{where} '{move.who}' asks '{move.asks}' ({system.id}), which it reaches through no connection."]
+            return [
+                f"{where} '{move.who}' asks '{move.asks}' ({system.id}), which it reaches through no connection."
+            ]
         if move.tool:
-            why = _tool_problem(mover, _persona_name(cast, mover.id), system.id, move.tool, move.does)
+            why = _tool_problem(
+                mover, _persona_name(cast, mover.id), system.id, move.tool, move.does
+            )
             return [f"{where} '{move.who}' asks '{move.asks}' for {why}"] if why else []
         return []
     if move.over is TeamProtocol.MCP:
-        return [f"{where} '{move.who}' asks '{move.asks}' over mcp, which is not a system of the scene."]
+        return [
+            f"{where} '{move.who}' asks '{move.asks}' over mcp, which is not a system of the scene."
+        ]
     if asked is None:
         return [f"{where} '{move.who}' asks '{move.asks}', which is not in the cast."]
     if (move.who, move.asks) not in links:
-        return [f"{where} '{move.who}' asks '{move.asks}', which the team does not have it talk to."]
+        return [
+            f"{where} '{move.who}' asks '{move.asks}', which the team does not have it talk to."
+        ]
     return []
 
 
@@ -1150,7 +1331,11 @@ def parse_scene(data: Mapping[str, Any]) -> SceneSpec:
 def _sentences(error: ValidationError, identity: str) -> str:
     lines = []
     for issue in error.errors():
-        where = ".".join(str(part) for part in issue["loc"]).replace("schema_", "schema").replace("shown_as", "as")
+        where = (
+            ".".join(str(part) for part in issue["loc"])
+            .replace("schema_", "schema")
+            .replace("shown_as", "as")
+        )
         message = issue["msg"].removeprefix("Value error, ")
         if issue["type"] == "extra_forbidden":
             message = "is not a field of the spec"
@@ -1177,7 +1362,9 @@ def load_raw_scenes(directory: Optional[Path] = None) -> Dict[str, Dict[str, Any
     for path in sorted((directory or Path(__file__).parent).glob("*.yaml")):
         data = yaml.safe_load(path.read_text()) or {}
         if data.get("id") != path.stem:
-            raise SceneError(f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}")
+            raise SceneError(
+                f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}"
+            )
         raw[path.stem] = data
     return raw
 
@@ -1197,7 +1384,10 @@ def load_scenes(directory: Optional[Path] = None) -> Dict[str, SceneSpec]:
 def dump_scene(scene: SceneSpec) -> Dict[str, Any]:
     """A scene as the plain data its file holds: `schema` first, nothing at its default."""
     data = json.loads(scene.model_dump_json(by_alias=True, exclude_defaults=True))
-    return {"schema": scene.schema_, **{key: value for key, value in data.items() if key != "schema"}}
+    return {
+        "schema": scene.schema_,
+        **{key: value for key, value in data.items() if key != "schema"},
+    }
 
 
 # --- the rehearsal that was played -----------------------------------------------------
@@ -1220,7 +1410,9 @@ def scene_played(scene_id: str, directory: Optional[Path] = None) -> Optional[Sc
     try:
         return ScenePlayed.model_validate(json.loads(path.read_text()))
     except (ValueError, ValidationError) as error:
-        raise SceneError(f"{path.name} of '{_id_of(scene_id)}' is not a rehearsal's result: {error}") from None
+        raise SceneError(
+            f"{path.name} of '{_id_of(scene_id)}' is not a rehearsal's result: {error}"
+        ) from None
 
 
 def write_played(scene_id: str, played: ScenePlayed, directory: Optional[Path] = None) -> Path:
@@ -1272,7 +1464,9 @@ def scene_recording(scene_id: str, directory: Optional[Path] = None) -> Optional
             and isinstance(line.get("at"), int)
             and line.get("kind") in ("said", "asked", "called")
         ):
-            raise SceneError(f"Line {index} of the recording of '{_id_of(scene_id)}' is not a line.")
+            raise SceneError(
+                f"Line {index} of the recording of '{_id_of(scene_id)}' is not a line."
+            )
     return data
 
 
@@ -1317,7 +1511,9 @@ def list_scenes(tag: Optional[str] = None) -> List[SceneSpec]:
 def scenes_staging(team_ref: str) -> List[SceneSpec]:
     """Every scene that stages a team, by its id with or without a version."""
     wanted = _id_of(team_ref)
-    return [scene for scene in SCENE_CATALOGUE.values() if scene.team and _id_of(scene.team) == wanted]
+    return [
+        scene for scene in SCENE_CATALOGUE.values() if scene.team and _id_of(scene.team) == wanted
+    ]
 
 
 __all__ = [

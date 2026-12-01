@@ -209,13 +209,13 @@ def test_the_appspec_voice_is_off_unless_said_and_round_trips():
     voiced = parse_agent(
         _app(
             voice={
-                    "enabled": True,
-                    "input": "push_to_talk",
-                    "output": "always",
-                    "voice": "kokoro-ff-siwis",
-                    "language": "fr-FR",
-                    "where": "server",
-                }
+                "enabled": True,
+                "input": "push_to_talk",
+                "output": "always",
+                "voice": "kokoro-ff-siwis",
+                "language": "fr-FR",
+                "where": "server",
+            }
         )
     )
     assert dump_agent(voiced)["voice"] == {
@@ -243,11 +243,11 @@ def test_a_voice_not_in_the_catalogue_or_not_speaking_the_language_is_a_problem(
     mute = parse_agent(
         _app(
             voice={
-                    "enabled": True,
-                    "output": "always",
-                    "voice": "kokoro-af-heart",
-                    "language": "fr-FR",
-                }
+                "enabled": True,
+                "output": "always",
+                "voice": "kokoro-af-heart",
+                "language": "fr-FR",
+            }
         )
     )
     assert any("does not speak fr-FR" in problem for problem in agent_problems(mute))
@@ -289,9 +289,7 @@ def test_audio_is_kept_thirty_days_at_most():
             AgentError,
             match=f"audio is kept 30 days at most, and `record.keep_for` \\({keep_for}\\) keeps the record {days} days",
         ):
-            parse_agent(
-                _app(**listening, record={"keep_for": keep_for, "include": ["audio"]})
-            )
+            parse_agent(_app(**listening, record={"keep_for": keep_for, "include": ["audio"]}))
     # Unsaid, the record is kept a year: too long for audio.
     with pytest.raises(AgentError, match="30 days at most"):
         parse_agent(_app(**listening, record={"include": ["audio"]}))
@@ -333,9 +331,9 @@ def test_the_voice_extra_is_registered_on_the_person_s_machine():
         ("eSpeak NG", "GPL-3.0-or-later"),
         ("FFmpeg", "LGPL-2.1-or-later"),
     ):
-        assert (
-            on_the_machine[name].status == "used" and on_the_machine[name].licence == licence
-        ), name
+        assert on_the_machine[name].status == "used" and on_the_machine[name].licence == licence, (
+            name
+        )
     assert {(a.name, a.licence) for a in book.accepted_on_the_machine} == {
         ("phonemizer", "GPL-3.0-or-later"),
         ("eSpeak NG", "GPL-3.0-or-later"),

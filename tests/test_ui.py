@@ -27,8 +27,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 
 
 #: The agents that say an interface: those the checks below hold to it.
-WITH_INTERFACE = {identity for identity, spec in __import__("agentspecs.agents", fromlist=["AGENT_CATALOGUE"]).AGENT_CATALOGUE.items() if "interface" in spec.model_fields_set}
-
+WITH_INTERFACE = {
+    identity
+    for identity, spec in __import__(
+        "agentspecs.agents", fromlist=["AGENT_CATALOGUE"]
+    ).AGENT_CATALOGUE.items()
+    if "interface" in spec.model_fields_set
+}
 
 
 def _yaml(folder: str, name: str) -> dict:
@@ -53,9 +58,16 @@ def test_a_renderer_is_not_a_ui():
 
 def test_a_ui_spec_is_a_reactor_plugin_named_for_its_file():
     catalogue = ui.UI_CATALOGUE
-    assert {"chat", "notebook", "document", "a2ui-surface", "app-page", "app-rules", "poppy-sign-in", "page-layout"} <= set(
-        catalogue
-    )
+    assert {
+        "chat",
+        "notebook",
+        "document",
+        "a2ui-surface",
+        "app-page",
+        "app-rules",
+        "poppy-sign-in",
+        "page-layout",
+    } <= set(catalogue)
     folders = [spec.folder for spec in catalogue.values()]
     assert len(set(folders)) == len(folders)
     for spec in catalogue.values():
@@ -87,7 +99,10 @@ def test_a_ui_spec_may_name_its_backend_plugin():
             **good,
             "implementation": {
                 **good["implementation"],
-                "backend": {"package": "agent-runtimes", "entry_point": "agent_runtimes.reactor_extension:plugin"},
+                "backend": {
+                    "package": "agent-runtimes",
+                    "entry_point": "agent_runtimes.reactor_extension:plugin",
+                },
             },
         }
     )
@@ -115,10 +130,22 @@ def test_the_schema_and_the_reference_are_the_specs():
         ({"plugin": "chat"}, "not the name of a Reactor plugin"),
         ({"settings": {"type": "string"}}, "JSON Schema of an object"),
         ({"enabled": True}, "Extra inputs"),
-        ({"implementation": {"package": "Not A Package", "module": "lib/x", "export": "X"}}, "not an npm package"),
-        ({"implementation": {"package": "@a/b", "module": "./lib/x", "export": "X"}}, "not a module path"),
-        ({"implementation": {"package": "@a/b", "module": "lib/x.ts", "export": "X"}}, "not a module path"),
-        ({"implementation": {"package": "@a/b", "module": "lib/x", "export": "not-a-name"}}, "not a JavaScript export"),
+        (
+            {"implementation": {"package": "Not A Package", "module": "lib/x", "export": "X"}},
+            "not an npm package",
+        ),
+        (
+            {"implementation": {"package": "@a/b", "module": "./lib/x", "export": "X"}},
+            "not a module path",
+        ),
+        (
+            {"implementation": {"package": "@a/b", "module": "lib/x.ts", "export": "X"}},
+            "not a module path",
+        ),
+        (
+            {"implementation": {"package": "@a/b", "module": "lib/x", "export": "not-a-name"}},
+            "not a JavaScript export",
+        ),
         (
             {
                 "implementation": {
@@ -136,7 +163,10 @@ def test_the_schema_and_the_reference_are_the_specs():
                     "package": "@a/b",
                     "module": "lib/x",
                     "export": "X",
-                    "backend": {"package": "b", "entry_point": "agent_runtimes..reactor_extension:plugin"},
+                    "backend": {
+                        "package": "b",
+                        "entry_point": "agent_runtimes..reactor_extension:plugin",
+                    },
                 }
             },
             "not an entry point",
@@ -147,7 +177,10 @@ def test_the_schema_and_the_reference_are_the_specs():
                     "package": "@a/b",
                     "module": "lib/x",
                     "export": "X",
-                    "backend": {"package": "b", "entry_point": "agent_runtimes.reactor_extension:plugin."},
+                    "backend": {
+                        "package": "b",
+                        "entry_point": "agent_runtimes.reactor_extension:plugin.",
+                    },
                 }
             },
             "not an entry point",
@@ -213,7 +246,9 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
     """The Agentspec's `ui` (R8): UI plugins, each once, each with a renderer it may be exposed through."""
     base = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}
     chosen = [{"plugin": "a2ui-surface", "renderer": "a2ui"}, {"plugin": "chat"}]
-    assert [c.model_dump(exclude_none=True) for c in AgentSpec.model_validate({**base, "ui": chosen}).ui] == chosen
+    assert [
+        c.model_dump(exclude_none=True) for c in AgentSpec.model_validate({**base, "ui": chosen}).ui
+    ] == chosen
     for choices, why in (
         (["a2ui"], "valid dictionary"),
         ([{"plugin": "a2ui"}], "There is no UI plugin named 'a2ui'"),
@@ -225,7 +260,12 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
     ):
         with pytest.raises(ValidationError, match=why):
             AgentSpec.model_validate({**base, "ui": choices})
-    off = {**base, "ui": [{"plugin": "app-page", "renderer": "mcp-apps"}], "enabled": False, "unavailable_because": "Later."}
+    off = {
+        **base,
+        "ui": [{"plugin": "app-page", "renderer": "mcp-apps"}],
+        "enabled": False,
+        "unavailable_because": "Later.",
+    }
     assert AgentSpec.model_validate(off).ui[0].renderer == "mcp-apps"
 
 
@@ -237,7 +277,9 @@ def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow
     for path in sorted((ROOT / "apps").glob("*.yaml")):
         spec = yaml.safe_load(path.read_text()) or {}
         assert spec.get("ui"), f"{path.name} lists no UI plugin"
-        assert ui.ui_choices_problems(spec["ui"], to_ship=spec.get("enabled", True)) == [], path.name
+        assert ui.ui_choices_problems(spec["ui"], to_ship=spec.get("enabled", True)) == [], (
+            path.name
+        )
         for choice in spec["ui"]:
             plugin = ui.get_ui(choice["plugin"])
             assert plugin is not None, path.name
@@ -271,7 +313,10 @@ def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with()
         assert drawn == ui_of(agent), identity
 
 
-@pytest.mark.parametrize("folder,what", [("mcp-servers", "MCP server"), ("skills", "Skill"), ("backend-tools", "Backend tool")])
+@pytest.mark.parametrize(
+    "folder,what",
+    [("mcp-servers", "MCP server"), ("skills", "Skill"), ("backend-tools", "Backend tool")],
+)
 def test_a_server_a_skill_and_a_tool_bring_ui_plugins_of_the_catalogue(folder, what):
     """An MCP server, a skill and a backend tool say `ui` as an agent does (0.0.196): each a UI plugin of `ui/`, once."""
     for path in sorted((ROOT / folder).glob("*.yaml")):
@@ -281,6 +326,7 @@ def test_a_server_a_skill_and_a_tool_bring_ui_plugins_of_the_catalogue(folder, w
 
 def test_the_seed_agents_capabilities_bring_their_ui():
     """The UI belongs to the capability: Shopify brings the basket, Odoo the reconciliation, Stripe its checkout."""
+
     def brought(folder, spec_id):
         spec = _yaml(folder, spec_id)
         return [choice["plugin"] for choice in spec.get("ui", [])]
@@ -292,7 +338,9 @@ def test_the_seed_agents_capabilities_bring_their_ui():
     assert "trip-options" in brought("skills", "fare-and-stay-comparison")
     assert brought("backend-tools", "list-recommendations") == ["aws-savings", "aws-savings-badge"]
     assert brought("backend-tools", "social-post-x") == ["x-post-preview"]
-    assert _yaml("mcp-servers", "stripe")["ui"] == [{"plugin": "stripe-checkout", "renderer": "a2ui"}]
+    assert _yaml("mcp-servers", "stripe")["ui"] == [
+        {"plugin": "stripe-checkout", "renderer": "a2ui"}
+    ]
 
 
 @pytest.mark.parametrize(
@@ -314,7 +362,9 @@ def test_a_brought_ui_is_refused_when_wrong(choices, why):
         tmp = ROOT.parent / ".pytest-brought-ui"
         tmp.mkdir(exist_ok=True)
         try:
-            (tmp / "x.yaml").write_text(yaml.safe_dump({"id": "x", "version": "0.0.1", "ui": choices}))
+            (tmp / "x.yaml").write_text(
+                yaml.safe_dump({"id": "x", "version": "0.0.1", "ui": choices})
+            )
             check_mcp_servers(tmp)
         finally:
             for leftover in tmp.glob("*"):
@@ -328,11 +378,19 @@ def test_a_ui_says_where_it_goes_in_the_chat():
     assert ui.UI_CATALOGUE["linkedin-link"].placements[0].value == "banner"
     assert ui.UI_CATALOGUE["browser-session"].placements[0].value == "header"
     assert ui.UI_CATALOGUE["shopping-basket"].placements[0].value == "message"
-    assert ui.ui_choices_problems([{"plugin": "x-budget", "placement": "footer"}], to_ship=False) == []
-    assert "in its header, footer only" in ui.ui_choices_problems(
-        [{"plugin": "x-budget", "placement": "message"}], to_ship=False
-    )[0]
-    assert "takes no `placement`" in ui.ui_choices_problems([{"plugin": "chat", "placement": "header"}], to_ship=False)[0]
+    assert (
+        ui.ui_choices_problems([{"plugin": "x-budget", "placement": "footer"}], to_ship=False) == []
+    )
+    assert (
+        "in its header, footer only"
+        in ui.ui_choices_problems([{"plugin": "x-budget", "placement": "message"}], to_ship=False)[
+            0
+        ]
+    )
+    assert (
+        "takes no `placement`"
+        in ui.ui_choices_problems([{"plugin": "chat", "placement": "header"}], to_ship=False)[0]
+    )
     with pytest.raises(ValidationError):
         ui.UiChoice.model_validate({"plugin": "x-budget", "placement": "sidebar"})
 
@@ -346,7 +404,11 @@ def _brought(agent_id):
     """The UI an agent's chat collects: its own, its servers', its skills', its tools' (as agent-runtimes does)."""
     agent = _yaml("agents", agent_id)
     choices = list(agent.get("ui") or [])
-    for folder, key in (("mcp-servers", "mcp_servers"), ("skills", "skills"), ("backend-tools", "backend_tools")):
+    for folder, key in (
+        ("mcp-servers", "mcp_servers"),
+        ("skills", "skills"),
+        ("backend-tools", "backend_tools"),
+    ):
         for ref in agent.get(key) or []:
             path = ROOT / folder / f"{str(ref).split(':')[0]}.yaml"
             if path.is_file():
@@ -360,7 +422,9 @@ def test_each_seed_agent_has_ui_in_the_chat_and_an_a2ui_message(agent_id):
     chrome, a2ui_messages = [], []
     for choice in _brought(agent_id):
         spec = ui.UI_CATALOGUE[choice["plugin"]]
-        placement = choice.get("placement") or (spec.placements[0].value if spec.placements else None)
+        placement = choice.get("placement") or (
+            spec.placements[0].value if spec.placements else None
+        )
         if placement in ui.CHROME_PLACEMENTS:
             chrome.append(choice["plugin"])
         if placement == "message" and choice.get("renderer") == "a2ui":
@@ -418,7 +482,11 @@ def test_every_application_has_the_composer_unless_it_leaves_it_out():
     with pytest.raises(ValidationError):
         AgentSpec.model_validate({**base, "interface": {"composer_portal_disabled": "maybe"}})
     # The catalogue's agents all have it today: none leaves it out.
-    assert not [agent.id for agent in {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}.values() if agent.interface.composer_portal_disabled]
+    assert not [
+        agent.id
+        for agent in {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}.values()
+        if agent.interface.composer_portal_disabled
+    ]
 
 
 def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
