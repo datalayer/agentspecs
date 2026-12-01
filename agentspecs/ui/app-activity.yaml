@@ -16,12 +16,12 @@ emoji: "🕘"
 octicon: pulse
 plugin: "@datalayer/agent-plugin-app-activity"
 folder: "app-activity"
-# Its implementation: `import { defineAppActivityPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-activity"`
+# Its implementation: `import { defineAgentActivityPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-activity"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
   module: "lib/agents/plugins/app-activity"
-  export: "defineAppActivityPlugin"
+  export: "defineAgentActivityPlugin"
   kind: factory
 per: application
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -16,12 +16,12 @@ emoji: "🧩"
 octicon: apps
 plugin: "@datalayer/agent-plugin-app-components"
 folder: "app-components"
-# Its implementation: `import { defineAppComponentsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-components"`
+# Its implementation: `import { defineAgentComponentsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-components"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
   module: "lib/agents/plugins/app-components"
-  export: "defineAppComponentsPlugin"
+  export: "defineAgentComponentsPlugin"
   kind: factory
 per: application
 # Its Contributions: the Slots it fills, the Contribution Points it

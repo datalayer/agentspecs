@@ -16,12 +16,12 @@ emoji: "🗂️"
 octicon: sidebar-expand
 plugin: "@datalayer/agent-plugin-app-elements"
 folder: "app-elements"
-# Its implementation: `import { AppElementsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-elements"`
+# Its implementation: `import { AgentElementsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-elements"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
   module: "lib/agents/plugins/app-elements"
-  export: "AppElementsPlugin"
+  export: "AgentElementsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it
 # contributes to, the Commands it adds (the composer's `/` commands by name).
