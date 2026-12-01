@@ -14,9 +14,8 @@ the Commands it adds), the Contribution Points it offers, the components it
 renders, its settings, and the UI renderers (``ui-renderers/``,
 :mod:`agentspecs.ui_renderers`) it may be exposed through.
 
-A renderer is not a UI: a spec of the old shape — a renderer listed under
-``ui`` — is refused, and so is a renderer a UI plugin names that the
-``ui-renderers`` catalogue does not have.
+A renderer is not a UI: a renderer a UI plugin names that the
+``ui-renderers`` catalogue does not have is refused.
 
 An agent name their UI plugins in ``ui``, each with
 the renderer it is exposed through, when it is: :func:`ui_choices_problems`.
@@ -59,14 +58,12 @@ class UiInstances(str, Enum):
 
 
 class UiPlacement(str, Enum):
-    """Where a UI goes in the chat (the user, 15 November 2026: "make sure ui can be used to be
-    injected in the chat itself (toolbar, header...) or as chat message (a2ui)").
+    """Where a UI goes in the chat.
 
     The chat's own chrome — ``header`` (beside its title), ``toolbar`` (the input toolbar's
     controls), ``footer`` (under the prompt), ``banner`` (above the messages) — its two side
-    panels, ``left`` and ``right`` (beside the conversation, closed until opened; the user,
-    18 November 2026: "left and right side panels ... real panels that receive controls and
-    visuals: an agent's UI plugins placed there") — or ``message``: a card in the conversation,
+    panels, ``left`` and ``right`` (beside the conversation, closed until opened: real panels that receive controls and
+    visuals, an agent's UI plugins placed there) — or ``message``: a card in the conversation,
     drawn by a tool renderer or the A2UI renderer.
     """
 
@@ -199,7 +196,7 @@ HEADER_OPTIONS_AT_MOST = 8
 
 
 class UiHeaderItemKind(str, Enum):
-    """What a header item is (the user, 18 November 2026: "a drop-down choice, or visual indicators").
+    """What a header item is.
 
     ``action``: a button that says something to the agent. ``choice``: a drop-down the person
     picks one option of, told to the agent with the next turn. ``indicator``: something the agent
@@ -571,19 +568,6 @@ class UiChoice(BaseModel):
         description="Its visible name in a left or right panel tab; the UI spec's name unsaid",
     )
 
-    @model_validator(mode="before")
-    @classmethod
-    def _not_a_bare_id(cls, data: Any) -> Any:
-        """The old shape — a renderer's id under `ui` — is refused, not read."""
-        if isinstance(data, str):
-            hint = (
-                " it is a UI renderer: name the plugin it renders, and say it as its `renderer`"
-                if data in UI_RENDERER_CATALOGUE
-                else ""
-            )
-            raise ValueError(f"`ui` lists UI plugins, each as `{{plugin, renderer}}`, not {data!r}:{hint or ' a bare id'}")
-        return data
-
 
 #: Where the frontend tool sets are (agentspecs/frontend-tools).
 FRONTEND_TOOLS_DIR = Path(__file__).resolve().parent / "frontend-tools"
@@ -638,20 +622,13 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
     Each choice is ``{plugin, renderer}``: a UI plugin of the catalogue, once,
     and the renderer it is exposed through when it is one — one of those the
     plugin may be exposed through, and an enabled one for an agent that
-    is offered. A bare id (the old shape, a renderer named as a UI) is refused.
+    is offered.
     """
     problems: List[str] = []
     seen: List[str] = []
     for choice in choices:
         if not isinstance(choice, Mapping):
-            problems.append(
-                f"`ui` lists UI plugins, each as `{{plugin, renderer}}`: {choice!r} is not one"
-                + (
-                    f" ({choice!r} is a UI renderer: name the plugin it renders, and say it as its `renderer`)."
-                    if isinstance(choice, str) and choice in UI_RENDERER_CATALOGUE
-                    else "."
-                )
-            )
+            problems.append(f"`ui` lists UI plugins, each as `{{plugin, renderer}}`: {choice!r} is not one.")
             continue
         plugin_id = str(choice.get("plugin") or "")
         renderer_id = choice.get("renderer")
@@ -713,7 +690,7 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
 def brought_ui_problems(spec: Mapping[str, Any], what: str) -> List[str]:
     """What is wrong with the UI plugins an MCP server, a skill or a backend tool brings, in sentences.
 
-    Such a spec says ``ui`` as an agent does (agentspecs 0.0.196): a list of
+    Such a spec says ``ui`` as an agent does: a list of
     ``{plugin, renderer}``, each a UI plugin of ``ui/``, each once, the renderer
     one it may be exposed through. The chat that uses it injects them after the
     agent's own. No ``ui``, nothing wrong.

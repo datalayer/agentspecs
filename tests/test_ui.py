@@ -215,7 +215,7 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
     chosen = [{"plugin": "a2ui-surface", "renderer": "a2ui"}, {"plugin": "chat"}]
     assert [c.model_dump(exclude_none=True) for c in AgentSpec.model_validate({**base, "ui": chosen}).ui] == chosen
     for choices, why in (
-        (["a2ui"], "it is a UI renderer"),
+        (["a2ui"], "valid dictionary"),
         ([{"plugin": "a2ui"}], "There is no UI plugin named 'a2ui'"),
         ([{"plugin": "nope"}], "There is no UI plugin named 'nope'"),
         ([{"plugin": "chat"}, {"plugin": "chat"}], "twice"),
@@ -258,7 +258,7 @@ def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with()
     for identity, agent in apps.items():
         # A header UI is the agent's own addition (its agent's title bar), not its kind's;
         # so is a page UI, which hands its agent a set of frontend tools (a deck, a sheet in the page),
-        # and the Composer's button, which a demo adds to show how it is built (21 November 2026).
+        # and the Composer's button, which a demo adds to show how it is built.
         drawn = [
             c.model_dump(exclude_none=True)
             for c in agent.ui
@@ -338,7 +338,7 @@ def test_a_ui_says_where_it_goes_in_the_chat():
 
 
 #: The seed agents that bring cards to the chat. The seventh, the Data Analyst
-#: (18 November 2026), brings none yet: what it does lands in the notebook's cells.
+#:, brings none yet: what it does lands in the notebook's cells.
 SEED_AGENTS = ["marketer", "shopper", "accountant", "traveller", "terra", "steward-aws"]
 
 
@@ -356,7 +356,7 @@ def _brought(agent_id):
 
 @pytest.mark.parametrize("agent_id", SEED_AGENTS)
 def test_each_seed_agent_has_ui_in_the_chat_and_an_a2ui_message(agent_id):
-    """Asked 15 November 2026 ("for the 6 agents, have such ui: for the chat itself, for the chat message (a2ui)")."""
+    """Each seed agent has a UI for the chat itself and one for the chat message (a2ui)."""
     chrome, a2ui_messages = [], []
     for choice in _brought(agent_id):
         spec = ui.UI_CATALOGUE[choice["plugin"]]
@@ -383,7 +383,7 @@ SEED_AGENTS_WITH_COMPOSER = {
 
 @pytest.mark.parametrize("agent,demo", sorted(SEED_AGENTS_WITH_COMPOSER.items()))
 def test_each_seed_agent_and_its_demo_bring_the_composer(agent, demo):
-    """The seed agents and their public demos bring the Composer's button (the user, 21 November 2026):
+    """The seed agents and their public demos bring the Composer's button:
     it opens how the agent is built — its Canvas, its spec and its Python — full screen, from the toolbar."""
     from agentspecs.agents import load_agents
 
@@ -397,7 +397,7 @@ def test_each_seed_agent_and_its_demo_bring_the_composer(agent, demo):
 
 
 def test_every_application_has_the_composer_unless_it_leaves_it_out():
-    """Every agent's chat has the Composer button, listed in `ui` or not (the user, 21 November 2026),
+    """Every agent's chat has the Composer button, listed in `ui` or not,
     unless its spec leaves it out with `interface.composer_portal_disabled`; never both said."""
     from agentspecs.agents import COMPOSER_PORTAL, load_agents
 
@@ -422,8 +422,7 @@ def test_every_application_has_the_composer_unless_it_leaves_it_out():
 
 
 def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
-    """Every agent has the plugins manager's button in its chat's footer, listed in `ui` or not (the user,
-    21 November 2026: "all our apps should render with that plugin"), unless its spec leaves it out with
+    """Every agent has the plugins manager's button in its chat's footer, listed in `ui` or not, unless its spec leaves it out with
     `interface.plugin_manager_disabled`; never both said."""
     from agentspecs.agents import PLUGIN_MANAGER, load_agents
 
@@ -431,8 +430,8 @@ def test_every_application_has_the_plugins_manager_unless_it_leaves_it_out():
     manager = ui.UI_CATALOGUE[PLUGIN_MANAGER]
     assert manager.plugin == "@datalayer/agent-plugin-plugin-manager"
     assert [p.value for p in manager.placements][0] == "footer"
-    # The one Slot it fills is the one its description puts it in (the chat's footer row under the prompt
-    # since 22 November 2026), read from the spec rather than pinned here.
+    # The one Slot it fills is the one its description puts it in (the chat's footer row under the
+    # prompt), read from the spec rather than pinned here.
     (slot,) = manager.contributions.slots
     assert slot.startswith("agent.") and f"(`{slot}`" in manager.description, slot
     assert manager.implementation.model_dump(exclude_none=True) == {
