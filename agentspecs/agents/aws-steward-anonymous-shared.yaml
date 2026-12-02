@@ -6,7 +6,7 @@
 # Steward segment, where a visitor without an account talks to it on the
 # Anonymous Shared Runtime.
 #
-# Cloud Steward (agentspecs apps/aws-steward-agent.yaml) is a
+# Clouder (agentspecs apps/aws-steward-agent.yaml) is a
 # worker that runs in an organization's own Amazon Bedrock AgentCore and
 # reads its AWS account with a read-only role named by its AWS connection.
 # Nobody signed out has an account for it to read, and Datalayer keeps no
@@ -17,7 +17,7 @@
 schema: agent/v1
 id: aws-steward-anonymous-shared
 version: 0.0.12
-name: Cloud Steward
+name: Clouder
 kind: chat
 description: >-
   Recommends savings on an AWS account, each with the evidence it read, the
@@ -114,7 +114,7 @@ ui:
   - plugin: side-panels
   - plugin: composer-portal
 welcome_message: >-
-  I'm Cloud Steward, in a demo over findings recorded from an
+  I'm Clouder, in a demo over findings recorded from an
   example account: ask me where it spends more than it needs to. Each saving
   comes with its evidence and the fix for you to review. I change nothing.
 # Its own suggestions, in place of those of the agent it extends.

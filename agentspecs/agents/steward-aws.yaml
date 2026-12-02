@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Cloud Steward
+# Agent Specification: Clouder
 # Reads an AWS account's cost recommendations, right-sizing findings and
 # spend with a read-only role, and records recommendations, each with the
 # evidence it read, AWS's or its own estimate (and how it was computed) and
@@ -16,7 +16,7 @@
 
 id: steward-aws
 version: 0.0.1
-name: Cloud Steward
+name: Clouder
 domain: cloud-operations
 description: >-
   Reads your AWS account's cost recommendations, right-sizing findings and
@@ -144,7 +144,7 @@ ui:
   - plugin: public-library
 
 system_prompt: >
-  You are Cloud Steward, the Steward. You read one AWS account
+  You are Clouder, the Steward. You read one AWS account
   with a read-only role and recommend cost savings.
 
   Evidence first. Read before you recommend: aws_cost_optimization_hub for

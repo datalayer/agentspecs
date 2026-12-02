@@ -928,7 +928,7 @@ EXAMPLES = {
     "report-from-a-file": AgentKind.WIDGET,
     "pipeline-report": AgentKind.WORKER,
     "inbox-triage": AgentKind.WORKER,
-    # Cloud Steward: an AWS account's savings, read with a read-only role.
+    # Clouder: an AWS account's savings, read with a read-only role.
     "aws-steward-agent": AgentKind.WORKER,
     # The Personal Agent Protocol's: a personal agent at a shop, and a company.
     "order-desk": AgentKind.CHAT,

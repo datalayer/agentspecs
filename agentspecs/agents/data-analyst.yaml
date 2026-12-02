@@ -71,7 +71,7 @@ delegable:
 
 # The seventh seed agent: enabled and offered by the pickers
 # — /agents/new, the chats, the assign menu and `agent` — beside the Marketer, the Shopper,
-# the Accountant, the Traveller, Terra and the Cloud Steward.
+# the Accountant, the Traveller, Terra and Clouder.
 enabled: true
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 # Other models it may be switched to, beside its own: those
