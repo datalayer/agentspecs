@@ -10,7 +10,7 @@
       "version": "0.0.2"
     },
     "aws-steward-agent": {
-      "id": "aws-steward-agent",
+      "id": "clouder",
       "version": "0.0.1"
     },
     "aws-steward-anonymous-shared": {
