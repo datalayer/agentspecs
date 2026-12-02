@@ -8,13 +8,16 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.3
+
+- Clouder's id is `clouder` (was `aws-steward-agent`), its spec `agents/clouder.yaml`, no alias.
+
 ## 0.5.2
 
 - An agent says `example: true` to be one of the examples the Studio lists to start from (default false).
 - A key `interface` or `deployment.hosted` does not know is refused, said as `interface.<key>` / `deployment.hosted.<key>`.
 - The three agents written in Python (customer-interview, exchange-desk, report-from-a-file): their specs rebuilt from `app.py` (`agent specs build`); the Python Runner specs as the scaffold writes them.
 - Cloud Steward is Clouder: its name, label and description.
-- Clouder's id is `clouder` (was `aws-steward-agent`), its spec `agents/clouder.yaml`, no alias.
 - The Claude Code harness's capabilities comment says what holds, without versions.
 
 ## 0.5.1
