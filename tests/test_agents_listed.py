@@ -17,15 +17,17 @@ import yaml
 
 AGENTS_DIR = Path(__file__).resolve().parent.parent / "agentspecs" / "agents"
 
-#: The agents the pickers offer: the seed agents.
+#: The agents the pickers offer: the seed agents (clouder in place of steward-aws),
+#: and blank, a model and nothing else, to start from.
 LISTED = {
     "accountant",
     "belgian-federal",
+    "blank",
     "data-analyst",
     "functional-analyst",
     "marketer",
     "shopper",
-    "steward-aws",
+    "clouder",
     "terra",
     "traveller",
 }
@@ -37,11 +39,18 @@ def _agents():
 
 
 def test_listed_is_a_boolean_said_only_to_keep_an_enabled_agent_out():
-    for name, agent in _agents():
+    """`listed` is said as false to keep an enabled agent out; as true only by an agent
+    that extends an unlisted one, to be offered all the same (clouder over steward-aws)."""
+    agents = dict(_agents())
+    for name, agent in agents.items():
         if "listed" not in agent:
             continue
-        assert agent["listed"] is False, f"{name}: say `listed` only as false, true is the default"
         assert agent.get("enabled", True) is True, f"{name}: a disabled agent is not offered anyway"
+        if agent["listed"] is True:
+            parent = str(agent.get("extends") or "").split(":")[0]
+            assert agents.get(parent, {}).get("listed") is False, f"{name}: true is the default, said only over an unlisted agent"
+        else:
+            assert agent["listed"] is False, name
 
 
 def test_the_pickers_offer_the_seed_agents():
@@ -54,10 +63,7 @@ def test_the_pickers_offer_the_seed_agents():
 
 def test_the_neutral_default_runs_and_is_not_offered():
     agents = dict(_agents())
-    for name in (
-        "chat-agent",
-        "blank",
-    ):
+    for name in ("chat-agent",):
         assert agents[name]["enabled"] is True, name
         assert agents[name]["listed"] is False, name
 
@@ -75,3 +81,14 @@ def test_the_examples_are_the_former_applications():
             examples.add(name)
     assert examples == {entry["id"] for entry in former.values()}
     assert len(examples) == 48
+
+
+def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_says_its_own():
+    """blank and clouder are offered; online-shop (over blank) and steward-aws (under
+    clouder) keep themselves out with `listed: false`."""
+    from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
+
+    assert resolve_agent(AGENT_CATALOGUE["blank"]).offered
+    assert resolve_agent(AGENT_CATALOGUE["clouder"]).offered
+    assert not resolve_agent(AGENT_CATALOGUE["online-shop"]).offered
+    assert not resolve_agent(AGENT_CATALOGUE["steward-aws"]).offered

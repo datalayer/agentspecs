@@ -51,6 +51,8 @@ delegable:
   - id: data.analyse
 
 enabled: true
+# Out of the pickers: clouder, which extends it, is offered in its place.
+listed: false
 transport: ag-ui
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 # Other models it may be switched to, beside its own: those

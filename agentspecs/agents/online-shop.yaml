@@ -128,6 +128,9 @@ deployment:
     visibility: public
     slug: online-shop
 enabled: true
+# Out of the pickers, as it was while blank, the agent it extends, was
+# (listed: false): blank is offered now, this one is not.
+listed: false
 example: true
 tags:
   - demo

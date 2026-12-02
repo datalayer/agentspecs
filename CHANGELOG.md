@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.5
+
+- The pickers (/agents/new's specs, the chats, `agent`) offer Blank (a model and nothing else) and Clouder in place of steward-aws: `blank` listed (the default), `clouder` says `listed: true` over steward-aws, `steward-aws` and `online-shop` (over blank) say `listed: false`. `listed: true` is said only by an agent that extends an unlisted one.
+
 ## 0.5.4
 
 - 0.5.3 republished (its tag's tests still named `aws-steward-agent`): Clouder's id is `clouder` (was `aws-steward-agent`), its spec `agents/clouder.yaml`, no alias; the former application `aws-steward-agent` is the agent `clouder` (`renamed_from_apps.json`).

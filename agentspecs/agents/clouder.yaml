@@ -171,8 +171,9 @@ deployment:
     visibility: private
 
 enabled: true
-# Not offered by the pickers: run by id and from its own page.
-listed: false
+# Offered by the pickers in place of steward-aws, which it extends and which
+# is not: said, since what an agent extends would keep it out too.
+listed: true
 example: true
 
 tags:

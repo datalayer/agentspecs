@@ -18,11 +18,10 @@ description: >
 tags:
   - workflow
 
-# Enabled, out of the pickers: /agents/new, the chats, the
-# assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
-# Runnable by id, and an agent naming it runs with nothing to set up.
+# Enabled and listed (the default): /agents/new offers it among the specs to
+# start from, a model and nothing else to build on. Runnable by id, and an
+# agent naming it runs with nothing to set up.
 enabled: true
-listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 # Other models it may be switched to, beside its own: those
 # datalayer-ai-inference serves from the catalogue.
