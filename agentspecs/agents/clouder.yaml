@@ -16,7 +16,7 @@
 # organization's AWS connection.
 
 schema: agent/v1
-id: aws-steward-agent
+id: clouder
 version: 0.0.1
 name: Clouder
 kind: worker

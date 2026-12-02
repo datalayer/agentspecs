@@ -727,13 +727,6 @@ tool_hooks:
       '
 ```
 
-### `notifications`
-
-```yaml
-notifications:
-- email
-```
-
 ### `envvars`
 
 ```yaml
@@ -849,6 +842,13 @@ mcp_server_tools:
     approval: auto
   - name: escalate_to_human
     approval: manual
+```
+
+### `notifications`
+
+```yaml
+notifications:
+- email
 ```
 
 ### `contents`

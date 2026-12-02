@@ -373,7 +373,7 @@ def test_the_catalogue_has_one_application_of_each_kind() -> None:
     assert get_agent("web-research:0.0.1") is AGENT_CATALOGUE["web-research"]
     assert get_agent("nope") is None
     assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in WITH_INTERFACE] == [
-        "aws-steward-agent",
+        "clouder",
         "inbox-triage",
         "pipeline-report",
     ]
@@ -929,7 +929,7 @@ EXAMPLES = {
     "pipeline-report": AgentKind.WORKER,
     "inbox-triage": AgentKind.WORKER,
     # Clouder: an AWS account's savings, read with a read-only role.
-    "aws-steward-agent": AgentKind.WORKER,
+    "clouder": AgentKind.WORKER,
     # The Personal Agent Protocol's: a personal agent at a shop, and a company.
     "order-desk": AgentKind.CHAT,
     "exchange-desk": AgentKind.CHAT,

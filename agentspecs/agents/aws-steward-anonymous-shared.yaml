@@ -6,7 +6,7 @@
 # Steward segment, where a visitor without an account talks to it on the
 # Anonymous Shared Runtime.
 #
-# Clouder (agentspecs apps/aws-steward-agent.yaml) is a
+# Clouder (agentspecs agents/clouder.yaml) is a
 # worker that runs in an organization's own Amazon Bedrock AgentCore and
 # reads its AWS account with a read-only role named by its AWS connection.
 # Nobody signed out has an account for it to read, and Datalayer keeps no
