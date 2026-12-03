@@ -8,6 +8,12 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.12
+
+- The agents are named as who does the work, not the work: Bookkeeper (accounting), Change Detector, Crop Monitor, Disaster Assessor, Month-end Closer, Data Cleaner, Inbox Triager, and the others, each a patch version up; ship-or-fix is the Ship-or-Fix Judge, document-qa the Document Librarian.
+- The Marketer is its own example: marketer-campaigns is folded into marketer (0.0.2).
+- ai-analyst is named AI Analyst (was Workers AI Analyst).
+
 ## 0.5.11
 
 - The anonymous shared agents are the demos: "<Agent> Demo", ids `<agent>-demo` (accountant-demo, clouder-demo, data-analyst-demo, …; were `<agent>-anonymous-shared`).
