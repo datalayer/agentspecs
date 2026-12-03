@@ -991,3 +991,29 @@ def test_a_tool_line_whose_pattern_names_no_tool_of_its_move_s_class_is_refused(
         "The rehearsal of 'payment-reminders' expects 'odoo_accounting_delete_*' to read, and no tool it names reads."
         in found
     )
+
+
+def test_an_earthdata_member_asked_for_sources_or_a_chart_is_told_to_show_them() -> None:
+    """The earthdata tools answer records, never components: a member a scene asks for the
+    sources or a chart draws them with `show_components` only when its prompt says so.
+    Change detection, told nothing, answered the wildfire beat in words alone (run1,
+    3 December 2026)."""
+    from agentspecs.teams import get_team
+
+    asked = []
+    for scene_id, scene in SCENE_CATALOGUE.items():
+        team = get_team(scene_id)
+        agents = {member.id: member.agent for member in team.agents} if team else {}
+        agents.update({cast.member: cast.agent for cast in scene.cast if cast.agent})
+        for beat in scene.script:
+            for move in beat.moves:
+                if move.answers not in (AnswerKind.SOURCES, AnswerKind.CHART):
+                    continue
+                spec = AGENT_CATALOGUE.get(agents.get(move.who, "").split(":")[0])
+                if spec is None or not any(
+                    server.server.split(":")[0] == "earthdata" for server in spec.mcp_servers
+                ):
+                    continue
+                asked.append((scene_id, beat.id, spec.id))
+                assert "show_components" in (spec.system_prompt or ""), (scene_id, beat.id, spec.id)
+    assert ("disaster-assessment", "wildfire", "change-detection") in asked
