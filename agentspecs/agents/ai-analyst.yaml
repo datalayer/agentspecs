@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: ai-analyst
-version: 0.0.1
-name: Workers AI Analyst
+version: 0.0.2
+name: AI Analyst
 description: >-
   A data analyst on Cloudflare Workers AI (gpt-oss-120b), reached through
   datalayer-ai-inference and the account's AI Gateway: a chat with a code
@@ -50,7 +50,7 @@ suggestions:
     summary: "Which model"
 
 welcome_message: >-
-  Workers AI Analyst ready. I run on gpt-oss-120b through Datalayer's
+  AI Analyst ready. I run on gpt-oss-120b through Datalayer's
   inference service and the account's AI Gateway; ask me for a tool call or a
   code cell.
 
