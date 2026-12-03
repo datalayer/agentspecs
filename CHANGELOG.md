@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.9
+
+- The agents' sources and docs name the agent CLI's `agentspecs` commands (`agent agentspecs run`, `build`, `validate`, `eject`; was `agent specs …`).
+
 ## 0.5.8
 
 - The eight anonymous shared agents are named and described as such: "<Agent> (Anonymous Shared)", their descriptions saying so, each a patch version up.
