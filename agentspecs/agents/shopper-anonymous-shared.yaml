@@ -22,11 +22,11 @@
 
 schema: agent/v1
 id: shopper-anonymous-shared
-version: 0.0.13
-name: Shopper
+version: 0.0.14
+name: Shopper (Anonymous Shared)
 kind: chat
 description: >-
-  Finds products with their photos, compares them, builds a basket with its
+  The anonymous shared Shopper, open to visitors without an account: finds products with their photos, compares them, builds a basket with its
   total and places a test order at Datalayer's Online Shop: nothing is charged
   and nothing ships.
 owner: Datalayer <info@datalayer.io>

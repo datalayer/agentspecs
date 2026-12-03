@@ -24,11 +24,11 @@
 
 schema: agent/v1
 id: traveller-anonymous-shared
-version: 0.0.9
-name: Traveller
+version: 0.0.10
+name: Traveller (Anonymous Shared)
 kind: chat
 description: >-
-  Plans a trip in three options with flights, a stay, a day-by-day plan and the
+  The anonymous shared Traveller, open to visitors without an account: plans a trip in three options with flights, a stay, a day-by-day plan and the
   budget: a demo that searches real flights on Kiwi.com and real restaurants
   and sights in Overture Maps' open data, takes its stays from an example, and
   books nothing.

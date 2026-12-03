@@ -12,11 +12,11 @@
 
 schema: agent/v1
 id: functional-analyst-anonymous-shared
-version: 0.0.3
-name: Functional Analyst
+version: 0.0.4
+name: Functional Analyst (Anonymous Shared)
 kind: chat
 description: >-
-  Works out how a system, a process or a plan fits together and draws it, as
+  The anonymous shared Functional Analyst, open to visitors without an account: works out how a system, a process or a plan fits together and draws it, as
   Mermaid diagrams and on an Excalidraw canvas in the page: a demo on an
   example system or one the visitor describes.
 owner: Datalayer <info@datalayer.io>

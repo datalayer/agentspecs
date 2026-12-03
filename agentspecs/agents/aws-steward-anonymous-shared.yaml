@@ -16,11 +16,11 @@
 
 schema: agent/v1
 id: aws-steward-anonymous-shared
-version: 0.0.12
-name: Clouder
+version: 0.0.13
+name: Clouder (Anonymous Shared)
 kind: chat
 description: >-
-  Recommends savings on an AWS account, each with the evidence it read, the
+  The anonymous shared Clouder, open to visitors without an account: recommends savings on an AWS account, each with the evidence it read, the
   estimated monthly saving and the fix to review: a demo over findings
   recorded from an example account, reading no AWS.
 owner: Datalayer <info@datalayer.io>

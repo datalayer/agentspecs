@@ -125,13 +125,13 @@ id: accountant-anonymous-shared
 ### `version`
 
 ```yaml
-version: 0.0.9
+version: 0.0.10
 ```
 
 ### `name`
 
 ```yaml
-name: Accountant
+name: Accountant (Anonymous Shared)
 ```
 
 ### `kind`
@@ -143,9 +143,10 @@ kind: chat
 ### `description`
 
 ```yaml
-description: 'Answers questions on a set of books, such as open invoices, aged receivables,
-  payments to match or a trial balance: a demo that reads Datalayer''s demo Odoo books
-  and changes nothing.'
+description: 'The anonymous shared Accountant, open to visitors without an account:
+  answers questions on a set of books, such as open invoices, aged receivables, payments
+  to match or a trial balance: a demo that reads Datalayer''s demo Odoo books and
+  changes nothing.'
 ```
 
 ### `owner`

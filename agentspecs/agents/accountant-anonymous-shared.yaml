@@ -19,11 +19,11 @@
 
 schema: agent/v1
 id: accountant-anonymous-shared
-version: 0.0.9
-name: Accountant
+version: 0.0.10
+name: Accountant (Anonymous Shared)
 kind: chat
 description: >-
-  Answers questions on a set of books, such as open invoices, aged
+  The anonymous shared Accountant, open to visitors without an account: answers questions on a set of books, such as open invoices, aged
   receivables, payments to match or a trial balance: a demo that reads
   Datalayer's demo Odoo books and changes nothing.
 owner: Datalayer <info@datalayer.io>

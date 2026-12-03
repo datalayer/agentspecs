@@ -15,11 +15,11 @@
 
 schema: agent/v1
 id: terra-anonymous-shared
-version: 0.0.9
-name: Terra
+version: 0.0.10
+name: Terra (Anonymous Shared)
 kind: chat
 description: >-
-  Finds satellite scenes in NASA Earthdata, compares them and explains what
+  The anonymous shared Terra, open to visitors without an account: finds satellite scenes in NASA Earthdata, compares them and explains what
   their figures show: a demo that searches the live catalogue and reads its
   figures from an example, downloading no imagery.
 owner: Datalayer <info@datalayer.io>

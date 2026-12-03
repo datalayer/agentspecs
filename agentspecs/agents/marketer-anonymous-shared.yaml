@@ -19,11 +19,11 @@
 
 schema: agent/v1
 id: marketer-anonymous-shared
-version: 0.0.8
-name: Marketer
+version: 0.0.9
+name: Marketer (Anonymous Shared)
 kind: chat
 description: >-
-  Plans a campaign and drafts the posts for X, Bluesky, LinkedIn and Discord
+  The anonymous shared Marketer, open to visitors without an account: plans a campaign and drafts the posts for X, Bluesky, LinkedIn and Discord
   in a brand's voice, and reads what came back: a demo on an example brand that
   posts nothing.
 owner: Datalayer <info@datalayer.io>

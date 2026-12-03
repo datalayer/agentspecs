@@ -11,11 +11,11 @@
 
 schema: agent/v1
 id: data-analyst-anonymous-shared
-version: 0.0.8
-name: Data Analyst
+version: 0.0.9
+name: Data Analyst (Anonymous Shared)
 kind: chat
 description: >-
-  Creates and runs a reproducible Jupyter notebook for a dataset, with quality
+  The anonymous shared Data Analyst, open to visitors without an account: creates and runs a reproducible Jupyter notebook for a dataset, with quality
   checks, transformations, charts and conclusions, and can build a companion
   spreadsheet from the notebook's results.
 owner: Datalayer <info@datalayer.io>
