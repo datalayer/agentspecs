@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.11
+
+- The anonymous shared agents are the demos: "<Agent> Demo", ids `<agent>-demo` (accountant-demo, clouder-demo, data-analyst-demo, …; were `<agent>-anonymous-shared`).
+- Change detection answers what changed with a table: a markdown table in its words, one row per finding (the Disaster Assessment stage's flood beat).
+
 ## 0.5.10
 
 - The anonymous shared agents are titled "Anonymous <Agent>" (was "<Agent> (Anonymous Shared)"), each a patch version up. The Guards page says what holds when the Guard is itself an agent.
