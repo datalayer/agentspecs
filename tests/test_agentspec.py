@@ -445,7 +445,7 @@ def test_an_example_is_offered_where_its_agent_works_and_says_why_otherwise() ->
     ]
     # Decide's agent, chat-agent, the neutral default, likewise.
     assert agent_setup(AGENT_CATALOGUE["decide"]) == []
-    # Support Desk's agent, the Document Q&A Assistant, is not enabled: the agent is still offered,
+    # Support Desk's agent, the Document Librarian, is not enabled: the agent is still offered,
     # and says so as setup.
     support = AGENT_CATALOGUE["support-desk"]
     assert support.enabled and support.unavailable_because == ""

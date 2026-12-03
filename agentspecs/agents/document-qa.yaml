@@ -3,7 +3,7 @@
 
 id: document-qa
 version: 0.0.2
-name: Document Q&A Assistant
+name: Document Librarian
 domain: personal-assistant
 description: >-
   Ask questions across contracts, reports, policies, or research notes and
