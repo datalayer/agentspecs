@@ -633,7 +633,7 @@ conversation, with `spreadsheet-view`, its button under the composer.
 
 The table is one function, `agentspecs.agents.ui_for` (`ui_of` reads it off a
 spec), and agent-runtimes' `uiFor` is the same: both are held to one table of
-cases. A new blank agent starts with its kind's — `agent specs init` and
+cases. A new blank agent starts with its kind's — `agent agentspecs init` and
 the Studio's *Start blank* write them in its `ui` — and lists more as its
 layout, outputs, Poppy and components grow.
 
@@ -1217,7 +1217,7 @@ by somebody who looked.
 
 An agent written in Python (an `app.py`) can go where plain words are
 not enough, and says so in its spec, so that the Canvas shows it and
-validation runs it. `agent specs build` writes these fields from
+validation runs it. `agent agentspecs build` writes these fields from
 the decorators; a spec written by hand may hold them too, but only the file
 makes them run.
 
