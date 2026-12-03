@@ -30,8 +30,8 @@ one.
 # agents/inbox-triage.yaml
 schema: agent/v1
 id: inbox-triage
-version: 0.0.2
-name: Inbox Triage
+version: 0.0.3
+name: Inbox Triager
 kind: worker
 emoji: "📬"
 
@@ -1174,7 +1174,7 @@ call is made — or shown to the person who approves it:
 ```yaml
 send_gmail_message:
   class: send
-  signs: body        # the mail ends: Written by 📬 Inbox Triage, for Ana Lopez.
+  signs: body        # the mail ends: Written by 📬 Inbox Triager, for Ana Lopez.
 ```
 
 The person is named when they signed in (or the host's server signed them);
@@ -1577,8 +1577,8 @@ behind the code.
 ## The catalogue
 
 The catalogue holds every agent under `agentspecs/agents/`, one file each; the
-ones with an interface, rules and tests below are the examples. Three are written in Python (*Customer Interview*, *Report
-from a File*, and *Exchange Desk*, whose `exchange_order` exchanges at the
+ones with an interface, rules and tests below are the examples. Three are written in Python (*Customer Researcher*, *File
+Reporter*, and *Exchange Desk*, whose `exchange_order` exchanges at the
 hosted test shop Manzanita): their `app.py` sits in a folder named for the
 example (`agents/customer-interview/app.py`), and their spec is the one `agent
 apps build` writes from it (agent-runtimes' agent API, imported from
@@ -1603,7 +1603,7 @@ it builds could pass them. What each was tried on is said under
 | `decide` | ⚖️ | chat | yes | Answers a question about a text — a ticket, a message, a review — by asking Jev a typed decision: yes or no, one of named options, or a score, each with its confidence. |
 | `disaster-assessment` | 🌊 | chat | yes | Estimates the area a natural disaster affected and the extent of the damage from the satellite imagery NASA Earthdata holds before and after the event, which it searches and reads, with the granules behind each figure. |
 | `errand-runner` | 🏃 | chat | yes | Asks a business's own agent for you, as itself first and for you once you sign in at the business and choose what it may see. |
-| `event-response` | 🛡️ | chat | yes | Takes word of a live event — a flood, a fire, a storm — asks Disaster assessment for the area affected and the damage and Change detection for what changed on the ground, each over A2A, and reports what they answered, adding no figure of its own. |
+| `event-response` | 🛡️ | chat | yes | Takes word of a live event — a flood, a fire, a storm — asks the Disaster Assessor for the area affected and the damage and the Change Detector for what changed on the ground, each over A2A, and reports what they answered, adding no figure of its own. |
 | `exchange-desk` | 🏪 | chat | yes | Answers people's own agents about their orders and exchanges them, each exchange proposed with its exact terms and done once the person approves. |
 | `guest-desk` | 🏨 | chat | yes | Answers people's own agents for your business, over PACT: what you offer to anyone who asks, and who they are here once they let their agent ask for them. |
 | `inbox-triage` | 📬 | worker | yes | Keeps an inbox sorted: labels and archives what needs no answer, drafts the replies, and asks before anything is sent. |

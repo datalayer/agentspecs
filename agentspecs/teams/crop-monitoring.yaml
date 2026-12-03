@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Crop Monitoring
-# A scene of one agent and its data. Crop Monitoring, on a
+# A scene of one agent and its data. The Crop Monitor, on a
 # runtime, searches and reads the satellite imagery NASA Earthdata holds
 # through the earthdata server; a person talks to it over A2A. Nobody else
 # is in the scene.
@@ -11,7 +11,7 @@ id: crop-monitoring
 version: 0.0.2
 name: Crop Monitoring
 description: >-
-  One agent, its data: Crop Monitoring follows crop vigour and growth over a
+  One agent, its data: the Crop Monitor follows crop vigour and growth over a
   season from the satellite imagery NASA Earthdata holds, and flags the
   fields that need attention.
 tags:
@@ -29,12 +29,12 @@ color: green
 orchestration_protocol: a2a
 execution_mode: supervisor
 supervisor:
-  name: Crop Monitoring
-  agent: crop-monitoring:0.0.3
+  name: Crop Monitor
+  agent: crop-monitoring:0.0.4
   can_terminate: true
 entry: crop-monitoring
 routing_instructions: >-
-  Crop Monitoring answers every request from the imagery itself, one search
+  The Crop Monitor answers every request from the imagery itself, one search
   at a time, and reports what the granules show without adding to it.
 
 suggestions:
@@ -58,7 +58,7 @@ validation:
 
 agents:
   - id: crop-monitoring
-    agent: crop-monitoring:0.0.3
+    agent: crop-monitoring:0.0.4
     role: initiator
     runs_in: runtime
     goal: >-

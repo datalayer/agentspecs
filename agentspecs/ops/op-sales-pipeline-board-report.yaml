@@ -31,7 +31,7 @@ goal: >-
 
 # The agent that does the work.
 agents:
-  - sales-pipeline-board-report:0.0.1
+  - sales-pipeline-board-report:0.0.2
 
 # The Frames that orient the work: sales-pipeline for what the figures mean,
 # board-reporting for whom they are written, and the company Frame, which orients the supervisor too.

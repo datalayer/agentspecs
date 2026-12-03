@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Inbox Triage
+# Agent Specification: Inbox Triager
 # A worker: it sorts new mail, drafts the replies, and proposes what to send.
 # It sends nothing without an approval, and deletes nothing at all: the tool
 # that labels a message can also trash it, and trashing is left to the person.
@@ -15,8 +15,8 @@
 
 schema: agent/v1
 id: inbox-triage
-version: 0.0.2
-name: Inbox Triage
+version: 0.0.3
+name: Inbox Triager
 kind: worker
 description: >-
   Keeps an inbox sorted: labels and archives what needs no answer, drafts the

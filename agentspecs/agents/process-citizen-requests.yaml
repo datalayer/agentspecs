@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Process Citizen Requests
+# Agent Specification: Citizen Request Handler
 # Multi-agent team for Public Sector & Government industry vertical.
 # Automates citizen request intake, classification, policy impact
 # analysis, and transparent decision documentation.
 
 id: process-citizen-requests
-version: 0.0.1
-name: Process Citizen Requests
+version: 0.0.2
+name: Citizen Request Handler
 domain: public-sector
 description: >
   A multi-agent team that automates citizen request processing for

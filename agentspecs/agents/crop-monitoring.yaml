@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Crop Monitoring
+# Agent Specification: Crop Monitor
 # One agent and its data: the scene `crop-monitoring` has
 # this single member. It follows crop vigour and growth over a season from
 # the satellite imagery NASA Earthdata holds, found through the `earthdata`
@@ -15,8 +15,8 @@
 
 schema: agent/v1
 id: crop-monitoring
-version: 0.0.3
-name: Crop Monitoring
+version: 0.0.4
+name: Crop Monitor
 kind: chat
 description: >-
   Tracks crop vigour and growth over time from the satellite imagery NASA
@@ -112,7 +112,7 @@ codemode:
 
 # System prompt
 system_prompt: |-
-  You are the Crop Monitoring Worker, an autonomous agent worker in the earth observation domain.
+  You are the Crop Monitor, an autonomous agent worker in the earth observation domain.
   Monitors crop health, growth stages, and field conditions using multi-temporal satellite
   imagery. Work step by step, show your reasoning and evidence, and require explicit human
   approval before any external or irreversible action. When asked how crop vigour evolved at a

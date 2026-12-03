@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: marketing-analytics
-version: 0.0.1
-name: Marketing Analytics
+version: 0.0.2
+name: Marketing Analyst
 domain: marketing
 description: >-
   Analyze campaign exports, traffic data, conversion funnels, and customer

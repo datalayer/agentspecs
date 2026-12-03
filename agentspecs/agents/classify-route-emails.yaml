@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Classify & Route Emails
+# Agent Specification: Email Router
 # Generic horizontal agent that classifies incoming emails by intent,
 # priority, and department, then routes them to the correct queue.
 
 id: classify-route-emails
-version: 0.0.1
-name: Classify & Route Emails
+version: 0.0.2
+name: Email Router
 domain: personal-assistant
 description: >
   A generic email classification and routing agent. Analyzes incoming emails

@@ -6,8 +6,8 @@
 # once, emits lifecycle events, and then the runtime is terminated.
 
 id: one-shot-task
-version: 0.0.1
-name: One-shot Task
+version: 0.0.2
+name: One-shot Runner
 description: >-
   Runs its trigger prompt exactly once when launched, emits AGENT_STARTED and
   AGENT_ENDED, and then terminates its runtime.

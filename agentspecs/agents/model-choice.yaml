@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Model Choice
+# Agent Specification: Model Chooser
 # A decision: which chat model a use case runs on, from what a benchmark run
 # measured and what a decision model reads in the answers. Three criteria are measured
 # by the run, two are asked of a decision model, and one says what is missing.
 
 schema: agent/v1
 id: model-choice
-version: 0.0.3
-name: Model Choice
+version: 0.0.4
+name: Model Chooser
 kind: decision
 description: >-
   Which chat model should this use case run on? For a team choosing a model

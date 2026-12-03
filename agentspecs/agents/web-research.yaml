@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Web Research
+# Agent Specification: Web Investigator
 # A chat that researches the web and cites what it opened. It only reads: it
 # needs no rule, and reaches one server.
 
 schema: agent/v1
 id: web-research
-version: 0.0.2
+version: 0.0.3
 example: true
-name: Web Research
+name: Web Investigator
 kind: chat
 description: >-
   Researches a question on the web and answers with the sources it opened,

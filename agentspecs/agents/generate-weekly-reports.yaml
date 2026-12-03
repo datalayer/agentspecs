@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Generate Weekly Reports
+# Agent Specification: Weekly Reporter
 # Aggregates data across departments and generates structured weekly
 # reports with charts, KPIs, and executive summaries.
 # Source: UI mock flow id=5 (Agents.tsx)
 
 id: generate-weekly-reports
-version: 0.0.1
-name: Generate Weekly Reports
+version: 0.0.2
+name: Weekly Reporter
 domain: marketing
 description: >
   Aggregates data across marketing, sales, and operations departments.

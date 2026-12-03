@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Analyze Support Tickets
+# Agent Specification: Support Ticket Analyst
 # Multi-agent team that triages, categorizes, and analyzes incoming support
 # tickets, identifying patterns and generating resolution recommendations.
 # Source: UI mock flow id=4 (Agents.tsx)
 
 id: analyze-support-tickets
-version: 0.0.1
-name: Analyze Support Tickets
+version: 0.0.2
+name: Support Ticket Analyst
 domain: market-analyst
 description: >
   A multi-agent team that triages incoming support tickets, categorizes by

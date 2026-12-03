@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: sales-pipeline-board-report
-version: 0.0.1
-name: Sales Pipeline Board Report
+version: 0.0.2
+name: Pipeline Board Reporter
 domain: market-analyst
 description: >-
   Build a board-ready sales pipeline report with stage conversion, weighted

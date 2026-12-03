@@ -6,8 +6,8 @@
 # agent:code action finish: finish (app.py:206)
 schema: agent/v1
 id: customer-interview
-version: 0.0.3
-name: Customer Interview
+version: 0.0.4
+name: Customer Researcher
 kind: chat
 description: Interviews a customer about what you want to learn, without leading questions,
   and turns the conversation into insights that each cite what was said.

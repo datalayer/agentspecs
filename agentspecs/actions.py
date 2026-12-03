@@ -48,7 +48,7 @@ front of other people outside Datalayer — a mail, a message — writes them as
 the account its connection acts as, so the words alone do not say that an
 agent wrote them, nor for whom. Such a tool says which of its arguments
 carries those words (``signs``), and an agent's runtime closes that
-argument with its byline — *Written by 📬 Inbox Triage, for Ana Lopez.* —
+argument with its byline — *Written by 📬 Inbox Triager, for Ana Lopez.* —
 before the call is made, or asked of the person:
 
 .. code-block:: yaml

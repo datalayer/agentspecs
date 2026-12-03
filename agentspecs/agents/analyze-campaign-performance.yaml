@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Analyze Campaign Performance
+# Agent Specification: Campaign Performance Analyst
 # Multi-agent team for Media & Marketing industry vertical.
 # Unifies cross-platform campaign data, detects anomalies,
 # and optimises budget allocation across advertising channels.
 
 id: analyze-campaign-performance
-version: 0.0.1
-name: Analyze Campaign Performance
+version: 0.0.2
+name: Campaign Performance Analyst
 domain: marketing
 description: >
   A multi-agent team that unifies marketing data from Google Ads, Meta,

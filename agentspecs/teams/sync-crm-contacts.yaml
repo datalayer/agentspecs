@@ -20,7 +20,7 @@ enabled: true
 icon: people
 emoji: 🔄
 color: blue
-agent_spec_id: sync-crm-contacts:0.0.1
+agent_spec_id: sync-crm-contacts:0.0.2
 orchestration_protocol: datalayer
 execution_mode: sequential
 supervisor:

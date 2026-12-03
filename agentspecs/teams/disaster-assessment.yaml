@@ -3,9 +3,8 @@
 
 # Team Specification: Disaster Assessment
 # A scene of three agents over A2A. A person tells
-# Event response, in their browser, of a live event. Event response asks
-# Disaster Assessment for the area affected and the damage, and Change
-# detection for what changed on the ground — each on a runtime, each reading
+# the Event Responder, in their browser, of a live event. The Event Responder asks
+# the Disaster Assessor for the area affected and the damage, and the Change Detector for what changed on the ground — each on a runtime, each reading
 # the satellite imagery NASA Earthdata holds through the earthdata server —
 # and reports what the two answered.
 
@@ -14,9 +13,9 @@ version: 0.0.2
 name: Disaster Assessment
 description: >-
   An event desk in the browser that gets the area a disaster affected and
-  the damage from Disaster Assessment, and what changed on the ground from
-  Change detection, each on a runtime over A2A, each reading NASA Earthdata.
-  Event response takes the event and reports; the two others read the
+  the damage from the Disaster Assessor, and what changed on the ground from
+  the Change Detector, each on a runtime over A2A, each reading NASA Earthdata.
+  The Event Responder takes the event and reports; the two others read the
   imagery and answer.
 tags:
   - example
@@ -33,16 +32,16 @@ color: red
 
 orchestration_protocol: a2a
 execution_mode: supervisor
-# Event response decides when the two others are asked, and what the person
+# The Event Responder decides when the two others are asked, and what the person
 # is told: it is the scene's supervisor and its front door.
 supervisor:
-  name: Event response
-  agent: event-response:0.0.4
+  name: Event Responder
+  agent: event-response:0.0.5
   can_terminate: true
 entry: event-response
 routing_instructions: >-
-  Event response asks Disaster Assessment for the area and the damage, and
-  Change detection for the change on the ground, one request each, and
+  The Event Responder asks the Disaster Assessor for the area and the damage, and
+  the Change Detector for the change on the ground, one request each, and
   reports what they answer without adding to it.
 
 suggestions:
@@ -67,11 +66,11 @@ validation:
 
 agents:
   - id: event-response
-    agent: event-response:0.0.4
+    agent: event-response:0.0.5
     role: initiator
     runs_in: browser
     goal: >-
-      Take the person's event, ask Disaster Assessment and Change detection
+      Take the person's event, ask the Disaster Assessor and the Change Detector
       for it, and report what they answered.
     talks_to:
       - member: disaster-assessment
@@ -79,14 +78,14 @@ agents:
       - member: change-detection
         over: a2a
   - id: disaster-assessment
-    agent: disaster-assessment:0.0.3
+    agent: disaster-assessment:0.0.4
     role: contributor
     runs_in: runtime
     goal: >-
       Estimate the area the event affected and the extent of the damage from
       the imagery before and after it, over A2A.
   - id: change-detection
-    agent: change-detection:0.0.3
+    agent: change-detection:0.0.4
     role: contributor
     runs_in: runtime
     goal: >-

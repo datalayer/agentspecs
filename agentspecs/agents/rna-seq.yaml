@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: RNA-Seq Worker
+# Agent Specification: RNA-Seq Analyst
 # Life Sciences vertical worker.
 
 id: rna-seq
-version: 0.0.1
-name: RNA-Seq
+version: 0.0.2
+name: RNA-Seq Analyst
 domain: life-sciences
 description: >-
   Runs RNA-seq quality control and differential expression analysis with reproducible pipelines.
@@ -84,7 +84,7 @@ codemode:
 
 # System prompt
 system_prompt: >-
-  You are the RNA-Seq Worker, an autonomous agent worker in the life sciences domain. Runs RNA-seq quality control and differential expression analysis with reproducible pipelines. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+  You are the RNA-Seq Analyst, an autonomous agent worker in the life sciences domain. Runs RNA-seq quality control and differential expression analysis with reproducible pipelines. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
 
 policy:
   shield:

@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: cloud-python
-version: 0.0.1
-name: Run Python Safely in the Cloud
+version: 0.0.2
+name: Cloud Python Runner
 description: >-
   Let AI execute Python in a controlled runtime instead of only suggesting
   code you still need to copy and run manually.

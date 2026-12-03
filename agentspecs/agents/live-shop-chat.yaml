@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Live Shop Chat
+# Agent Specification: Live Shop Messenger
 # The Personal Agent Protocol's conversation-streaming journey (trace conversation-streaming)
 # as an agent: what the shop's
 # agent writes reaches the person as it is written, and a conversation cut
@@ -9,8 +9,8 @@
 
 schema: agent/v1
 id: live-shop-chat
-version: 0.0.2
-name: Live Shop Chat
+version: 0.0.3
+name: Live Shop Messenger
 kind: chat
 description: >-
   Shows you a shop's answers as its agent writes them, and picks up where it

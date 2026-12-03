@@ -536,7 +536,7 @@ def parse_line(text: str) -> TranscriptLine:
     """A line of the transcript's shape, as the transcript writes it.
 
     *Sales → Accounting* (an ask), *Accounting → Odoo: odoo_accounting_\\** (a
-    tool), *Accounting: a table* (an answer). Refused when it is neither.
+    tool), *Bookkeeper: a table* (an answer). Refused when it is neither.
     """
     asked = _ASK.match(text.strip())
     if asked:

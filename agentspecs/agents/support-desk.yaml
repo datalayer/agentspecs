@@ -15,7 +15,7 @@
 
 schema: agent/v1
 id: support-desk
-version: 0.0.5
+version: 0.0.6
 name: Support Desk
 kind: chat
 description: >-
@@ -23,7 +23,7 @@ description: >-
   passage, and says when the documentation does not hold the answer.
 owner: Datalayer <info@datalayer.io>
 
-extends: document-qa:0.0.1
+extends: document-qa:0.0.2
 # Offered, though the agent it extends is not.
 enabled: true
 # Not offered by the pickers: run by id and from its own page.

@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: cost-comparison
-version: 0.0.1
-name: Cost Comparison
+version: 0.0.2
+name: Cost Comparer
 description: >-
   Compare a chat-heavy workflow with a code-first workflow and show where
   tokens, latency, and cost are reduced.

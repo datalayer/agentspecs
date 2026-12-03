@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: End of Month Sales Performance
+# Agent Specification: Month-end Sales Reporter
 # Consolidates, validates, and analyzes end-of-month sales performance
 # directly from Salesforce and generates executive-ready performance reports.
 
 id: end-of-month-performance
-version: 0.0.1
-name: End of Month Sales Performance
+version: 0.0.2
+name: Month-end Sales Reporter
 domain: market-analyst
 description: >
   Consolidates and analyzes end-of-month retail sales data directly from Salesforce.
@@ -268,7 +268,7 @@ suggestions:
 
 # Welcome message
 welcome_message: >
-  Hello! I'm the End of Month Sales Performance agent. I analyze Salesforce
+  Hello! I'm the Month-end Sales Reporter agent. I analyze Salesforce
   retail data at month-end, compute KPIs down to the SKU level, detect anomalies,
   explain performance variances, and generate executive-ready sales reports —
   with strict data governance and traceability.

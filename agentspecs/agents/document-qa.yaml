@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: document-qa
-version: 0.0.1
-name: Document Q&A
+version: 0.0.2
+name: Document Q&A Assistant
 domain: personal-assistant
 description: >-
   Ask questions across contracts, reports, policies, or research notes and

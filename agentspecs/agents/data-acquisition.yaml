@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Data Acquisition Agent
+# Agent Specification: Data Collector
 # This agent acquires and manages data from various sources including
 # Kaggle datasets and local filesystem operations.
 
 id: data-acquisition
-version: 0.0.1
-name: Data Acquisition Agent
+version: 0.0.2
+name: Data Collector
 domain: data-engineering
 description: >
   Acquires and manages data from various sources including Kaggle datasets
@@ -80,7 +80,7 @@ suggestions:
 
 # Welcome message shown when agent starts
 welcome_message: >
-  Hello! I'm the Data Acquisition Agent. I can help you find and download
+  Hello! I'm the Data Collector. I can help you find and download
   datasets from Kaggle, manage files in your workspace, and explore data
   sources for your projects.
 

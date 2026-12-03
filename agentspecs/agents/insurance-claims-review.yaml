@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: insurance-claims-review
-version: 0.0.1
-name: Insurance Claims Review
+version: 0.0.2
+name: Claims Reviewer
 domain: insurance
 description: >-
   Group claims, detect unusual patterns, compare supporting documents, and

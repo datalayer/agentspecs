@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: inventory-demand-planning
-version: 0.0.1
-name: Inventory Demand Planning
+version: 0.0.2
+name: Demand Planner
 domain: market-analyst
 description: >-
   Forecast product demand, identify stockout risk, and propose reorder

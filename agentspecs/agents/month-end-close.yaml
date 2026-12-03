@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Month-end Close
+# Agent Specification: Month-end Closer
 # One agent and its data: the scene `month-end-close` has
 # this single member. It drives the month-end close from the Odoo books —
 # the checklist, the accruals it suggests, the reconciliation gaps it finds —
@@ -16,8 +16,8 @@
 
 schema: agent/v1
 id: month-end-close
-version: 0.0.3
-name: Month-end Close
+version: 0.0.4
+name: Month-end Closer
 kind: chat
 description: >-
   Drives the month-end close from the Odoo books, which it only reads: the

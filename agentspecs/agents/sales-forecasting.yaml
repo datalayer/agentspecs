@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: sales-forecasting
-version: 0.0.1
-name: Sales Forecasting
+version: 0.0.2
+name: Sales Forecaster
 domain: market-analyst
 description: >-
   Use historical sales data to project future revenue, identify seasonality,

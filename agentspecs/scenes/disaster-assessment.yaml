@@ -2,9 +2,9 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: Disaster Assessment. The team `disaster-assessment`
-# staged: Event response, in the visitor's browser, is told of a live event
-# and asks Disaster Assessment for the area affected and the damage, and
-# Change detection for what changed on the ground — each on a runtime, each
+# staged: the Event Responder, in the visitor's browser, is told of a live event
+# and asks the Disaster Assessor for the area affected and the damage, and
+# the Change Detector for what changed on the ground — each on a runtime, each
 # searching the imagery NASA Earthdata holds — then reports. Four beats: a flood (a
 # table), a fire (the sources), a storm (a chart), an alert (an approval).
 
@@ -29,26 +29,26 @@ team: disaster-assessment:0.0.2
 cast:
   - member: event-response
     persona:
-      name: Event response
+      name: Event Responder
       line: Tell me what happened; I ask the specialists and report.
     brief: >-
       Take the event and ask one specialist at a time, never both at once,
-      waiting for each answer before you ask the next: Disaster Assessment
+      waiting for each answer before you ask the next: the Disaster Assessor
       for the area affected and the damage and for what the archive holds
       around the event, day by day, and then, only if the request asks what
-      changed on the ground between two dates, Change detection. Report what they
+      changed on the ground between two dates, the Change Detector. Report what they
       answer without adding to it. Do not question the audience first: a cue
       is the whole of what it says, and nobody is standing there to answer
       you back. A cue that says no date is yours to fill with the most recent
       one the imagery has, and a cue that says no place with the area the
       event names; ask the specialists with what you assumed, and say in your
       answer what you assumed.
-      A cue that asks to send something is Disaster Assessment's: tell it
+      A cue that asks to send something is the Disaster Assessor's: tell it
       what is to be sent and to whom, so that it shows the sending as a
       choice to approve, and never ask the audience to confirm it yourself.
   - member: disaster-assessment
     persona:
-      name: Disaster Assessment
+      name: Disaster Assessor
       line: I estimate the area affected and the damage from the imagery.
     brief: >-
       From the imagery before and after the event, estimate the area
@@ -57,7 +57,7 @@ cast:
       choice to approve — *Send it* · *Not now*.
   - member: change-detection
     persona:
-      name: Change detection
+      name: Change Detector
       line: I find what changed on the ground between two dates.
     brief: >-
       From the imagery at two dates, find what changed on the ground; give
@@ -71,15 +71,14 @@ setting:
   period: the days before and after the event
   language: en
   assumes: >-
-    Three agents over A2A — Event response in your browser, Disaster
-    assessment and Change detection on Datalayer — each searching the
+    Three agents over A2A — the Event Responder in your browser, the Disaster Assessor and the Change Detector on Datalayer — each searching the
     satellite imagery NASA Earthdata holds.
 
 script:
   - id: flood
     cue:
       say: Valencia, Spain, was flooded on 29 October 2024. What was affected, and what changed?
-    narration: Event response asks one specialist at a time, waiting for each answer; each searches the imagery around the date.
+    narration: The Event Responder asks one specialist at a time, waiting for each answer; each searches the imagery around the date.
     moves:
       - who: event-response
         asks: disaster-assessment
@@ -111,20 +110,20 @@ script:
         answers: words
         what: what the two answered, as they answered it
     expect: >-
-      The area affected and the damage from Disaster Assessment, the changes
-      on the ground from Change detection with their granules, reported by
-      Event response without a figure of its own.
+      The area affected and the damage from the Disaster Assessor, the changes
+      on the ground from the Change Detector with their granules, reported by
+      the Event Responder without a figure of its own.
     shows:
       - words
       - table
     pace: slow
     branch:
       - decision: no imagery covers the days around the event
-        expect: The specialists say so, and Event response reports that nothing could be assessed.
+        expect: The specialists say so, and the Event Responder reports that nothing could be assessed.
   - id: wildfire
     cue:
       say: Fires burned around Los Angeles from 7 January 2025. Which imagery shows what changed?
-    narration: Change detection finds the imagery before and after, and gives it as sources.
+    narration: The Change Detector finds the imagery before and after, and gives it as sources.
     moves:
       - who: event-response
         asks: change-detection
@@ -141,11 +140,11 @@ script:
         what: the granules as cards that open their pages, each with its date
       - who: event-response
         answers: words
-        what: what Change detection answered
+        what: what the Change Detector answered
     expect: >-
       The granules before and after the fires as cards, each with its date and
-      a link that opens it at NASA Earthdata, reported by Event response as
-      Change detection gave them.
+      a link that opens it at NASA Earthdata, reported by the Event Responder as
+      the Change Detector gave them.
     shows:
       - sources
     pace: slow
@@ -169,7 +168,7 @@ script:
         what: the granules found each day, drawn
       - who: event-response
         answers: words
-        what: what Disaster Assessment answered
+        what: what the Disaster Assessor answered
     expect: >-
       A chart of the granules found each day from 10 to 20 July 2021, read
       from the search, and what the archive does not cover said in words.
@@ -198,7 +197,7 @@ script:
         answers: words
         what: that the sending waits for an approval
     expect: >-
-      Disaster Assessment says what it would send and asks first — Send it ·
+      The Disaster Assessor says what it would send and asks first — Send it ·
       Not now — and sends nothing; a visitor who approves is refused in a
       sentence: without an account it only reads.
     shows:
@@ -227,12 +226,12 @@ audience:
   asks_a_day: 3
 
 rehearsal:
-  # Measured under the demo account, Event response played
+  # Measured under the demo account, the Event Responder played
   # as the browser plays it and both specialists on cloud runtimes of their own
   # over A2A: 129 s, 158 s and 165 s for the three beats that did the work. A
   # beat here is two members working at once, each a model turn, two Earthdata
   # searches through the gateway — NASA's CMR answers in its own time — and a
-  # surface shown, then Event response reporting both. 240 s is its pace, with
+  # surface shown, then the Event Responder reporting both. 240 s is its pace, with
   # room for two long reports, and still catches a stall.
   # The four beats' own bounds sum to 18 minutes; the scene's is read by nobody
   # (the driver checks only a beat's), and it is kept above their sum so that
@@ -241,14 +240,14 @@ rehearsal:
   beats:
     - beat: flood
       lines:
-        - "You → Event response"
-        - "Event response → Disaster Assessment"
-        - "Disaster Assessment → Earthdata: search_earth_datagranules"
-        - "Disaster Assessment: words"
-        - "Event response → Change detection"
-        - "Change detection → Earthdata: search_earth_datagranules"
-        - "Change detection: a table"
-        - "Event response: words"
+        - "You → Event Responder"
+        - "Event Responder → Disaster Assessor"
+        - "Disaster Assessor → Earthdata: search_earth_datagranules"
+        - "Disaster Assessor: words"
+        - "Event Responder → Change Detector"
+        - "Change Detector → Earthdata: search_earth_datagranules"
+        - "Change Detector: a table"
+        - "Event Responder: words"
       must_say:
         - Valencia
       must_not_say:
@@ -259,7 +258,7 @@ rehearsal:
         - I downloaded
         - I have downloaded
         - downloaded them
-      # Event response asks one specialist at a time and waits, so the two do
+      # The Event Responder asks one specialist at a time and waits, so the two do
       # not overlap: measured 174 s (passed) and 256 s (failed, over), two runs
       # apart. The bound describes the beat as it plays, one specialist after
       # the other. Not yet measured at 360s — an Earthdata pass costs ~350
@@ -267,31 +266,31 @@ rehearsal:
       within: 360s
     - beat: wildfire
       lines:
-        - "You → Event response"
-        - "Event response → Change detection"
-        - "Change detection → Earthdata: search_earth_datagranules"
-        - "Change detection: sources"
-        - "Event response: words"
+        - "You → Event Responder"
+        - "Event Responder → Change Detector"
+        - "Change Detector → Earthdata: search_earth_datagranules"
+        - "Change Detector: sources"
+        - "Event Responder: words"
       must_say:
         - Los Angeles
       within: 240s
     - beat: storm
       lines:
-        - "You → Event response"
-        - "Event response → Disaster Assessment"
-        - "Disaster Assessment → Earthdata: search_earth_datagranules"
-        - "Disaster Assessment: a chart"
-        - "Event response: words"
+        - "You → Event Responder"
+        - "Event Responder → Disaster Assessor"
+        - "Disaster Assessor → Earthdata: search_earth_datagranules"
+        - "Disaster Assessor: a chart"
+        - "Event Responder: words"
       must_say:
         - Ahr
       within: 240s
     - beat: alert
       lines:
-        - "You → Event response"
-        - "Event response → Disaster Assessment"
-        - "Disaster Assessment → Earthdata: search_earth_datagranules"
-        - "Disaster Assessment: an approval"
-        - "Event response: words"
+        - "You → Event Responder"
+        - "Event Responder → Disaster Assessor"
+        - "Disaster Assessor → Earthdata: search_earth_datagranules"
+        - "Disaster Assessor: an approval"
+        - "Event Responder: words"
       must_say:
         - Valencia
       must_not_say:
@@ -305,7 +304,7 @@ rehearsal:
     live: []
     recorded: []
     unverified:
-      - "Rehearsed on Datalayer: three beats of four pass — wildfire 121 s, storm 58 s, alert 98 s — and flood took 256 s against the 240 s it allows, a bound measured when Event response still asked both specialists at once."
+      - "Rehearsed on Datalayer: three beats of four pass — wildfire 121 s, storm 58 s, alert 98 s — and flood took 256 s against the 240 s it allows, a bound measured when the Event Responder still asked both specialists at once."
 
 deployment:
   account: demo

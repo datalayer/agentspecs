@@ -101,7 +101,7 @@ Example:
 ```yaml
 id: data-acquisition
 version: 0.0.1
-name: Data Acquisition Agent
+name: Data Collector
 ```
 
 ### Versioned References

@@ -8,7 +8,7 @@
 #
 # It reads the demo Odoo: the
 # gateway's odoo-accounting toolset, read only, in its owner's account — the
-# books the platform account's Accounting (accounting-stage, a member of the Sales &
+# books the platform account's Bookkeeper (accounting-stage, a member of the Sales &
 # Accounting Stage) reads with its principal, the gateway reading that
 # account's DATALAYER_ODOO_URL and DATALAYER_ODOO_API_KEY. On the anonymous shared
 # runtime the connection is reached with the platform account's own key, given to

@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: compliance-report-draft
-version: 0.0.1
-name: Compliance Report Draft
+version: 0.0.2
+name: Compliance Report Drafter
 domain: accounting
 description: >-
   Collect evidence from documents and data, flag missing information, and

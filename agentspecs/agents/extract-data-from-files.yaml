@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Extract Data from Files
+# Agent Specification: File Data Extractor
 # Generic horizontal agent that extracts structured data from unstructured
 # files — invoices, receipts, forms, tables in PDFs, spreadsheets.
 
 id: extract-data-from-files
-version: 0.0.1
-name: Extract Data from Files
+version: 0.0.2
+name: File Data Extractor
 domain: data-engineering
 description: >
   A generic data extraction agent that processes unstructured files (PDFs,

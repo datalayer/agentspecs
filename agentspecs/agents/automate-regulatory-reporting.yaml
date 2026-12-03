@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Automate Regulatory Reporting
+# Agent Specification: Regulatory Reporter
 # Multi-agent team for Financial Services industry vertical.
 # Automates compliance reporting, risk monitoring, and regulatory filings
 # across Basel III/IV, MiFID II, SOX, and AML/KYC requirements.
 
 id: automate-regulatory-reporting
-version: 0.0.1
-name: Automate Regulatory Reporting
+version: 0.0.2
+name: Regulatory Reporter
 domain: accounting
 description: >
   A multi-agent team that automates end-to-end regulatory reporting for

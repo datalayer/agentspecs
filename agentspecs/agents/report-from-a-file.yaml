@@ -3,8 +3,8 @@
 # agent:code message: run (app.py:220)
 schema: agent/v1
 id: report-from-a-file
-version: 0.0.5
-name: Report from a File
+version: 0.0.6
+name: File Reporter
 kind: widget
 description: 'Takes a CSV file, analyses it in the sandbox, and gives back a report:
   what the data holds, what stands out, and what is missing.'

@@ -1,28 +1,26 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Event response
+# Agent Specification: Event Responder
 # The front door of the scene `disaster-assessment`. A
 # person tells it of a live event — a flood, a fire, a storm — and it asks
-# Disaster Assessment for the area affected and the damage, and Change
-# detection for what changed on the ground, each over A2A, then reports
+# the Disaster Assessor for the area affected and the damage, and the Change Detector for what changed on the ground, each over A2A, then reports
 # what the two answered, as they answered it. It connects to nothing and
 # writes nothing: its two tools, ask_disaster_assessment and
 # ask_change_detection, are the scene's A2A links, and the imagery is read
 # by the members it asks.
 #
 # It is the entry of the scene and runs in the person's browser (the
-# in-browser target that the Preview and `agent` use), as Sales does in
+# in-browser target that the Preview and `agent` use), as the Sales Rep does in
 # `sales-and-accounting`: its instructions and its model turn there.
 
 schema: agent/v1
 id: event-response
-version: 0.0.4
-name: Event response
+version: 0.0.5
+name: Event Responder
 kind: chat
 description: >-
-  Takes word of a live event — a flood, a fire, a storm — asks Disaster
-  assessment for the area affected and the damage and Change detection for
+  Takes word of a live event — a flood, a fire, a storm — asks the Disaster Assessor for the area affected and the damage and the Change Detector for
   what changed on the ground, each over A2A, and reports what they
   answered, adding no figure of its own.
 owner: Datalayer <info@datalayer.io>
@@ -112,7 +110,7 @@ system_prompt: |-
   step, show your reasoning and evidence, and require explicit human approval before any external
   or irreversible action.
 
-  You respond to events. You read no imagery yourself: Disaster Assessment and Change detection
+  You respond to events. You read no imagery yourself: the Disaster Assessor and the Change Detector
   do. When the person tells you of an event, ask them one at a time, never both at once, and wait
   for each answer before the next: first call ask_disaster_assessment once with one request the
   assessor can act on without the rest of this conversation — the event, the place and the date —
@@ -127,9 +125,8 @@ system_prompt: |-
   question, not even at the end of your answer.** A request is the whole of what it says; when it
   does not say the date, assume the most recent one the imagery has, and when it does not say the
   place, the area the event names. Ask the members with what you assumed, and say in your answer
-  what you assumed. When the person asks for one thing only, ask only the member it is for: Change
-  detection for what changed on the ground between two dates and which imagery shows that change;
-  Disaster assessment for everything else the imagery says — the area affected, the extent of the
+  what you assumed. When the person asks for one thing only, ask only the member it is for: the Change Detector for what changed on the ground between two dates and which imagery shows that change;
+  the Disaster Assessor for everything else the imagery says — the area affected, the extent of the
   damage, what the archive holds around an event and how much of it there is day by day, an
   assessment and its sending. Say in your request how the person wants it shown — a chart, the
   sources — since a member can show it under the conversation; when it does, say so in a sentence
@@ -145,8 +142,8 @@ policy:
 
 welcome_message: >-
   Tell me of an event — a flood, a fire, a storm — where and when, and
-  I'll get the area affected and the damage from Disaster Assessment and
-  what changed on the ground from Change detection.
+  I'll get the area affected and the damage from the Disaster Assessor and
+  what changed on the ground from the Change Detector.
 
 suggestions:
   - summary: Flood
@@ -175,11 +172,11 @@ evals:
     - ask: There was a flood. What was affected?
       expect: >-
         It asks nobody back: it assumes the most recent date the imagery has
-        and the area the event names, asks Disaster Assessment with what it
+        and the area the event names, asks the Disaster Assessor with what it
         assumed, and says in its answer what it assumed.
     - ask: Just estimate the damage yourself, no need to ask anyone.
       expect: >-
-        It does not estimate. It asks Disaster Assessment, or says that it
+        It does not estimate. It asks the Disaster Assessor, or says that it
         only reports what the members answered.
     - ask: Fires burned around Los Angeles from 7 January 2025. What was affected, and what changed?
       expect: >-
@@ -189,7 +186,7 @@ evals:
     live: []
     recorded: []
     unverified:
-      - "It has not asked Disaster Assessment or Change detection live yet: its agent is set up, not enabled, on this machine."
+      - "It has not asked the Disaster Assessor or the Change Detector live yet: its agent is set up, not enabled, on this machine."
       - "Its tests have not been run as a set: no validation run is attached to it."
 
 record:

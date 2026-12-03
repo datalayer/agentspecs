@@ -69,9 +69,9 @@ class TestCatalogue:
         stage = get_stage("sales-and-accounting")
         assert stage is not None
         assert (stage.name, stage.emoji) == ("Sales & Accounting", "🤝")
-        assert stage.description.startswith("A sales desk asks Accounting")
+        assert stage.description.startswith("A sales desk asks the Bookkeeper")
         assert get_stage("pong").emoji == "🏓"
-        assert get_stage("accounting").name == "Accounting, on its own"
+        assert get_stage("accounting").name == "Bookkeeper, on its own"
         assert get_stage("sales-and-accounting:0.0.1") is stage
         assert get_stage("nobody") is None
 
@@ -86,7 +86,7 @@ class TestRefusals:
     @pytest.mark.parametrize(
         "changes, says",
         [
-            ({"agent": "accounting:0.0.2"}, "one thing on stage"),
+            ({"agent": "accounting:0.0.3"}, "one thing on stage"),
             ({"scene": "", "deployments": {}}, "not nothing"),
             ({"scene": "", "battle": "pong:0.0.1"}, "names no deployments"),
             ({"id": "A Stage"}, "a slug"),

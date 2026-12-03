@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Summarize Documents
+# Agent Specification: Document Summarizer
 # Generic horizontal agent that summarizes any document type — PDFs, reports,
 # contracts, research papers — producing structured executive summaries.
 
 id: summarize-documents
-version: 0.0.1
-name: Summarize Documents
+version: 0.0.2
+name: Document Summarizer
 domain: personal-assistant
 description: >
   A generic document summarization agent that processes PDFs, Word files,

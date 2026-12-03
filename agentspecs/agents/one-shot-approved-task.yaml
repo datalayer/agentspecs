@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: One-shot Approved Task
+# Agent Specification: One-shot Approved Runner
 # The "once" trigger combined with tool approval:
 # the agent runs its trigger prompt once, requests manual approval
 # before executing the sensitive echo tool, and then terminates.
 
 id: one-shot-approved-task
-version: 0.0.1
-name: One-shot Approved Task
+version: 0.0.2
+name: One-shot Approved Runner
 description: >
   Runs its trigger prompt once with a manual tool approval: when launched, it executes its trigger prompt once and invokes the
   runtime-sensitive-echo tool, which requires manual approval before execution.

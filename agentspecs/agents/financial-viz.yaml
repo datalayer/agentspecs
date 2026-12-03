@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Financial Visualization Agent
+# Agent Specification: Financial Visualizer
 # Analyzes financial market data and creates visualizations and charts.
 
 id: financial-viz
-version: 0.0.1
-name: Financial Visualization Agent
+version: 0.0.2
+name: Financial Visualizer
 domain: accounting
 description: >
   Analyzes financial market data and creates visualizations and charts.
@@ -68,7 +68,7 @@ suggestions:
 
 # Welcome message shown when agent starts
 welcome_message: >
-  Welcome! I'm the Financial Visualization Agent. I can help you analyze
+  Welcome! I'm the Financial Visualizer. I can help you analyze
   stock market data, track financial instruments, and create charts to
   visualize market trends.
 

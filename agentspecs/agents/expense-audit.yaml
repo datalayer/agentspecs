@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Expense Audit Worker
+# Agent Specification: Expense Auditor
 # Accounting vertical worker.
 
 id: expense-audit
-version: 0.0.1
-name: Expense Audit
+version: 0.0.2
+name: Expense Auditor
 domain: accounting
 description: >-
   Audits employee expenses for duplicates, anomalies, and policy violations.
@@ -78,7 +78,7 @@ codemode:
 
 # System prompt
 system_prompt: >-
-  You are the Expense Audit Worker, an autonomous agent worker in the accounting domain. Audits employee expenses for duplicates, anomalies, and policy violations. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
+  You are the Expense Auditor, an autonomous agent worker in the accounting domain. Audits employee expenses for duplicates, anomalies, and policy violations. Work step by step, show your reasoning and evidence, and require explicit human approval before any external or irreversible action.
 
 policy:
   shield:

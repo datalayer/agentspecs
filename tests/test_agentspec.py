@@ -438,18 +438,18 @@ def test_an_example_is_offered_where_its_agent_works_and_says_why_otherwise() ->
         # Their agent, data-analyst, is enabled (the seventh seed agent, offered by
         # the pickers): nothing to set up.
         assert agent_setup(AGENT_CATALOGUE[identity]) == [], identity
-    # Customer Interview extends the Customer Interviewer, which is not offered on its own:
+    # The Customer Researcher extends the Customer Interviewer, which is not offered on its own:
     # said as setup.
     assert agent_setup(AGENT_CATALOGUE["customer-interview"]) == [
         "The agent 'customer-interviewer:0.0.1' it extends is not enabled."
     ]
     # Decide's agent, chat-agent, the neutral default, likewise.
     assert agent_setup(AGENT_CATALOGUE["decide"]) == []
-    # Support Desk's agent, Document Q&A, is not enabled: the agent is still offered,
+    # Support Desk's agent, the Document Q&A Assistant, is not enabled: the agent is still offered,
     # and says so as setup.
     support = AGENT_CATALOGUE["support-desk"]
     assert support.enabled and support.unavailable_because == ""
-    assert agent_setup(support) == ["The agent 'document-qa:0.0.1' it extends is not enabled."]
+    assert agent_setup(support) == ["The agent 'document-qa:0.0.2' it extends is not enabled."]
     # A reason on one that is offered is refused; off without a reason is an agent of the
     # catalogue that is not offered yet (most agents that were never applications say none).
     assert agent(enabled=False).unavailable_because == ""
@@ -671,7 +671,7 @@ def test_the_support_desk_answers_from_two_sample_documents() -> None:
 
 
 def test_a_report_from_a_file_test_gives_it_its_file() -> None:
-    """Each test of Report from a File that is about a CSV gives it
+    """Each test of the File Reporter that is about a CSV gives it
     the CSV, as its page would; the PDF it refuses is named, not given."""
     cases = AGENT_CATALOGUE["report-from-a-file"].evals.cases
     given = {case.ask: [file.name for file in case.files] for case in cases}
@@ -743,7 +743,7 @@ def test_a_test_s_conversation_is_refused_when_it_does_not_hold(case: dict, says
 
 
 def test_customer_interview_s_tests_are_conversations_its_code_can_pass() -> None:
-    """Customer Interview asks for consent (a choice), then the goal,
+    """The Customer Researcher asks for consent (a choice), then the goal,
     and keeps an insight and its result by its actions — one message could test
     only that it asks for consent first. Its tests answer its questions and press
     the actions its app.py defines."""
@@ -978,7 +978,7 @@ PAP_JOURNEYS = {
 }
 
 #: The journeys drilled live at the hosted Manzanita, and switched on:
-#: Shop Concierge (nobody at the test company), Live Shop Chat (replies read whole), Returns Desk (returns and
+#: Shop Concierge (nobody at the test company), Live Shop Messenger (replies read whole), Returns Desk (returns and
 #: repairs only through the company's API) and Bookkeeping Desk (no hosted counterpart) say why not.
 PAP_JOURNEYS_LIVE = {
     "order-desk",

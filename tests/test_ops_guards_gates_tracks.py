@@ -290,7 +290,7 @@ class TestTheComprehensiveOp:
     def test_it_is_in_the_catalogue_and_owned(self):
         assert list(OP_CATALOGUE) == [OP] and len(list_ops()) == 1
         op = get_op(f"{OP}:0.0.1")
-        assert op.owner.strip() and op.agents == ["sales-pipeline-board-report:0.0.1"]
+        assert op.owner.strip() and op.agents == ["sales-pipeline-board-report:0.0.2"]
         assert get_op("no-such-op") is None and get_resolved_op("no-such-op") is None
 
     def test_it_uses_every_kind_of_spec(self):

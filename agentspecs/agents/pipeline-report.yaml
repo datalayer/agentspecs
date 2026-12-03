@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Weekly Pipeline Report
+# Agent Specification: Weekly Pipeline Reporter
 # A worker, the rigorous version: every Monday it builds the sales pipeline
 # report for the board, under the Guards, the Gates and the Track of the
 # catalogue's Sales Pipeline Board Report Op, and nothing reaches the board
@@ -16,15 +16,15 @@
 
 schema: agent/v1
 id: pipeline-report
-version: 0.0.2
-name: Weekly Pipeline Report
+version: 0.0.3
+name: Weekly Pipeline Reporter
 kind: worker
 description: >-
   Builds the board's sales pipeline report every Monday, checks every figure
   against the pipeline data, and sends it only once a person has approved it.
 owner: Datalayer <info@datalayer.io>
 
-extends: sales-pipeline-board-report:0.0.1
+extends: sales-pipeline-board-report:0.0.2
 goal: >-
   Every week, the board's sales pipeline report — stage health, conversion,
   weighted forecast, regional performance and risks — with every figure

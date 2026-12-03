@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Spatial Data Analysis Agent
+# Agent Specification: Spatial Data Analyst
 # Inspired by Eurus climate workflows and Earthdata catalog exploration.
 
 id: spatial-data-analysis
-version: 0.0.1
-name: Spatial Data Analysis Agent
+version: 0.0.2
+name: Spatial Data Analyst
 domain: earth-observation
 description: >
   Discovers, acquires, and analyzes geospatial datasets using Earthdata and
@@ -71,7 +71,7 @@ suggestions:
 
 # Welcome message shown when agent starts
 welcome_message: >
-  Hello, I am the Spatial Data Analysis Agent. I can discover Earthdata
+  Hello, I am the Spatial Data Analyst. I can discover Earthdata
   datasets, run Eurus-powered spatial analyses, and generate reproducible
   outputs for geospatial investigations.
 

@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Process Clinical Trial Data
+# Agent Specification: Clinical Data Processor
 # Multi-agent team for Healthcare & Life Sciences industry vertical.
 # Automates clinical trial data harmonisation, adverse event detection,
 # and submission-ready dataset preparation across multi-site trials.
 
 id: process-clinical-trial-data
-version: 0.0.1
-name: Process Clinical Trial Data
+version: 0.0.2
+name: Clinical Data Processor
 domain: life-sciences
 description: >
   A multi-agent team that automates clinical trial data processing across

@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: customer-churn-analysis
-version: 0.0.1
-name: Customer Churn Analysis
+version: 0.0.2
+name: Churn Analyst
 domain: market-analyst
 description: >-
   Detect churn signals, rank at-risk customers, and generate a retention

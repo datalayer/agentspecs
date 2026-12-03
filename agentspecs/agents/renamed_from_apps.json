@@ -7,7 +7,7 @@
     },
     "accounting": {
       "id": "accounting",
-      "version": "0.0.2"
+      "version": "0.0.3"
     },
     "aws-steward-agent": {
       "id": "clouder",
@@ -23,7 +23,7 @@
     },
     "change-detection": {
       "id": "change-detection",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "folded": true
     },
     "code-explainer": {
@@ -32,12 +32,12 @@
     },
     "crop-monitoring": {
       "id": "crop-monitoring",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "folded": true
     },
     "customer-interview": {
       "id": "customer-interview",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "data-analyst-anonymous-shared": {
       "id": "data-analyst-demo",
@@ -45,11 +45,11 @@
     },
     "data-quality": {
       "id": "data-quality",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "decide": {
       "id": "decide",
-      "version": "0.0.2"
+      "version": "0.0.3"
     },
     "deck-maker": {
       "id": "deck-maker",
@@ -57,7 +57,7 @@
     },
     "disaster-assessment": {
       "id": "disaster-assessment",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "folded": true
     },
     "errand-runner": {
@@ -66,7 +66,7 @@
     },
     "event-response": {
       "id": "event-response",
-      "version": "0.0.4",
+      "version": "0.0.5",
       "folded": true
     },
     "exchange-desk": {
@@ -83,11 +83,11 @@
     },
     "inbox-triage": {
       "id": "inbox-triage",
-      "version": "0.0.2"
+      "version": "0.0.3"
     },
     "live-shop-chat": {
       "id": "live-shop-chat",
-      "version": "0.0.2"
+      "version": "0.0.3"
     },
     "marketer": {
       "id": "marketer",
@@ -104,11 +104,11 @@
     },
     "model-choice": {
       "id": "model-choice",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "month-end-close": {
       "id": "month-end-close",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "folded": true
     },
     "online-shop": {
@@ -125,7 +125,7 @@
     },
     "pipeline-report": {
       "id": "pipeline-report",
-      "version": "0.0.2"
+      "version": "0.0.3"
     },
     "player": {
       "id": "player",
@@ -137,7 +137,7 @@
     },
     "report-from-a-file": {
       "id": "report-from-a-file",
-      "version": "0.0.5"
+      "version": "0.0.6"
     },
     "returns-desk": {
       "id": "returns-desk",
@@ -145,7 +145,7 @@
     },
     "sales": {
       "id": "sales",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "sheet-maker": {
       "id": "sheet-maker",
@@ -153,7 +153,7 @@
     },
     "ship-or-fix": {
       "id": "ship-or-fix",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "shop-concierge": {
       "id": "shop-concierge",
@@ -181,11 +181,11 @@
     },
     "supplier-comparison": {
       "id": "supplier-comparison",
-      "version": "0.0.3"
+      "version": "0.0.4"
     },
     "support-desk": {
       "id": "support-desk",
-      "version": "0.0.5"
+      "version": "0.0.6"
     },
     "terra-anonymous-shared": {
       "id": "terra-demo",
@@ -201,7 +201,7 @@
     },
     "web-research": {
       "id": "web-research",
-      "version": "0.0.2"
+      "version": "0.0.3"
     }
   },
   "cogs": {
@@ -221,7 +221,7 @@
     },
     "cog-sales-pipeline-board-report": {
       "id": "sales-pipeline-board-report",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "frames": [
         "sales-pipeline:0.0.1",
         "board-reporting:0.0.1"

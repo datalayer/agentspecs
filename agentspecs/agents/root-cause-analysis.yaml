@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: root-cause-analysis
-version: 0.0.1
-name: Root Cause Analysis
+version: 0.0.2
+name: Root Cause Analyst
 description: >-
   Assign agents to anomaly detection, hypothesis generation, evidence
   review, and synthesis to produce root-cause findings.

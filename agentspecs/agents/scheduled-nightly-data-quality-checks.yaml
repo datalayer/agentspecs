@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: scheduled-nightly-data-quality-checks
-version: 0.0.1
-name: Scheduled Nightly Data Quality Checks
+version: 0.0.2
+name: Nightly Data Quality Checker
 domain: data-engineering
 description: >-
   Run nightly validation jobs, detect schema and freshness drift, and send a

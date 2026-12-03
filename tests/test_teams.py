@@ -273,8 +273,8 @@ class TestTeamsOfApplications:
         team = get_team("sales-and-accounting")
         assert team is not None
         assert team.entry == "sales"
-        assert team.supervisor.agent == "sales:0.0.3"
-        assert team.referenced_agent_members() == ["sales:0.0.3", "accounting:0.0.2"]
+        assert team.supervisor.agent == "sales:0.0.4"
+        assert team.referenced_agent_members() == ["sales:0.0.4", "accounting:0.0.3"]
         assert team.referenced_agents() == []
         sales, accounting = team.member("sales"), team.member("accounting")
         assert sales.runs_in is TeamPlace.BROWSER
@@ -491,7 +491,7 @@ class TestScenes:
         ):
             assert agent_setup(AGENT_CATALOGUE[identity]) == [], identity
         assert agent_setup(AGENT_CATALOGUE["support-desk"]) == [
-            "The agent 'document-qa:0.0.1' it extends is not enabled."
+            "The agent 'document-qa:0.0.2' it extends is not enabled."
         ]
 
     def test_earthdata_reads_its_searches_at_can_read(self):

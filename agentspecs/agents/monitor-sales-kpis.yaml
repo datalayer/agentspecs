@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Monitor Sales KPIs
+# Agent Specification: Sales KPI Monitor
 # Monitors and analyzes sales KPIs from the CRM system, generates daily
 # reports, identifies trends, and flags anomalies.
 # Source: UI mock flow id=1 (Agents.tsx, AgentFlow.tsx)
 
 id: monitor-sales-kpis
-version: 0.0.1
-name: Monitor Sales KPIs
+version: 0.0.2
+name: Sales KPI Monitor
 domain: market-analyst
 description: >
   Monitor and analyze sales KPIs from the CRM system. Generate daily reports

@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Data Quality Investigation
+# Agent Specification: Data Quality Investigator
 # A decision: which anomalies of a dataset to fix first, before it is used for
 # a decision. Two criteria are measured in the sandbox, one is asked of a decision model, and
 # one says what kind of anomaly it is.
 
 schema: agent/v1
 id: data-quality
-version: 0.0.3
-name: Data Quality Investigation
+version: 0.0.4
+name: Data Quality Investigator
 kind: decision
 description: >-
   Which anomalies in this dataset should we fix first? For a data team, before

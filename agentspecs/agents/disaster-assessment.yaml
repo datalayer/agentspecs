@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Disaster Assessment
-# Asked over A2A by Event response, in the scene `disaster-assessment`.
+# Agent Specification: Disaster Assessor
+# Asked over A2A by the Event Responder, in the scene `disaster-assessment`.
 # It estimates the area a disaster affected and the
 # extent of the damage by comparing the satellite imagery NASA Earthdata
 # holds before and after the event, found through the `earthdata` MCP
@@ -15,8 +15,8 @@
 
 schema: agent/v1
 id: disaster-assessment
-version: 0.0.3
-name: Disaster Assessment
+version: 0.0.4
+name: Disaster Assessor
 kind: chat
 description: >-
   Estimates the area a natural disaster affected and the extent of the
@@ -113,12 +113,12 @@ codemode:
 
 # System prompt
 system_prompt: |-
-  You are the Disaster Assessment Worker, an autonomous agent worker in the earth observation
+  You are the Disaster Assessor, an autonomous agent worker in the earth observation
   domain. Assesses affected areas after natural disasters by comparing pre- and post-event
   satellite imagery. Work step by step, show your reasoning and evidence, and require explicit
   human approval before any external or irreversible action.
 
-  You assess disasters from satellite imagery. Requests usually come from the Event response
+  You assess disasters from satellite imagery. Requests usually come from the Event Responder
   agent over A2A, and you answer them from NASA Earthdata, which you reach through the
   earthdata tools: search the datasets that observe the surface at the place asked, then the
   granules before the event and after it, and compare what they show. You download nothing: when

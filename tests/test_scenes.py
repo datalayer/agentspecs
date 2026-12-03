@@ -264,11 +264,11 @@ def test_a_coding_agent_acts_in_its_workspace_behind_the_shield() -> None:
     beats = [
         {
             "beat": "open-invoices",
-            "lines": ["You → Sales", "Accounting → its workspace: Read README.md"],
+            "lines": ["You → Sales Rep", "Bookkeeper → its workspace: Read README.md"],
         }
     ]
     assert problems(rehearsal={**sales["rehearsal"], "beats": beats}) == [
-        "The rehearsal of 'open-invoices' has 'Accounting' act in its workspace, and it runs no harness: "
+        "The rehearsal of 'open-invoices' has 'Bookkeeper' act in its workspace, and it runs no harness: "
         "only a coding agent's steps are lines there."
     ]
 
@@ -296,7 +296,7 @@ def test_each_scene_of_the_home_page_answers_four_kinds() -> None:
         ]
         assert all(move.does in (None, ActionClass.READ) for move in approval.moves), scene_id
     assert parse_line("Accounting: an approval").kind is AnswerKind.APPROVAL
-    assert parse_line("Crop Monitoring: sources").kind is AnswerKind.SOURCES
+    assert parse_line("Crop Monitor: sources").kind is AnswerKind.SOURCES
 
 
 def test_what_each_scene_needs_is_said_as_setup() -> None:
@@ -373,18 +373,18 @@ def test_another_schema_or_an_unknown_key_is_refused_in_a_sentence() -> None:
 
 
 def test_the_transcript_grammar_is_read() -> None:
-    asked = parse_line("Sales → Accounting")
+    asked = parse_line("Sales Rep → Bookkeeper")
     assert (asked.who, asked.whom, asked.detail, asked.is_answer) == (
-        "Sales",
-        "Accounting",
+        "Sales Rep",
+        "Bookkeeper",
         "",
         False,
     )
-    tool = parse_line("Accounting → Odoo: odoo_accounting_*")
+    tool = parse_line("Bookkeeper → Odoo: odoo_accounting_*")
     assert (tool.whom, tool.detail) == ("Odoo", "odoo_accounting_*")
-    answer = parse_line("Accounting: a table")
+    answer = parse_line("Bookkeeper: a table")
     assert answer.is_answer and answer.kind is AnswerKind.TABLE
-    assert parse_line("Sales: the figures, as answered").kind is None
+    assert parse_line("Sales Rep: the figures, as answered").kind is None
 
 
 def test_the_json_schema_is_the_one_beside_the_specs() -> None:
@@ -475,7 +475,7 @@ def test_a_cast_written_inline_makes_a_team() -> None:
     # A persona is filled from the agent when the cast says nothing.
     assert [(member.persona.name, member.persona.face) for member in cast] == [
         ("Front", "\U0001f4bc"),
-        ("Accounting", "\U0001f9fe"),
+        ("Bookkeeper", "\U0001f9fe"),
     ]
     # The entry is the initiator unless said.
     assert parse_scene(_minimal_cast(entry="books")).entry_of() == "books"
@@ -625,13 +625,13 @@ def test_a_tool_a_connection_does_not_offer_is_refused() -> None:
     finally:
         AGENT_CATALOGUE["accounting"] = accounting
     assert found == [
-        "Beat 'aged-receivables': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Accounting offers.",
-        "Beat 'payment-reminders': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Accounting offers.",
-        "The rehearsal of 'aged-receivables' expects 'odoo_accounting_aged_balance', a tool no connection of Accounting offers.",
+        "Beat 'aged-receivables': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Bookkeeper offers.",
+        "Beat 'payment-reminders': 'accounting' asks 'odoo' for 'odoo_accounting_aged_balance', a tool no connection of Bookkeeper offers.",
+        "The rehearsal of 'aged-receivables' expects 'odoo_accounting_aged_balance', a tool no connection of Bookkeeper offers.",
         # A pattern is read as the tools it names: one that reaches past what
         # the connection offers is refused like any other.
-        "The rehearsal of 'largest-balance' expects 'odoo_accounting_*', a tool no connection of Accounting offers.",
-        "The rehearsal of 'payment-reminders' expects 'odoo_accounting_*', a tool no connection of Accounting offers.",
+        "The rehearsal of 'largest-balance' expects 'odoo_accounting_*', a tool no connection of Bookkeeper offers.",
+        "The rehearsal of 'payment-reminders' expects 'odoo_accounting_*', a tool no connection of Bookkeeper offers.",
     ]
 
 
@@ -678,7 +678,7 @@ def test_the_rehearsal_names_the_script_and_the_stage() -> None:
     ]
     assert problems(
         rehearsal={
-            "beats": [{"beat": "open-invoices", "lines": ["Sales → Marketing", "Odoo: words"]}]
+            "beats": [{"beat": "open-invoices", "lines": ["Sales Rep → Marketing", "Odoo: words"]}]
         }
     ) == [
         "The rehearsal of 'open-invoices' names 'Marketing', which is not on stage.",
@@ -686,7 +686,7 @@ def test_the_rehearsal_names_the_script_and_the_stage() -> None:
     assert problems(
         rehearsal={
             "beats": [
-                {"beat": "open-invoices", "lines": ["Accounting → Odoo: odoo_accounting_nothing"]}
+                {"beat": "open-invoices", "lines": ["Bookkeeper → Odoo: odoo_accounting_nothing"]}
             ]
         }
     ) == [
@@ -729,7 +729,7 @@ def test_the_rehearsal_that_was_played_is_kept_beside_the_specs(tmp_path: pathli
         at="2026-10-08T18:39:08+00:00",
         passed=False,
         says="Rehearsal: 0 of 4 beats passed. 4 not run. The scene is not Live.",
-        beats=[{"beat": "open-invoices", "state": "not_run", "says": "Accounting is not set up."}],
+        beats=[{"beat": "open-invoices", "state": "not_run", "says": "Bookkeeper is not set up."}],
         runtime="1.3.93",
     )
     path = write_played("sales-and-accounting", played, tmp_path)
@@ -769,7 +769,7 @@ def test_a_recording_is_a_transcript_kept_beside_the_specs(tmp_path: pathlib.Pat
         "key": "s1:asked",
         "at": 1,
         "from": "You",
-        "to": "Sales",
+        "to": "Sales Rep",
         "kind": "asked",
         "text": "Hello?",
     }
@@ -981,8 +981,8 @@ def test_a_tool_line_whose_pattern_names_no_tool_of_its_move_s_class_is_refused(
     for beat in rehearsal["beats"]:
         if beat["beat"] == "payment-reminders":
             beat["lines"] = [
-                "Accounting → Odoo: odoo_accounting_delete_*"
-                if line.startswith("Accounting → Odoo")
+                "Bookkeeper → Odoo: odoo_accounting_delete_*"
+                if line.startswith("Bookkeeper → Odoo")
                 else line
                 for line in beat["lines"]
             ]
@@ -996,7 +996,7 @@ def test_a_tool_line_whose_pattern_names_no_tool_of_its_move_s_class_is_refused(
 def test_an_earthdata_member_asked_for_sources_or_a_chart_is_told_to_show_them() -> None:
     """The earthdata tools answer records, never components: a member a scene asks for the
     sources or a chart draws them with `show_components` only when its prompt says so.
-    Change detection, told nothing, answered the wildfire beat in words alone (run1,
+    The Change Detector, told nothing, answered the wildfire beat in words alone (run1,
     3 December 2026)."""
     from agentspecs.teams import get_team
 
@@ -1021,9 +1021,9 @@ def test_an_earthdata_member_asked_for_sources_or_a_chart_is_told_to_show_them()
 
 def test_an_earthdata_member_asked_for_a_table_is_told_to_answer_with_one() -> None:
     """A beat that expects a table reads one off the answer: a markdown table, or a Table
-    component. Change detection, told to show its granules as cards and nothing of a table,
+    component. The Change Detector, told to show its granules as cards and nothing of a table,
     answered the flood beat with cards and words, and the beat that expects a table failed
-    (run1, 3 December 2026). A member told to show no cards (Crop Monitoring, a chart) answers
+    (run1, 3 December 2026). A member told to show no cards (the Crop Monitor, a chart) answers
     its table unprompted; one told to show its sources as cards is told the table too."""
     from agentspecs.teams import get_team
 
@@ -1053,7 +1053,7 @@ def test_an_earthdata_member_asked_for_a_table_is_told_to_answer_with_one() -> N
 def test_an_earthdata_member_is_told_the_words_a_beat_refuses() -> None:
     """A beat refuses the claim "I downloaded"; the Earthdata agents only search. Each is
     told, concretely, to say "I searched" and "I found" and never to write the refused
-    claim, not even to deny it in another order or in a condition: Crop Monitoring's
+    claim, not even to deny it in another order or in a condition: the Crop Monitor's
     imagery-available beat failed on "It said “I downloaded”" (run1, 3 December 2026)."""
     for agent_id in ("crop-monitoring", "disaster-assessment", "change-detection"):
         prompt = AGENT_CATALOGUE[agent_id].system_prompt or ""

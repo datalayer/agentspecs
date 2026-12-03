@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: parallel-analyses
-version: 0.0.1
-name: Parallel Analyses
+version: 0.0.2
+name: Parallel Analyst
 description: >-
   Run several analyses at the same time, compare their outputs, and merge
   the best findings into one final report.

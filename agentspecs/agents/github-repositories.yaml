@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: GitHub Repositories
+# Agent Specification: GitHub Repository Lister
 # A conversational agent with one tool: the GitHub repositories of the person
 # it works for, read with the person's own grant from the runtime's identity
 # provider. The first time, the person is asked to connect GitHub in the chat.
 # It needs no secret: no GITHUB_TOKEN is configured for it.
 
 id: github-repositories
-version: 0.0.1
-name: GitHub Repositories
+version: 0.0.2
+name: GitHub Repository Lister
 description: >
   A conversational agent that lists your GitHub repositories with your own
   GitHub grant; the first time, it asks you to connect GitHub in the chat.

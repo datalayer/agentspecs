@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Sync CRM Contacts
+# Agent Specification: CRM Contact Syncer
 # Multi-agent team that collects, analyzes, deduplicates, and syncs contact
 # data across CRM systems with supervisor orchestration.
 # Source: UI mock flow id=2 (Agents.tsx, AgentTeam.tsx)
 
 id: sync-crm-contacts
-version: 0.0.1
-name: Sync CRM Contacts
+version: 0.0.2
+name: CRM Contact Syncer
 domain: marketing
 description: >
   A multi-agent team that collects and aggregates contact data from multiple

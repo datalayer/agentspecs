@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: medical-research-review
-version: 0.0.1
-name: Medical Research Review
+version: 0.0.2
+name: Medical Research Reviewer
 domain: life-sciences
 description: >-
   Compare studies, extract measurements, summarize findings, and prepare a

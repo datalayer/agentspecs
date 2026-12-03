@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""Customer Interview: a chat written in Python.
+"""Customer Researcher: a chat written in Python.
 
 It asks for consent before anything else, then what the interviewer wants to
 learn; it answers each message through its agent inside a step; it saves an
@@ -31,8 +31,8 @@ app = Agent.from_spec(
     {
         "schema": "agent/v1",
         "id": "customer-interview",
-        "version": "0.0.3",
-        "name": "Customer Interview",
+        "version": "0.0.4",
+        "name": "Customer Researcher",
         "kind": "chat",
         "description": (
             "Interviews a customer about what you want to learn, without leading "

@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Process Financial Transactions
+# Agent Specification: Transaction Processor
 # Processes, validates, and reconciles financial transactions across
 # accounts and generates compliance-ready audit reports.
 # Source: UI mock flow id=3 (Agents.tsx)
 
 id: process-financial-transactions
-version: 0.0.1
-name: Process Financial Transactions
+version: 0.0.2
+name: Transaction Processor
 domain: accounting
 description: >
   Processes and validates financial transactions across accounts. Reconciles

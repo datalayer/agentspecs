@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Decide
+# Agent Specification: Decider
 # A chat that answers by asking typed decisions of Jev, the typed-decision
 # model (`cloudflare:wrk/typesafe/jev`), through datalayer-ai-inference: yes or
 # no with its probability, one of named options, or a step on a scale. Its one
@@ -9,9 +9,9 @@
 
 schema: agent/v1
 id: decide
-version: 0.0.2
+version: 0.0.3
 example: true
-name: Decide
+name: Decider
 kind: chat
 description: >-
   Answers a question about a text — a ticket, a message, a review — by asking

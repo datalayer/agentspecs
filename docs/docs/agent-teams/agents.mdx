@@ -76,9 +76,9 @@ else. Four of them are the home page's:
 | Scene | Members | Under them |
 | --- | --- | --- |
 | `sales-and-accounting` | Sales, in the browser, asks Accounting on a runtime over A2A | Odoo, through `odoo-accounting` |
-| `month-end-close` | Month-end Close alone, on a runtime | Odoo, through `odoo-accounting` |
-| `crop-monitoring` | Crop Monitoring alone, on a runtime | NASA Earthdata, through `earthdata` |
-| `disaster-assessment` | Event response, in the browser, asks Disaster Assessment and Change detection, each on a runtime over A2A | NASA Earthdata, under each of the two |
+| `month-end-close` | The Month-end Closer alone, on a runtime | Odoo, through `odoo-accounting` |
+| `crop-monitoring` | The Crop Monitor alone, on a runtime | NASA Earthdata, through `earthdata` |
+| `disaster-assessment` | The Event Responder, in the browser, asks the Disaster Assessor and the Change Detector, each on a runtime over A2A | NASA Earthdata, under each of the two |
 
 What the model says of a scene:
 
@@ -97,7 +97,7 @@ What the model says of a scene:
 - **A member runs where its credential is.** A member with a connection to a
   company's or an agency's system (`connections` on its agent) turns on
   a runtime; the page talks to it over A2A. The front door of a scene that
-  only asks and reports (Sales, Event response) turns in the browser.
+  only asks and reports (the Sales Rep, the Event Responder) turns in the browser.
 - **Its page words** are its `name`, its `description` (one line) and its
   `suggestions`, the suggestions of its entry.
 - **What happens on stage is the [scene spec's](../scenes)** (`scenes/`,

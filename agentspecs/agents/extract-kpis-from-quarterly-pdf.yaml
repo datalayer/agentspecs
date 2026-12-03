@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: extract-kpis-from-quarterly-pdf
-version: 0.0.1
-name: Extract KPIs from Quarterly PDF
+version: 0.0.2
+name: KPI Extractor
 domain: accounting
 description: >-
   Pull revenue, margin, growth, and guidance metrics from quarterly reports

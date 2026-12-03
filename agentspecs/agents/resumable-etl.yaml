@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: resumable-etl
-version: 0.0.1
-name: Resumable ETL
+version: 0.0.2
+name: Resumable ETL Runner
 description: >-
   Execute long ETL pipelines with checkpointing and automatic resume so failures
   do not require restarting from scratch. It keeps running overnight, recovers

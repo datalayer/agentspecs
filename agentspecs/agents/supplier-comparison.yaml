@@ -1,15 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Supplier Comparison
+# Agent Specification: Supplier Comparer
 # A decision: which supplier to choose for a set of orders, on the evidence of
 # the order history, the price lists and the delivery records. Three criteria
 # are measured, one is asked of a decision model, and one says what is missing.
 
 schema: agent/v1
 id: supplier-comparison
-version: 0.0.3
-name: Supplier Comparison
+version: 0.0.4
+name: Supplier Comparer
 kind: decision
 description: >-
   Which supplier should we choose for these orders? For an operations or

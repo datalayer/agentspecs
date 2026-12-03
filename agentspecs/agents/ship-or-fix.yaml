@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Ship or Fix
+# Agent Specification: Release Judge
 # A decision: which agent configuration to ship, on the evidence of a
 # benchmark run. Three criteria are measured by the run, two are asked of a decision model.
 
 schema: agent/v1
 id: ship-or-fix
-version: 0.0.3
-name: Ship or Fix
+version: 0.0.4
+name: Release Judge
 kind: decision
 description: >-
   Which agent configuration should we ship, on the evidence of a benchmark

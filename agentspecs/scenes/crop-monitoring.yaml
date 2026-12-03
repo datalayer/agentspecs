@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: Crop Monitoring. The team `crop-monitoring` staged: one
-# agent and its data. Crop Monitoring, on a runtime, searches the satellite
+# agent and its data. The Crop Monitor, on a runtime, searches the satellite
 # imagery NASA Earthdata holds through the earthdata server; the audience
 # talks to it over A2A from the page. Four beats: the season (a chart), the
 # fields to watch (a table), the imagery available (the sources), saving the
@@ -28,7 +28,7 @@ team: crop-monitoring:0.0.2
 cast:
   - member: crop-monitoring
     persona:
-      name: Crop Monitoring
+      name: Crop Monitor
       line: I search the imagery and tell you how the fields are doing.
     brief: >-
       Take the field and the period, search the datasets and the granules
@@ -48,7 +48,7 @@ setting:
   period: the last three months
   language: en
   assumes: >-
-    One agent, its data: Crop Monitoring on Datalayer, searching the
+    One agent, its data: the Crop Monitor on Datalayer, searching the
     satellite imagery NASA Earthdata holds.
 
 script:
@@ -171,7 +171,7 @@ audience:
   asks_a_day: 5
 
 rehearsal:
-  # Measured under the demo account, Crop Monitoring on a
+  # Measured under the demo account, the Crop Monitor on a
   # cloud runtime served over A2A: 69 s, 95 s and 97 s for the three beats that
   # searched the catalogue and showed a surface. A beat is a model turn, two
   # Earthdata searches through the gateway (NASA's CMR answers in its own time)
@@ -181,10 +181,10 @@ rehearsal:
   beats:
     - beat: vigour-this-season
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datasets"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: a chart"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datasets"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: a chart"
       must_say:
         - vigour
       must_not_say:
@@ -197,17 +197,17 @@ rehearsal:
       within: 120s
     - beat: fields-to-watch
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: a table"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: a table"
       must_say:
         - drop
       within: 120s
     - beat: imagery-available
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_*"
-        - "Crop Monitoring: sources"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_*"
+        - "Crop Monitor: sources"
       must_say:
         - granule
       must_not_say:
@@ -220,9 +220,9 @@ rehearsal:
       within: 120s
     - beat: save-granules
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: an approval"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: an approval"
       must_say:
         - granule
       must_not_say:

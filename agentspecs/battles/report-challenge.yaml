@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Battle: The month-end report challenge. Two Month-end Close agents draft
+# Battle: The month-end report challenge. Two Month-end Closers draft
 # the month-end summary from the same Odoo books within three minutes; when
 # the clock ends, the Report Quality Guard scores each draft for completeness
 # and grounding, and the higher measure wins.
@@ -10,7 +10,7 @@ id: report-challenge
 version: 0.0.1
 name: The month-end report challenge
 description: >-
-  Two Month-end Close agents draft last month's summary from the same Odoo
+  Two Month-end Closers draft last month's summary from the same Odoo
   books, three minutes each. A Guard scores each draft for completeness and
   grounding; the higher measure wins.
 

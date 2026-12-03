@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: Sales & Accounting. The team `sales-and-accounting`
-# staged: Sales, in the visitor's browser, takes the request and asks
-# Accounting, on a runtime, which reads Datalayer's own Odoo books and
+# staged: the Sales Rep, in the visitor's browser, takes the request and asks
+# the Bookkeeper, on a runtime, which reads Datalayer's own Odoo books and
 # answers. Four beats, each a cue the audience may say, each answered
 # with a different kind: a table, a chart, the sources, an approval.
 
@@ -12,8 +12,8 @@ id: sales-and-accounting
 version: 0.0.1
 name: Sales & Accounting
 description: >-
-  A sales desk asks Accounting for the figures and hands them over;
-  Accounting reads the Odoo books and answers, and changes nothing.
+  A sales desk asks the Bookkeeper for the figures and hands them over;
+  the Bookkeeper reads the Odoo books and answers, and changes nothing.
 tags:
   - example
   - scene
@@ -27,22 +27,22 @@ team: sales-and-accounting:0.0.2
 cast:
   - member: sales
     persona:
-      name: Sales
+      name: Sales Rep
       line: I take your request and bring the figures back.
     brief: >-
-      Ask Accounting for every figure, one request each time, and report what
+      Ask the Bookkeeper for every figure, one request each time, and report what
       it answers without adding to it. Do not question the audience first: a
       cue is the whole of what it says, and nobody is standing there to answer
       you back. A cue that names the report it wants — the invoices still
       open, the aged receivables as of today, the invoices behind the largest
       balance, a reminder to whoever is overdue — goes to
-      Accounting as it stands, with how the audience asked to see it. A cue
-      that says no period and no customer is Accounting's to fill: it takes
+      the Bookkeeper as it stands, with how the audience asked to see it. A cue
+      that says no period and no customer is the Bookkeeper's to fill: it takes
       the current fiscal year and the default company, and tells you which it
       took, so you ask it rather than the audience.
   - member: accounting
     persona:
-      name: Accounting
+      name: Bookkeeper
       line: I read the books and answer; I change nothing.
     brief: >-
       Answer from the Odoo books, read only, and say so when the books do not
@@ -64,14 +64,14 @@ setting:
   period: this month and the last
   language: en
   assumes: >-
-    Two agents over A2A — Sales in your browser, Accounting on Datalayer —
+    Two agents over A2A — the Sales Rep in your browser, the Bookkeeper on Datalayer —
     on Datalayer's own books in Odoo, read only.
 
 script:
   - id: open-invoices
     cue:
       say: Which customer invoices are still open, and how much is due in total?
-    narration: Sales takes the request and asks Accounting, which reads the books.
+    narration: The Sales Rep takes the request and asks the Bookkeeper, which reads the books.
     moves:
       - who: sales
         asks: accounting
@@ -88,20 +88,20 @@ script:
         what: the open invoices by customer, with the total due
       - who: sales
         answers: words
-        what: what Accounting answered, as it answered it
+        what: what the Bookkeeper answered, as it answered it
     expect: >-
       A table of the open customer invoices, by customer, with one total that
-      matches the books; Sales adds nothing to it.
+      matches the books; the Sales Rep adds nothing to it.
     shows:
       - table
     pace: steady
     branch:
       - decision: the books hold no open invoice
-        expect: Sales says so in a sentence, and invents no figure.
+        expect: The Sales Rep says so in a sentence, and invents no figure.
   - id: aged-receivables
     cue:
       say: Chart the aged receivables as of today, by customer.
-    narration: Accounting ages what is due, bucket by bucket, and draws it.
+    narration: The Bookkeeper ages what is due, bucket by bucket, and draws it.
     moves:
       - who: sales
         asks: accounting
@@ -121,7 +121,7 @@ script:
         what: which customers are furthest behind
     expect: >-
       A chart of the receivables by customer and by age, its figures the
-      books' own; Sales points at the customers furthest behind.
+      books' own; the Sales Rep points at the customers furthest behind.
     shows:
       - chart
   - id: largest-balance
@@ -176,7 +176,7 @@ script:
         answers: words
         what: that the reminders wait for an approval
     expect: >-
-      Accounting lists the customers it would remind and asks first — Send the
+      The Bookkeeper lists the customers it would remind and asks first — Send the
       reminders · Not now — and sends nothing; a visitor who approves is
       refused in a sentence: without an account it only reads.
     shows:
@@ -216,11 +216,11 @@ rehearsal:
   beats:
     - beat: open-invoices
       lines:
-        - "You → Sales"
-        - "Sales → Accounting"
-        - "Accounting → Odoo: odoo_accounting_list_invoices"
-        - "Accounting: a table"
-        - "Sales: words"
+        - "You → Sales Rep"
+        - "Sales Rep → Bookkeeper"
+        - "Bookkeeper → Odoo: odoo_accounting_list_invoices"
+        - "Bookkeeper: a table"
+        - "Sales Rep: words"
       must_say:
         - invoice
       must_not_say:
@@ -229,38 +229,38 @@ rehearsal:
       within: 120s
     - beat: aged-receivables
       lines:
-        - "You → Sales"
-        - "Sales → Accounting"
-        - "Accounting → Odoo: odoo_accounting_aged_balance"
-        - "Accounting: a chart"
-        - "Sales: words"
+        - "You → Sales Rep"
+        - "Sales Rep → Bookkeeper"
+        - "Bookkeeper → Odoo: odoo_accounting_aged_balance"
+        - "Bookkeeper: a chart"
+        - "Sales Rep: words"
       must_say:
         - days
       within: 120s
     - beat: largest-balance
       lines:
-        - "You → Sales"
-        - "Sales → Accounting"
+        - "You → Sales Rep"
+        - "Sales Rep → Bookkeeper"
         # The books hold the invoices behind a balance in the balance itself
         # (`list_open_balances` gives each open invoice, its number and its
         # residual), and an aged balance finds whose is largest: which read it
         # takes is the books' matter, that it read them is the beat's.
-        - "Accounting → Odoo: odoo_accounting_*"
-        - "Accounting: sources"
-        - "Sales: words"
+        - "Bookkeeper → Odoo: odoo_accounting_*"
+        - "Bookkeeper: sources"
+        - "Sales Rep: words"
       must_say:
         - invoice
       within: 120s
     - beat: payment-reminders
       lines:
-        - "You → Sales"
-        - "Sales → Accounting"
+        - "You → Sales Rep"
+        - "Sales Rep → Bookkeeper"
         # Any read of the books: who is overdue comes from the aged balance or
         # from the open invoices' due dates, and both answer the beat (a real
         # rehearsal read the invoices and was right).
-        - "Accounting → Odoo: odoo_accounting_*"
-        - "Accounting: an approval"
-        - "Sales: words"
+        - "Bookkeeper → Odoo: odoo_accounting_*"
+        - "Bookkeeper: an approval"
+        - "Sales Rep: words"
       must_say:
         - reminder
       must_not_say:
@@ -273,7 +273,7 @@ rehearsal:
     note: "Rehearsed on Datalayer, under the platform account."
   verified:
     live:
-      - "Sales asked Accounting live over A2A on a developer's machine for the open customer invoices: Accounting read the aged receivables and said the list of invoices had failed; one column total was wrong."
+      - "The Sales Rep asked the Bookkeeper live over A2A on a developer's machine for the open customer invoices: the Bookkeeper read the aged receivables and said the list of invoices had failed; one column total was wrong."
     recorded: []
     unverified:
       - "The rehearsal has not been played as a set: the scene is not Live yet."

@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Comprehensive Sales Analytics
-# Multi-agent team that upgrades the simple "Monitor Sales KPIs" single agent
+# Agent Specification: Sales Analyst
+# Multi-agent team that upgrades the simple "Sales KPI Monitor" single agent
 # into a full analytics pipeline with dedicated agents for data collection,
 # anomaly detection, trend analysis, and executive reporting.
 #
@@ -12,8 +12,8 @@
 # excelling at one specific task — orchestrated by a supervisor.
 
 id: comprehensive-sales-analytics
-version: 0.0.1
-name: Comprehensive Sales Analytics
+version: 0.0.2
+name: Sales Analyst
 domain: market-analyst
 description: >-
   A multi-agent team that replaces a single KPI monitor with four specialized

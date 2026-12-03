@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Optimize Grid Operations
+# Agent Specification: Grid Optimizer
 # Multi-agent team for Energy & Utilities industry vertical.
 # Ingests IoT sensor data, predicts equipment failures, and optimises
 # grid load balancing across renewable and conventional sources.
 
 id: optimize-grid-operations
-version: 0.0.1
-name: Optimize Grid Operations
+version: 0.0.2
+name: Grid Optimizer
 domain: energy
 description: >
   A multi-agent team that processes millions of IoT sensor data points

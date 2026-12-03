@@ -2,9 +2,9 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Sales and Accounting
-# Two agents working as a team over A2A. A person talks to Sales, in
-# their browser. Sales asks Accounting, on a runtime, for the report, and
-# hands over what Accounting answers. Accounting reads the Odoo books and
+# Two agents working as a team over A2A. A person talks to the Sales Rep, in
+# their browser. The Sales Rep asks the Bookkeeper, on a runtime, for the report, and
+# hands over what the Bookkeeper answers. The Bookkeeper reads the Odoo books and
 # changes nothing.
 
 id: sales-and-accounting
@@ -12,8 +12,8 @@ version: 0.0.2
 name: Sales and Accounting
 description: >-
   A sales desk in the browser that gets financial reports from an accounting
-  agent on a runtime, over A2A. Sales takes the request and reports the
-  answer; Accounting reads the Odoo books and answers.
+  agent on a runtime, over A2A. The Sales Rep takes the request and reports the
+  answer; the Bookkeeper reads the Odoo books and answers.
 tags:
   - example
   - sales
@@ -28,16 +28,16 @@ color: blue
 
 orchestration_protocol: a2a
 execution_mode: supervisor
-# Sales decides when Accounting is asked, and what the person is told: it is
+# The Sales Rep decides when the Bookkeeper is asked, and what the person is told: it is
 # the team's supervisor and its front door.
 supervisor:
-  name: Sales
-  agent: sales:0.0.3
+  name: Sales Rep
+  agent: sales:0.0.4
   can_terminate: true
 entry: sales
 routing_instructions: >-
-  Sales asks Accounting for every figure from the books, one request each
-  time, and reports what Accounting answers without adding to it.
+  The Sales Rep asks the Bookkeeper for every figure from the books, one request each
+  time, and reports what the Bookkeeper answers without adding to it.
 
 suggestions:
   - text: Which customer invoices are still open, and how much is due in total?
@@ -58,17 +58,17 @@ validation:
 
 agents:
   - id: sales
-    agent: sales:0.0.3
+    agent: sales:0.0.4
     role: initiator
     runs_in: browser
     goal: >-
-      Take the person's request for a financial report, ask Accounting for it,
-      and hand over what Accounting answered.
+      Take the person's request for a financial report, ask the Bookkeeper for it,
+      and hand over what the Bookkeeper answered.
     talks_to:
       - member: accounting
         over: a2a
   - id: accounting
-    agent: accounting:0.0.2
+    agent: accounting:0.0.3
     role: contributor
     runs_in: runtime
     goal: >-

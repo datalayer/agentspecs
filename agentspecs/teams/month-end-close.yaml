@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Month-end Close
-# A scene of one agent and its data. Month-end Close, on a
+# A scene of one agent and its data. The Month-end Closer, on a
 # runtime, reads the Odoo books through odoo-accounting and drives the close;
 # a person talks to it over A2A. Nobody else is in the scene.
 
@@ -10,7 +10,7 @@ id: month-end-close
 version: 0.0.2
 name: Month-end Close
 description: >-
-  One agent, its data: Month-end Close drives the close from the Odoo books,
+  One agent, its data: the Month-end Closer drives the close from the Odoo books,
   which it only reads — the checklist, the accruals to book, the
   reconciliation gaps that remain.
 tags:
@@ -30,12 +30,12 @@ execution_mode: supervisor
 # The one member decides what it reads and what the person is told: it is
 # the scene's supervisor and its front door.
 supervisor:
-  name: Month-end Close
-  agent: month-end-close:0.0.3
+  name: Month-end Closer
+  agent: month-end-close:0.0.4
   can_terminate: true
 entry: month-end-close
 routing_instructions: >-
-  Month-end Close answers every request from the books itself, one read at a
+  The Month-end Closer answers every request from the books itself, one read at a
   time, and reports what the books hold without adding to it.
 
 suggestions:
@@ -59,7 +59,7 @@ validation:
 
 agents:
   - id: month-end-close
-    agent: month-end-close:0.0.3
+    agent: month-end-close:0.0.4
     role: initiator
     runs_in: runtime
     goal: >-

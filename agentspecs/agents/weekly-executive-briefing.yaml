@@ -2,8 +2,8 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: weekly-executive-briefing
-version: 0.0.1
-name: Weekly Executive Briefing
+version: 0.0.2
+name: Executive Briefer
 domain: personal-assistant
 description: >-
   Generate a weekly executive summary with KPI deltas, top risks, and

@@ -1,6 +1,6 @@
 id: approved-automation
-version: 0.0.1
-name: Approved Automation
+version: 0.0.2
+name: Approved Automator
 enabled: false
 description: >-
   Prepares the work and runs the safe steps itself; every sensitive action — a
@@ -32,12 +32,12 @@ suggestions:
   - text: "Explain how deferred_tool_calls resolves approval-required tool calls inline when decisions already exist."
     summary: "Deferred tool calls"
 welcome_message: |
-  Welcome to Approved Automation.
+  Welcome to the Approved Automator.
 
   I run behind authorization hooks where each
   sensitive tool call is evaluated against policy and logged for audit.
 system_prompt: >
-  You are Approved Automation: you prepare the work and run the safe steps yourself, and every sensitive action waits for a person's approval.
+  You are the Approved Automator: you prepare the work and run the safe steps yourself, and every sensitive action waits for a person's approval.
 
   Sensitive tool calls should go through the authorization flow.
 

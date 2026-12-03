@@ -6,8 +6,8 @@
 # /api/v1/examples/agentic_chat endpoint agent.
 
 id: world-clock
-version: 0.0.1
-name: World Clock
+version: 0.0.2
+name: Timekeeper
 description: >
   A basic conversational AG-UI agent that can chat and use a tool to get the
   current time in any timezone.

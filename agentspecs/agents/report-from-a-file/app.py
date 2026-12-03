@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""Report from a File: a widget written in Python.
+"""File Reporter: a widget written in Python.
 
 Run it: it asks for a CSV file, has its agent analyse it
 in the sandbox — in code, never by estimation — and gives back a report,
@@ -103,8 +103,8 @@ app = Agent.from_spec(
     {
         "schema": "agent/v1",
         "id": "report-from-a-file",
-        "version": "0.0.5",
-        "name": "Report from a File",
+        "version": "0.0.6",
+        "name": "File Reporter",
         "kind": "widget",
         "description": (
             "Takes a CSV file, analyses it in the sandbox, and gives back "

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: Month-end Close. The team `month-end-close` staged: one
-# agent and its data. Month-end Close, on a runtime, reads the Odoo books
+# agent and its data. The Month-end Closer, on a runtime, reads the Odoo books
 # through odoo-accounting and drives the close; the audience talks to it over
 # A2A from the page. Four beats: the checklist (a table), the accruals (the
 # sources), the expenses (a chart), posting the accruals (an approval).
@@ -27,7 +27,7 @@ team: month-end-close:0.0.2
 cast:
   - member: month-end-close
     persona:
-      name: Month-end Close
+      name: Month-end Closer
       line: I read the books and tell you where the close stands.
     brief: >-
       Read the period's books, one call at a time, and report what is done,
@@ -50,7 +50,7 @@ setting:
   period: last month
   language: en
   assumes: >-
-    One agent, its data: Month-end Close on Datalayer, on Datalayer's own
+    One agent, its data: the Month-end Closer on Datalayer, on Datalayer's own
     books in Odoo, read only.
 
 script:
@@ -179,15 +179,15 @@ rehearsal:
   beats:
     - beat: close-checklist
       lines:
-        - "You → Month-end Close"
+        - "You → Month-end Closer"
         # A checklist sweeps the close: measured, it read
         # twelve of the books' reports — the trial balance, the entries, the
         # bank, the tax period, the lock dates, the reconciliations — and the
         # order it reads them in is its own, so the beat asks that it read
         # them, not which it read first.
-        - "Month-end Close → Odoo: odoo_accounting_*"
-        - "Month-end Close → Odoo: odoo_accounting_*"
-        - "Month-end Close: a table"
+        - "Month-end Closer → Odoo: odoo_accounting_*"
+        - "Month-end Closer → Odoo: odoo_accounting_*"
+        - "Month-end Closer: a table"
       must_say:
         - close
       must_not_say:
@@ -195,9 +195,9 @@ rehearsal:
       within: 240s
     - beat: accruals
       lines:
-        - "You → Month-end Close"
-        - "Month-end Close → Odoo: odoo_accounting_*"
-        - "Month-end Close: sources"
+        - "You → Month-end Closer"
+        - "Month-end Closer → Odoo: odoo_accounting_*"
+        - "Month-end Closer: sources"
       must_say:
         - accrual
       must_not_say:
@@ -206,17 +206,17 @@ rehearsal:
       within: 300s
     - beat: expenses-by-month
       lines:
-        - "You → Month-end Close"
-        - "Month-end Close → Odoo: odoo_accounting_trial_balance"
-        - "Month-end Close: a chart"
+        - "You → Month-end Closer"
+        - "Month-end Closer → Odoo: odoo_accounting_trial_balance"
+        - "Month-end Closer: a chart"
       must_say:
         - expense
       within: 120s
     - beat: post-accruals
       lines:
-        - "You → Month-end Close"
-        - "Month-end Close → Odoo: odoo_accounting_list_journal_entries"
-        - "Month-end Close: an approval"
+        - "You → Month-end Closer"
+        - "Month-end Closer → Odoo: odoo_accounting_list_journal_entries"
+        - "Month-end Closer: an approval"
       must_say:
         - accrual
       must_not_say:
