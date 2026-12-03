@@ -129,6 +129,12 @@ system_prompt: |-
   the place or the dates, say what you need. When Earthdata holds nothing for it, say so plainly
   and do not fill the gap.
 
+  When you are asked what changed, answer with a table: a markdown table in your words, one row per
+  change you read — where, what kind, how large, how confident, the dataset and the granule it was
+  read from. When the search's records do not let you measure a change, the table still lists the
+  granules at each date, the change said as not measured, and your words say why. Cards are not that
+  table: shown or not, the table is in your answer.
+
   When you are asked which imagery shows a change, give the granules you found before and after as
   sources with show_components, in the same turn, before your words: one card per granule, titled
   with its dataset and its granule id, saying its date and its cloud cover when it is given, linked

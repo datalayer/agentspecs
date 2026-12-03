@@ -1019,6 +1019,37 @@ def test_an_earthdata_member_asked_for_sources_or_a_chart_is_told_to_show_them()
     assert ("disaster-assessment", "wildfire", "change-detection") in asked
 
 
+def test_an_earthdata_member_asked_for_a_table_is_told_to_answer_with_one() -> None:
+    """A beat that expects a table reads one off the answer: a markdown table, or a Table
+    component. Change detection, told to show its granules as cards and nothing of a table,
+    answered the flood beat with cards and words, and the beat that expects a table failed
+    (run1, 3 December 2026). A member told to show no cards (Crop Monitoring, a chart) answers
+    its table unprompted; one told to show its sources as cards is told the table too."""
+    from agentspecs.teams import get_team
+
+    asked = []
+    for scene_id, scene in SCENE_CATALOGUE.items():
+        team = get_team(scene_id)
+        agents = {member.id: member.agent for member in team.agents} if team else {}
+        agents.update({cast.member: cast.agent for cast in scene.cast if cast.agent})
+        for beat in scene.script:
+            for move in beat.moves:
+                if move.answers != AnswerKind.TABLE:
+                    continue
+                spec = AGENT_CATALOGUE.get(agents.get(move.who, "").split(":")[0])
+                if spec is None or not any(
+                    server.server.split(":")[0] == "earthdata" for server in spec.mcp_servers
+                ):
+                    continue
+                prompt = " ".join((spec.system_prompt or "").split())
+                if "as sources with show_components" not in prompt:
+                    continue
+                asked.append((scene_id, beat.id, spec.id))
+                assert "answer with a table: a markdown table" in prompt, (scene_id, beat.id, spec.id)
+                assert "Cards are not that table" in prompt, (scene_id, beat.id, spec.id)
+    assert ("disaster-assessment", "flood", "change-detection") in asked
+
+
 def test_an_earthdata_member_is_told_the_words_a_beat_refuses() -> None:
     """A beat refuses the claim "I downloaded"; the Earthdata agents only search. Each is
     told, concretely, to say "I searched" and "I found" and never to write the refused
