@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.8
+
+- The eight anonymous shared agents are named and described as such: "<Agent> (Anonymous Shared)", their descriptions saying so, each a patch version up.
+
 ## 0.5.7
 
 - The Earthdata agents (Crop Monitoring, Disaster Assessment, Change detection) are told in so many words how to say what they did — "I searched", "I found", never "I downloaded" for imagery they only looked up. Crop Monitoring's imagery-available beat failed on "I downloaded".
