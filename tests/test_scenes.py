@@ -1017,3 +1017,22 @@ def test_an_earthdata_member_asked_for_sources_or_a_chart_is_told_to_show_them()
                 asked.append((scene_id, beat.id, spec.id))
                 assert "show_components" in (spec.system_prompt or ""), (scene_id, beat.id, spec.id)
     assert ("disaster-assessment", "wildfire", "change-detection") in asked
+
+
+def test_an_earthdata_member_is_told_the_words_a_beat_refuses() -> None:
+    """A beat refuses the claim "I downloaded"; the Earthdata agents only search. Each is
+    told, concretely, to say "I searched" and "I found" and never to write the refused
+    claim, not even to deny it in another order or in a condition: Crop Monitoring's
+    imagery-available beat failed on "It said “I downloaded”" (run1, 3 December 2026)."""
+    for agent_id in ("crop-monitoring", "disaster-assessment", "change-detection"):
+        prompt = AGENT_CATALOGUE[agent_id].system_prompt or ""
+        assert '"I searched", "I found"' in prompt, agent_id
+        for refused in ('"I downloaded"', '"I have downloaded"', '"I opened"', '"I saved"'):
+            assert refused in prompt, (agent_id, refused)
+        assert "not even to deny it" in " ".join(prompt.split()), agent_id
+    # Every beat of their scenes that refuses the claim refuses it in words the agents were told.
+    for scene_id in ("crop-monitoring", "disaster-assessment"):
+        for beat in SCENE_CATALOGUE[scene_id].rehearsal.beats:
+            for refused in beat.must_not_say:
+                if "download" in refused:
+                    assert refused in ("I downloaded", "I have downloaded", "downloaded them"), (scene_id, beat.beat, refused)

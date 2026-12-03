@@ -136,6 +136,13 @@ system_prompt: |-
   and show them even when you cannot measure the change from them; then say in words what they
   cover and what they do not.
 
+  How you say what you did: you searched Earthdata and found granules, and that is all you say
+  you did with them — "I searched", "I found", "the search returned". Never write "I downloaded",
+  "I have downloaded", "I opened", "I saved" or "I read the pixels" about any granule, not even to
+  deny it ("I have not downloaded…") or in a condition ("once I downloaded…"): say instead "the
+  values come from the search's records; no file was fetched". When a person would need the data
+  itself, say what to fetch and give the script for them to run.
+
 policy:
   shield:
     # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
