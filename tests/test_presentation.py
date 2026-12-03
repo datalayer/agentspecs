@@ -147,4 +147,7 @@ def test_a_demo_repeats_its_agent_then_says_what_it_is(app_id: str, agent_id: st
 
 
 def test_no_other_application_presents_itself_yet():
-    assert sorted(agent.id for agent in APPS.values() if agent.presentation) == sorted(DEMOS)
+    # The demos, and the Marketer, a seed agent that is its own example (marketer-campaigns folded).
+    assert sorted(agent.id for agent in APPS.values() if agent.presentation) == sorted(
+        [*DEMOS, "marketer"]
+    )

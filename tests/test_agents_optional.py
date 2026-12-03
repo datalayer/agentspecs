@@ -174,7 +174,7 @@ def test_linkedin_through_iam_and_its_browser_server():
     for ref in ("social-post-linkedin:0.0.1", "social-comment-linkedin:0.0.1"):
         assert ref in marketer["backend_tools"] and ref in marketer["optional"]["backend_tools"]
     assert "social-post-linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
-    for agent in ("marketer-campaigns", "marketer-demo"):
+    for agent in ("marketer-demo",):
         spec = yaml.safe_load((ROOT / "agents" / f"{agent}.yaml").read_text())
         assert "linkedin:0.0.1" not in [
             c.get("server") for c in spec.get("mcp_servers") or [] if isinstance(c, dict)
@@ -236,18 +236,26 @@ def test_the_marketer_posts_through_the_linked_accounts_and_asks_first():
     assert accounts["action"] == "read" and "linked_accounts" not in accounts
 
 
-def test_the_marketer_campaigns_needs_one_network_as_its_parent_does():
-    from agentspecs.agents import agent_problems, parse_agent, resolve_agent
+def test_the_marketer_is_its_example_and_needs_one_network():
+    """marketer-campaigns folded into it: its rules, settings and tests are the marketer's;
+    each connection optional, one network at least."""
+    from agentspecs.agents import agent_problems, get_agent
 
-    spec = yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())
-    # It reaches Discord alone, and starts without it as its parent does (`optional`, inherited).
-    assert spec["mcp_servers"][0] == "!replace"
-    assert [c["server"] for c in spec["mcp_servers"][1:]] == ["discord:0.0.1"]
-    agent = parse_agent(spec)
+    agent = get_agent("marketer")
+    assert agent is not None and agent.example is True and agent.version == "0.0.2"
     assert agent_problems(agent) == []
-    flat = resolve_agent(agent)
-    assert [c.server for c in flat.mcp_servers] == ["discord:0.0.1"]
-    assert "discord:0.0.1" in flat.optional.mcp_servers and flat.optional.at_least_one
+    assert [c.server for c in agent.mcp_servers] == ["discord:0.0.1", "linkedin:0.0.1"]
+    assert "discord:0.0.1" in agent.optional.mcp_servers and agent.optional.at_least_one
+    assert {rule.applies_to: getattr(rule.behaviour, "value", rule.behaviour) for rule in agent.rules} == {
+        "read": "do_it",
+        "publish": "ask_first",
+        "write": "ask_first",
+        "send": "ask_first",
+        "delete": "leave_to_me",
+        "buy": "leave_to_me",
+    }
+    assert agent.context == ["marketing:0.0.1"] and agent.welcome_message
+    assert not (ROOT / "agents" / "marketer-campaigns.yaml").exists()
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
@@ -255,13 +263,6 @@ def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():
     marketer = dict(_agents())["marketer"]
     servers = [_base(ref) for ref in marketer["mcp_servers"]]
     assert "bluesky" not in servers
-    assert "bluesky:0.0.1" not in [
-        c.get("server")
-        for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())[
-            "mcp_servers"
-        ]
-        if isinstance(c, dict)
-    ]
     assert (ROOT / "mcp-servers" / "bluesky.yaml").exists()
     for tool, action, approval in (
         ("social-read-bluesky", "read", "auto"),
@@ -283,13 +284,6 @@ def test_the_marketer_reads_and_acts_on_x_with_the_linked_account_within_a_budge
     """X read and acted on through IAM, no X_BEARER_TOKEN; what X costs held by the x-api-budget guardrail."""
     marketer = dict(_agents())["marketer"]
     assert "x" not in [_base(ref) for ref in marketer["mcp_servers"]]
-    assert "x:0.0.1" not in [
-        c.get("server")
-        for c in yaml.safe_load((ROOT / "agents" / "marketer-campaigns.yaml").read_text())[
-            "mcp_servers"
-        ]
-        if isinstance(c, dict)
-    ]
     assert (ROOT / "mcp-servers" / "x.yaml").exists()
     for tool, action, approval in (
         ("social-read-x", "read", "auto"),

@@ -1,5 +1,5 @@
 {
-  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the five that shared an id with an agent were folded into it, a version over both). `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
+  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the six that shared an id with an agent were folded into it, a version over both), and marketer-campaigns, the agent the marketer's application was before it folded into marketer. `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
   "apps": {
     "accountant-anonymous-shared": {
       "id": "accountant-demo",
@@ -90,12 +90,17 @@
       "version": "0.0.2"
     },
     "marketer": {
-      "id": "marketer-campaigns",
-      "version": "0.0.1"
+      "id": "marketer",
+      "version": "0.0.2",
+      "folded": true
     },
     "marketer-anonymous-shared": {
       "id": "marketer-demo",
-      "version": "0.0.11"
+      "version": "0.0.12"
+    },
+    "marketer-campaigns": {
+      "id": "marketer",
+      "version": "0.0.2"
     },
     "model-choice": {
       "id": "model-choice",

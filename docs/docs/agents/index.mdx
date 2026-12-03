@@ -141,7 +141,7 @@ Before a priced tool runs, agent-runtimes estimates what it may cost — a read 
 
 LinkedIn lets Datalayer's agent post and comment as the member and read the member's profile, nothing more: reading the member's posts, the comments and reactions on them, or a company page needs LinkedIn's Community Management API, which Datalayer has not been granted. So there is no tool that reads LinkedIn, `social-comment-linkedin` comments under a post the person names by its address, and the Marketer says it cannot read a LinkedIn post's numbers. The catalogue's `linkedin` MCP server, which needs a signed-in browser session, stays out of the Marketer.
 
-An agent follows the groups of the agent it extends through its own connections: a group applies to the agent only when the agent connects to one of its servers — with the group's linked accounts beside them. The `marketer` agent needs one network at least, as its agent does; `marketer-demo`, which connects to none, needs none.
+An agent follows the groups of the agent it extends through its own connections: a group applies to the agent only when the agent connects to one of its servers — with the group's linked accounts beside them. The `marketer` agent needs one network at least; `marketer-demo`, which extends it and connects to none, needs none.
 
 ### `environment_name` (string)
 Runtime environment name (default: `"ai-agents"`)

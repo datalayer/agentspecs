@@ -912,7 +912,7 @@ EXAMPLES = {
     "support-desk": AgentKind.CHAT,
     "web-research": AgentKind.CHAT,
     # The Marketer: X, Bluesky and Discord, with a memory.
-    "marketer-campaigns": AgentKind.CHAT,
+    "marketer": AgentKind.CHAT,
     "decide": AgentKind.CHAT,
     "sales": AgentKind.CHAT,
     "accounting": AgentKind.CHAT,
