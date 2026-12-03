@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Traveller's public demo, deployed by the datalayer-platform
-# account at /apps/traveller-anonymous-shared and embedded in the home page's Traveller
+# account at /apps/traveller-demo and embedded in the home page's Traveller
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
@@ -23,12 +23,12 @@
 # Overture's open basemap). Flights stay Kiwi.com's; stays stay the example.
 
 schema: agent/v1
-id: traveller-anonymous-shared
-version: 0.0.11
-name: Anonymous Traveller
+id: traveller-demo
+version: 0.0.12
+name: Traveller Demo
 kind: chat
 description: >-
-  The anonymous shared Traveller, open to visitors without an account: plans a trip in three options with flights, a stay, a day-by-day plan and the
+  The demo of the Traveller, open to visitors without an account: plans a trip in three options with flights, a stay, a day-by-day plan and the
   budget: a demo that searches real flights on Kiwi.com and real restaurants
   and sights in Overture Maps' open data, takes its stays from an example, and
   books nothing.

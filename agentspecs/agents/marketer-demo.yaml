@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Marketer's public demo, deployed by the datalayer-platform
-# account at /apps/marketer-anonymous-shared and embedded in the home page's Marketer
+# account at /apps/marketer-demo and embedded in the home page's Marketer
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
@@ -18,12 +18,12 @@
 # posting tools have no social token on the Anonymous Shared Runtime.
 
 schema: agent/v1
-id: marketer-anonymous-shared
-version: 0.0.10
-name: Anonymous Marketer
+id: marketer-demo
+version: 0.0.11
+name: Marketer Demo
 kind: chat
 description: >-
-  The anonymous shared Marketer, open to visitors without an account: plans a campaign and drafts the posts for X, Bluesky, LinkedIn and Discord
+  The demo of the Marketer, open to visitors without an account: plans a campaign and drafts the posts for X, Bluesky, LinkedIn and Discord
   in a brand's voice, and reads what came back: a demo on an example brand that
   posts nothing.
 owner: Datalayer <info@datalayer.io>

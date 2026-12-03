@@ -10,7 +10,7 @@
 # own parser before it is shown, and an Excalidraw drawing when the picture
 # is freer — a whiteboard sketch the person can draw on with it.
 #
-# Its demo is functional-analyst-anonymous-shared, its page
+# Its demo is functional-analyst-demo, its page
 # /agents/technology/functional-analyst.
 #
 # Its id is functional-analyst, not `analyst`: the Jupyter team and the notebook

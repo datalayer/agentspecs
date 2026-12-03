@@ -119,19 +119,19 @@ schema: agent/v1
 ### `id`
 
 ```yaml
-id: accountant-anonymous-shared
+id: accountant-demo
 ```
 
 ### `version`
 
 ```yaml
-version: 0.0.11
+version: 0.0.12
 ```
 
 ### `name`
 
 ```yaml
-name: Anonymous Accountant
+name: Accountant Demo
 ```
 
 ### `kind`
@@ -143,10 +143,10 @@ kind: chat
 ### `description`
 
 ```yaml
-description: 'The anonymous shared Accountant, open to visitors without an account:
-  answers questions on a set of books, such as open invoices, aged receivables, payments
-  to match or a trial balance: a demo that reads Datalayer''s demo Odoo books and
-  changes nothing.'
+description: 'The demo of the Accountant, open to visitors without an account: answers
+  questions on a set of books, such as open invoices, aged receivables, payments to
+  match or a trial balance: a demo that reads Datalayer''s demo Odoo books and changes
+  nothing.'
 ```
 
 ### `owner`

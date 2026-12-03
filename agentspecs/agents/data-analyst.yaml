@@ -26,7 +26,7 @@
 # from the workspace, so a visitor with no account still gets a live notebook
 # and an agent that works in it.
 #
-# Its demo is data-analyst-anonymous-shared, its page
+# Its demo is data-analyst-demo, its page
 # /agents/technology/data-analyst.
 
 id: data-analyst

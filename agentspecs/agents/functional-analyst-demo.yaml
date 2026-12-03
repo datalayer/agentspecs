@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Functional Analyst's public demo, deployed by the datalayer-platform
-# account at /apps/functional-analyst-anonymous-shared and drawn in the landing's Functional Analyst tab, where
+# account at /apps/functional-analyst-demo and drawn in the landing's Functional Analyst tab, where
 # a visitor without an account talks to it on the Anonymous Shared Runtime.
 #
 # The Functional Analyst's tools all run in the visitor's page — Mermaid diagrams checked
@@ -11,12 +11,12 @@
 # draw when the visitor has none.
 
 schema: agent/v1
-id: functional-analyst-anonymous-shared
-version: 0.0.5
-name: Anonymous Functional Analyst
+id: functional-analyst-demo
+version: 0.0.6
+name: Functional Analyst Demo
 kind: chat
 description: >-
-  The anonymous shared Functional Analyst, open to visitors without an account: works out how a system, a process or a plan fits together and draws it, as
+  The demo of the Functional Analyst, open to visitors without an account: works out how a system, a process or a plan fits together and draws it, as
   Mermaid diagrams and on an Excalidraw canvas in the page: a demo on an
   example system or one the visitor describes.
 owner: Datalayer <info@datalayer.io>

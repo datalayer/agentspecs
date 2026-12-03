@@ -174,7 +174,7 @@ def test_linkedin_through_iam_and_its_browser_server():
     for ref in ("social-post-linkedin:0.0.1", "social-comment-linkedin:0.0.1"):
         assert ref in marketer["backend_tools"] and ref in marketer["optional"]["backend_tools"]
     assert "social-post-linkedin:0.0.1" in marketer["optional"]["at_least_one"][0]
-    for agent in ("marketer-campaigns", "marketer-anonymous-shared"):
+    for agent in ("marketer-campaigns", "marketer-demo"):
         spec = yaml.safe_load((ROOT / "agents" / f"{agent}.yaml").read_text())
         assert "linkedin:0.0.1" not in [
             c.get("server") for c in spec.get("mcp_servers") or [] if isinstance(c, dict)

@@ -2,8 +2,8 @@
   "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the five that shared an id with an agent were folded into it, a version over both). `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
   "apps": {
     "accountant-anonymous-shared": {
-      "id": "accountant-anonymous-shared",
-      "version": "0.0.9"
+      "id": "accountant-demo",
+      "version": "0.0.12"
     },
     "accounting": {
       "id": "accounting",
@@ -14,8 +14,8 @@
       "version": "0.0.1"
     },
     "aws-steward-anonymous-shared": {
-      "id": "aws-steward-anonymous-shared",
-      "version": "0.0.12"
+      "id": "clouder-demo",
+      "version": "0.0.15"
     },
     "bookkeeping-desk": {
       "id": "bookkeeping-desk",
@@ -40,8 +40,8 @@
       "version": "0.0.3"
     },
     "data-analyst-anonymous-shared": {
-      "id": "data-analyst-anonymous-shared",
-      "version": "0.0.8"
+      "id": "data-analyst-demo",
+      "version": "0.0.11"
     },
     "data-quality": {
       "id": "data-quality",
@@ -74,8 +74,8 @@
       "version": "0.0.3"
     },
     "functional-analyst-anonymous-shared": {
-      "id": "functional-analyst-anonymous-shared",
-      "version": "0.0.3"
+      "id": "functional-analyst-demo",
+      "version": "0.0.6"
     },
     "guest-desk": {
       "id": "guest-desk",
@@ -94,8 +94,8 @@
       "version": "0.0.1"
     },
     "marketer-anonymous-shared": {
-      "id": "marketer-anonymous-shared",
-      "version": "0.0.8"
+      "id": "marketer-demo",
+      "version": "0.0.11"
     },
     "model-choice": {
       "id": "model-choice",
@@ -159,8 +159,8 @@
       "version": "0.0.2"
     },
     "shopper-anonymous-shared": {
-      "id": "shopper-anonymous-shared",
-      "version": "0.0.13"
+      "id": "shopper-demo",
+      "version": "0.0.16"
     },
     "shopping-desk": {
       "id": "shopping-desk",
@@ -183,16 +183,16 @@
       "version": "0.0.5"
     },
     "terra-anonymous-shared": {
-      "id": "terra-anonymous-shared",
-      "version": "0.0.9"
+      "id": "terra-demo",
+      "version": "0.0.12"
     },
     "travel-desk": {
       "id": "travel-desk",
       "version": "0.0.2"
     },
     "traveller-anonymous-shared": {
-      "id": "traveller-anonymous-shared",
-      "version": "0.0.9"
+      "id": "traveller-demo",
+      "version": "0.0.12"
     },
     "web-research": {
       "id": "web-research",

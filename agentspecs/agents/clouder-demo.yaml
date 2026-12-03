@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Steward's public demo, deployed by the datalayer-platform
-# account at /apps/aws-steward-anonymous-shared and embedded in the home page's Cloud
+# account at /apps/clouder-demo and embedded in the home page's Cloud
 # Steward segment, where a visitor without an account talks to it on the
 # Anonymous Shared Runtime.
 #
@@ -15,12 +15,12 @@
 # example account, written below, which it says are an example.
 
 schema: agent/v1
-id: aws-steward-anonymous-shared
-version: 0.0.14
-name: Anonymous Clouder
+id: clouder-demo
+version: 0.0.15
+name: Clouder Demo
 kind: chat
 description: >-
-  The anonymous shared Clouder, open to visitors without an account: recommends savings on an AWS account, each with the evidence it read, the
+  The demo of Clouder, open to visitors without an account: recommends savings on an AWS account, each with the evidence it read, the
   estimated monthly saving and the fix to review: a demo over findings
   recorded from an example account, reading no AWS.
 owner: Datalayer <info@datalayer.io>

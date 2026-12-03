@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: Terra's public demo, deployed by the datalayer-platform account at
-# /apps/terra-anonymous-shared and embedded in the home page's Terra segment, where a
+# /apps/terra-demo and embedded in the home page's Terra segment, where a
 # visitor without an account talks to it on the Anonymous Shared Runtime.
 #
 # The real Terra searches NASA Earthdata through the Earthdata MCP server and
@@ -14,12 +14,12 @@
 # are those of the example scene catalogue written below, which it says is one.
 
 schema: agent/v1
-id: terra-anonymous-shared
-version: 0.0.11
-name: Anonymous Terra
+id: terra-demo
+version: 0.0.12
+name: Terra Demo
 kind: chat
 description: >-
-  The anonymous shared Terra, open to visitors without an account: finds satellite scenes in NASA Earthdata, compares them and explains what
+  The demo of Terra, open to visitors without an account: finds satellite scenes in NASA Earthdata, compares them and explains what
   their figures show: a demo that searches the live catalogue and reads its
   figures from an example, downloading no imagery.
 owner: Datalayer <info@datalayer.io>

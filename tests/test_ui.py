@@ -434,14 +434,14 @@ def test_each_seed_agent_has_ui_in_the_chat_and_an_a2ui_message(agent_id):
 
 
 SEED_AGENTS_WITH_COMPOSER = {
-    "marketer": "marketer-anonymous-shared",
-    "shopper": "shopper-anonymous-shared",
-    "accountant": "accountant-anonymous-shared",
-    "traveller": "traveller-anonymous-shared",
-    "terra": "terra-anonymous-shared",
-    "steward-aws": "aws-steward-anonymous-shared",
-    "data-analyst": "data-analyst-anonymous-shared",
-    "functional-analyst": "functional-analyst-anonymous-shared",
+    "marketer": "marketer-demo",
+    "shopper": "shopper-demo",
+    "accountant": "accountant-demo",
+    "traveller": "traveller-demo",
+    "terra": "terra-demo",
+    "steward-aws": "clouder-demo",
+    "data-analyst": "data-analyst-demo",
+    "functional-analyst": "functional-analyst-demo",
 }
 
 

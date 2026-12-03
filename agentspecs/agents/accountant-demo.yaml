@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Accountant's public demo, deployed by the datalayer-platform
-# account at /apps/accountant-anonymous-shared and embedded in the home page's Accountant
+# account at /apps/accountant-demo and embedded in the home page's Accountant
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
@@ -18,12 +18,12 @@
 # deleted.
 
 schema: agent/v1
-id: accountant-anonymous-shared
-version: 0.0.11
-name: Anonymous Accountant
+id: accountant-demo
+version: 0.0.12
+name: Accountant Demo
 kind: chat
 description: >-
-  The anonymous shared Accountant, open to visitors without an account: answers questions on a set of books, such as open invoices, aged
+  The demo of the Accountant, open to visitors without an account: answers questions on a set of books, such as open invoices, aged
   receivables, payments to match or a trial balance: a demo that reads
   Datalayer's demo Odoo books and changes nothing.
 owner: Datalayer <info@datalayer.io>

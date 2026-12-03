@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent: the Shopper's public demo, deployed by the datalayer-platform
-# account at /apps/shopper-anonymous-shared and embedded in the home page's Shopper
+# account at /apps/shopper-demo and embedded in the home page's Shopper
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.
 #
@@ -21,12 +21,12 @@
 # real products from Shopify stores found and compared, never bought here.
 
 schema: agent/v1
-id: shopper-anonymous-shared
-version: 0.0.15
-name: Anonymous Shopper
+id: shopper-demo
+version: 0.0.16
+name: Shopper Demo
 kind: chat
 description: >-
-  The anonymous shared Shopper, open to visitors without an account: finds products with their photos, compares them, builds a basket with its
+  The demo of the Shopper, open to visitors without an account: finds products with their photos, compares them, builds a basket with its
   total and places a test order at Datalayer's Online Shop: nothing is charged
   and nothing ships.
 owner: Datalayer <info@datalayer.io>

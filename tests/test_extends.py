@@ -306,10 +306,10 @@ def test_memory_tags_protocols_and_empty_texts_are_inherited() -> None:
 
 def test_a_public_demo_resets_its_parents_memory() -> None:
     for identity in (
-        "marketer-anonymous-shared",
-        "shopper-anonymous-shared",
-        "terra-anonymous-shared",
-        "traveller-anonymous-shared",
+        "marketer-demo",
+        "shopper-demo",
+        "terra-demo",
+        "traveller-demo",
     ):
         written = get_agent(identity)
         assert written is not None and "memory" in written.resets, identity
