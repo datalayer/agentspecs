@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.6
+
+- Change detection shows the granules it found as sources: asked which imagery shows a change, it gives them with `show_components`, one card per granule (dataset and granule id, date, cloud cover, its Earthdata page), before its words and even when it cannot measure the change. The Disaster Assessment stage's wildfire beat, which expects sources, was answered in words alone.
+
 ## 0.5.5
 
 - The pickers (/agents/new's specs, the chats, `agent`) offer Blank (a model and nothing else) and Clouder in place of steward-aws: `blank` listed (the default), `clouder` says `listed: true` over steward-aws, `steward-aws` and `online-shop` (over blank) say `listed: false`. `listed: true` is said only by an agent that extends an unlisted one.
