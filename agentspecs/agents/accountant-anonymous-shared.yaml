@@ -19,8 +19,8 @@
 
 schema: agent/v1
 id: accountant-anonymous-shared
-version: 0.0.10
-name: Accountant (Anonymous Shared)
+version: 0.0.11
+name: Anonymous Accountant
 kind: chat
 description: >-
   The anonymous shared Accountant, open to visitors without an account: answers questions on a set of books, such as open invoices, aged

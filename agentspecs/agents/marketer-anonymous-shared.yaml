@@ -19,8 +19,8 @@
 
 schema: agent/v1
 id: marketer-anonymous-shared
-version: 0.0.9
-name: Marketer (Anonymous Shared)
+version: 0.0.10
+name: Anonymous Marketer
 kind: chat
 description: >-
   The anonymous shared Marketer, open to visitors without an account: plans a campaign and drafts the posts for X, Bluesky, LinkedIn and Discord

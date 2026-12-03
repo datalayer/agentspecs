@@ -15,8 +15,8 @@
 
 schema: agent/v1
 id: terra-anonymous-shared
-version: 0.0.10
-name: Terra (Anonymous Shared)
+version: 0.0.11
+name: Anonymous Terra
 kind: chat
 description: >-
   The anonymous shared Terra, open to visitors without an account: finds satellite scenes in NASA Earthdata, compares them and explains what

@@ -3043,7 +3043,7 @@ def test_the_traveller_demo_starts_google_maps_only_with_its_key() -> None:
     # The demo may use Google Maps with the billed key among the demo
     # account's own secrets; without it, Kiwi.com alone, and nothing said about Maps.
     found = AGENT_CATALOGUE["traveller-anonymous-shared"]
-    assert found.version == "0.0.10"  # Overture optional; named Anonymous Shared
+    assert found.version == "0.0.11"  # Overture optional; named Anonymous Traveller
     maps = next(c for c in found.mcp_servers if c.server == "google-maps:0.0.1")
     # Optional, so the runtime leaves it off when the account holds no such secret: the agent it
     # extends says it under `optional.mcp_servers`, and it inherits that.

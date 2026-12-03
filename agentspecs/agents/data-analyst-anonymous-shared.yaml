@@ -11,8 +11,8 @@
 
 schema: agent/v1
 id: data-analyst-anonymous-shared
-version: 0.0.9
-name: Data Analyst (Anonymous Shared)
+version: 0.0.10
+name: Anonymous Data Analyst
 kind: chat
 description: >-
   The anonymous shared Data Analyst, open to visitors without an account: creates and runs a reproducible Jupyter notebook for a dataset, with quality

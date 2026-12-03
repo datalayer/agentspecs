@@ -125,13 +125,13 @@ id: accountant-anonymous-shared
 ### `version`
 
 ```yaml
-version: 0.0.10
+version: 0.0.11
 ```
 
 ### `name`
 
 ```yaml
-name: Accountant (Anonymous Shared)
+name: Anonymous Accountant
 ```
 
 ### `kind`

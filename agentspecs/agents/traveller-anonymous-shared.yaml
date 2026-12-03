@@ -24,8 +24,8 @@
 
 schema: agent/v1
 id: traveller-anonymous-shared
-version: 0.0.10
-name: Traveller (Anonymous Shared)
+version: 0.0.11
+name: Anonymous Traveller
 kind: chat
 description: >-
   The anonymous shared Traveller, open to visitors without an account: plans a trip in three options with flights, a stay, a day-by-day plan and the

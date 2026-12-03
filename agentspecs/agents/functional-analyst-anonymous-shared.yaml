@@ -12,8 +12,8 @@
 
 schema: agent/v1
 id: functional-analyst-anonymous-shared
-version: 0.0.4
-name: Functional Analyst (Anonymous Shared)
+version: 0.0.5
+name: Anonymous Functional Analyst
 kind: chat
 description: >-
   The anonymous shared Functional Analyst, open to visitors without an account: works out how a system, a process or a plan fits together and draws it, as

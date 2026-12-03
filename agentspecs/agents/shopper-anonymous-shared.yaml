@@ -22,8 +22,8 @@
 
 schema: agent/v1
 id: shopper-anonymous-shared
-version: 0.0.14
-name: Shopper (Anonymous Shared)
+version: 0.0.15
+name: Anonymous Shopper
 kind: chat
 description: >-
   The anonymous shared Shopper, open to visitors without an account: finds products with their photos, compares them, builds a basket with its

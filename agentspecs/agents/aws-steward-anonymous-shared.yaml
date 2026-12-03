@@ -16,8 +16,8 @@
 
 schema: agent/v1
 id: aws-steward-anonymous-shared
-version: 0.0.13
-name: Clouder (Anonymous Shared)
+version: 0.0.14
+name: Anonymous Clouder
 kind: chat
 description: >-
   The anonymous shared Clouder, open to visitors without an account: recommends savings on an AWS account, each with the evidence it read, the
