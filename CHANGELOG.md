@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.17
+
+- Web Investigator Demo 0.0.2: it says it has no GitHub tools (its inherited prompt said it had some), and drops the github tag.
+
 ## 0.5.16
 
 - Web Investigator Demo (`web-research-demo` 0.0.1): the Web Investigator's public demo, without the github skill its agent inherits from the crawler, remembering nothing of its visitors.
