@@ -102,4 +102,4 @@ def test_every_shipped_agent_keeps_the_rule():
         flat = resolve_agent(AGENT_CATALOGUE[agent["id"]]).model_dump(mode="json")
         if agent_decisions(flat) is not None:
             deciders.append(agent["id"])
-    assert "conversationalist" in deciders and "decide" in deciders
+    assert "assistant" in deciders and "decide" in deciders

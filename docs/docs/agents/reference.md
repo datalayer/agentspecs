@@ -728,6 +728,12 @@ tool_hooks:
       '
 ```
 
+### `decider`
+
+```yaml
+decider: jev:0.0.1
+```
+
 ### `envvars`
 
 ```yaml
@@ -869,12 +875,6 @@ permissions:
     repository:
       url: https://github.com/datalayer/jupyter-kernel-client
       revision: 69a6f130189ab9229fb888ca48755c76e99ccf39
-```
-
-### `decider`
-
-```yaml
-decider: jev:0.0.1
 ```
 
 ### `parameters`

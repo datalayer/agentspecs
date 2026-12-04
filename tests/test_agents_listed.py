@@ -63,7 +63,7 @@ def test_the_pickers_offer_the_seed_agents():
 
 def test_the_neutral_default_runs_and_is_not_offered():
     agents = dict(_agents())
-    for name in ("conversationalist",):
+    for name in ("assistant",):
         assert agents[name]["enabled"] is True, name
         assert agents[name]["listed"] is False, name
 
