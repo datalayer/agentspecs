@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: Terra's public demo, deployed by the datalayer-platform account at
+# Agent: Terra's public demo, deployed by the datalayer-demo account at
 # /apps/terra-demo and embedded in the home page's Terra segment, where a
 # visitor without an account talks to it on the Anonymous Shared Runtime.
 #

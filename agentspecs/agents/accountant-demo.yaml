@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: the Accountant's public demo, deployed by the datalayer-platform
+# Agent: the Accountant's public demo, deployed by the datalayer-demo
 # account at /apps/accountant-demo and embedded in the home page's Accountant
 # segment, where a visitor without an account talks to it on the anonymous shared
 # runtime.

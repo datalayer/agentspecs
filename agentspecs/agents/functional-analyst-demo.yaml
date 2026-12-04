@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: the Functional Analyst's public demo, deployed by the datalayer-platform
+# Agent: the Functional Analyst's public demo, deployed by the datalayer-demo
 # account at /apps/functional-analyst-demo and drawn in the landing's Functional Analyst tab, where
 # a visitor without an account talks to it on the Anonymous Shared Runtime.
 #

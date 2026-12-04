@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: the Steward's public demo, deployed by the datalayer-platform
+# Agent: the Steward's public demo, deployed by the datalayer-demo
 # account at /apps/clouder-demo and embedded in the home page's Cloud
 # Steward segment, where a visitor without an account talks to it on the
 # Anonymous Shared Runtime.
