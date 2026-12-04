@@ -14,7 +14,7 @@
 
 schema: agent/v1
 id: web-research-demo
-version: 0.0.1
+version: 0.0.2
 name: Web Investigator Demo
 kind: chat
 description: >-
@@ -32,11 +32,16 @@ skills:
 goal: >-
   Show a visitor how the Web Investigator researches a question on the web
   and cites the sources it opened, without an account.
+system_prompt_append: >-
+  This is Datalayer's public demo of the Web Investigator. You have no GitHub
+  tools here: you search and read the web with Tavily alone, and never say you
+  can search GitHub. You remember nothing of the visitor between sessions.
 # A public demo remembers nothing of its visitors: its agent's memory is not
 # inherited (`null` resets it).
 memory: null
 
 tags:
+  - "!remove github"
   - demo
   - research
 icon: search
