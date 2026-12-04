@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.19
+
+- The neutral default agent is `assistant` (Assistant), was `conversationalist` (Conversationalist): Decide extends it. No alias: a spec naming `conversationalist` is refused.
+
 ## 0.5.18
 
 - Every agent of the demo category is a demo by name and id: `online-shop-demo` (Online Shop Demo, its address and company online-shop-demo.agent.datalayer.ai), `jupyter-output-presenter-demo`, `text-normalizer-demo`, `text-normalizer-no-codemode-demo` (Text Normalizer Demo (No Codemode)) and `web-researcher-codemode-demo` (Web Researcher Demo (Codemode)). Shopper Demo 0.0.17 buys from the Online Shop Demo.
