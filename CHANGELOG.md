@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.15
+
+- AgentCore identities: IAM's client is `datalayer-demo` (was `datalayer-platform`).
+
 ## 0.5.14
 
 - The demos, Clouder and the Marketer are named by their own ids alone: the former ids `<agent>-anonymous-shared`, `steward-aws`, `aws-steward-agent` and `marketer-campaigns` leave `renamed_from_apps.json`, so a spec still naming one is refused as any unknown id is.
