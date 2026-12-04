@@ -7,8 +7,7 @@
 # remembers — the voice, what was posted, what worked — through its memory.
 # It never publishes, messages or connects without the person's approval.
 # It is also the Studio's example to start from (`example: true`): the
-# example marketer-campaigns, which extended it, is folded into it — its
-# rules, its settings, its welcome, its tests and its Marketing context.
+# rules, settings, welcome, tests and Marketing context are its own.
 
 schema: agent/v1
 id: marketer

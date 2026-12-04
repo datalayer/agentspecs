@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Demo Evals
-# Runtime agent used by eval examples for local and cloud execution.
+# Agent used by eval examples for local and cloud execution.
 
 id: text-normalizer
 version: 0.0.1

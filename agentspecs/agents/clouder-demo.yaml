@@ -3,8 +3,8 @@
 
 # Agent: the Steward's public demo, deployed by the datalayer-demo
 # account at /apps/clouder-demo and embedded in the home page's Cloud
-# Steward segment, where a visitor without an account talks to it on the
-# Anonymous Shared Runtime.
+# Steward segment, where a visitor without an account talks to it on its own
+# always-on runtime, shared with everyone.
 #
 # Clouder (agentspecs agents/clouder.yaml) is a
 # worker that runs in an organization's own Amazon Bedrock AgentCore and
@@ -28,7 +28,7 @@ owner: Datalayer <info@datalayer.io>
 listed: false
 example: true
 extends: clouder:0.0.2
-# Its goal is the chat's, as before Clouder folded steward-aws in; Clouder's
+# Its goal is the chat's; Clouder's
 # schedules, notifications and rules are the worker's, not a demo's.
 goal: >-
   Find where my AWS account spends more than it needs to, and recommend each

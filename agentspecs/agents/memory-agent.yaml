@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Memory
-# Runtime agent used by the memory example for local and cloud execution.
+# Agent used by the memory example for local and cloud execution.
 
 id: memory-agent
 version: 0.0.1

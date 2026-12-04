@@ -6,7 +6,7 @@ id: datalayer-acting-agent
 version: 0.0.1
 name: Agent acting for a person
 description: >-
-  A deployed agent acting for the person it answers to: a 15-minute acting token
+  An agent acting for the person it answers to: a 15-minute acting token
   whose subject is the person, carrying the application and the agent. Every tool
   call is checked by the Shield against the person, the agent and the call.
 subject: agent

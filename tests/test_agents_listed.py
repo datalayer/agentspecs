@@ -69,8 +69,8 @@ def test_the_neutral_default_runs_and_is_not_offered():
 
 
 def test_the_examples_are_the_former_applications():
-    """`example: true`, said only as true, marks the agents that were applications:
-    the Studio lists them to start from."""
+    """`example: true`, said only as true, marks the agents that were applications,
+    the demos and Clouder: the Studio lists them to start from."""
     import json
 
     former = json.loads((AGENTS_DIR / "renamed_from_apps.json").read_text())["apps"]
@@ -79,13 +79,15 @@ def test_the_examples_are_the_former_applications():
         if "example" in agent:
             assert agent["example"] is True, name
             examples.add(name)
-    assert examples == {entry["id"] for entry in former.values()}
+    demos = {"accountant-demo", "clouder-demo", "data-analyst-demo", "functional-analyst-demo",
+             "marketer-demo", "shopper-demo", "terra-demo", "traveller-demo"}
+    assert examples == {entry["id"] for entry in former.values()} | demos | {"clouder"}
     assert len(examples) == 48
 
 
 def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_says_its_own():
     """blank and clouder are offered; online-shop (over blank) keeps itself out with
-    `listed: false`. steward-aws, which clouder extended, is folded into it (clouder 0.0.2)."""
+    `listed: false`. Clouder is its own agent (0.0.2), and no former id names it."""
     import json
 
     from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
@@ -93,10 +95,8 @@ def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_s
     assert resolve_agent(AGENT_CATALOGUE["blank"]).offered
     assert resolve_agent(AGENT_CATALOGUE["clouder"]).offered
     assert not resolve_agent(AGENT_CATALOGUE["online-shop"]).offered
-    assert "steward-aws" not in AGENT_CATALOGUE
-    assert not (AGENTS_DIR / "steward-aws.yaml").exists()
     clouder = AGENT_CATALOGUE["clouder"]
     assert clouder.version == "0.0.2" and not clouder.extends
     former = json.loads((AGENTS_DIR / "renamed_from_apps.json").read_text())["apps"]
-    assert former["steward-aws"] == {"id": "clouder", "version": "0.0.2"}
+    assert not [old for old, now in former.items() if now["id"] in ("clouder", "clouder-demo") and old not in ("clouder", "clouder-demo")]
     assert AGENT_CATALOGUE["clouder-demo"].extends == "clouder:0.0.2"

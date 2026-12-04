@@ -3,12 +3,12 @@
 
 # Agent: Terra's public demo, deployed by the datalayer-demo account at
 # /apps/terra-demo and embedded in the home page's Terra segment, where a
-# visitor without an account talks to it on the Anonymous Shared Runtime.
+# visitor without an account talks to it on its own always-on runtime, shared with everyone.
 #
 # The real Terra searches NASA Earthdata through the Earthdata MCP server and
 # analyses the granules in a notebook. This one searches NASA's catalogue too:
 # the gateway's earthdata toolset, its two
-# searches, read only, reached on the Anonymous Shared Runtime with the platform account's
+# searches, read only, reached on its runtime with its owner datalayer-demo's
 # own key (agent-runtimes' battle_books). It downloads nothing and runs no
 # notebook there, so the figures it reasons over (NDVI, NDWI, temperature)
 # are those of the example scene catalogue written below, which it says is one.

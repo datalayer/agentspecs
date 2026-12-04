@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Compaction
-# Runtime agent used by AgentCompactionExample: history compaction under a
+# Agent used by AgentCompactionExample: history compaction under a
 # token budget. The agent is asked to be long-winded so the budget is reached.
 
 id: story-writer

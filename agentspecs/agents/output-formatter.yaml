@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Output
-# Runtime agent used by AgentOutputsExample.
+# Agent used by AgentOutputsExample.
 
 id: output-formatter
 version: 0.0.1

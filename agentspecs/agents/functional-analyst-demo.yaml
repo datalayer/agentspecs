@@ -3,7 +3,7 @@
 
 # Agent: the Functional Analyst's public demo, deployed by the datalayer-demo
 # account at /apps/functional-analyst-demo and drawn in the landing's Functional Analyst tab, where
-# a visitor without an account talks to it on the Anonymous Shared Runtime.
+# a visitor without an account talks to it on its own always-on runtime, shared with everyone.
 #
 # The Functional Analyst's tools all run in the visitor's page — Mermaid diagrams checked
 # by Mermaid's parser, an Excalidraw canvas — so the demo is the agent itself:

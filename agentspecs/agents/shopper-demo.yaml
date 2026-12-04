@@ -3,8 +3,8 @@
 
 # Agent: the Shopper's public demo, deployed by the datalayer-demo
 # account at /apps/shopper-demo and embedded in the home page's Shopper
-# segment, where a visitor without an account talks to it on the anonymous shared
-# runtime.
+# segment, where a visitor without an account talks to it on its own always-on
+# runtime, shared with everyone.
 #
 # The real Shopper searches Shopify's Global Catalog and buys only through the
 # person's Personal Agent Protocol and UCP connections, each purchase

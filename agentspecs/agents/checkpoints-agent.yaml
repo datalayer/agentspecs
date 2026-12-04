@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Checkpoints
-# Runtime agent used by AgentCheckpointsExample: conversation checkpoints the
+# Agent used by AgentCheckpointsExample: conversation checkpoints the
 # agent takes as it goes, and the tools to save, list and rewind to them.
 
 id: checkpoints-agent

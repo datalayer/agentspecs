@@ -483,24 +483,21 @@ def test_the_public_demos_keep_only_their_own_tests_record_and_ui() -> None:
 
 
 def test_a_former_id_resolves_to_the_agent_it_is_now() -> None:
-    assert current_agent_ref("steward-aws") == "clouder:0.0.2"
-    assert current_agent_ref("steward-aws:0.0.9") == "clouder:0.0.2"
-    assert current_agent_ref("aws-steward-anonymous-shared:0.0.3") == "clouder-demo:0.0.17"
+    assert current_agent_ref("cog-customer-interviewer:0.0.9") == "customer-interviewer:0.0.1"
     # A Cog is the agent it extended.
     assert current_agent_ref("cog-crawler") == "crawler:0.0.1"
     # An agent of the catalogue is itself, as given.
     assert current_agent_ref("clouder:0.0.1") == "clouder:0.0.1"
-    found = get_agent("steward-aws:0.0.9")
-    assert found is not None and found.id == "clouder"
+    found = get_agent("cog-crawler:0.0.9")
+    assert found is not None and found.id == "crawler"
 
 
 def test_a_stored_spec_extending_a_former_id_is_said_over_the_agent_it_is_now() -> None:
-    stored = parse_agent({"id": "my-steward", "name": "Mine", "extends": "steward-aws:0.0.9"})
+    stored = parse_agent({"id": "my-crawler", "name": "Mine", "extends": "cog-crawler:0.0.9"})
     flat = resolve_agent(stored)
-    clouder = resolve_agent(get_agent("clouder"))
-    assert flat.runtime_engine == clouder.runtime_engine == "agentcore"
-    assert flat.policy["shield"]["egress"] == clouder.policy["shield"]["egress"]
-    assert parent_of(stored) is not None and parent_of(stored)["id"] == "clouder"
+    current = resolve_agent(get_agent("crawler"))
+    assert flat.runtime_engine == current.runtime_engine
+    assert parent_of(stored) is not None and parent_of(stored)["id"] == "crawler"
 
 
 def test_an_unknown_id_is_refused() -> None:

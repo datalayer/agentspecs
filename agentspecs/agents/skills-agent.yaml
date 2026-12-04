@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Skills Demo
-# Runtime agent used by AgentSkillsExample to demonstrate
+# Agent used by AgentSkillsExample to demonstrate
 # file-based and package-based skills.
 
 id: skills-agent

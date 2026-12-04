@@ -3,15 +3,15 @@
 
 # Agent: the Accountant's public demo, deployed by the datalayer-demo
 # account at /apps/accountant-demo and embedded in the home page's Accountant
-# segment, where a visitor without an account talks to it on the anonymous shared
-# runtime.
+# segment, where a visitor without an account talks to it on its own always-on
+# runtime, shared with everyone.
 #
 # It reads the demo Odoo: the
 # gateway's odoo-accounting toolset, read only, in its owner's account — the
-# books the platform account's Bookkeeper (accounting-stage, a member of the Sales &
+# books datalayer-demo's Bookkeeper (accounting-stage, a member of the Sales &
 # Accounting Stage) reads with its principal, the gateway reading that
-# account's DATALAYER_ODOO_URL and DATALAYER_ODOO_API_KEY. On the anonymous shared
-# runtime the connection is reached with the platform account's own key, given to
+# account's DATALAYER_ODOO_URL and DATALAYER_ODOO_API_KEY. On its
+# runtime the connection is reached with its owner datalayer-demo's own key, given to
 # that runtime for the demo books (DATALAYER_BATTLE_BOOKS_API_KEY), for a
 # public deployment of that account alone (agent-runtimes' battle_books). A
 # visitor only reads: nothing in the books is created, posted, reconciled or
@@ -31,7 +31,7 @@ owner: Datalayer <info@datalayer.io>
 listed: false
 example: true
 extends: accountant:0.0.1
-# The demo Odoo, through Datalayer's gateway, read only, in the platform account.
+# The demo Odoo, through Datalayer's gateway, read only, in datalayer-demo's account.
 # What it reaches is what it names, not what the agent it extends reaches.
 mcp_servers:
   - "!replace"

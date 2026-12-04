@@ -5502,7 +5502,7 @@ def current_agent_ref(ref: str) -> str:
 
     An agent of the catalogue is itself, as given. A former id (one of
     `renamed_from_apps.json`) is the agent it is now, at the version the map
-    names (`steward-aws:0.0.9` is `clouder:0.0.2`). Every place that resolves
+    names (`cog-crawler:0.0.9` is `crawler:0.0.1`). Every place that resolves
     an agent by id — `extends`, a deployment's spec — reads it through this,
     so a stored spec naming a former id still resolves.
 

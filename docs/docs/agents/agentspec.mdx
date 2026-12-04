@@ -248,9 +248,9 @@ record:
 `agentspecs.agents.resolve_agent` gives an agent flat, over what it extends;
 it is what an agent is checked as (`agent_problems`) and runs as.
 
-An agent named by a former id — a retired application or Cog, or an agent
-folded into another (`agents/renamed_from_apps.json`) — is the agent it is
-now: `extends: steward-aws:0.0.9` is said over `clouder:0.0.2`
+An agent named by a former id — a retired application or Cog
+(`agents/renamed_from_apps.json`) — is the agent it is
+now: `extends: cog-crawler:0.0.9` is said over `crawler:0.0.1`
 (`agentspecs.agents.current_agent_ref`, which `resolve_agent`, `parent_of`
 and `get_agent` read through). An id that is neither the catalogue's nor a
 former one is refused, never read as a default.

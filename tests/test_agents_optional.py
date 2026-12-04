@@ -237,7 +237,7 @@ def test_the_marketer_posts_through_the_linked_accounts_and_asks_first():
 
 
 def test_the_marketer_is_its_example_and_needs_one_network():
-    """marketer-campaigns folded into it: its rules, settings and tests are the marketer's;
+    """Its rules, settings and tests are the marketer's own;
     each connection optional, one network at least."""
     from agentspecs.agents import agent_problems, get_agent
 
@@ -255,7 +255,6 @@ def test_the_marketer_is_its_example_and_needs_one_network():
         "buy": "leave_to_me",
     }
     assert agent.context == ["marketing:0.0.1"] and agent.welcome_message
-    assert not (ROOT / "agents" / "marketer-campaigns.yaml").exists()
 
 
 def test_the_marketer_does_everything_on_bluesky_with_the_linked_account():

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Demo Subagents
-# Runtime agent used by AgentSubagentsExample.
+# Agent used by AgentSubagentsExample.
 
 id: research-writer
 version: 0.0.1

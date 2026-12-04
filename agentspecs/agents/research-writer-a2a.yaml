@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example A2A
-# Runtime agent used by AgentA2AExample: delegation to separate agents over
+# Agent used by AgentA2AExample: delegation to separate agents over
 # the A2A protocol.
 
 id: research-writer-a2a

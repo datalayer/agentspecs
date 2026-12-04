@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Demo Guardrails
-# Runtime agent used by AgentGuardrailsExample.
+# Agent used by AgentGuardrailsExample.
 
 id: budget-guard
 version: 0.0.1

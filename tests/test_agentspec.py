@@ -2992,7 +2992,7 @@ def test_a_lent_repository_is_a_public_url_at_one_commit() -> None:
 
 
 #: What each home page demo connects to: a server that needs no key, or the gateway's
-#: toolset the platform account's own key reaches on the anonymous shared runtime, read only and in its
+#: toolset datalayer-demo's own key reaches on the demo's own runtime, read only and in its
 #: owner's account. Left out, a server that needs a person's own account or a key the demo
 #: account does not hold: the Marketer's Discord (a bot in a server of the person's) and LinkedIn
 #: (the person's session); the Traveller's Booking.com (a partner's keys); the Steward and the

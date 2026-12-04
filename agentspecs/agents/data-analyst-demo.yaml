@@ -4,7 +4,7 @@
 # Agent: the Data Analyst's public demo, deployed by the
 # datalayer-demo account at /apps/data-analyst-demo and drawn in the
 # landing's Data Analyst tab, where a visitor without an account talks
-# to it on the Anonymous Shared Runtime.
+# to it on its own always-on runtime, shared with everyone.
 #
 # The app opens the same Jupyter React notebook surface and frontend tools as
 # the agent: a visitor sees the cells being created and run, beside the chat.

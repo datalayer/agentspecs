@@ -3,8 +3,8 @@
 
 # Agent: the Marketer's public demo, deployed by the datalayer-demo
 # account at /apps/marketer-demo and embedded in the home page's Marketer
-# segment, where a visitor without an account talks to it on the anonymous shared
-# runtime.
+# segment, where a visitor without an account talks to it on its own always-on
+# runtime, shared with everyone.
 #
 # The catalogue's Marketer (agentspecs agents/marketer.yaml) acts through its
 # owner's X, Bluesky and Discord connections and linked accounts (LinkedIn's
@@ -15,7 +15,7 @@
 # Its agent needs one network at least (optional.at_least_one); an agent
 # follows that rule through its own connections, and this one, which
 # connects to none, needs none — nor a linked X, Bluesky or LinkedIn account, whose
-# posting tools have no social token on the Anonymous Shared Runtime.
+# posting tools have no social token on its own always-on runtime, shared with everyone.
 
 schema: agent/v1
 id: marketer-demo
