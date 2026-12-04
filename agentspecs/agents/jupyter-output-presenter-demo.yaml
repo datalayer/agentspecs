@@ -1,14 +1,15 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-id: jupyter-output-presenter
+id: jupyter-output-presenter-demo
 version: 0.0.1
-name: Jupyter Output Presenter
+name: Jupyter Output Presenter Demo
 description: >-
   Presents Jupyter kernel outputs as A2UI surfaces: selects a kernel-output
   case and asks the frontend to execute it in the connected sandbox.
 
 tags:
+  - demo
   - a2ui
   - jupyter
   - output

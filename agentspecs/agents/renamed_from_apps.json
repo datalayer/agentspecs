@@ -83,10 +83,6 @@
       "version": "0.0.4",
       "folded": true
     },
-    "online-shop": {
-      "id": "online-shop",
-      "version": "0.0.1"
-    },
     "order-desk": {
       "id": "order-desk",
       "version": "0.0.2"

@@ -1,14 +1,14 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: A Simple Agent
+# Agent Specification: Conversationalist
 # A minimal agent with no MCP servers or skills, and the decisions capability
 # (`decisions: jev:0.0.1`): typed questions asked of Jev through
 # datalayer-ai-inference, with the `decide` tool the capability brings.
 
-id: chat-agent
+id: conversationalist
 version: 0.0.1
-name: Chat Agent
+name: Conversationalist
 description: >
   A simple conversational agent with one tool, decide: it asks Jev typed
   questions (yes or no with a probability, a choice, a score) through

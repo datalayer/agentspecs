@@ -807,12 +807,6 @@ unavailable_because: It is one of the Personal Agent Protocol's recorded journey
   written as an agent, and it has not run in the Studio against a company yet.
 ```
 
-### `decider`
-
-```yaml
-decider: jev:0.0.1
-```
-
 ### `checkpoints`
 
 ```yaml
@@ -875,6 +869,12 @@ permissions:
     repository:
       url: https://github.com/datalayer/jupyter-kernel-client
       revision: 69a6f130189ab9229fb888ca48755c76e99ccf39
+```
+
+### `decider`
+
+```yaml
+decider: jev:0.0.1
 ```
 
 ### `parameters`
@@ -1065,7 +1065,7 @@ pre_hooks:
     import os
     from pathlib import Path
 
-    hook_name = "hooks-agent:pre"
+    hook_name = "hooks-reporter:pre"
     hook_ran_at = datetime.datetime.now().isoformat()
     hook_env = {
         k: os.environ[k]
@@ -1074,10 +1074,10 @@ pre_hooks:
     }
 
     Path('/tmp/agent_runtimes_pre_hook_demo.txt').write_text(
-        f'pre-hook executed for hooks-agent at {hook_ran_at}\n',
+        f'pre-hook executed for hooks-reporter at {hook_ran_at}\n',
         encoding='utf-8',
     )
-    print(f"[hooks-agent] pre-hook done: hook_ran_at={hook_ran_at!r}")
+    print(f"[hooks-reporter] pre-hook done: hook_ran_at={hook_ran_at!r}")
 ```
 
 ### `post_hooks`
@@ -1091,10 +1091,10 @@ post_hooks:
 
     post_ran_at = datetime.datetime.now().isoformat()
     Path('/tmp/agent_runtimes_post_hook_demo.txt').write_text(
-        f'post-hook executed for hooks-agent at {post_ran_at}\n',
+        f'post-hook executed for hooks-reporter at {post_ran_at}\n',
         encoding='utf-8',
     )
-    print(f"[hooks-agent] post-hook done: post_ran_at={post_ran_at!r}")
+    print(f"[hooks-reporter] post-hook done: post_ran_at={post_ran_at!r}")
 ```
 
 ### `disable_tool_approvals`

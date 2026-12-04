@@ -19,7 +19,7 @@ description: >-
   its confidence.
 owner: Datalayer <info@datalayer.io>
 
-extends: chat-agent:0.0.1
+extends: conversationalist:0.0.1
 # The decide tool comes with the decisions spec its parent names (`decider: jev:0.0.1`).
 system_prompt_append: >-
   Answer every question about a text by asking a typed decision with the decide

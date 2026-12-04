@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Crawler Agent
+# Agent Specification: Crawler
 # Web crawling and research agent that searches the web and GitHub repositories.
 
 id: crawler
 version: 0.0.1
-name: Crawler Agent
+name: Crawler
 domain: market-analyst
 description: >
   Web crawling and research agent that searches the web and GitHub
@@ -96,7 +96,7 @@ suggestions:
 
 # Welcome message shown when agent starts
 welcome_message: >
-  Hi! I'm the Crawler Agent. I can search the web using Tavily, explore
+  Hi! I'm the Crawler. I can search the web using Tavily, explore
   GitHub repositories, and help you research topics across the internet.
 
 # System prompt for the agent

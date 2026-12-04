@@ -1,13 +1,13 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Backend Tool Rendering (AG-UI)
+# Agent Specification: Weather Forecaster (backend tool rendering, AG-UI)
 # Weather assistant using a backend tool with real API calls. Mirrors the
 # former /api/v1/examples/backend_tool_rendering endpoint agent.
 
-id: weather-agent
+id: weather-forecaster
 version: 0.0.1
-name: Weather Agent
+name: Weather Forecaster
 description: >
   An AG-UI weather assistant that fetches real weather data with a backend tool
   for the frontend to render as a weather card.

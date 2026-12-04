@@ -63,7 +63,7 @@ def test_the_pickers_offer_the_seed_agents():
 
 def test_the_neutral_default_runs_and_is_not_offered():
     agents = dict(_agents())
-    for name in ("chat-agent",):
+    for name in ("conversationalist",):
         assert agents[name]["enabled"] is True, name
         assert agents[name]["listed"] is False, name
 
@@ -80,13 +80,13 @@ def test_the_examples_are_the_former_applications():
             assert agent["example"] is True, name
             examples.add(name)
     demos = {"accountant-demo", "clouder-demo", "data-analyst-demo", "functional-analyst-demo",
-             "marketer-demo", "shopper-demo", "terra-demo", "traveller-demo", "web-research-demo"}
+             "marketer-demo", "online-shop-demo", "shopper-demo", "terra-demo", "traveller-demo", "web-research-demo"}
     assert examples == {entry["id"] for entry in former.values()} | demos | {"clouder"}
     assert len(examples) == 49
 
 
 def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_says_its_own():
-    """blank and clouder are offered; online-shop (over blank) keeps itself out with
+    """blank and clouder are offered; online-shop-demo (over blank) keeps itself out with
     `listed: false`. Clouder is its own agent (0.0.2), and no former id names it."""
     import json
 
@@ -94,7 +94,7 @@ def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_s
 
     assert resolve_agent(AGENT_CATALOGUE["blank"]).offered
     assert resolve_agent(AGENT_CATALOGUE["clouder"]).offered
-    assert not resolve_agent(AGENT_CATALOGUE["online-shop"]).offered
+    assert not resolve_agent(AGENT_CATALOGUE["online-shop-demo"]).offered
     clouder = AGENT_CATALOGUE["clouder"]
     assert clouder.version == "0.0.2" and not clouder.extends
     former = json.loads((AGENTS_DIR / "renamed_from_apps.json").read_text())["apps"]

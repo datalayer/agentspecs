@@ -580,8 +580,8 @@ key, or not allowed), 402 (the spend limit is reached), 422 (the agent's answer 
 the `200` schema, twice), 429 (the rate cap).
 
 ```bash
-curl -s https://online-shop.api.datalayer.ai/openapi.json
-curl -s -X POST https://online-shop.api.datalayer.ai/products/find \
+curl -s https://online-shop-demo.api.datalayer.ai/openapi.json
+curl -s -X POST https://online-shop-demo.api.datalayer.ai/products/find \
   -H 'Content-Type: application/json' -d '{"query": "tennis", "max_price": 60}'
 ```
 

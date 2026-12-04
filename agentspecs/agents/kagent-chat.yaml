@@ -3,7 +3,7 @@
 
 # Agent Specification: A Kagent Agent
 #
-# The same agent as chat-agent, run by Kagent (`runtime_engine: kagent`)
+# The same agent as conversationalist, run by Kagent (`runtime_engine: kagent`)
 # rather than on a Datalayer runtime. How it runs:
 #
 # - In Kagent (https://kagent.dev, 1.0) it is an `Agent` that pairs an

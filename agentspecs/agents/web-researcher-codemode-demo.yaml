@@ -1,17 +1,18 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Tavily MCP Demo (Codemode)
+# Agent Specification: Web Researcher Demo (Codemode)
 # Used by AgentCodemodeExample to demonstrate codemode MCP orchestration.
 
-id: web-researcher-codemode
+id: web-researcher-codemode-demo
 version: 0.0.1
-name: Web Researcher (Codemode)
+name: Web Researcher Demo (Codemode)
 description: >-
   Searches the web with the Tavily MCP server, its tools composed in code
   (codemode), so several searches run in one step.
 
 tags:
+  - demo
   - workflow
   - automation
   - analysis

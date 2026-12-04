@@ -1,18 +1,17 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: Demo Evals
-# Agent used by eval examples for local and cloud execution.
+# Agent Specification: Text Normalizer Demo (No Codemode)
+# Agent used by eval examples for local and cloud execution without codemode.
 
-id: text-normalizer
+id: text-normalizer-no-codemode-demo
 version: 0.0.1
-name: Text Normalizer
+name: Text Normalizer Demo (No Codemode)
 description: >-
-  Normalises text — trims it and upper-cases it — and returns nothing else, so
-  every answer has one unambiguous expected output: the agent the eval examples
-  score. Runs with codemode.
+  The Text Normalizer with codemode off, for A/B evals against text-normalizer-demo (the Text Normalizer Demo).
 
 tags:
+  - demo
   - workflow
   - automation
   - analysis
@@ -37,7 +36,9 @@ backend_tools:
 
 disable_tool_approvals: true
 
-frontend_tools: []
+frontend_tools:
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
 
 environment_name: ai-agents-env
 
@@ -68,6 +69,9 @@ system_prompt: >-
   4. Return plain text only (no JSON, markdown, explanations, or extra words).
 
 system_prompt_codemode_addons: null
+
+codemode:
+  enabled: false
 
 welcome_notebook: null
 welcome_document: null

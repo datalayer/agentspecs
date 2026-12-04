@@ -4,7 +4,7 @@
 # Agent: Datalayer's online shop, a company to people's own agents (the
 # Personal Agent Protocol) and to anybody at its four addresses — its agent,
 # its MCP server, its REST API and its web page. It sells nothing: its
-# catalogue is a snapshot bundled beside this file (online-shop/catalog.json) —
+# catalogue is a snapshot bundled beside this file (online-shop-demo/catalog.json) —
 # 24 products, their texts from DummyJSON, their photos from Shopify's Burst
 # (Burst Some Rights Reserved) served from images.datalayer.io — read by its
 # tools (the online-shop-* backend tools), never from the network. Its one Poppy
@@ -12,9 +12,9 @@
 # ships, nothing is kept.
 
 schema: agent/v1
-id: online-shop
+id: online-shop-demo
 version: 0.0.1
-name: Online Shop
+name: Online Shop Demo
 kind: chat
 description: >-
   An online shop for people's own agents: it lists and finds its products with
@@ -126,7 +126,7 @@ record:
 deployment:
   hosted:
     visibility: public
-    slug: online-shop
+    slug: online-shop-demo
 enabled: true
 # Out of the pickers, as it was while blank, the agent it extends, was
 # (listed: false): blank is offered now, this one is not.

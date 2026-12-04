@@ -1,12 +1,12 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent Specification: GitHub Agent
+# Agent Specification: GitHub Maintainer
 # Manages GitHub repositories, issues, and pull requests with email capabilities.
 
-id: github-agent
+id: github-maintainer
 version: 0.0.1
-name: GitHub Agent
+name: GitHub Maintainer
 domain: data-engineering
 description: >
   Manages GitHub repositories, issues, and pull requests with email 
@@ -68,7 +68,7 @@ suggestions:
 
 # Welcome message shown when agent starts
 welcome_message: >
-  Hello! I'm the GitHub Agent. I can help you manage repositories, create and 
+  Hello! I'm the GitHub Maintainer. I can help you manage repositories, create and 
   review issues and pull requests, search code, and send email notifications 
   about your GitHub activity.
 

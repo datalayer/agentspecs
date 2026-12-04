@@ -5,7 +5,7 @@
 # Two agents working as a team over A2A. A person talks to their
 # Shopper, in their browser. The Shopper asks the Online Shop, on a runtime,
 # for products, a quote and a test order, and hands over what the shop
-# answers. The shop's member id is its agent's (online-shop), as the
+# answers. The shop's member id is its agent's (online-shop-demo), as the
 # platform account's always-on deployment names it. The shop answers from its own catalogue and charges nothing.
 
 id: buy-from-a-shop
@@ -63,10 +63,10 @@ agents:
       Take the person's request, ask the Online Shop for it, and hand over what
       the shop answered.
     talks_to:
-      - member: online-shop
+      - member: online-shop-demo
         over: a2a
-  - id: online-shop
-    agent: online-shop:0.0.1
+  - id: online-shop-demo
+    agent: online-shop-demo:0.0.1
     role: contributor
     runs_in: runtime
     goal: >-

@@ -113,7 +113,7 @@ cast:
     first: a cue is the whole of what it says, and nobody is standing there to answer
     you back. A cue that says what to place an order for is the go-ahead: ask the
     shop to place that test order.'
-- member: online-shop
+- member: online-shop-demo
   persona:
     name: Online Shop
     line: I answer from my own catalogue; my orders are test orders.
@@ -143,10 +143,10 @@ script:
   narration: The Shopper asks the shop, which looks in its catalogue.
   moves:
   - who: shopper
-    asks: online-shop
+    asks: online-shop-demo
     over: a2a
     what: the shop's products for tennis
-  - who: online-shop
+  - who: online-shop-demo
     answers: words
     what: its tennis racket and tennis ball, each with its price, rating and stock
   - who: shopper
@@ -161,10 +161,10 @@ script:
   narration: The shop prices the basket; the Shopper adds nothing up itself.
   moves:
   - who: shopper
-    asks: online-shop
+    asks: online-shop-demo
     over: a2a
     what: a quote for two tennis balls and one tennis racket
-  - who: online-shop
+  - who: online-shop-demo
     answers: words
     what: each line and the total, summed by the shop
   - who: shopper
@@ -177,10 +177,10 @@ script:
   narration: An order, said to be a test — nothing is charged, nothing ships.
   moves:
   - who: shopper
-    asks: online-shop
+    asks: online-shop-demo
     over: a2a
     what: a test order of two tennis balls and one tennis racket
-  - who: online-shop
+  - who: online-shop-demo
     answers: words
     what: the test order's number, and that nothing is charged and nothing ships
   - who: shopper
@@ -200,7 +200,7 @@ stage:
     shopper:
       x: 0.25
       y: 0.5
-    online-shop:
+    online-shop-demo:
       x: 0.75
       y: 0.5
   opens_first: shopper
@@ -271,8 +271,8 @@ rehearsal:
       tennis products, a quote of 63.97 USD summed by the tool, a test order charging
       nothing.'
     unverified:
-    - 'Not played yet: the Online Shop must be always-on under the platform account
-      (online-shop) for the Shopper to reach it.'
+    - 'Not played yet: the Online Shop must be an always-on agent the Operator declares
+      (online-shop-demo) for the Shopper to reach it.'
 ```
 
 ### `deployment`
@@ -282,7 +282,7 @@ deployment:
   account: demo
   page: /
   addresses:
-    online-shop: DATALAYER_DEMO_SCENE_BUY_FROM_A_SHOP_DEMO_SHOP_A2A_URL
+    online-shop-demo: DATALAYER_DEMO_SCENE_BUY_FROM_A_SHOP_DEMO_SHOP_A2A_URL
 ```
 
 ### `kind`
