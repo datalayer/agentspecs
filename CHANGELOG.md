@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.14
+
+- The demos, Clouder and the Marketer are named by their own ids alone: the former ids `<agent>-anonymous-shared`, `steward-aws`, `aws-steward-agent` and `marketer-campaigns` leave `renamed_from_apps.json`, so a spec still naming one is refused as any unknown id is.
+
 ## 0.5.13
 
 - A list inside a block takes the markers a top-level list does: `"!replace"` first starts it from nothing and `"!remove <ref>"` drops one entry (evals.cases, record.include, ui), while the rest of the block still merges. Clouder Demo (0.0.17) and Marketer Demo (0.0.13) replace their agent's tests, record items and UI with a public demo's.
