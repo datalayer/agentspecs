@@ -55,6 +55,9 @@ def _named() -> dict[str, list[str]]:
                 continue
             optional = (spec.get("optional") or {}).get("skills") or []
             for ref in [*(spec.get("skills") or []), *optional]:
+                # `!replace` and `!remove <ref>` are markers of composition, not skills.
+                if isinstance(ref, str) and ref.startswith("!"):
+                    continue
                 skill_id = _bare(ref)
                 if skill_id:
                     named.setdefault(skill_id, []).append(f"{kind}/{path.name}")

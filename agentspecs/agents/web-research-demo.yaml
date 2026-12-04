@@ -1,0 +1,43 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: the Web Investigator's public demo, deployed by the datalayer-demo
+# account at /apps/web-research-demo and embedded in the home page's live
+# embed, where a visitor without an account talks to it on its own always-on
+# runtime, shared with everyone.
+#
+# The Web Investigator (agentspecs agents/web-research.yaml) extends the
+# crawler, which brings the github skill: that skill needs a GitHub token,
+# which the demo account has none of and a visitor may not be given. This one
+# drops it, and keeps the rest: it searches the web with Tavily and cites what
+# it opened.
+
+schema: agent/v1
+id: web-research-demo
+version: 0.0.1
+name: Web Investigator Demo
+kind: chat
+description: >-
+  The demo of the Web Investigator, open to visitors without an account:
+  researches a question on the web and answers with the sources it opened,
+  saying which are primary and where they disagree.
+owner: Datalayer <info@datalayer.io>
+# Not offered by the pickers: run by id and from its own page.
+listed: false
+example: true
+extends: web-research:0.0.3
+# No GitHub: the demo account holds no GitHub token.
+skills:
+  - "!remove github"
+goal: >-
+  Show a visitor how the Web Investigator researches a question on the web
+  and cites the sources it opened, without an account.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it).
+memory: null
+
+tags:
+  - demo
+  - research
+icon: search
+emoji: "🔎"

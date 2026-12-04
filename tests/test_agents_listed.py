@@ -80,9 +80,9 @@ def test_the_examples_are_the_former_applications():
             assert agent["example"] is True, name
             examples.add(name)
     demos = {"accountant-demo", "clouder-demo", "data-analyst-demo", "functional-analyst-demo",
-             "marketer-demo", "shopper-demo", "terra-demo", "traveller-demo"}
+             "marketer-demo", "shopper-demo", "terra-demo", "traveller-demo", "web-research-demo"}
     assert examples == {entry["id"] for entry in former.values()} | demos | {"clouder"}
-    assert len(examples) == 48
+    assert len(examples) == 49
 
 
 def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_says_its_own():

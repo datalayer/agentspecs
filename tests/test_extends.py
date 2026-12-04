@@ -315,6 +315,7 @@ def test_a_public_demo_resets_its_parents_memory() -> None:
         "shopper-demo",
         "terra-demo",
         "traveller-demo",
+        "web-research-demo",
     ):
         written = get_agent(identity)
         assert written is not None and "memory" in written.resets, identity
@@ -509,3 +510,17 @@ def test_an_unknown_id_is_refused() -> None:
     with pytest.raises(AgentError, match="no agent 'nobody-ever'"):
         parent_of(stored)
     assert get_agent("nobody-ever") is None
+
+
+def test_the_web_investigator_demo_needs_no_github_token() -> None:
+    """The demo account holds no GitHub token: the Web Investigator Demo drops the github skill its
+    agent inherits from the crawler, and keeps its agent's one server, Tavily."""
+    written = get_agent("web-research-demo")
+    assert written is not None and written.name == "Web Investigator Demo"
+    parent = parent_of(written)
+    assert parent is not None and parent["id"] == "web-research"
+    flat = resolve_agent(written)
+    assert not [s for s in flat.skills if str(s).startswith("github")]
+    assert "events:0.0.1" in flat.skills
+    assert [m.server for m in flat.mcp_servers] == ["tavily:0.0.1"]
+    assert flat.memory == ""
