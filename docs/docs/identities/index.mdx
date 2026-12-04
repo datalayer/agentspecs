@@ -22,7 +22,7 @@ inbound:                        # how a caller proves it on the way in
   kind: jwt
   discovery_url: https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
   algorithms: [RS256]
-  clients: [datalayer-platform]
+  clients: [datalayer-demo]
 workload:
   token: agentcore-runtime      # injected by AgentCore Runtime with each invocation
 credentials:

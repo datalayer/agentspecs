@@ -16,7 +16,7 @@ inbound:
   issuer: https://core1.datalayer.run/api/iam/v1/oauth
   discovery_url: https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
   algorithms: [RS256]
-  clients: [datalayer-platform]
+  clients: [datalayer-demo]
 workload:
   token: agentcore-jwt
   lifetime_seconds: 900

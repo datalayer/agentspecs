@@ -19,7 +19,7 @@ inbound:
   discovery_url: https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration
   algorithms: [RS256]
   audiences: ["arn:aws:bedrock-agentcore:<region>:<account>:runtime/<runtime-id>"]
-  clients: [datalayer-platform]
+  clients: [datalayer-demo]
   claims:
     org_uid: <organization>
   lifetime_seconds: 900

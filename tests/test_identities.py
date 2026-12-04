@@ -37,7 +37,7 @@ def _agentcore(**changes):
             "kind": "jwt",
             "discovery_url": DISCOVERY,
             "algorithms": ["RS256"],
-            "clients": ["datalayer-platform"],
+            "clients": ["datalayer-demo"],
         },
         "workload": {"token": "agentcore-runtime"},
         "credentials": {"vault": "agentcore"},
