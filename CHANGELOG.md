@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.16
+
+- Web Investigator Demo (`web-research-demo` 0.0.1): the Web Investigator's public demo, without the github skill its agent inherits from the crawler, remembering nothing of its visitors.
+
 ## 0.5.15
 
 - AgentCore identities: IAM's client is `datalayer-demo` (was `datalayer-platform`).
