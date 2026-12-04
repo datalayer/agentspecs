@@ -3108,3 +3108,19 @@ def test_a_key_the_interface_or_the_hosted_deployment_does_not_know_is_refused(
     spec = {"id": "x", "name": "X", "kind": "chat", "extends": "chat-agent"}
     with pytest.raises(AgentError, match=re.escape(said)):
         parse_agent({**spec, **section})
+
+
+def test_the_earthdata_workers_have_room_to_answer() -> None:
+    """The Disaster Assessor and the Change Detector answer over A2A after long
+    Earthdata searches: at 4096 tokens the Disaster Assessor's turns ended on the
+    model's limit before any answer."""
+    for identity in ("disaster-assessment", "change-detection"):
+        assert AGENT_CATALOGUE[identity].model_configuration["max_tokens"] >= 16384, identity
+
+
+def test_the_data_analyst_demo_says_where_it_works_without_its_notebook() -> None:
+    """Its data is made in the visitor's browser: asked without the page (no notebook
+    tools), it says it works in the notebook there, and gives no figure."""
+    said = " ".join((AGENT_CATALOGUE["data-analyst-demo"].system_prompt_append or "").split())
+    assert "When the notebook tools are not offered to you" in said
+    assert "give no figure, column or region of the data" in said
