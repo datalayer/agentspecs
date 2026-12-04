@@ -463,3 +463,21 @@ class TestEvals:
         # An eval that needs a trace or a report is not one a Battle runs.
         with pytest.raises(BattleError, match="which a Battle cannot run"):
             check_battle(BattleSpec(**_battle(evals=[{"eval": "has-matching-span"}])))
+
+
+class TestClock:
+    """A Battle's clock leaves its contestants room to do what its goal asks."""
+
+    def test_the_report_challenge_clock_is_above_the_checklist_it_asks(self):
+        # A challenge measures a draft given in the clock: with the accruals in
+        # its goal and three minutes, neither Month-end Closer answered, and the
+        # Battle had no verdict. Its goal is the checklist's work and what is
+        # open; its clock is above the checklist beat's bound.
+        from agentspecs.scenes import get_scene
+
+        battle = get_battle("report-challenge")
+        checklist = next(
+            beat for beat in get_scene("month-end-close").rehearsal.beats if beat.beat == "close-checklist"
+        )
+        assert battle.clock_seconds > int(checklist.within.rstrip("s"))
+        assert "what is to book" not in battle.goal
