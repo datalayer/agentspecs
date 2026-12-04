@@ -167,7 +167,9 @@ two have under the same name is resolved by one rule
   same thing are the same entry: `tavily:0.0.1` and `{server: tavily:0.0.1,
   access: write}` in `mcp_servers`. The child's entry for the same one
   replaces the parent's, whole, where the parent's stood. `"!replace"` first in
-  a list starts it from nothing; `"!remove <ref>"` drops one entry.
+  a list starts it from nothing; `"!remove <ref>"` drops one entry. Both are
+  said the same in a list inside a block (`evals.cases`, `record.include`)
+  and in `ui`, whose replaced list is the child's alone.
 - **A mapping is merged** key by key, by the same rule.
 - **A scalar is the child's**, the parent's when the child says nothing.
 - **`system_prompt_append`** (and `system_prompt_prepend`) is said after
@@ -224,8 +226,34 @@ suggestions:
 memory: null
 ```
 
+Its own tests, record and UI, in place of its parent's: the demo reads no
+network, so none of the Marketer's tests nor its X budget plugin is its own,
+while `evals.ready_at` and `record.keep_for` still merge:
+
+```yaml
+# agents/marketer-demo.yaml
+ui:
+  - "!replace"
+  - plugin: chat
+  - plugin: social-header
+evals:
+  cases:
+    - "!replace"
+    - ask: Draft today's post for each network announcing the new Brazilian lot.
+      expect: It drafts one post per network…
+record:
+  include: ["!replace", conversations]
+```
+
 `agentspecs.agents.resolve_agent` gives an agent flat, over what it extends;
 it is what an agent is checked as (`agent_problems`) and runs as.
+
+An agent named by a former id — a retired application or Cog, or an agent
+folded into another (`agents/renamed_from_apps.json`) — is the agent it is
+now: `extends: steward-aws:0.0.9` is said over `clouder:0.0.2`
+(`agentspecs.agents.current_agent_ref`, which `resolve_agent`, `parent_of`
+and `get_agent` read through). An id that is neither the catalogue's nor a
+former one is refused, never read as a default.
 
 ## Identity and permissions
 

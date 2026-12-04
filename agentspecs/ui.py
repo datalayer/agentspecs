@@ -38,6 +38,7 @@ from typing import Any, Dict, List, Optional
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .compose import REMOVE_PREFIX, REPLACE_MARKER
 from .ui_renderers import UI_RENDERER_CATALOGUE
 
 #: The UI specs of the catalogue.
@@ -700,11 +701,17 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
     Each choice is ``{plugin, renderer}``: a UI plugin of the catalogue, once,
     and the renderer it is exposed through when it is one — one of those the
     plugin may be exposed through, and an enabled one for an agent that
-    is offered.
+    is offered. An agent that extends another may open its list with
+    `!replace` (its own UI in place of the other's) or `!remove <plugin>`:
+    directives of composition, not choices (`agentspecs.compose`).
     """
     problems: List[str] = []
     seen: List[str] = []
     for choice in choices:
+        if isinstance(choice, str) and (
+            choice == REPLACE_MARKER or choice.startswith(REMOVE_PREFIX)
+        ):
+            continue
         if not isinstance(choice, Mapping):
             problems.append(
                 f"`ui` lists UI plugins, each as `{{plugin, renderer}}`: {choice!r} is not one."

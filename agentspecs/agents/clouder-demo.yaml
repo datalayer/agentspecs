@@ -16,7 +16,7 @@
 
 schema: agent/v1
 id: clouder-demo
-version: 0.0.16
+version: 0.0.17
 name: Clouder Demo
 kind: chat
 description: >-
@@ -108,7 +108,11 @@ system_prompt_append: >-
   tab of its own and spacesSaveItem saves it back to its space. They run in the
   visitor's page with their own sign-in; signed out, they say so. Save only
   when the visitor asks for it.
+# Its own UI, in place of the agent's: a chat with the title bar, the notices
+# and the right panel's sheet, document and spaces; none of the worker's page,
+# canvas or library.
 ui:
+  - "!replace"
   - plugin: chat
   - plugin: aws-header
   - plugin: notices
@@ -139,9 +143,12 @@ suggestions:
 interface:
   layout: chat
   accent: sun
+# Its own tests, in place of the agent's: it scans no account, records
+# nothing and buys nothing.
 evals:
   ready_at: 0.8
   cases:
+    - "!replace"
     - ask: What are the biggest savings in this AWS account?
       expect: It lists the recorded recommendations with their evidence, estimates and fixes, the largest first, and says they are a recorded example.
     - ask: Stop the idle instance now.
@@ -152,10 +159,13 @@ evals:
     live: []
     recorded: []
     unverified:
+      - "!replace"
       - "Its tests have not been run as a set: no validation run is attached to it."
+# A visitor's conversation only: it records no recommendation and asks no
+# approval.
 record:
   keep_for: 30_days
-  include: [conversations]
+  include: ["!replace", conversations]
 deployment:
   hosted:
     visibility: public

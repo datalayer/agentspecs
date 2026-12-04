@@ -242,6 +242,14 @@ def test_an_agent_names_ui_plugins_with_their_renderer():
     assert named > 0
 
 
+def test_an_agent_may_replace_the_ui_it_extends_explicitly():
+    # `!replace` and `!remove <plugin>` are directives of composition, not choices.
+    assert ui.ui_choices_problems(["!replace", {"plugin": "chat"}], to_ship=True) == []
+    assert ui.ui_choices_problems(["!remove notices"], to_ship=True) == []
+    # Any other word is still refused.
+    assert ui.ui_choices_problems(["chat"], to_ship=True) != []
+
+
 def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
     """The Agentspec's `ui` (R8): UI plugins, each once, each with a renderer it may be exposed through."""
     base = {"id": "shop", "name": "Shop", "kind": "chat", "extends": "a"}

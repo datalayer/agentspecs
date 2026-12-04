@@ -88,8 +88,25 @@ backend_tools:
 
 `!remove` is what a least-privilege specialist needs: an agent that may read and
 edit a notebook but must never delete from it. The markers work in every list,
-`ui` included (`- "!remove notices"`). To drop a whole field the parent set,
-say it `null`:
+`ui` included (`- "!remove notices"`, or `- "!replace"` for a UI of its own:
+its parent's plugins are then not drawn, and its list need not start with
+them), and in every list inside a block, where the rest of the block is still
+merged:
+
+```yaml
+# agents/clouder-demo.yaml, over clouder (8 tests that scan an account)
+evals:
+  cases:
+    - "!replace"                   # its own tests, none of the parent's
+    - ask: What are the biggest savings in this AWS account?
+      expect: It lists the recorded recommendations…
+record:
+  include: ["!replace", conversations]   # its keep_for is still merged
+```
+
+A list that does not open with a marker appends, inside a block as at the
+top: a child's `evals.cases` are its parent's and then its own. To drop a
+whole field the parent set, say it `null`:
 
 ```yaml
 memory: null      # the parent's memory is not inherited

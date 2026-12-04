@@ -3871,6 +3871,43 @@ def _is_directive(entry: Any) -> bool:
     return isinstance(entry, str) and (entry == REPLACE_MARKER or entry.startswith(REMOVE_PREFIX))
 
 
+def _split_directives(
+    data: Mapping[str, Any], at: str = ""
+) -> Tuple[Dict[str, Any], Dict[str, List[str]]]:
+    """A document without the directives of composition its lists open with,
+    and those directives by where they are said: a field (`ui`), or the path of
+    a list inside a block (`evals.cases`, `record.include`)."""
+    kept: Dict[str, Any] = {}
+    found: Dict[str, List[str]] = {}
+    for key, value in data.items():
+        where = f"{at}{key}"
+        if isinstance(value, list) and any(_is_directive(entry) for entry in value):
+            found[where] = [entry for entry in value if _is_directive(entry)]
+            kept[key] = [entry for entry in value if not _is_directive(entry)]
+        elif isinstance(value, Mapping) and key != "directives":
+            inner, said = _split_directives(value, f"{where}.")
+            kept[key] = inner
+            found.update(said)
+        else:
+            kept[key] = value
+    return kept, found
+
+
+def _with_directives(data: Dict[str, Any], directives: Mapping[str, List[str]]) -> Dict[str, Any]:
+    """A document with its directives written back, first in the list each is said of."""
+    for where, entries in directives.items():
+        *blocks, key = where.split(".")
+        node = data
+        for block in blocks:
+            inner = node.get(block)
+            if not isinstance(inner, dict):
+                inner = {}
+                node[block] = inner
+            node = inner
+        node[key] = [*entries, *(node.get(key) or [])]
+    return data
+
+
 class AgentOptional(_Strict):
     """What an agent starts without when its secrets are not set up: its own MCP servers,
     skills and backend tools, by id; `at_least_one`, groups of them of which one at least is."""
@@ -4259,9 +4296,9 @@ class AgentSpec(_Strict):
         default_factory=dict,
         exclude=True,
         description=(
-            "What its lists say of the lists of the agent it extends, by field: `!replace` (start from "
-            "nothing) and `!remove <ref>` (drop one), read from the document and written back first in it "
-            "(`agentspecs.compose.merge_lists`)"
+            "What its lists say of the lists of the agent it extends, by field or by the path of a list "
+            "inside a block (`evals.cases`): `!replace` (start from nothing) and `!remove <ref>` (drop "
+            "one), read from the document and written back first in it (`agentspecs.compose.merge_onto`)"
         ),
     )
 
@@ -4272,19 +4309,12 @@ class AgentSpec(_Strict):
         # what the agent it extends says, and is otherwise at its default.
         if not isinstance(data, Mapping):
             return data
-        directives = {
-            key: [entry for entry in value if _is_directive(entry)]
-            for key, value in data.items()
-            if isinstance(value, list) and any(_is_directive(entry) for entry in value)
-        }
+        # A list may open with them at the top of the document (`ui`) or
+        # inside a block (`evals.cases`), kept by the path they are said at.
+        stripped, directives = _split_directives(data)
         if directives:
             data = {
-                **{
-                    key: [entry for entry in value if not _is_directive(entry)]
-                    if key in directives
-                    else value
-                    for key, value in data.items()
-                },
+                **stripped,
                 "directives": {**(data.get("directives") or {}), **directives},
             }
         nulls = [key for key, value in data.items() if value is None and key != "resets"]
@@ -4859,13 +4889,17 @@ def _parents() -> Dict[str, Dict[str, Any]]:
 
 
 def parent_of(agent: AgentSpec) -> Optional[Dict[str, Any]]:
-    """The agent an agent extends, flat, as plain data; None when it extends none, or one
-    the catalogue does not have."""
+    """The agent an agent extends, flat, as plain data; None when it extends none. One
+    renamed since is the agent it is now (`current_agent_ref`).
+
+    Raises
+    ------
+    AgentError
+        When it extends an agent the catalogue does not have, under its id now or a former one.
+    """
     if not agent.extends:
         return None
-    parent = _parents().get(_id_of(agent.extends))
-    if parent is None:
-        return None
+    parent = _parents()[_id_of(current_agent_ref(agent.extends))]
     if parent.get("extends") or parent.get("includes"):
         return resolve_spec(parent, _parents(), _catalogue("fragments"))
     return parent
@@ -4877,9 +4911,7 @@ def written(agent: AgentSpec) -> Dict[str, Any]:
     data.setdefault("schema", agent.schema_)
     for key in agent.resets:
         data[key] = None
-    for key, entries in agent.directives.items():
-        data[key] = [*entries, *(data.get(key) or [])]
-    return data
+    return _with_directives(data, agent.directives)
 
 
 def resolve_agent(agent: Union[AgentSpec, Mapping[str, Any], str]) -> AgentSpec:
@@ -4903,6 +4935,12 @@ def resolve_agent(agent: Union[AgentSpec, Mapping[str, Any], str]) -> AgentSpec:
     if not spec.extends and not spec.includes:
         return spec
     data = written(spec) if isinstance(agent, AgentSpec) else dict(agent)
+    if data.get("extends"):
+        # A stored spec may name an agent by a former id: the agent it is now.
+        try:
+            data["extends"] = current_agent_ref(str(data["extends"]))
+        except AgentError as error:
+            raise AgentError(f"{spec.id} extends {data['extends']}: {error}") from None
     try:
         flat = resolve_spec(data, _parents(), _catalogue("fragments"))
     except CompositionError as error:
@@ -5372,8 +5410,7 @@ def dump_agent(agent: AgentSpec) -> Dict[str, Any]:
                 key=lambda key: order.index(key) if key in order else len(order),
             )
         }
-    for key, entries in agent.directives.items():
-        data[key] = [*entries, *(data.get(key) or [])]
+    data = _with_directives(data, agent.directives)
     order = [field.alias or name for name, field in AgentSpec.model_fields.items()]
     data = {
         key: data[key]
@@ -5434,9 +5471,57 @@ RENAMED_IDS_PATH = Path(__file__).parent / "renamed_from_apps.json"
 
 
 def renamed_ids() -> Dict[str, Dict[str, Dict[str, Any]]]:
-    """The id map of `renamed_from_apps.json`, `apps` and `cogs`, for agent_runtimes.migrations only."""
+    """The id map of `renamed_from_apps.json`, `apps` and `cogs`."""
     data = json.loads(RENAMED_IDS_PATH.read_text())
     return {"apps": data["apps"], "cogs": data["cogs"]}
+
+
+def renamed_agents() -> Dict[str, Dict[str, Any]]:
+    """Each former agent id the catalogue no longer has, and the agent it is now
+    (`{id, version}`): its retired applications and Cogs (`renamed_from_apps.json`)."""
+    if _RENAMED_AGENTS:
+        return _RENAMED_AGENTS
+    ids = renamed_ids()
+    catalogue = _parents()
+    _RENAMED_AGENTS.update(
+        {
+            old: {"id": new["id"], "version": new["version"]}
+            for old, new in {**ids["apps"], **ids["cogs"]}.items()
+            if old not in catalogue and new["id"] in catalogue
+        }
+    )
+    return _RENAMED_AGENTS
+
+
+#: `renamed_agents`, read once.
+_RENAMED_AGENTS: Dict[str, Dict[str, Any]] = {}
+
+
+def current_agent_ref(ref: str) -> str:
+    """An agent reference (`id` or `id:version`) as the catalogue knows it now.
+
+    An agent of the catalogue is itself, as given. A former id (one of
+    `renamed_from_apps.json`) is the agent it is now, at the version the map
+    names (`steward-aws:0.0.9` is `clouder:0.0.2`). Every place that resolves
+    an agent by id — `extends`, a deployment's spec — reads it through this,
+    so a stored spec naming a former id still resolves.
+
+    Raises
+    ------
+    AgentError
+        For an id that is neither the catalogue's nor a former one: refused,
+        never read as some default.
+    """
+    identity = _id_of(ref)
+    if identity in _parents():
+        return str(ref)
+    renamed = renamed_agents().get(identity)
+    if renamed is not None:
+        return f"{renamed['id']}:{renamed['version']}"
+    raise AgentError(
+        f"There is no agent {identity!r}: the catalogue does not have it, and it is "
+        "not a former id of one (renamed_from_apps.json)."
+    )
 
 
 #: Every agent of the catalogue, by id.
@@ -5444,8 +5529,12 @@ AGENT_CATALOGUE: Dict[str, AgentSpec] = load_agents()
 
 
 def get_agent(agent_id: str) -> Optional[AgentSpec]:
-    """An agent as it is written, by `id` or `id:version`, or None (`resolve_agent`: flat)."""
-    return AGENT_CATALOGUE.get(_id_of(agent_id))
+    """An agent as it is written, by `id` or `id:version`, or None (`resolve_agent`: flat).
+    A former id (`renamed_from_apps.json`) is the agent it is now (`current_agent_ref`)."""
+    identity = _id_of(agent_id)
+    if identity not in AGENT_CATALOGUE and identity in renamed_agents():
+        identity = renamed_agents()[identity]["id"]
+    return AGENT_CATALOGUE.get(identity)
 
 
 def list_agents(kind: Optional[AgentKind] = None) -> List[AgentSpec]:
@@ -5565,6 +5654,8 @@ __all__ = [
     "RecordItem",
     "RENAMED_IDS_PATH",
     "renamed_ids",
+    "renamed_agents",
+    "current_agent_ref",
     "resolve_agent",
     "retention_days",
     "SAMPLE_FILE",

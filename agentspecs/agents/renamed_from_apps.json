@@ -15,7 +15,7 @@
     },
     "aws-steward-anonymous-shared": {
       "id": "clouder-demo",
-      "version": "0.0.16"
+      "version": "0.0.17"
     },
     "bookkeeping-desk": {
       "id": "bookkeeping-desk",
@@ -96,7 +96,7 @@
     },
     "marketer-anonymous-shared": {
       "id": "marketer-demo",
-      "version": "0.0.12"
+      "version": "0.0.13"
     },
     "marketer-campaigns": {
       "id": "marketer",

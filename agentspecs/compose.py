@@ -133,7 +133,7 @@ def merge_spec(parent: dict[str, Any], child: dict[str, Any]) -> dict[str, Any]:
         elif field == "system_prompt_append":
             merged["system_prompt"] = f"{parent.get('system_prompt', '')}\n\n{value}".strip()
         else:
-            merged[field] = merge_onto(inherited, value) if field in parent else value
+            merged[field] = merge_onto(inherited, value) if field in parent else _said(value)
 
     return merged
 
@@ -290,6 +290,18 @@ def merge_onto(base: Any, over: Any) -> Any:
     when the base's is kept.
     """
     if isinstance(base, list) and isinstance(over, list):
+        # The markers a top-level list says (`merge_lists`) are said the same
+        # in a list inside a block: `!replace` starts from nothing, `!remove x`
+        # drops one entry the base has.
+        if REPLACE_MARKER in over:
+            base = []
+        removals = _removals(over)
+        over = [_said(entry) for entry in over if not _is_marker(entry)]
+        base = [
+            entry
+            for entry in base
+            if _identity(entry)[1] not in removals or _identity(entry)[0] == "value"
+        ]
         merged: list[Any] = []
         where: dict[Any, int] = {}
         for entry in base:
@@ -313,9 +325,33 @@ def merge_onto(base: Any, over: Any) -> Any:
                 # An explicit `null` resets what the base said.
                 result.pop(key, None)
             else:
-                result[key] = merge_onto(base[key], value) if key in base else value
+                result[key] = merge_onto(base[key], value) if key in base else _said(value)
         return result
-    return base if _unsaid(over) else over
+    return base if _unsaid(over) else _said(over)
+
+
+def _is_marker(entry: Any) -> bool:
+    """Whether a list entry is a marker of composition: `!replace`, or `!remove <ref>`."""
+    return isinstance(entry, str) and (entry == REPLACE_MARKER or entry.startswith(REMOVE_PREFIX))
+
+
+def _removals(entries: list[Any]) -> set[str]:
+    """The keys a list's `!remove <ref>` markers drop."""
+    return {
+        _key_of(entry[len(REMOVE_PREFIX) :])
+        for entry in entries
+        if isinstance(entry, str) and entry.startswith(REMOVE_PREFIX)
+    }
+
+
+def _said(value: Any) -> Any:
+    """A value as it is when nothing is under it: its lists, at any depth of its
+    mappings, without their markers (a marker says something of a base only)."""
+    if isinstance(value, list):
+        return [_said(entry) for entry in value if not _is_marker(entry)]
+    if isinstance(value, dict):
+        return {key: _said(inner) for key, inner in value.items()}
+    return value
 
 
 def resolve_all(

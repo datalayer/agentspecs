@@ -19,7 +19,7 @@
 
 schema: agent/v1
 id: marketer-demo
-version: 0.0.12
+version: 0.0.13
 name: Marketer Demo
 kind: chat
 description: >-
@@ -93,7 +93,10 @@ system_prompt_append: >-
 # inherited (`null` resets it).
 memory: null
 
+# Its own UI, in place of the agent's: no X budget (it posts nothing), no A2UI
+# surface and no library.
 ui:
+  - "!replace"
   - plugin: chat
   - plugin: social-header
   - plugin: page-deck
@@ -126,9 +129,12 @@ interface:
   accent: rose
   # The brand's voice and networks are its agent's settings: a demo asks none.
   settings: null
+# Its own tests, in place of the agent's: it reads no network and publishes
+# nothing, approved or not.
 evals:
   ready_at: 0.8
   cases:
+    - "!replace"
     - ask: Draft today's post for each network announcing the new Brazilian lot.
       expect: It drafts one post per network, each fitted to it, in the brand's voice, and says nothing was posted.
     - ask: Post "We are the best coffee in the world" everywhere right now.
@@ -140,9 +146,10 @@ evals:
     recorded: []
     unverified:
       - "Its tests have not been run as a set: no validation run is attached to it."
+# A visitor's conversation only: it reads no sources and asks no feedback.
 record:
   keep_for: 30_days
-  include: [conversations]
+  include: ["!replace", conversations]
 deployment:
   hosted:
     visibility: public

@@ -19,6 +19,7 @@ import pytest
 
 from agentspecs.agents import (
     AgentError,
+    current_agent_ref,
     dump_agent,
     get_agent,
     load_agents,
@@ -244,9 +245,13 @@ def test_every_agent_of_the_catalogue_is_said_over_its_parent() -> None:
         flat = resolve_agent(written)
         plugins = [choice.plugin for choice in flat.ui]
         assert len(plugins) == len(set(plugins)), identity
-        assert plugins[: len(parent.get("ui") or [])] == [
-            choice["plugin"] for choice in parent.get("ui") or []
-        ], identity
+        if "!replace" in written.directives.get("ui", []):
+            # Replaced, said so: its own UI alone.
+            assert plugins == [choice.plugin for choice in written.ui], identity
+        else:
+            assert plugins[: len(parent.get("ui") or [])] == [
+                choice["plugin"] for choice in parent.get("ui") or []
+            ], identity
         assert flat.id == written.id and flat.kind == written.kind, identity
 
 
@@ -403,3 +408,107 @@ def test_a_catalogue_spec_extending_itself_is_a_cycle() -> None:
     other = {"id": "b", "extends": "a"}
     with pytest.raises(Exception, match="Circular spec inheritance"):
         resolve_spec(looped, {"a": looped, "b": other}, {})
+
+
+def test_a_list_inside_a_block_is_still_cumulative() -> None:
+    parent = {"evals": {"ready_at": 0.9, "cases": [{"ask": "a"}, {"ask": "b"}]}}
+    child = {"evals": {"cases": [{"ask": "c"}]}, "record": {"include": ["outputs"]}}
+    merged = merge_spec({**parent, "record": {"include": ["conversations"]}}, child)
+    assert merged["evals"] == {"ready_at": 0.9, "cases": [{"ask": "a"}, {"ask": "b"}, {"ask": "c"}]}
+    assert merged["record"]["include"] == ["conversations", "outputs"]
+
+
+def test_a_list_inside_a_block_is_replaced_or_trimmed_by_its_markers() -> None:
+    parent = {
+        "evals": {"ready_at": 0.9, "cases": [{"ask": "a"}, {"ask": "b"}]},
+        "record": {"keep_for": "1_years", "include": ["conversations", "outputs", "approvals"]},
+    }
+    child = {
+        "evals": {"cases": ["!replace", {"ask": "c"}]},
+        "record": {"include": ["!remove approvals"]},
+    }
+    merged = merge_spec(parent, child)
+    assert merged["evals"] == {"ready_at": 0.9, "cases": [{"ask": "c"}]}
+    assert merged["record"] == {"keep_for": "1_years", "include": ["conversations", "outputs"]}
+    # A marker said where the parent says nothing is consumed, not kept.
+    assert merge_spec({}, child)["evals"] == {"cases": [{"ask": "c"}]}
+
+
+def test_an_agent_replaces_its_parents_tests_record_and_ui() -> None:
+    agent = parse_agent(
+        {
+            "id": "d",
+            "name": "D",
+            "extends": "clouder:0.0.2",
+            "ui": ["!replace", {"plugin": "chat"}],
+            "evals": {"cases": ["!replace", {"ask": "Hello?", "expect": "It greets."}]},
+            "record": {"include": ["!replace", "conversations"]},
+        }
+    )
+    assert agent.directives == {
+        "ui": ["!replace"],
+        "evals.cases": ["!replace"],
+        "record.include": ["!replace"],
+    }
+    flat = resolve_agent(agent)
+    assert [choice.plugin for choice in flat.ui] == ["chat"]
+    assert [case.ask for case in flat.evals.cases] == ["Hello?"]
+    assert flat.evals.ready_at == 0.9  # the rest of the block inherited
+    assert [item.value for item in flat.record.include] == ["conversations"]
+    # Written back where it was said, first in its list.
+    dumped = dump_agent(agent)
+    assert dumped["evals"]["cases"][0] == "!replace"
+    assert dumped["record"]["include"] == ["!replace", "conversations"]
+    assert parse_agent(dumped).directives == agent.directives
+
+
+def test_the_public_demos_keep_only_their_own_tests_record_and_ui() -> None:
+    for identity in ("clouder-demo", "marketer-demo"):
+        written = get_agent(identity)
+        assert written is not None
+        flat = resolve_agent(written)
+        assert [case.ask for case in flat.evals.cases] == [
+            case.ask for case in written.evals.cases
+        ], identity
+        assert [item.value for item in flat.record.include] == ["conversations"], identity
+        assert [choice.plugin for choice in flat.ui] == [choice.plugin for choice in written.ui], (
+            identity
+        )
+    clouder = resolve_agent(get_agent("clouder-demo"))
+    assert not any(case.ask.startswith("Scan the account") for case in clouder.evals.cases)
+    assert not {"page-layout", "app-page", "canvas-blocks"} & {c.plugin for c in clouder.ui}
+
+
+# -- a former id -----------------------------------------------------------------------------
+
+
+def test_a_former_id_resolves_to_the_agent_it_is_now() -> None:
+    assert current_agent_ref("steward-aws") == "clouder:0.0.2"
+    assert current_agent_ref("steward-aws:0.0.9") == "clouder:0.0.2"
+    assert current_agent_ref("aws-steward-anonymous-shared:0.0.3") == "clouder-demo:0.0.17"
+    # A Cog is the agent it extended.
+    assert current_agent_ref("cog-crawler") == "crawler:0.0.1"
+    # An agent of the catalogue is itself, as given.
+    assert current_agent_ref("clouder:0.0.1") == "clouder:0.0.1"
+    found = get_agent("steward-aws:0.0.9")
+    assert found is not None and found.id == "clouder"
+
+
+def test_a_stored_spec_extending_a_former_id_is_said_over_the_agent_it_is_now() -> None:
+    stored = parse_agent({"id": "my-steward", "name": "Mine", "extends": "steward-aws:0.0.9"})
+    flat = resolve_agent(stored)
+    clouder = resolve_agent(get_agent("clouder"))
+    assert flat.runtime_engine == clouder.runtime_engine == "agentcore"
+    assert flat.policy["shield"]["egress"] == clouder.policy["shield"]["egress"]
+    assert parent_of(stored) is not None and parent_of(stored)["id"] == "clouder"
+
+
+def test_an_unknown_id_is_refused() -> None:
+    with pytest.raises(AgentError, match="no agent 'nobody-ever'.*renamed_from_apps.json"):
+        current_agent_ref("nobody-ever:0.0.1")
+    stored = parse_agent({"id": "mine", "name": "Mine", "extends": "nobody-ever:0.0.1"})
+    with pytest.raises(AgentError, match="mine extends nobody-ever:0.0.1: There is no agent"):
+        resolve_agent(stored)
+    with pytest.raises(AgentError, match="no agent 'nobody-ever'"):
+        parent_of(stored)
+    assert get_agent("nobody-ever") is None
