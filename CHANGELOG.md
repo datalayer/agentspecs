@@ -8,6 +8,15 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.13
+
+- A list inside a block takes the markers a top-level list does: `"!replace"` first starts it from nothing and `"!remove <ref>"` drops one entry (evals.cases, record.include, ui), while the rest of the block still merges. Clouder Demo (0.0.17) and Marketer Demo (0.0.13) replace their agent's tests, record items and UI with a public demo's.
+- A former id resolves or is refused: an id of `renamed_from_apps.json` is read as the agent it is now, at the map's version; an id that is neither the catalogue's nor a former one is refused.
+- Clouder is its own agent: steward-aws is folded into clouder (0.0.2), and Clouder Demo extends it.
+- Data Analyst Demo (0.0.12) says where it works when asked without its notebook. Disaster Assessment (0.0.5): the wildfire beat is the Change Detector's alone.
+- The month-end report challenge (a Battle) asks what a Month-end Closer can draft in its clock, five minutes.
+- `agent_skills>=1.6.0`: `run_skill_script` answers what a script printed once, as stdout.
+
 ## 0.5.12
 
 - The agents are named as who does the work, not the work: Bookkeeper (accounting), Change Detector, Crop Monitor, Disaster Assessor, Month-end Closer, Data Cleaner, Inbox Triager, and the others, each a patch version up; ship-or-fix is the Ship-or-Fix Judge, document-qa the Document Librarian.
