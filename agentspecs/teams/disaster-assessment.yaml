@@ -78,7 +78,7 @@ agents:
       - member: change-detection
         over: a2a
   - id: disaster-assessment
-    agent: disaster-assessment:0.0.4
+    agent: disaster-assessment:0.0.5
     role: contributor
     runs_in: runtime
     goal: >-

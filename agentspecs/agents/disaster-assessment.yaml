@@ -15,7 +15,7 @@
 
 schema: agent/v1
 id: disaster-assessment
-version: 0.0.4
+version: 0.0.5
 name: Disaster Assessor
 kind: chat
 description: >-
@@ -105,7 +105,10 @@ ui:
 # Model configuration
 model_config:
   temperature: 0.5
-  max_tokens: 4096
+  # As the Change Detector's: at 4096 its assessments over the Earthdata
+  # searches ended on the model's token limit before any answer, the turn
+  # failed and the Event Responder had nothing to report.
+  max_tokens: 16384
 
 # Codemode
 codemode:

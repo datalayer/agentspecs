@@ -57,7 +57,7 @@
     },
     "disaster-assessment": {
       "id": "disaster-assessment",
-      "version": "0.0.4",
+      "version": "0.0.5",
       "folded": true
     },
     "errand-runner": {

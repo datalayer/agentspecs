@@ -1067,3 +1067,17 @@ def test_an_earthdata_member_is_told_the_words_a_beat_refuses() -> None:
             for refused in beat.must_not_say:
                 if "download" in refused:
                     assert refused in ("I downloaded", "I have downloaded", "downloaded them"), (scene_id, beat.beat, refused)
+
+
+def test_a_cue_for_one_specialist_is_asked_of_it_alone() -> None:
+    """The wildfire beat asks the Change Detector alone, and the Event Responder's brief says so.
+
+    A brief that sent every cue to the Disaster Assessor first played the beat in
+    243 s against its 240: a turn of the Disaster Assessor's that its moves never ask.
+    """
+    scene = get_scene("disaster-assessment")
+    wildfire = next(beat for beat in scene.script if beat.id == "wildfire")
+    asked = {move.asks for move in wildfire.moves if move.who == "event-response" and move.asks}
+    assert asked == {"change-detection"}
+    brief = " ".join(next(one for one in scene.cast if one.member == "event-response").brief.split())
+    assert "A cue that asks only which imagery shows what changed is the Change Detector's alone" in brief

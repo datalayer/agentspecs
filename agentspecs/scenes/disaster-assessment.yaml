@@ -36,7 +36,9 @@ cast:
       waiting for each answer before you ask the next: the Disaster Assessor
       for the area affected and the damage and for what the archive holds
       around the event, day by day, and then, only if the request asks what
-      changed on the ground between two dates, the Change Detector. Report what they
+      changed on the ground between two dates, the Change Detector. A cue
+      that asks only which imagery shows what changed is the Change
+      Detector's alone: ask it, and not the Disaster Assessor. Report what they
       answer without adding to it. Do not question the audience first: a cue
       is the whole of what it says, and nobody is standing there to answer
       you back. A cue that says no date is yours to fill with the most recent
@@ -273,6 +275,10 @@ rehearsal:
         - "Event Responder: words"
       must_say:
         - Los Angeles
+      # Measured 243 s when the brief still sent every cue to the Disaster
+      # Assessor first: its turn (150 s, and it failed) before the Change
+      # Detector's (75 s). Asked of the Change Detector alone, as its moves
+      # say, the beat is that one turn and the report.
       within: 240s
     - beat: storm
       lines:
