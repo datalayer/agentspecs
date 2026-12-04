@@ -261,7 +261,7 @@ SHEET_BUILDERS = {
     ("agents", "accountant-demo"): "setBooksHeader",
     ("agents", "data-analyst"): "notebookSetHeader",
     ("agents", "data-analyst-demo"): "notebookSetHeader",
-    ("agents", "steward-aws"): "setAwsHeader",
+    ("agents", "clouder"): "setAwsHeader",
     ("agents", "clouder-demo"): "setAwsHeader",
 }
 

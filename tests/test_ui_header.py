@@ -30,7 +30,7 @@ HEADERS = {
     "accountant": ("accountant-demo", "books-header"),
     "traveller": ("traveller-demo", "trip-header"),
     "terra": ("terra-demo", "earth-header"),
-    "steward-aws": ("clouder-demo", "aws-header"),
+    "clouder": ("clouder-demo", "aws-header"),
     "data-analyst": ("data-analyst-demo", "notebook-header"),
     "functional-analyst": ("functional-analyst-demo", "analysis-header"),
 }

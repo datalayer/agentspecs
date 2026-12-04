@@ -17,7 +17,7 @@ import yaml
 
 AGENTS_DIR = Path(__file__).resolve().parent.parent / "agentspecs" / "agents"
 
-#: The agents the pickers offer: the seed agents (clouder in place of steward-aws),
+#: The agents the pickers offer: the seed agents,
 #: and blank, a model and nothing else, to start from.
 LISTED = {
     "accountant",
@@ -40,7 +40,7 @@ def _agents():
 
 def test_listed_is_a_boolean_said_only_to_keep_an_enabled_agent_out():
     """`listed` is said as false to keep an enabled agent out; as true only by an agent
-    that extends an unlisted one, to be offered all the same (clouder over steward-aws)."""
+    that extends an unlisted one, to be offered all the same."""
     agents = dict(_agents())
     for name, agent in agents.items():
         if "listed" not in agent:
@@ -84,11 +84,19 @@ def test_the_examples_are_the_former_applications():
 
 
 def test_blank_and_clouder_are_offered_and_what_they_extend_or_are_extended_by_says_its_own():
-    """blank and clouder are offered; online-shop (over blank) and steward-aws (under
-    clouder) keep themselves out with `listed: false`."""
+    """blank and clouder are offered; online-shop (over blank) keeps itself out with
+    `listed: false`. steward-aws, which clouder extended, is folded into it (clouder 0.0.2)."""
+    import json
+
     from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
 
     assert resolve_agent(AGENT_CATALOGUE["blank"]).offered
     assert resolve_agent(AGENT_CATALOGUE["clouder"]).offered
     assert not resolve_agent(AGENT_CATALOGUE["online-shop"]).offered
-    assert not resolve_agent(AGENT_CATALOGUE["steward-aws"]).offered
+    assert "steward-aws" not in AGENT_CATALOGUE
+    assert not (AGENTS_DIR / "steward-aws.yaml").exists()
+    clouder = AGENT_CATALOGUE["clouder"]
+    assert clouder.version == "0.0.2" and not clouder.extends
+    former = json.loads((AGENTS_DIR / "renamed_from_apps.json").read_text())["apps"]
+    assert former["steward-aws"] == {"id": "clouder", "version": "0.0.2"}
+    assert AGENT_CATALOGUE["clouder-demo"].extends == "clouder:0.0.2"

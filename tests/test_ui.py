@@ -399,7 +399,7 @@ def test_a_ui_says_where_it_goes_in_the_chat():
 
 #: The seed agents that bring cards to the chat. The seventh, the Data Analyst
 #:, brings none yet: what it does lands in the notebook's cells.
-SEED_AGENTS = ["marketer", "shopper", "accountant", "traveller", "terra", "steward-aws"]
+SEED_AGENTS = ["marketer", "shopper", "accountant", "traveller", "terra", "clouder"]
 
 
 def _brought(agent_id):
@@ -441,7 +441,7 @@ SEED_AGENTS_WITH_COMPOSER = {
     "accountant": "accountant-demo",
     "traveller": "traveller-demo",
     "terra": "terra-demo",
-    "steward-aws": "clouder-demo",
+    "clouder": "clouder-demo",
     "data-analyst": "data-analyst-demo",
     "functional-analyst": "functional-analyst-demo",
 }

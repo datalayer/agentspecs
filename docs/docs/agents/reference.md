@@ -848,8 +848,15 @@ mcp_server_tools:
 ### `notifications`
 
 ```yaml
-notifications:
-- email
+notifications: null
+```
+
+### `frontend_render_tools`
+
+```yaml
+frontend_render_tools:
+- tool: record_recommendation
+  renderer: a2ui-surface
 ```
 
 ### `contents`
@@ -1034,14 +1041,6 @@ openapi:
           tool: exchange_order
           summary: Exchange order {order_id} for size {size}.
           scope: orders:write
-```
-
-### `frontend_render_tools`
-
-```yaml
-frontend_render_tools:
-- tool: render_a2ui_surface
-  renderer: a2ui-surface
 ```
 
 ### `pact`

@@ -34,7 +34,7 @@ SEVEN = {
     "accountant": "accountant-demo",
     "traveller": "traveller-demo",
     "terra": "terra-demo",
-    "steward-aws": "clouder-demo",
+    "clouder": "clouder-demo",
     "data-analyst": "data-analyst-demo",
     "functional-analyst": "functional-analyst-demo",
 }
@@ -46,7 +46,7 @@ PLACED = {
     # The Data Analyst's dataset profile and chart, the Steward's findings by service; the document
     # and the person's Spaces for the four seed agents.
     "data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
-    "steward-aws": ("page-sheet", "page-document", "spaces"),
+    "clouder": ("page-sheet", "page-document", "spaces"),
     "terra": ("page-document", "spaces"),
     # The Analyst's canvas and diagrams, one above the other.
     "functional-analyst": (
@@ -67,7 +67,7 @@ TABS = {
         "page-document": "Document",
         "spaces": "Spaces",
     },
-    "steward-aws": {"page-document": "Document", "spaces": "Spaces"},
+    "clouder": {"page-document": "Document", "spaces": "Spaces"},
     "terra": {"page-document": "Document", "spaces": "Spaces"},
     "functional-analyst": {
         "page-excalidraw": "Excalidraw",
@@ -83,7 +83,7 @@ WITH_SPACES = (
     "data-analyst",
     "functional-analyst",
     "terra",
-    "steward-aws",
+    "clouder",
 )
 
 
@@ -195,7 +195,7 @@ def test_each_seed_agent_has_notices_and_its_placed_ui_its_side_panels(agent_id)
 def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
     analyst = " ".join(raw("agents", "data-analyst")["system_prompt"].split())
     assert "a tab Profile with one row per column" in analyst and "sheetInsertChart" in analyst
-    steward = " ".join(raw("agents", "steward-aws")["system_prompt"].split())
+    steward = " ".join(raw("agents", "clouder")["system_prompt"].split())
     assert "Monthly saving" in steward and "=SUM(E2:E7)" in steward
     for demo in ("data-analyst-demo", "clouder-demo"):
         said = " ".join(raw("agents", demo)["system_prompt_append"].split())

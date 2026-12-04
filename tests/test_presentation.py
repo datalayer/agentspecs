@@ -28,7 +28,7 @@ DEMOS = {
     "accountant-demo": "accountant",
     "traveller-demo": "traveller",
     "terra-demo": "terra",
-    "clouder-demo": "steward-aws",
+    "clouder-demo": "clouder",
     "data-analyst-demo": "data-analyst",
     "functional-analyst-demo": "functional-analyst",
 }
@@ -147,7 +147,8 @@ def test_a_demo_repeats_its_agent_then_says_what_it_is(app_id: str, agent_id: st
 
 
 def test_no_other_application_presents_itself_yet():
-    # The demos, and the Marketer, a seed agent that is its own example (marketer-campaigns folded).
+    # The demos, and the Marketer and Clouder, seed agents that are their own example
+    # (marketer-campaigns and steward-aws folded).
     assert sorted(agent.id for agent in APPS.values() if agent.presentation) == sorted(
-        [*DEMOS, "marketer"]
+        [*DEMOS, "marketer", "clouder"]
     )

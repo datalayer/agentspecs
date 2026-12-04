@@ -34,7 +34,7 @@ def test_every_agents_policy_holds():
 #: Agents that name the exact hosts they reach instead of ``*`` (the Steward, the
 #: Accountant, Terra, and the Belgian Federal Assistant, which reads every Belgian source
 #: through the gateway).
-EXACT_EGRESS = {"steward-aws.yaml", "accountant.yaml", "terra.yaml", "belgian-federal.yaml"}
+EXACT_EGRESS = {"clouder.yaml", "accountant.yaml", "terra.yaml", "belgian-federal.yaml"}
 #: Agents that reach the web only: any public address on 80 and 443.
 WEB_EGRESS = {"marketer.yaml", "shopper.yaml", "traveller.yaml"}
 
@@ -86,7 +86,7 @@ def test_the_accountant_reaches_its_odoo_through_the_gateway_and_terra_nasa():
 
 def test_the_steward_names_each_host_it_reaches():
     """No ``*``: AWS's endpoints its tools call, by region, and Datalayer's own."""
-    agent = yaml.safe_load((AGENTS_DIR / "steward-aws.yaml").read_text())
+    agent = yaml.safe_load((AGENTS_DIR / "clouder.yaml").read_text())
     egress = agent["policy"]["shield"]["egress"]
     assert egress and not any("*" in entry for entry in egress), egress
     assert policies.agent_policy_problems(agent["policy"]) == []

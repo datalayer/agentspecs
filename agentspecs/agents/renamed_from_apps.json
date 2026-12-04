@@ -1,5 +1,5 @@
 {
-  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the six that shared an id with an agent were folded into it, a version over both), and marketer-campaigns, the agent the marketer's application was before it folded into marketer. `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
+  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the six that shared an id with an agent were folded into it, a version over both), marketer-campaigns, the agent the marketer's application was before it folded into marketer, and steward-aws, the agent clouder extended before it folded into clouder. `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
   "apps": {
     "accountant-anonymous-shared": {
       "id": "accountant-demo",
@@ -11,11 +11,11 @@
     },
     "aws-steward-agent": {
       "id": "clouder",
-      "version": "0.0.1"
+      "version": "0.0.2"
     },
     "aws-steward-anonymous-shared": {
       "id": "clouder-demo",
-      "version": "0.0.15"
+      "version": "0.0.16"
     },
     "bookkeeping-desk": {
       "id": "bookkeeping-desk",
@@ -177,6 +177,10 @@
     },
     "signed-reader": {
       "id": "signed-reader",
+      "version": "0.0.2"
+    },
+    "steward-aws": {
+      "id": "clouder",
       "version": "0.0.2"
     },
     "supplier-comparison": {

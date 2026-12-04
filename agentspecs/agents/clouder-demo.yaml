@@ -16,7 +16,7 @@
 
 schema: agent/v1
 id: clouder-demo
-version: 0.0.15
+version: 0.0.16
 name: Clouder Demo
 kind: chat
 description: >-
@@ -27,7 +27,16 @@ owner: Datalayer <info@datalayer.io>
 # Not offered by the pickers: run by id and from its own page.
 listed: false
 example: true
-extends: steward-aws:0.0.1
+extends: clouder:0.0.2
+# Its goal is the chat's, as before Clouder folded steward-aws in; Clouder's
+# schedules, notifications and rules are the worker's, not a demo's.
+goal: >-
+  Find where my AWS account spends more than it needs to, and recommend each
+  saving with the evidence, the estimated monthly saving and the fix to
+  review — changing nothing myself.
+triggers: null
+notifications: null
+rules: null
 system_prompt_append: >-
   This is Datalayer's public demo of the Steward. No AWS account is
   connected here: do not call aws_cost_optimization_hub,
@@ -154,14 +163,17 @@ tags:
   - demo
   - aws
   - cost
+  # Clouder is a worker; its demo is a chat.
+  - "!remove worker"
 icon: cloud
 emoji: "☁️"
 # What a page that presents it shows beside its conversation: what its agent
 # says of itself, then what this demo is and where to go next.
 presentation: |
-  Reads your AWS account's cost recommendations, right-sizing findings and spend
-  with a read-only role, and recommends savings, each with the evidence it read,
-  the estimated monthly saving and the fix to review.
+  Every morning, reads your AWS account's cost recommendations, right-sizing
+  findings and spend with a read-only role, and recommends savings — each with
+  the evidence it read, the estimated monthly saving and the fix for you to
+  review. It changes nothing in the account.
 
   - Runs in your own Amazon Bedrock AgentCore, launched from Datalayer
   - Reads Cost Optimization Hub, Compute Optimizer and Cost Explorer with a read-only role
