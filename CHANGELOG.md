@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.18
+
+- Every agent of the demo category is a demo by name and id: `online-shop-demo` (Online Shop Demo, its address and company online-shop-demo.agent.datalayer.ai), `jupyter-output-presenter-demo`, `text-normalizer-demo`, `text-normalizer-no-codemode-demo` (Text Normalizer Demo (No Codemode)) and `web-researcher-codemode-demo` (Web Researcher Demo (Codemode)). Shopper Demo 0.0.17 buys from the Online Shop Demo.
+- No agent is named "<X> Agent": `checkpointer` (Checkpointer), `crawler` (Crawler), `github-maintainer` (GitHub Maintainer), `conversationalist` (Conversationalist, the neutral default that Decide extends), `hooks-reporter` (Hooks Reporter), `memory-keeper` (Memory Keeper), `project-manager` (Project Manager), `skill-runner` (Skill Runner), `weather-forecaster` (Weather Forecaster). The old ids are no alias: a spec naming one is refused.
+
 ## 0.5.17
 
 - Web Investigator Demo 0.0.2: it says it has no GitHub tools (its inherited prompt said it had some), and drops the github tag.
