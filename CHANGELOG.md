@@ -8,6 +8,12 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.21
+
+- The CLI group is `agent specs` (was `agent agentspecs`): the docs, and the header of every spec an example's `app.py` builds (`# Built from app.py by \`agent specs build\``). See <https://agentspecs.datalayer.tech>.
+- Web Investigator Demo says its UI as every demo does: the chat, after `"!replace"`.
+- Assistant: its skills are events and jokes.
+
 ## 0.5.20
 
 - Four Bedrock models, each by its US cross-region profile at AWS's US price: Amazon Ergo 1.0 (`bedrock:us.amazon.ergo-1.0`, $1.10 / $3.30 per million tokens) and Claude Haiku 5.5 (`bedrock:us.anthropic.claude-haiku-5-5`, $0.11 / $0.55, a 100,000-token window) offered; Z.AI GLM 5.4 (`bedrock:us.zai.glm-5.4`, Bedrock refuses the account) and Moonshot AI Kimi K3.1 (`bedrock:us.moonshotai.kimi-k3.1`, its price not confirmed) known and not offered. See <https://agentspecs.datalayer.tech/docs/agents/models>.
