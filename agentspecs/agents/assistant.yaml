@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Assistant
-# A minimal agent with no MCP servers or skills, and the decisions capability
+# A minimal agent with no MCP servers, two skills (events, jokes), and the decisions capability
 # (`decisions: jev:0.0.1`): typed questions asked of Jev through
 # datalayer-ai-inference, with the `decide` tool the capability brings.
 
@@ -12,7 +12,7 @@ name: Assistant
 description: >
   A simple conversational agent with one tool, decide: it asks Jev typed
   questions (yes or no with a probability, a choice, a score) through
-  datalayer-ai-inference. No MCP servers, no skills beyond events.
+  datalayer-ai-inference. No MCP servers; its skills are events and jokes.
 
 tags:
   - workflow
@@ -48,9 +48,10 @@ decider: jev:0.0.1
 # No MCP servers
 mcp_servers: []
 
-# No skills
+# Its skills: its events on Datalayer, and a joke on request.
 skills:
   - events:0.0.1
+  - jokes:0.0.1
 
 # Runtime tools
 backend_tools:
