@@ -14,10 +14,12 @@ from agentspecs.models import get_model
 AGENTS_DIR = Path(__file__).resolve().parent.parent / "agentspecs" / "agents"
 
 #: The chat models datalayer-ai-inference serves from the catalogue: the
-#: ones its catalogue marks available (`chat_models()`), as of 0.0.25.
+#: ones its catalogue marks available (`chat_models()`).
 AI_INFERENCE_CHAT_MODELS = {
     "bedrock:us.anthropic.claude-sonnet-5-5",
     "bedrock:us.anthropic.claude-sonnet-4-6",
+    "bedrock:us.anthropic.claude-haiku-5-5",
+    "bedrock:us.amazon.ergo-1.0",
     "alibaba:qwen-max",
 }
 
@@ -56,3 +58,18 @@ def test_every_enabled_agent_may_switch_to_what_ai_inference_serves():
     for name, agent in enabled:
         expected = AI_INFERENCE_CHAT_MODELS - {agent.get("model")}
         assert set(agent.get("model_additionals") or []) == expected, name
+
+
+def test_the_set_is_what_the_catalogue_offers_for_chat():
+    """The pinned set follows the catalogue: every available chat model of the
+    providers ai-inference serves (Bedrock, Alibaba), and nothing else."""
+    from agentspecs.models import AI_MODEL_CATALOGUE
+
+    offered = {
+        m.id
+        for m in AI_MODEL_CATALOGUE
+        if m.available
+        and m.provider in ("bedrock", "alibaba")
+        and ("chat" in m.capabilities or not m.capabilities)
+    }
+    assert offered == AI_INFERENCE_CHAT_MODELS
