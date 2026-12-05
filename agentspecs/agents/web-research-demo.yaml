@@ -40,6 +40,10 @@ system_prompt_append: >-
 # inherited (`null` resets it).
 memory: null
 
+# Its UI, said here as every demo says its own: the chat it inherits.
+ui:
+  - "!replace"
+  - plugin: chat
 tags:
   - "!remove github"
   - demo
