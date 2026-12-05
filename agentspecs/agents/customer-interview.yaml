@@ -1,4 +1,4 @@
-# Built from app.py by `agent agentspecs build`: the file is the source; edit it there.
+# Built from app.py by `agent specs build`: the file is the source; edit it there.
 # What its code decides; without the file, its agent answers:
 # agent:code start: opening (app.py:167)
 # agent:code message: reply (app.py:180)

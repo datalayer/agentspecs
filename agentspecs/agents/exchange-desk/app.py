@@ -17,7 +17,7 @@ order, ``ord_7Hk2``, keyed by the confirmed operation's ticket, so a retry
 is never a second exchange. Fake data, reset when Manzanita restarts.
 
 Its agent spec, ``exchange-desk.yaml`` beside this folder, is what
-``agent agentspecs build`` writes from this file; agent-runtimes' tests build it
+``agent specs build`` writes from this file; agent-runtimes' tests build it
 again and compare, so that the two never drift.
 
 What was verified, and how, is said in its spec (``tests.verified``), on its

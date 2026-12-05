@@ -286,7 +286,7 @@ class TestTeamsOfApplications:
         assert sales.display_name == "sales"
 
     def test_the_applications_validate(self):
-        """`agent agentspecs validate`, the checks it makes of the spec, for each member."""
+        """`agent specs validate`, the checks it makes of the spec, for each member."""
         from agentspecs.agents import AGENT_CATALOGUE, agent_problems
 
         team = get_team("sales-and-accounting")

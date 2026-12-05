@@ -9,7 +9,7 @@ learn; it answers each message through its agent inside a step; it saves an
 insight from a button, and gives a structured result when the interview ends.
 
 Its agent spec, ``customer-interview.yaml`` beside this folder, is what
-``agent agentspecs build`` writes from this file; agent-runtimes' tests build it
+``agent specs build`` writes from this file; agent-runtimes' tests build it
 again and compare, so that the two never drift.
 
 What was verified, and how, is said in its spec (``tests.verified``), on its
