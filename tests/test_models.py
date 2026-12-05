@@ -269,3 +269,24 @@ def test_fable_5_on_bedrock_is_known_and_not_offered():
     """Disabled, not deleted: Bedrock refuses every call of this account."""
     fable = get_model("bedrock:us.anthropic.claude-fable-5")
     assert fable is not None and fable.available is False and fable.default is False
+
+
+def test_ergo_glm_kimi_and_haiku_on_bedrock_name_their_us_profiles_and_aws_prices():
+    """Bedrock serves the four through inference profiles only: each id names
+    the US cross-region profile, priced at AWS's US geo rate. Ergo and Haiku
+    5.5 are offered; GLM 5.4 is not (Bedrock refuses the account), nor Kimi
+    K3.1 (its price is not confirmed)."""
+    expected = {
+        "bedrock:us.amazon.ergo-1.0": (True, 1.1, 3.3),
+        "bedrock:us.anthropic.claude-haiku-5-5": (True, 0.11, 0.55),
+        "bedrock:us.zai.glm-5.4": (False, 1.54, 4.84),
+        "bedrock:us.moonshotai.kimi-k3.1": (False, 4.4, 22.0),
+    }
+    for model_id, (available, input_price, output_price) in expected.items():
+        model = get_model(model_id)
+        assert model is not None, model_id
+        assert model.provider == "bedrock" and model.default is False, model_id
+        assert model.available is available, model_id
+        assert model.pricing.input_usd_per_million == input_price, model_id
+        assert model.pricing.output_usd_per_million == output_price, model_id
+        assert {"chat", "tools"} <= set(model.capabilities), model_id

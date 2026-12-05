@@ -72,7 +72,7 @@ Current YAML file counts:
 - Tools: 18
 - Frontend tools: 6
 - Env vars: 23
-- Models: 40
+- Models: 45
 - Model providers: 8
 - Memory backends: 4
 - Decisions: 1

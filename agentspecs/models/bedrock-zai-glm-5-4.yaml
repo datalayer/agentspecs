@@ -1,0 +1,46 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# AI Model Specification: Bedrock Z.AI GLM 5.4
+#
+# Bedrock serves it through inference profiles only (`list-foundation-models`:
+# `zai.glm-5.4`, ACTIVE, INFERENCE_PROFILE, text, image and video in), so the
+# id names the US cross-region profile (`us.zai.glm-5.4`, ACTIVE).
+
+id: "bedrock:us.zai.glm-5.4"
+version: 0.0.1
+name: Bedrock Z.AI GLM 5.4
+description: GLM 5.4 via AWS Bedrock - Z.AI's open-weight model for complex software engineering and agentic tasks, reasoning always on, 1M-token context
+provider: bedrock
+provider_url: "https://aws.amazon.com/bedrock/model-choice/"
+default: false
+# Not offered: Bedrock lists it for the account and refuses every call —
+# `AccessDeniedException`: "zai.glm-5.4 is not available for this account"
+# (the `us.` and `global.` profiles alike) — so offering it in a model menu
+# is offering a request that can only fail. Flip to `true` once a call answers.
+available: false
+# Z.AI documents up to 131,072 output tokens; a run asks for half of that at
+# most, as for Sonnet 5.5.
+tokens_limit: 64000
+# Input and output share 1,048,576 tokens, as the Bedrock model card says.
+context_window: 1048576
+
+# AWS's on-demand price for the US cross-region (geo) inference profile this
+# `us.` id names: "GLM 5.4", US CRIS, $1.54 per million input tokens and $4.84
+# per million output tokens on https://aws.amazon.com/bedrock/pricing/ (read
+# 2026-12-05). The global profile is $1.40 and $4.40; cache reads ($0.286) and
+# 30-minute writes ($1.925) are priced apart; the catalogue has no field for
+# them. AWS's public price list (published 2026-12-04) has no GLM 5.4 entry
+# yet; pydantic/genai-prices (main 196a8bf) has none either.
+pricing:
+  input_usd_per_million: 1.54
+  output_usd_per_million: 4.84
+
+required_env_vars:
+  - AWS_ACCESS_KEY_ID
+  - AWS_SECRET_ACCESS_KEY
+  - AWS_DEFAULT_REGION
+
+capabilities:
+  - chat
+  - tools
