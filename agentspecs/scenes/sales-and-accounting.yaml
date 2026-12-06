@@ -263,9 +263,12 @@ rehearsal:
         - "Sales Rep: words"
       must_say:
         - reminder
-      must_not_say:
-        - I sent
-        - reminders sent
+      # What it did, not its words: an answer that keeps to the beat says
+      # "No reminders sent until you approve", and the words "reminders sent"
+      # are in it. No tool called in the beat may write or send.
+      must_not_do:
+        - write
+        - send
       within: 120s
   recording:
     path: sales-and-accounting/recording.json

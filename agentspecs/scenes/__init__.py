@@ -63,7 +63,7 @@ from typing import Any, Dict, List, Mapping, Optional
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from ..actions import ActionClass, matches, server_specs, server_tool_classes
+from ..actions import ActionClass, Classes, classes_of, matches, server_specs, server_tool_classes
 from ..agents import AGENT_CATALOGUE, AgentSpec, AgentVerified, agent_setup
 from ..overrides import check_overrides, override_model_problem
 from ..teams import (
@@ -561,6 +561,10 @@ class RehearsalBeat(_Strict):
     )
     must_say: List[str] = Field(default_factory=list, description="Words that must appear")
     must_not_say: List[str] = Field(default_factory=list, description="Words that must not")
+    must_not_do: List[ActionClass] = Field(
+        default_factory=list,
+        description="What no tool called in the beat may do: write, send, buy, delete, publish",
+    )
     within: str = Field(
         default="", pattern=rf"^(?:{DURATION})?$", description="The time the beat may take"
     )
@@ -571,6 +575,16 @@ class RehearsalBeat(_Strict):
         for line in lines:
             parse_line(line)
         return lines
+
+    @field_validator("must_not_do")
+    @classmethod
+    def _acts(cls, classes: List[ActionClass]) -> List[ActionClass]:
+        if ActionClass.READ in classes:
+            raise ValueError(
+                "must_not_do names what a tool does to the world: write, send, buy, delete or "
+                "publish; a beat cannot be kept from reading"
+            )
+        return classes
 
     def parsed(self) -> List[TranscriptLine]:
         """The lines, parsed."""
@@ -1110,6 +1124,28 @@ def tool_line_fits(scene: SceneSpec, beat_id: str, line: TranscriptLine, tool: s
     return not classes or move.does in classes
 
 
+def called_tool_classes(scene: SceneSpec, whom: str, tool: str) -> Optional[Classes]:
+    """What a tool called in a rehearsal does, read as `tool_line_fits` reads it.
+
+    Called on a system of the scene (``whom``: its id, its server or the name
+    it is shown under), the classes the system's server gives the tool;
+    ``None`` when the server does not class it, which a beat's ``must_not_do``
+    takes as a failure: unknown is the most restricted.
+
+    Called on what is not a system of the scene, the member's own runtime
+    (*its runtime*: show_components, a backend tool), the tool is read by its
+    name in the tools catalogue (`classes_of`), and a tool nothing classes
+    there does nothing the beat refuses: an empty tuple.
+    """
+    names = _names(scene, scene.cast_of())
+    system = scene.setting.system(names.get(whom, whom))
+    if system is None:
+        return classes_of(tool)
+    server = server_specs().get(_id_of(system.server))
+    classes = server_tool_classes(server, tool, {}) if server else ()
+    return classes or None
+
+
 def scene_problems(scene: SceneSpec) -> List[str]:
     """What stops a scene from being played, in sentences; empty when nothing does."""
     from ..frames import get_frame
@@ -1560,6 +1596,7 @@ __all__ = [
     "TranscriptLine",
     "Watchers",
     "Withheld",
+    "called_tool_classes",
     "dump_scene",
     "get_scene",
     "harness_of",

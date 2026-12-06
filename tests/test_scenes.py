@@ -975,6 +975,53 @@ def test_a_rehearsal_tool_line_fits_only_tools_of_its_move_s_class() -> None:
         assert not tool_line_fits(scene, beat, line, "search_earth_datasets")
 
 
+def test_payment_reminders_refuses_what_a_tool_does_not_its_words() -> None:
+    """payment-reminders fails on a write or a send called, not on the words of its answer."""
+    scene = get_scene("sales-and-accounting")
+    assert scene is not None
+    [rehearsed] = [item for item in scene.rehearsal.beats if item.beat == "payment-reminders"]
+    assert rehearsed.must_not_do == [ActionClass.WRITE, ActionClass.SEND]
+    assert rehearsed.must_not_say == []
+    assert rehearsed.must_say == ["reminder"]
+    # Written as the file says it: plain words, not the enum.
+    [dumped] = [
+        beat
+        for beat in dump_scene(scene)["rehearsal"]["beats"]
+        if beat["beat"] == "payment-reminders"
+    ]
+    assert dumped["must_not_do"] == ["write", "send"]
+
+
+def test_must_not_do_names_action_classes_and_never_read() -> None:
+    """must_not_do takes the classes that act; a word that is not one, or `read`, is refused."""
+    for wrong in (["mail"], ["read"]):
+        rehearsal = raw("sales-and-accounting")["rehearsal"]
+        rehearsal["beats"][0]["must_not_do"] = wrong
+        with pytest.raises(SceneError):
+            parse_scene({**raw("sales-and-accounting"), "rehearsal": rehearsal})
+
+
+def test_called_tool_classes_reads_the_system_s_server_then_the_catalogue() -> None:
+    """A tool called on a system is classed by its server; elsewhere by the tools catalogue."""
+    from agentspecs.scenes import called_tool_classes
+
+    scene = get_scene("sales-and-accounting")
+    assert scene is not None
+    # By the name the audience reads, the id or the server: Odoo's books.
+    for whom in ("Odoo", "odoo", "odoo-accounting:0.0.1"):
+        assert called_tool_classes(scene, whom, "odoo_accounting_aged_balance") == (
+            ActionClass.READ,
+        )
+        assert called_tool_classes(scene, whom, "odoo_accounting_post_invoice") == (
+            ActionClass.WRITE,
+        )
+    # A tool the server does not class is unknown: None, which a beat refuses.
+    assert called_tool_classes(scene, "Odoo", "odoo_accounting_send_reminders") is None
+    # The member's own runtime: by its name in the tools catalogue, nothing when unclassed.
+    assert called_tool_classes(scene, "its runtime", "show_components") == ()
+    assert called_tool_classes(scene, "its runtime", "runtime-send-mail") == (ActionClass.SEND,)
+
+
 def test_a_tool_line_whose_pattern_names_no_tool_of_its_move_s_class_is_refused() -> None:
     """A pattern under `does: read` that names no read of the system is a problem, in a sentence."""
     rehearsal = raw("sales-and-accounting")["rehearsal"]

@@ -114,6 +114,14 @@
           "title": "Lines",
           "type": "array"
         },
+        "must_not_do": {
+          "description": "What no tool called in the beat may do: write, send, buy, delete, publish",
+          "items": {
+            "$ref": "#/$defs/ActionClass"
+          },
+          "title": "Must Not Do",
+          "type": "array"
+        },
         "must_not_say": {
           "description": "Words that must not",
           "items": {

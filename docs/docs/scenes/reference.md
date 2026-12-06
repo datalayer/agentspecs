@@ -417,6 +417,7 @@ What a beat's transcript must look like.
 | `lines` | list of text | The shape, in order: `Sales → Accounting`, `Accounting → Odoo: odoo_accounting_*`, `Accounting: a table` | — |
 | `must_say` | list of text | Words that must appear | — |
 | `must_not_say` | list of text | Words that must not | — |
+| `must_not_do` | list of [ActionClass](#actionclass) | What no tool called in the beat may do: write, send, buy, delete, publish | — |
 | `within` | text | The time the beat may take | empty |
 
 ### SceneActor
