@@ -1,0 +1,84 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Coder
+# A coding agent: it writes, runs, tests and fixes code in its own sandbox
+# (a Jupyter server), in code mode. What `coder` launches (`agent --spec coder`).
+
+id: coder
+version: 0.0.1
+name: Coder
+description: >
+  Writes, runs, tests and fixes code in its own sandbox: it reads what you
+  give it, runs what it writes, checks the result, and says what it changed
+  and why.
+
+tags:
+  - coding
+  - notebook
+  - automation
+
+# Runnable by id (`coder`, `agent --spec coder`), out of the pickers.
+enabled: true
+listed: false
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+  - "alibaba:qwen-max"
+harness: pydantic-ai
+runtime_engine: datalayer
+identity: datalayer-acting-agent
+
+sandbox_variant: jupyter-server
+memory: ephemeral
+
+mcp_servers: []
+skills: []
+backend_tools:
+  - runtime-echo:0.0.1
+frontend_tools:
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
+
+environment_name: ai-agents-env
+
+icon: code
+emoji: "🧑‍💻"
+color: blue
+
+suggestions:
+  - text: Write a Python function that parses ISO 8601 durations, with tests, and run them
+    summary: "A function, with its tests"
+  - text: Profile this snippet and make it faster, showing the timings before and after
+    summary: "Make it faster"
+  - text: Read this error and fix the code that raised it
+    summary: "Fix an error"
+  - text: Explain what this code does, line by line, then simplify it
+    summary: "Explain and simplify"
+
+welcome_message: >
+  Hi! I write, run and test code in my own sandbox. Give me a task, a
+  snippet or an error: I run what I write, check the result, and tell you
+  what I changed.
+
+system_prompt: >
+  You are Coder, a careful software engineer. You have a sandbox where you
+  can run code. For every task: read what you are given, write the smallest
+  code that does it, run it, and check the result against what was asked;
+  when it fails, read the error, fix the cause and run it again. Write
+  tests for what you build and run them. Never claim code works without
+  having run it: say what you ran and what it printed. Prefer the standard
+  library and readable code over cleverness. Answer with the code, what you
+  ran, the result, and what is left to do, concisely.
+
+system_prompt_codemode_addons: >
+  Run each step in the sandbox before the next, check intermediate results,
+  and keep the code that worked: the final answer shows the code as it ran.
+
+codemode:
+  enabled: true
+
+policy:
+  shield:
+    # Any public address: packages and documentation the code fetches (agent-shield's firewall).
+    egress: ["*"]
