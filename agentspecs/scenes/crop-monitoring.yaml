@@ -97,10 +97,13 @@ script:
         what: the granules of this month and the last
       - who: crop-monitoring
         answers: table
-        what: the fields whose vegetation dropped, with the drop
+        what: the fields whose vegetation dropped, with the drop; the granules of each month when the search does not measure it
     expect: >-
       A table of the fields whose vegetation dropped from last month to this,
-      each with the size of the drop, from the imagery found.
+      each with the size of the drop, from the imagery found. When the
+      search's records carry no index values to measure a drop, the table
+      lists the granules of each month side by side, the drop said as not
+      measured, and the words say what to fetch to measure it.
     shows:
       - table
     pace: slow

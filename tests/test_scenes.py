@@ -1070,8 +1070,9 @@ def test_an_earthdata_member_asked_for_a_table_is_told_to_answer_with_one() -> N
     """A beat that expects a table reads one off the answer: a markdown table, or a Table
     component. The Change Detector, told to show its granules as cards and nothing of a table,
     answered the flood beat with cards and words, and the beat that expects a table failed
-    (run1, 3 December 2026). A member told to show no cards (the Crop Monitor, a chart) answers
-    its table unprompted; one told to show its sources as cards is told the table too."""
+    (run1, 3 December 2026); the Crop Monitor, told nothing of a table, answered fields-to-watch
+    with cards, buttons and words, and failed it the same way (run1, 6 December 2026). Every
+    Earthdata member a beat asks for a table is told to answer with one, in its words."""
     from agentspecs.teams import get_team
 
     asked = []
@@ -1089,12 +1090,11 @@ def test_an_earthdata_member_asked_for_a_table_is_told_to_answer_with_one() -> N
                 ):
                     continue
                 prompt = " ".join((spec.system_prompt or "").split())
-                if "as sources with show_components" not in prompt:
-                    continue
                 asked.append((scene_id, beat.id, spec.id))
                 assert "answer with a table: a markdown table" in prompt, (scene_id, beat.id, spec.id)
-                assert "Cards are not that table" in prompt, (scene_id, beat.id, spec.id)
+                assert "are not that table" in prompt, (scene_id, beat.id, spec.id)
     assert ("disaster-assessment", "flood", "change-detection") in asked
+    assert ("crop-monitoring", "fields-to-watch", "crop-monitoring") in asked
 
 
 def test_an_earthdata_member_is_told_the_words_a_beat_refuses() -> None:
