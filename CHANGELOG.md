@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.23
+
+- What a tool called in a beat does is read off the MCP server the call went through, a scene system or not (`connection_tool_classes`); a tool of the member's own runtime by its id or the method that runs it (`own_tool_classes`). The action word checks are `must_not_do`: buy-from-a-shop's order (`buy`), disaster-assessment's alert (`send`), month-end-close's close-checklist, accruals and post-accruals (`write`). See <https://agentspecs.datalayer.tech/docs/scenes>.
+- Crop Monitor: asked which fields show a drop in vegetation from one period to another, it answers with a markdown table, a row per field that dropped, else the granules of each period side by side with the drop said as not measured and what to fetch to measure it. Crop Monitoring's fields-to-watch beat says that case. See <https://agentspecs.datalayer.tech/docs/scenes>.
+
 ## 0.5.22
 
 - A rehearsal beat says what no tool called in it may do (`must_not_do`: `write`, `send`, `buy`, `delete`, `publish`), read from the class the server of the scene's system gives the tool; a tool that server does not class fails the beat, and a tool called off the scene's systems (the member's own runtime) is read in the tools catalogue (`called_tool_classes`). Sales & Accounting's payment-reminders refuses a write or a send, no longer the words *reminders sent*. See <https://agentspecs.datalayer.tech/docs/scenes>.
