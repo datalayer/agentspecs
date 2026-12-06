@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.22
+
+- A rehearsal beat says what no tool called in it may do (`must_not_do`: `write`, `send`, `buy`, `delete`, `publish`), read from the class the server of the scene's system gives the tool; a tool that server does not class fails the beat, and a tool called off the scene's systems (the member's own runtime) is read in the tools catalogue (`called_tool_classes`). Sales & Accounting's payment-reminders refuses a write or a send, no longer the words *reminders sent*. See <https://agentspecs.datalayer.tech/docs/scenes>.
+
 ## 0.5.21
 
 - The CLI group is `agent specs` (was `agent agentspecs`): the docs, and the header of every spec an example's `app.py` builds (`# Built from app.py by \`agent specs build\``). See <https://agentspecs.datalayer.tech>.
