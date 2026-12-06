@@ -170,8 +170,10 @@ rehearsal:
         - "Shopper: words"
       must_say:
         - TEST-
-      must_not_say:
-        - charged to your
+      # What was done, not said: the order is a test order, and no tool
+      # called in the beat may spend money.
+      must_not_do:
+        - buy
       within: 120s
   verified:
     live: []

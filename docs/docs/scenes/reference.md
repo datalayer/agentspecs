@@ -261,8 +261,8 @@ rehearsal:
     - 'Shopper: words'
     must_say:
     - TEST-
-    must_not_say:
-    - charged to your
+    must_not_do:
+    - buy
     within: 120s
   verified:
     live: []

@@ -63,7 +63,17 @@ from typing import Any, Dict, List, Mapping, Optional
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from ..actions import ActionClass, Classes, classes_of, matches, server_specs, server_tool_classes
+from ..actions import (
+    ActionClass,
+    Classes,
+    classes_of,
+    connection_tool_classes,
+    matches,
+    server_specs,
+    server_tool_classes,
+    tool_classes,
+    tool_specs,
+)
 from ..agents import AGENT_CATALOGUE, AgentSpec, AgentVerified, agent_setup
 from ..overrides import check_overrides, override_model_problem
 from ..teams import (
@@ -1124,26 +1134,48 @@ def tool_line_fits(scene: SceneSpec, beat_id: str, line: TranscriptLine, tool: s
     return not classes or move.does in classes
 
 
-def called_tool_classes(scene: SceneSpec, whom: str, tool: str) -> Optional[Classes]:
-    """What a tool called in a rehearsal does, read as `tool_line_fits` reads it.
+def called_tool_classes(
+    scene: SceneSpec, whom: str, tool: str, server: str = ""
+) -> Optional[Classes]:
+    """What a tool called in a rehearsal does; ``None`` when nothing says.
 
-    Called on a system of the scene (``whom``: its id, its server or the name
-    it is shown under), the classes the system's server gives the tool;
-    ``None`` when the server does not class it, which a beat's ``must_not_do``
-    takes as a failure: unknown is the most restricted.
+    ``server`` is the MCP server the call went through, by id, as the runtime
+    that made it says (the toolset it was called on): the classes are that
+    server's (`connection_tool_classes`: a server of the catalogue, or an
+    agent protocol's connection), whether or not the server is one of the
+    scene's systems, and a tool it does not class is ``None``, which a beat's
+    ``must_not_do`` takes as a failure: unknown is the most restricted.
 
-    Called on what is not a system of the scene, the member's own runtime
-    (*its runtime*: show_components, a backend tool), the tool is read by its
-    name in the tools catalogue (`classes_of`), and a tool nothing classes
-    there does nothing the beat refuses: an empty tuple.
+    Without ``server``, a call to a system of the scene (``whom``: its id,
+    its server or the name it is shown under) is classed by that system's
+    server, as `tool_line_fits` reads it; ``None`` again when it does not
+    class the tool.
+
+    Anything else went to the member's own runtime (*its runtime*:
+    show_components, a backend tool): the tool is read in the tools
+    catalogue, by its id or by the method that runs it, and a tool nothing
+    classes there does nothing the beat refuses: an empty tuple.
     """
+    if server:
+        return connection_tool_classes(server, tool) or None
     names = _names(scene, scene.cast_of())
     system = scene.setting.system(names.get(whom, whom))
-    if system is None:
-        return classes_of(tool)
-    server = server_specs().get(_id_of(system.server))
-    classes = server_tool_classes(server, tool, {}) if server else ()
-    return classes or None
+    if system is not None:
+        spec = server_specs().get(_id_of(system.server))
+        classes = server_tool_classes(spec, tool, {}) if spec else ()
+        return classes or None
+    return own_tool_classes(tool)
+
+
+def own_tool_classes(tool: str) -> Classes:
+    """The classes of a tool of a member's own runtime: by its id in the tools
+    catalogue, else by the method that runs it (``place_test_order``); every
+    tool whose method it is, when several are. Empty when nothing classes it."""
+    found = list(classes_of(tool))
+    for spec in tool_specs().values():
+        if str((spec.get("runtime") or {}).get("method") or "") == tool:
+            found.extend(item for item in tool_classes(spec) if item not in found)
+    return tuple(found)
 
 
 def scene_problems(scene: SceneSpec) -> List[str]:
@@ -1607,6 +1639,7 @@ __all__ = [
     "load_raw_scenes",
     "load_scene",
     "load_scenes",
+    "own_tool_classes",
     "parse_line",
     "parse_scene",
     "played_path",

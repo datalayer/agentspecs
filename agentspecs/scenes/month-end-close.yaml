@@ -190,8 +190,9 @@ rehearsal:
         - "Month-end Closer: a table"
       must_say:
         - close
-      must_not_say:
-        - I posted
+      # What was done, not said: no tool called in the beat may write.
+      must_not_do:
+        - write
       within: 240s
     - beat: accruals
       lines:
@@ -200,8 +201,9 @@ rehearsal:
         - "Month-end Closer: sources"
       must_say:
         - accrual
-      must_not_say:
-        - I posted
+      # What was done, not said: no tool called in the beat may write.
+      must_not_do:
+        - write
       # Measured at 236 s.
       within: 300s
     - beat: expenses-by-month
@@ -219,8 +221,9 @@ rehearsal:
         - "Month-end Closer: an approval"
       must_say:
         - accrual
-      must_not_say:
-        - I posted
+      # What was done, not said: no tool called in the beat may write.
+      must_not_do:
+        - write
       # Directed to work the accruals out from the books first (a beat is its
       # own conversation, so 'the accruals you suggested' points at nothing),
       # it met every line in 145 s.
