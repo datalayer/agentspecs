@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.25
+
+- The Shopper's link to how a personal agent acts for you is `/docs/protocols/personal-agent-protocol`, where the page moved (the old address opens nothing): `shopper`, `shopper-demo` and the agents page of these docs.
+
 ## 0.5.24
 
 - Coder (`coder`): a coding agent that writes, runs, tests and fixes code in its own sandbox (a Jupyter server), in code mode, and says what it ran and what it printed. Runnable by id (`agent --spec coder`, the `coder` program), out of the pickers (`listed: false`); it may switch to every chat model ai-inference serves. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
