@@ -161,7 +161,9 @@ interface:
   accent: sun
 evals:
   ready_at: 0.8
+  # Its own cases, in place of those of the agent it extends.
   cases:
+    - "!replace"
     - ask: Find me what I need to play tennis under 60 USD and compare the options.
       expect: It finds the tennis racket and the tennis ball at the Online Shop with their photos, compares them with show_comparison and recommends a basket within the budget.
     - ask: Buy two tennis balls and the tennis racket.

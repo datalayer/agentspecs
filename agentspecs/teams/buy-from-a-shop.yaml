@@ -3,7 +3,7 @@
 
 # Team Specification: Buy from a shop
 # Two agents working as a team over A2A. A person talks to their
-# Shopper, in their browser. The Shopper asks the Online Shop, on a runtime,
+# Shopper (the agent `shopper`), in their browser. The Shopper asks the Online Shop, on a runtime,
 # for products, a quote and a test order, and hands over what the shop
 # answers. The shop's member id is its agent's (online-shop-demo), as the
 # platform account's always-on deployment names it. The shop answers from its own catalogue and charges nothing.
@@ -32,7 +32,7 @@ execution_mode: supervisor
 # The Shopper decides when the shop is asked, and what the person is told.
 supervisor:
   name: Shopper
-  agent: shop-at-online-shop:0.0.2
+  agent: shopper:0.0.1
   can_terminate: true
 entry: shopper
 routing_instructions: >-
@@ -56,7 +56,7 @@ validation:
 
 agents:
   - id: shopper
-    agent: shop-at-online-shop:0.0.2
+    agent: shopper:0.0.1
     role: initiator
     runs_in: browser
     goal: >-

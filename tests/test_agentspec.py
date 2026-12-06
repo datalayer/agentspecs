@@ -953,7 +953,6 @@ EXAMPLES = {
     "deck-maker": AgentKind.CHAT,
     "player": AgentKind.CHAT,
     "sheet-maker": AgentKind.CHAT,
-    "shop-at-online-shop": AgentKind.CHAT,
     # The home page's live demos: chats on
     # example data that a visitor signed out may talk to, each its agent's variant.
     "marketer-demo": AgentKind.CHAT,

@@ -1,5 +1,5 @@
 {
-  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the six that shared an id with an agent were folded into it, a version over both). `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
+  "description": "Ids of the retired application (agent.app/v1) and Cog catalogues and the agent each is now, for migrating stored specs and references. `apps`: every former application id, its agent id and version now (the seven that shared an id with an agent were folded into it, a version over both). `cogs`: every former Cog id and the agent it extended, which its dependents extend now, with the Frames it carried (now each dependent's `context`).",
   "apps": {
     "accounting": {
       "id": "accounting",
@@ -128,8 +128,9 @@
       "version": "0.0.2"
     },
     "shopper": {
-      "id": "shop-at-online-shop",
-      "version": "0.0.2"
+      "id": "shopper",
+      "version": "0.0.1",
+      "folded": true
     },
     "shopping-desk": {
       "id": "shopping-desk",

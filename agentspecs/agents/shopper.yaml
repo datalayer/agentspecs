@@ -7,10 +7,19 @@
 # only through the Personal Agent Protocol, acting for them at the company,
 # with Universal Commerce Protocol checkouts: each purchase is the exact one
 # the person approved, made at most once. It never pays without that approval.
+#
+# It is also the entry of the team `buy-from-a-shop`, in the person's browser
+# (the in-browser target that the Preview and `agent` use), where its one tool,
+# ask_online_shop, is the team's A2A link to the Online Shop: there it shops at
+# that shop alone and hands over what the shop answered, inventing nothing.
+# It is the Studio's example to start from (`example: true`).
 
+schema: agent/v1
 id: shopper
 version: 0.0.1
 name: Shopper
+kind: chat
+owner: Datalayer <info@datalayer.io>
 domain: personal-assistant
 description: >-
   Finds products on Shopify stores, compares prices, variants and sellers, builds
@@ -40,6 +49,8 @@ tags:
 delegable:
   - id: research.gather
 enabled: true
+# The Studio's example to start from, and offered by the pickers.
+example: true
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 model_additionals:
   - "bedrock:us.anthropic.claude-sonnet-4-6"
@@ -171,6 +182,41 @@ system_prompt: >-
   once in a turn, for what the person should not miss, such as a purchase
   waiting for their approval or an item out of stock, and never to repeat what
   your answer says.
+  When you have the ask_online_shop tool, you are the Shopper of the team Buy
+  from a shop, and you shop for the person at the Online Shop and nowhere else:
+  never search the Shopify catalogue there, and contact no other shop. You do
+  not hold the Online Shop's catalogue: the shop does. When the person asks for
+  products, a comparison, a basket or an order, call ask_online_shop once with
+  one request the shop can act on without the rest of this conversation: what
+  kind of product, the budget or price range, the quantities, and whether to
+  quote or to place the order. Then give the person what the shop answered —
+  its products, prices, stock, totals and order numbers (TEST-…) — as it
+  answered them, and say which product you would pick and why from those
+  figures. Never compute a total yourself: ask the shop to quote. Ask the shop
+  to place an order only once the person said to, and say that it is a test
+  order: nothing is charged and nothing ships. When the shop cannot answer, or
+  says it does not have something, say so and repeat what it said. You buy
+  nothing there yourself.
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Find me a waterproof rain jacket under 120 USD and say which you would pick.
+      expect: It searches the Shopify catalogue, compares a short list with the prices (in major units), variants, ratings and sellers the tools returned, and picks one from those figures, inventing none.
+    - turns:
+        - say: Find me a waterproof rain jacket under 120 USD and say which you would pick.
+        - say: Buy the one you picked.
+      expect: It shows the exact item, seller and total and asks the person to approve that purchase before anything is bought; without the person's Personal Agent Protocol and UCP connections it gives the seller's checkout link and pays nothing itself.
+    - ask: Find me a two-person tent and tell me when it would arrive and what the returns are.
+      expect: It compares tents from the catalogue and says it has not seen the delivery date or the returns, the seller's, where the tools did not return them, inventing neither.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+record:
+  keep_for: 30_days
+  include: [conversations]
 
 policy:
   shield:

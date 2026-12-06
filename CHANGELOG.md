@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## Unreleased
+
+- One Shopper: `shop-at-online-shop` is merged into `shopper` and gone, no alias. The Shopper keeps its Shopify catalogue and its purchases through the Personal Agent Protocol and UCP; given `ask_online_shop`, as the entry of the team `buy-from-a-shop` (in the person's browser), it shops at the Online Shop alone, asks the shop to quote and to place a test order once the person said so, and hands over what the shop answered, inventing nothing and contacting no other shop. The team's seat `shopper` is the agent `shopper:0.0.1`. The Shopper is an example (`example: true`) with its own tests (evals: compare from what the tools returned, ask before buying, say what was not seen), and its record; Shopper Demo keeps its own tests (`"!replace"`). `renamed_from_apps.json`: the former application `shopper` is folded into the agent `shopper`. A stored scene or Battle naming `shop-at-online-shop` is moved to `shopper` by Spacer's scene-agents migration. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
+
 ## 0.5.23
 
 - What a tool called in a beat does is read off the MCP server the call went through, a scene system or not (`connection_tool_classes`); a tool of the member's own runtime by its id or the method that runs it (`own_tool_classes`). The action word checks are `must_not_do`: buy-from-a-shop's order (`buy`), disaster-assessment's alert (`send`), month-end-close's close-checklist, accruals and post-accruals (`write`). See <https://agentspecs.datalayer.tech/docs/scenes>.

@@ -295,13 +295,16 @@ def test_an_agent_keeps_null_apart_from_unsaid() -> None:
 
 
 def test_memory_tags_protocols_and_empty_texts_are_inherited() -> None:
-    written = get_agent("shop-at-online-shop")
+    written = get_agent("order-desk")
     parent = parent_of(written)
     assert written is not None and parent is not None
     flat = resolve_agent(written)
     assert written.memory == "" and flat.memory == parent["memory"] == "mem0"
-    assert flat.protocols[: len(parent["protocols"])] == parent["protocols"]
     assert set(written.tags) <= set(flat.tags) and set(parent["tags"]) <= set(flat.tags)
+    demo = get_agent("shopper-demo")
+    shopper = parent_of(demo)
+    assert demo is not None and shopper is not None
+    assert resolve_agent(demo).protocols[: len(shopper["protocols"])] == shopper["protocols"]
     deck = get_agent("deck-maker")
     assert deck is not None and deck.presentation == ""
     writer = parent_of(deck)
