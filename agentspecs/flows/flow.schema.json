@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "FlowEdge": {
+      "additionalProperties": false,
+      "description": "The output of ``source`` is an input of ``target``.",
+      "properties": {
+        "source": {
+          "description": "The node whose output is given",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "description": "The node it is given to",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "FlowEdge",
+      "type": "object"
+    },
+    "FlowNode": {
+      "additionalProperties": false,
+      "description": "One agent of the flow and what it is asked.",
+      "properties": {
+        "agentspec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          ],
+          "description": "The agent it runs: a catalogue agentspec ('<id>' or '<id>:<version>'), the uid (ULID) of one of the person's agents, or an agentspec of its own that `extends` one of them and overrides or adds fields",
+          "title": "Agentspec"
+        },
+        "id": {
+          "description": "The node's id, unique in the flow (e.g. 'research')",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "description": "What the node is called on the canvas",
+          "title": "Label",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where it is drawn"
+        },
+        "prompt": {
+          "default": "",
+          "description": "What the agent is asked; the outputs of its upstream agents follow it",
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "agentspec"
+      ],
+      "title": "FlowNode",
+      "type": "object"
+    },
+    "FlowPosition": {
+      "additionalProperties": false,
+      "description": "Where the node is drawn on the canvas; nothing a run reads.",
+      "properties": {
+        "x": {
+          "description": "Horizontal position on the canvas",
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "description": "Vertical position on the canvas",
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "FlowPosition",
+      "type": "object"
+    }
+  },
+  "$id": "https://agentspecs.datalayer.tech/schemas/flow.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A flow of the catalogue: a :class:`Flow`, with an id, a version, and how a gallery draws it.",
+  "properties": {
+    "description": {
+      "default": "",
+      "description": "What the flow does",
+      "title": "Description",
+      "type": "string"
+    },
+    "edges": {
+      "description": "Whose output goes to whom",
+      "items": {
+        "$ref": "#/$defs/FlowEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "emoji": {
+      "default": "\ud83d\udd17",
+      "description": "Emoji representation",
+      "title": "Emoji",
+      "type": "string"
+    },
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "icon": {
+      "default": "git-merge",
+      "description": "Icon identifier",
+      "title": "Icon",
+      "type": "string"
+    },
+    "id": {
+      "description": "Unique flow identifier (e.g. 'research-to-report')",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "description": "Display name",
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "nodes": {
+      "description": "The agents of the flow",
+      "items": {
+        "$ref": "#/$defs/FlowNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "pattern": {
+      "default": "sequential",
+      "description": "The shape it illustrates: sequential, fan-out-fan-in, diamond, critic",
+      "title": "Pattern",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Categorization tags",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "version": {
+      "default": "0.0.1",
+      "description": "Flow spec version",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "id"
+  ],
+  "title": "Flow",
+  "type": "object"
+}

@@ -1,0 +1,47 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Flow Specification: Research to Report
+# A sequential pipeline: each agent transforms what the one before it gave.
+
+id: research-to-report
+version: 0.0.1
+name: Research to Report
+description: >-
+  Researches a topic on the web, summarizes what was found, and writes the
+  report: three agents in a row, each given the output of the one before it.
+tags:
+  - example
+  - flow
+  - research
+enabled: true
+pattern: sequential
+icon: git-commit
+emoji: "📝"
+
+nodes:
+  - id: research
+    agentspec: web-researcher:0.0.1
+    label: Research
+    prompt: >-
+      Research the state of open-source AI agent frameworks this month: the
+      projects, their releases, and what changed. Cite every source.
+    position: { x: 0, y: 0 }
+  - id: summarize
+    agentspec: summarize-documents:0.0.2
+    label: Summarize
+    prompt: >-
+      Summarize the research below in an executive summary and five key
+      findings, each with its source.
+    position: { x: 0, y: 140 }
+  - id: write
+    agentspec: document-writer:0.0.1
+    label: Write the report
+    prompt: >-
+      Write a two-page report from the summary below: a title, the executive
+      summary, the findings, and the sources.
+    position: { x: 0, y: 280 }
+
+edges:
+  - { source: research, target: summarize }
+  - { source: summarize, target: write }

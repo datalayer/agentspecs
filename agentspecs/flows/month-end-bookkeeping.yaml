@@ -1,0 +1,105 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Flow Specification: Month-end Bookkeeping
+# Accounting across the tools a company keeps its books in: the bank (Mercury),
+# the ledger (Xero), the ERP's books (Odoo), then reconciliation, the expense
+# audit and the close.
+
+id: month-end-bookkeeping
+version: 0.0.1
+name: Month-end Bookkeeping
+description: >-
+  Closes last month's books across Mercury, Xero and Odoo: the bank, the
+  ledger and the ERP's books are read together; the reconciler matches them
+  and the expense auditor checks the spending; the close agent is given both
+  and prepares the close for a person to approve. Nothing is posted or paid
+  without approval.
+tags:
+  - example
+  - flow
+  - accounting
+  - bookkeeping
+  - mercury
+  - xero
+  - odoo
+enabled: true
+pattern: fan-out-fan-in
+icon: book
+emoji: "📒"
+
+nodes:
+  - id: bank
+    agentspec: mercury-bookkeeper:0.0.1
+    label: Bank (Mercury)
+    prompt: >-
+      List last month's Mercury transactions and each account's opening and
+      closing balance, with a proposed category for every transaction.
+    position: { x: -300, y: 0 }
+  - id: ledger
+    agentspec: xero-bookkeeper:0.0.1
+    label: Ledger (Xero)
+    prompt: >-
+      List last month's Xero bank transactions, sales invoices and bills,
+      with the balance of each bank account in the ledger.
+    position: { x: 0, y: 0 }
+  - id: erp
+    agentspec: accounting:0.0.3
+    label: ERP books (Odoo)
+    prompt: >-
+      Give last month's trial balance and the journal entries of the bank
+      journals from Odoo.
+    position: { x: 300, y: 0 }
+  - id: reconcile
+    # Overrides its servers: the reconciler reads Odoo and Xero, and writes neither.
+    agentspec:
+      extends: bank-reconciliation:0.0.1
+      mcp_servers:
+        - "!replace"
+        - server: odoo-accounting:0.0.1
+          access: read
+          as: owner
+        - server: xero:0.0.1
+          access: read
+          as: owner
+      system_prompt_append: >-
+        In this flow you only read: you are given the bank, the Xero ledger and
+        the Odoo books, and you answer with the matches and the exceptions.
+        Post nothing; the close agent proposes the entries.
+    label: Reconcile
+    prompt: >-
+      Reconcile the bank transactions with the Xero ledger and the Odoo books
+      below: match each transaction, and list the exceptions — unmatched,
+      duplicated or with a different amount — with what to do about each.
+    position: { x: -150, y: 180 }
+  - id: expenses
+    agentspec: expense-audit:0.0.2
+    label: Audit expenses
+    prompt: >-
+      Audit last month's spending from the bank transactions below: flag the
+      expenses without a receipt, out of policy, or miscategorized.
+    position: { x: -450, y: 180 }
+  - id: close
+    # Extends the close agent with the Belgian finance tools, for the VAT checks.
+    agentspec:
+      extends: month-end-close:0.0.4
+      mcp_servers:
+        - belgium-minfin:0.0.1
+      system_prompt_append: >-
+        Before the close, check the VAT number of every counterparty the
+        entries name with the belgium-minfin tools, and list those that do not
+        check out.
+    label: Close the month
+    prompt: >-
+      Prepare last month's close from the reconciliation and the expense audit
+      below: the entries to post, the exceptions to resolve, and the checklist,
+      each for a person to approve.
+    position: { x: -300, y: 360 }
+
+edges:
+  - { source: bank, target: reconcile }
+  - { source: ledger, target: reconcile }
+  - { source: erp, target: reconcile }
+  - { source: bank, target: expenses }
+  - { source: reconcile, target: close }
+  - { source: expenses, target: close }

@@ -1,0 +1,46 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Flow Specification: Analysis with a Critic
+# A producer, a critic, and a final agent given both the draft and the critique.
+
+id: analysis-with-critic
+version: 0.0.1
+name: Analysis with a Critic
+description: >-
+  An analyst drafts, a critic checks the draft's claims, and the formatter is
+  given both — the draft and the critique — to answer with the corrected result.
+tags:
+  - example
+  - flow
+  - analysis
+enabled: true
+pattern: critic
+icon: checklist
+emoji: "🔍"
+
+nodes:
+  - id: draft
+    agentspec: data-analyst:0.0.2
+    label: Draft
+    prompt: Analyze last quarter's churn by customer segment and draw conclusions.
+    position: { x: 0, y: 0 }
+  - id: critique
+    agentspec: analysis-critic:0.0.1
+    label: Critique
+    prompt: >-
+      Check the analysis below: which claims the data does not support, which
+      steps are wrong, and what is missing.
+    position: { x: 220, y: 140 }
+  - id: final
+    agentspec: output-formatter:0.0.1
+    label: Final answer
+    prompt: >-
+      Answer with the analysis corrected by the critique, as a table of the
+      segments and three conclusions.
+    position: { x: 0, y: 280 }
+
+edges:
+  - { source: draft, target: critique }
+  - { source: draft, target: final }
+  - { source: critique, target: final }

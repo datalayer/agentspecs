@@ -1,0 +1,49 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Flow Specification: Market Briefing
+# Fan-out, fan-in: three specialists work at once, one agent merges them.
+
+id: market-briefing
+version: 0.0.1
+name: Market Briefing
+description: >-
+  Three specialists run together — competitors, the news, the trends — and
+  the briefing agent merges their outputs into one weekly executive briefing.
+tags:
+  - example
+  - flow
+  - market
+enabled: true
+pattern: fan-out-fan-in
+icon: git-merge
+emoji: "📈"
+
+nodes:
+  - id: competitors
+    agentspec: competitive-intelligence:0.0.1
+    label: Competitors
+    prompt: What did our three main competitors announce or ship this week?
+    position: { x: -260, y: 0 }
+  - id: news
+    agentspec: news-aggregator:0.0.1
+    label: News
+    prompt: Gather this week's news on AI agents and data platforms.
+    position: { x: 0, y: 0 }
+  - id: trends
+    agentspec: trends-seeker:0.0.1
+    label: Trends
+    prompt: Which trends in AI agents gained momentum this week?
+    position: { x: 260, y: 0 }
+  - id: briefing
+    agentspec: weekly-executive-briefing:0.0.2
+    label: Briefing
+    prompt: >-
+      Write the weekly executive briefing from the three inputs below: what
+      changed, the top risks, and the recommended actions.
+    position: { x: 0, y: 180 }
+
+edges:
+  - { source: competitors, target: briefing }
+  - { source: news, target: briefing }
+  - { source: trends, target: briefing }

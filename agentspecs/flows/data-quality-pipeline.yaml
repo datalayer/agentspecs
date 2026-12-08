@@ -1,0 +1,56 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Flow Specification: Data Quality Pipeline
+# A diamond: one branch splits in two and joins again.
+
+id: data-quality-pipeline
+version: 0.0.1
+name: Data Quality Pipeline
+description: >-
+  Acquires a dataset and cleans it; then the quality check and the analysis
+  run together on the cleaned data, and the report joins them.
+tags:
+  - example
+  - flow
+  - data
+enabled: true
+pattern: diamond
+icon: database
+emoji: "🧹"
+
+nodes:
+  - id: acquire
+    agentspec: data-acquisition:0.0.2
+    label: Acquire
+    prompt: Fetch the latest monthly sales dataset and describe its columns.
+    position: { x: 0, y: 0 }
+  - id: clean
+    agentspec: data-cleaning:0.0.2
+    label: Clean
+    prompt: Clean the dataset described below and say what was changed.
+    position: { x: 0, y: 140 }
+  - id: quality
+    agentspec: data-quality:0.0.4
+    label: Check quality
+    prompt: Which anomalies remain in the cleaned data, and which come first?
+    position: { x: -200, y: 280 }
+  - id: analyze
+    agentspec: data-analyst:0.0.2
+    label: Analyze
+    prompt: Profile the cleaned data and chart the monthly sales by region.
+    position: { x: 200, y: 280 }
+  - id: report
+    agentspec: pipeline-report:0.0.3
+    label: Report
+    prompt: >-
+      Report on the dataset from the quality check and the analysis below:
+      what it shows, and what must be fixed before it is used.
+    position: { x: 0, y: 420 }
+
+edges:
+  - { source: acquire, target: clean }
+  - { source: clean, target: quality }
+  - { source: clean, target: analyze }
+  - { source: quality, target: report }
+  - { source: analyze, target: report }
