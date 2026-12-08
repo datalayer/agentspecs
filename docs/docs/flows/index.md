@@ -11,6 +11,10 @@ person's agents, or an agentspec of its own that `extends` one of them and overr
 (lists add, mappings merge, scalars override, `system_prompt_append` follows the parent's prompt).
 The flows a person draws are kept as this same model, without the catalogue fields.
 
+Every flow has a `start` and an `end`, always there and never removed. An edge from `start` says an
+agent begins the flow; an edge to `end` that its output is the flow's output. Every agent is reached
+from the start and leads to the end.
+
 ## Fields
 
 | Field | What it is |
@@ -18,8 +22,10 @@ The flows a person draws are kept as this same model, without the catalogue fiel
 | `name` | Display name |
 | `description` | What the flow does |
 | `tags` | Categorization tags |
+| `start` | Where the flow begins: its edges name 'start' as their source |
+| `end` | Where the flow ends: its edges name 'end' as their target; their outputs are the flow's |
 | `nodes` | The agents of the flow |
-| `edges` | Whose output goes to whom |
+| `edges` | Whose output goes to whom, the start's and the end's included |
 | `id` | Unique flow identifier (e.g. 'research-to-report') |
 | `version` | Flow spec version |
 | `enabled` |  |
@@ -37,7 +43,7 @@ Pattern: **critic**. Runs in 3 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `draft` Draft | `data-analyst:0.0.2` | — |
+| `draft` Draft | `data-analyst:0.0.2` | the start |
 | `critique` Critique | `analysis-critic:0.0.1` | `draft` |
 | `final` Final answer | `output-formatter:0.0.1` | `draft`, `critique` |
 
@@ -49,7 +55,7 @@ Pattern: **diamond**. Runs in 4 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `acquire` Acquire | `data-acquisition:0.0.2` | — |
+| `acquire` Acquire | `data-acquisition:0.0.2` | the start |
 | `clean` Clean | `data-cleaning:0.0.2` | `acquire` |
 | `quality` Check quality | `data-quality:0.0.4` | `clean` |
 | `analyze` Analyze | `data-analyst:0.0.2` | `clean` |
@@ -63,9 +69,9 @@ Pattern: **fan-out-fan-in**. Runs in 2 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `competitors` Competitors | `competitive-intelligence:0.0.1` | — |
-| `news` News | `news-aggregator:0.0.1` | — |
-| `trends` Trends | `trends-seeker:0.0.1` | — |
+| `competitors` Competitors | `competitive-intelligence:0.0.1` | the start |
+| `news` News | `news-aggregator:0.0.1` | the start |
+| `trends` Trends | `trends-seeker:0.0.1` | the start |
 | `briefing` Briefing | `weekly-executive-briefing:0.0.2` | `competitors`, `news`, `trends` |
 
 ### 📒 Month-end Bookkeeping (`month-end-bookkeeping`)
@@ -76,9 +82,9 @@ Pattern: **fan-out-fan-in**. Runs in 3 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `bank` Bank (Mercury) | `mercury-bookkeeper:0.0.1` | — |
-| `ledger` Ledger (Xero) | `xero-bookkeeper:0.0.1` | — |
-| `erp` ERP books (Odoo) | `accounting:0.0.3` | — |
+| `bank` Bank (Mercury) | `mercury-bookkeeper:0.0.1` | the start |
+| `ledger` Ledger (Xero) | `xero-bookkeeper:0.0.1` | the start |
+| `erp` ERP books (Odoo) | `accounting:0.0.3` | the start |
 | `reconcile` Reconcile | `bank-reconciliation:0.0.1` (extended) | `bank`, `ledger`, `erp` |
 | `expenses` Audit expenses | `expense-audit:0.0.2` | `bank` |
 | `close` Close the month | `month-end-close:0.0.4` (extended) | `reconcile`, `expenses` |
@@ -91,6 +97,6 @@ Pattern: **sequential**. Runs in 3 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `research` Research | `web-researcher:0.0.1` | — |
+| `research` Research | `web-researcher:0.0.1` | the start |
 | `summarize` Summarize | `summarize-documents:0.0.2` | `research` |
 | `write` Write the report | `document-writer:0.0.1` | `summarize` |

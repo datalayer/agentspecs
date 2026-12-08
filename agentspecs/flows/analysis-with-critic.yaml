@@ -19,6 +19,13 @@ pattern: critic
 icon: checklist
 emoji: "🔍"
 
+# The flow's start and end, always there: the start's edges name the agents it begins with,
+# the end's the agents whose outputs are the flow's.
+start:
+  position: { x: 110, y: -140 }
+end:
+  position: { x: 110, y: 420 }
+
 nodes:
   - id: draft
     agentspec: data-analyst:0.0.2
@@ -41,6 +48,8 @@ nodes:
     position: { x: 0, y: 280 }
 
 edges:
+  - { source: start, target: draft }
   - { source: draft, target: critique }
   - { source: draft, target: final }
   - { source: critique, target: final }
+  - { source: final, target: end }

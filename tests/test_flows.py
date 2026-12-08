@@ -14,8 +14,26 @@ from agentspecs import flows
 from agentspecs.agents import AGENT_CATALOGUE
 
 
-def _flow(nodes, edges, **fields):
-    return flows.Flow.model_validate({"name": "A flow", "nodes": nodes, "edges": edges, **fields})
+#: A flow's start and end, where they are drawn.
+TERMINALS = {"start": {"position": {"x": 0, "y": -140}}, "end": {"position": {"x": 0, "y": 420}}}
+
+
+def _wired(nodes, edges):
+    """The edges, with the start given the agents nothing precedes and the end those that precede nothing."""
+    ids = [node["id"] for node in nodes]
+    targets = {edge["target"] for edge in edges}
+    sources = {edge["source"] for edge in edges}
+    return (
+        [{"source": "start", "target": node_id} for node_id in dict.fromkeys(ids) if node_id not in targets]
+        + list(edges)
+        + [{"source": node_id, "target": "end"} for node_id in dict.fromkeys(ids) if node_id not in sources]
+    )
+
+
+def _flow(nodes, edges, wire=True, **fields):
+    return flows.Flow.model_validate(
+        {"name": "A flow", **TERMINALS, "nodes": nodes, "edges": _wired(nodes, edges) if wire else edges, **fields}
+    )
 
 
 def _node(node_id, agentspec="web-researcher:0.0.1"):
@@ -80,13 +98,21 @@ def test_a_stored_flow_has_no_catalogue_fields_and_no_unknown_ones():
     with pytest.raises(ValueError):
         _flow([_node("a")], [], id="research-to-report")
     with pytest.raises(ValueError):
-        flows.Flow.model_validate({"name": "x", "nodes": [{"id": "a", "agentspecUid": "01M95727WKAS7V92AXK2YVBR4J"}], "edges": []})
+        flows.Flow.model_validate(
+            {"name": "x", **TERMINALS, "nodes": [{"id": "a", "agentspecUid": "01M95727WKAS7V92AXK2YVBR4J"}], "edges": []}
+        )
 
 
 def test_a_catalogue_flow_names_no_person_agent():
     with pytest.raises(ValueError, match="person's agent"):
         flows.FlowSpec.model_validate(
-            {"id": "mine", "name": "Mine", "nodes": [_node("a", "01M95727WKAS7V92AXK2YVBR4J")], "edges": []}
+            {
+                "id": "mine",
+                "name": "Mine",
+                **TERMINALS,
+                "nodes": [_node("a", "01M95727WKAS7V92AXK2YVBR4J")],
+                "edges": _wired([_node("a")], []),
+            }
         )
 
 
@@ -147,3 +173,46 @@ def test_a_person_agent_is_resolved_from_its_own_spec_and_extended_the_same_way(
     assert flat.system_prompt.endswith("IN THE FLOW")
     plain = flows.FlowNode.model_validate({"id": "b", "agentspec": "01M95727WKAS7V92AXK2YVBR4J"})
     assert flows.resolve_node_agentspec(plain, person_agent=mine).extends == "web-researcher:0.0.1"
+
+
+def test_every_flow_has_a_start_and_an_end_that_no_agent_takes():
+    for missing in ("start", "end"):
+        body = {"name": "x", **TERMINALS, "nodes": [], "edges": []}
+        del body[missing]
+        with pytest.raises(ValueError, match=missing):
+            flows.Flow.model_validate(body)
+    for reserved in flows.TERMINALS:
+        with pytest.raises(ValueError, match="never an agent's"):
+            _flow([_node(reserved)], [])
+
+
+@pytest.mark.parametrize(
+    ("edges", "refusal"),
+    [
+        ([{"source": "a", "target": "start"}], "nothing is given to the start"),
+        ([{"source": "end", "target": "a"}], "the end gives nothing"),
+        ([{"source": "start", "target": "end"}], "runs no agent"),
+    ],
+)
+def test_the_start_only_gives_and_the_end_only_takes(edges, refusal):
+    with pytest.raises(ValueError, match=refusal):
+        _flow([_node("a")], [{"source": "start", "target": "a"}, {"source": "a", "target": "end"}, *edges], wire=False)
+
+
+def test_every_agent_lies_between_the_start_and_the_end():
+    with pytest.raises(ValueError, match="not reached from the start"):
+        _flow([_node("a"), _node("b")], [{"source": "start", "target": "a"}, {"source": "a", "target": "end"}, {"source": "b", "target": "end"}], wire=False)
+    with pytest.raises(ValueError, match="does not lead to the end"):
+        _flow([_node("a"), _node("b")], [{"source": "start", "target": "a"}, {"source": "start", "target": "b"}, {"source": "a", "target": "end"}], wire=False)
+    # A flow being drawn: its start and end alone.
+    assert _flow([], [], wire=False).nodes == []
+
+
+def test_the_start_and_the_end_order_nothing_and_say_where_the_flow_begins_and_ends():
+    briefing = flows.FLOW_CATALOGUE["market-briefing"]
+    assert flows.entry_nodes(briefing) == ["competitors", "news", "trends"]
+    assert flows.exit_nodes(briefing) == ["briefing"]
+    assert flows.upstream_of(briefing, "news") == []
+    for spec in flows.FLOW_CATALOGUE.values():
+        assert spec.start.position.y < min(node.position.y for node in spec.nodes)
+        assert spec.end.position.y > max(node.position.y for node in spec.nodes)

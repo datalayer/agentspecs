@@ -19,6 +19,13 @@ pattern: fan-out-fan-in
 icon: git-merge
 emoji: "📈"
 
+# The flow's start and end, always there: the start's edges name the agents it begins with,
+# the end's the agents whose outputs are the flow's.
+start:
+  position: { x: 0, y: -140 }
+end:
+  position: { x: 0, y: 320 }
+
 nodes:
   - id: competitors
     agentspec: competitive-intelligence:0.0.1
@@ -44,6 +51,10 @@ nodes:
     position: { x: 0, y: 180 }
 
 edges:
+  - { source: start, target: competitors }
+  - { source: start, target: news }
+  - { source: start, target: trends }
   - { source: competitors, target: briefing }
   - { source: news, target: briefing }
   - { source: trends, target: briefing }
+  - { source: briefing, target: end }

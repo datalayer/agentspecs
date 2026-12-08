@@ -28,6 +28,13 @@ pattern: fan-out-fan-in
 icon: book
 emoji: "📒"
 
+# The flow's start and end, always there: the start's edges name the agents it begins with,
+# the end's the agents whose outputs are the flow's.
+start:
+  position: { x: -75, y: -140 }
+end:
+  position: { x: -75, y: 500 }
+
 nodes:
   - id: bank
     agentspec: mercury-bookkeeper:0.0.1
@@ -97,9 +104,13 @@ nodes:
     position: { x: -300, y: 360 }
 
 edges:
+  - { source: start, target: bank }
+  - { source: start, target: ledger }
+  - { source: start, target: erp }
   - { source: bank, target: reconcile }
   - { source: ledger, target: reconcile }
   - { source: erp, target: reconcile }
   - { source: bank, target: expenses }
   - { source: reconcile, target: close }
   - { source: expenses, target: close }
+  - { source: close, target: end }

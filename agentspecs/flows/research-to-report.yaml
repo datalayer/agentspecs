@@ -19,6 +19,13 @@ pattern: sequential
 icon: git-commit
 emoji: "📝"
 
+# The flow's start and end, always there: the start's edges name the agents it begins with,
+# the end's the agents whose outputs are the flow's.
+start:
+  position: { x: 0, y: -140 }
+end:
+  position: { x: 0, y: 420 }
+
 nodes:
   - id: research
     agentspec: web-researcher:0.0.1
@@ -43,5 +50,7 @@ nodes:
     position: { x: 0, y: 280 }
 
 edges:
+  - { source: start, target: research }
   - { source: research, target: summarize }
   - { source: summarize, target: write }
+  - { source: write, target: end }

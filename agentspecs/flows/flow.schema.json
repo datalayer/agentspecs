@@ -2,15 +2,15 @@
   "$defs": {
     "FlowEdge": {
       "additionalProperties": false,
-      "description": "The output of ``source`` is an input of ``target``.",
+      "description": "The output of ``source`` is an input of ``target``; ``start`` begins the flow, ``end`` takes its output.",
       "properties": {
         "source": {
-          "description": "The node whose output is given",
+          "description": "The node whose output is given, or 'start' (the agent begins the flow)",
           "title": "Source",
           "type": "string"
         },
         "target": {
-          "description": "The node it is given to",
+          "description": "The node it is given to, or 'end' (its output is the flow's)",
           "title": "Target",
           "type": "string"
         }
@@ -97,6 +97,21 @@
       ],
       "title": "FlowPosition",
       "type": "object"
+    },
+    "FlowTerminal": {
+      "additionalProperties": false,
+      "description": "The flow's start or end: always there, never removed; where it is drawn.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/FlowPosition",
+          "description": "Where it is drawn"
+        }
+      },
+      "required": [
+        "position"
+      ],
+      "title": "FlowTerminal",
+      "type": "object"
     }
   },
   "$id": "https://agentspecs.datalayer.tech/schemas/flow.json",
@@ -111,7 +126,7 @@
       "type": "string"
     },
     "edges": {
-      "description": "Whose output goes to whom",
+      "description": "Whose output goes to whom, the start's and the end's included",
       "items": {
         "$ref": "#/$defs/FlowEdge"
       },
@@ -128,6 +143,10 @@
       "default": true,
       "title": "Enabled",
       "type": "boolean"
+    },
+    "end": {
+      "$ref": "#/$defs/FlowTerminal",
+      "description": "Where the flow ends: its edges name 'end' as their target; their outputs are the flow's"
     },
     "icon": {
       "default": "git-merge",
@@ -160,6 +179,10 @@
       "title": "Pattern",
       "type": "string"
     },
+    "start": {
+      "$ref": "#/$defs/FlowTerminal",
+      "description": "Where the flow begins: its edges name 'start' as their source"
+    },
     "tags": {
       "description": "Categorization tags",
       "items": {
@@ -177,6 +200,8 @@
   },
   "required": [
     "name",
+    "start",
+    "end",
     "id"
   ],
   "title": "Flow",

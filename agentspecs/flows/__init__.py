@@ -22,6 +22,12 @@ A node's ``agentspec`` is the agent it runs, said one of three ways:
   resets, ``system_prompt_append`` is said after the parent's prompt.
   :func:`resolve_node_agentspec` flattens it into the agent the node runs.
 
+Every flow has a *start* and an *end*, always there and never removed: the
+reserved ids ``start`` and ``end`` that edges name besides the agents. An
+edge from ``start`` says an agent begins the flow, an edge to ``end`` that its
+output is the flow's output. In a flow with agents, every agent is reached
+from the start and leads to the end: a run runs the agents between them.
+
 :class:`Flow` is what a flow *is*, wherever it is kept: the scheduler stores
 a person's flows as a ``Flow`` and refuses one this model refuses.
 :class:`FlowSpec` is a flow of the catalogue: a ``Flow`` with an id, a version
@@ -55,6 +61,11 @@ _AGENT_UID = re.compile(r"^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$")
 _AGENT_REF = re.compile(r"^[a-z0-9][a-z0-9-]*(:\d+\.\d+\.\d+)?$")
 _NODE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
 _SPEC_ID = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
+
+#: The flow's start and end: ids an edge names besides the agents, never an agent's.
+START = "start"
+END = "end"
+TERMINALS = (START, END)
 
 #: The shapes a catalogue flow illustrates.
 FLOW_PATTERNS = ("sequential", "fan-out-fan-in", "diamond", "critic")
@@ -113,6 +124,8 @@ class FlowNode(BaseModel):
     def _known_shapes(self) -> "FlowNode":
         if not _NODE_ID.match(self.id):
             raise ValueError(f"node id {self.id!r}: letters, digits, '-', '_' or '.', at most 64")
+        if self.id in TERMINALS:
+            raise ValueError(f"node id {self.id!r} is the flow's {self.id}, never an agent's")
         if isinstance(self.agentspec, dict):
             if not _is_ref(self.agentspec.get("extends")):
                 raise ValueError(
@@ -138,12 +151,25 @@ class FlowNode(BaseModel):
 
 
 class FlowEdge(BaseModel):
-    """The output of ``source`` is an input of ``target``."""
+    """The output of ``source`` is an input of ``target``; ``start`` begins the flow, ``end`` takes its output."""
 
     model_config = ConfigDict(extra="forbid")
 
-    source: str = Field(..., description="The node whose output is given")
-    target: str = Field(..., description="The node it is given to")
+    source: str = Field(..., description="The node whose output is given, or 'start' (the agent begins the flow)")
+    target: str = Field(..., description="The node it is given to, or 'end' (its output is the flow's)")
+
+
+class FlowTerminal(BaseModel):
+    """The flow's start or end: always there, never removed; where it is drawn."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    position: FlowPosition = Field(..., description="Where it is drawn")
+
+
+def _agent_edges(edges: List[FlowEdge]) -> List[FlowEdge]:
+    """The edges between agents: those of the start and the end order nothing."""
+    return [edge for edge in edges if edge.source != START and edge.target != END]
 
 
 def _layers(nodes: List[FlowNode], edges: List[FlowEdge]) -> Optional[List[List[str]]]:
@@ -175,8 +201,10 @@ class Flow(BaseModel):
     name: str = Field(..., min_length=1, description="Display name")
     description: str = Field(default="", description="What the flow does")
     tags: List[str] = Field(default_factory=list, description="Categorization tags")
+    start: FlowTerminal = Field(..., description="Where the flow begins: its edges name 'start' as their source")
+    end: FlowTerminal = Field(..., description="Where the flow ends: its edges name 'end' as their target; their outputs are the flow's")
     nodes: List[FlowNode] = Field(default_factory=list, description="The agents of the flow")
-    edges: List[FlowEdge] = Field(default_factory=list, description="Whose output goes to whom")
+    edges: List[FlowEdge] = Field(default_factory=list, description="Whose output goes to whom, the start's and the end's included")
 
     @model_validator(mode="after")
     def _is_a_dag(self) -> "Flow":
@@ -187,16 +215,44 @@ class Flow(BaseModel):
             ids.add(node.id)
         seen: set[tuple[str, str]] = set()
         for edge in self.edges:
+            if edge.target == START:
+                raise ValueError(f"the edge {edge.source} -> start: nothing is given to the start")
+            if edge.source == END:
+                raise ValueError(f"the edge end -> {edge.target}: the end gives nothing")
+            if edge.source == START and edge.target == END:
+                raise ValueError("the edge start -> end runs no agent")
             for end in (edge.source, edge.target):
-                if end not in ids:
+                if end not in ids and end not in TERMINALS:
                     raise ValueError(f"the edge {edge.source} -> {edge.target} names {end!r}, which is no node of the flow")
             if edge.source == edge.target:
                 raise ValueError(f"the node {edge.source!r} is given its own output")
             if (edge.source, edge.target) in seen:
                 raise ValueError(f"the edge {edge.source} -> {edge.target} is there twice")
             seen.add((edge.source, edge.target))
-        if _layers(self.nodes, self.edges) is None:
+        if _layers(self.nodes, _agent_edges(self.edges)) is None:
             raise ValueError("the edges close a loop: a flow runs each agent once, in order")
+        # Every agent between the start and the end: reached from the one, leading to the other.
+        following: Dict[str, List[str]] = {}
+        preceding: Dict[str, List[str]] = {}
+        for edge in self.edges:
+            following.setdefault(edge.source, []).append(edge.target)
+            preceding.setdefault(edge.target, []).append(edge.source)
+
+        def reach(origin: str, step: Dict[str, List[str]]) -> set[str]:
+            seen_ids, todo = {origin}, [origin]
+            while todo:
+                for other in step.get(todo.pop(), []):
+                    if other not in seen_ids:
+                        seen_ids.add(other)
+                        todo.append(other)
+            return seen_ids
+
+        from_start, to_end = reach(START, following), reach(END, preceding)
+        for node in self.nodes:
+            if node.id not in from_start:
+                raise ValueError(f"the agent {node.id!r} is not reached from the start: connect the start, or an agent before it, to it")
+            if node.id not in to_end:
+                raise ValueError(f"the agent {node.id!r} does not lead to the end: connect it, or an agent after it, to the end")
         return self
 
 
@@ -226,7 +282,7 @@ class FlowSpec(Flow):
 
 def flow_layers(flow: Flow) -> List[List[str]]:
     """The layers a run goes through: the agents of one layer have all their inputs from the layers before."""
-    layers = _layers(flow.nodes, flow.edges)
+    layers = _layers(flow.nodes, _agent_edges(flow.edges))
     if layers is None:  # A Flow refuses a loop; this is never reached for a validated one.
         raise FlowError("the edges close a loop")
     return layers
@@ -285,8 +341,18 @@ def resolve_node_agentspec(node: FlowNode, person_agent: Optional[Mapping[str, A
 
 
 def upstream_of(flow: Flow, node_id: str) -> List[str]:
-    """The nodes whose outputs ``node_id`` is given, in the order of the flow's edges."""
-    return [edge.source for edge in flow.edges if edge.target == node_id]
+    """The agents whose outputs ``node_id`` is given, in the order of the flow's edges (the start gives none)."""
+    return [edge.source for edge in flow.edges if edge.target == node_id and edge.source != START]
+
+
+def entry_nodes(flow: Flow) -> List[str]:
+    """The agents the flow begins with: those the start is connected to."""
+    return [edge.target for edge in flow.edges if edge.source == START]
+
+
+def exit_nodes(flow: Flow) -> List[str]:
+    """The agents whose outputs are the flow's: those connected to the end."""
+    return [edge.source for edge in flow.edges if edge.target == END]
 
 
 def load_flows(flows_dir: Path = FLOWS_DIR) -> List[FlowSpec]:
@@ -350,6 +416,10 @@ def reference_text() -> str:
         "(lists add, mappings merge, scalars override, `system_prompt_append` follows the parent's prompt).",
         "The flows a person draws are kept as this same model, without the catalogue fields.",
         "",
+        "Every flow has a `start` and an `end`, always there and never removed. An edge from `start` says an",
+        "agent begins the flow; an edge to `end` that its output is the flow's output. Every agent is reached",
+        "from the start and leads to the end.",
+        "",
         "## Fields",
         "",
         "| Field | What it is |",
@@ -370,7 +440,7 @@ def reference_text() -> str:
             "| --- | --- | --- |",
         ]
         for node in spec.nodes:
-            given = ", ".join(f"`{source}`" for source in upstream_of(spec, node.id)) or "—"
+            given = ", ".join(f"`{source}`" for source in upstream_of(spec, node.id)) or "the start"
             runs = f"`{node.base}`" + (" (extended)" if node.extended else "")
             lines.append(f"| `{node.id}` {_cell(node.label)} | {runs} | {given} |")
         lines.append("")
@@ -389,6 +459,7 @@ if __name__ == "__main__":
 
 
 __all__ = [
+    "END",
     "FLOWS_DIR",
     "FLOW_CATALOGUE",
     "FLOW_PATTERNS",
@@ -398,8 +469,13 @@ __all__ = [
     "FlowNode",
     "FlowPosition",
     "FlowSpec",
+    "FlowTerminal",
+    "START",
+    "TERMINALS",
     "agent_ref_parts",
     "flow_layers",
+    "entry_nodes",
+    "exit_nodes",
     "get_flow",
     "is_agent_uid",
     "json_schema",

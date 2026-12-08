@@ -19,6 +19,13 @@ pattern: diamond
 icon: database
 emoji: "🧹"
 
+# The flow's start and end, always there: the start's edges name the agents it begins with,
+# the end's the agents whose outputs are the flow's.
+start:
+  position: { x: 0, y: -140 }
+end:
+  position: { x: 0, y: 560 }
+
 nodes:
   - id: acquire
     agentspec: data-acquisition:0.0.2
@@ -49,8 +56,10 @@ nodes:
     position: { x: 0, y: 420 }
 
 edges:
+  - { source: start, target: acquire }
   - { source: acquire, target: clean }
   - { source: clean, target: quality }
   - { source: clean, target: analyze }
   - { source: quality, target: report }
   - { source: analyze, target: report }
+  - { source: report, target: end }
