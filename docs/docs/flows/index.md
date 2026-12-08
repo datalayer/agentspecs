@@ -76,18 +76,18 @@ Pattern: **fan-out-fan-in**. Runs in 2 layers.
 
 ### 📒 Month-end Bookkeeping (`month-end-bookkeeping`)
 
-Closes last month's books across Mercury, Xero and Odoo: the bank, the ledger and the ERP's books are read together; the reconciler matches them and the expense auditor checks the spending; the close agent is given both and prepares the close for a person to approve. Nothing is posted or paid without approval.
+Prepares a review-ready close for one client and period from Mercury cash activity, Xero books, Pipedrive deal context and the Karbon close checklist. Sandbox checks produce spreadsheet-ready exceptions, source references and proposed actions for an accountant to approve.
 
 Pattern: **fan-out-fan-in**. Runs in 3 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `bank` Bank (Mercury) | `mercury-bookkeeper:0.0.1` | the start |
-| `ledger` Ledger (Xero) | `xero-bookkeeper:0.0.1` | the start |
-| `erp` ERP books (Odoo) | `accounting:0.0.3` | the start |
-| `reconcile` Reconcile | `bank-reconciliation:0.0.1` (extended) | `bank`, `ledger`, `erp` |
-| `expenses` Audit expenses | `expense-audit:0.0.2` | `bank` |
-| `close` Close the month | `month-end-close:0.0.4` (extended) | `reconcile`, `expenses` |
+| `bank` Cash · Mercury | `mercury-bookkeeper:0.0.1` | the start |
+| `ledger` Books · Xero | `xero-bookkeeper:0.0.1` (extended) | the start |
+| `deals` Deals · Pipedrive | `spreadsheet-analyst:0.0.1` | the start |
+| `checklist` Checklist · Karbon | `spreadsheet-analyst:0.0.1` (extended) | the start |
+| `checks` Check in a sandbox | `spreadsheet-analyst:0.0.1` | `bank`, `ledger`, `deals`, `checklist` |
+| `close` Review pack and actions | `spreadsheet-analyst:0.0.1` | `checks` |
 
 ### 📝 Research to Report (`research-to-report`)
 

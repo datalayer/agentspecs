@@ -129,26 +129,28 @@ def test_every_catalogue_node_resolves_to_the_agent_it_runs(spec):
 def test_a_node_overrides_or_extends_its_agentspec_with_the_agentspecs_composition():
     bookkeeping = flows.FLOW_CATALOGUE["month-end-bookkeeping"]
     nodes = {node.id: node for node in bookkeeping.nodes}
-    # `!replace`: the reconciler's own servers, Odoo and Xero, read only.
-    reconcile = flows.resolve_node_agentspec(nodes["reconcile"])
-    assert [server.server for server in reconcile.mcp_servers] == ["odoo-accounting:0.0.1", "xero:0.0.1"]
-    assert "only read" in reconcile.system_prompt
-    # A list adds: the close agent keeps its servers and gains Belgian finance.
-    close = flows.resolve_node_agentspec(nodes["close"])
-    assert [getattr(server, "server", server) for server in close.mcp_servers][-1] == "belgium-minfin:0.0.1"
-    assert close.name == "Close the month"
-    assert not nodes["bank"].extended
+    # A list adds: the spreadsheet analyst gains Karbon, read only, for the checklist.
+    checklist = flows.resolve_node_agentspec(nodes["checklist"])
+    assert nodes["checklist"].extended and checklist.id == "spreadsheet-analyst"
+    assert [getattr(server, "server", server) for server in checklist.mcp_servers] == ["karbon:0.0.1"]
+    assert checklist.name == "Checklist · Karbon"
+    assert nodes["ledger"].extended and not nodes["bank"].extended
+    assert [getattr(server, "server", server) for server in flows.resolve_node_agentspec(nodes["ledger"]).mcp_servers] == ["xero:0.0.1"]
 
 
-def test_the_accounting_flow_covers_mercury_xero_and_odoo():
+def test_the_accounting_flow_feeds_mercury_xero_pipedrive_and_karbon_into_checks_and_a_review_pack():
     bookkeeping = flows.FLOW_CATALOGUE["month-end-bookkeeping"]
     servers = {
         getattr(server, "server", server)
         for node in bookkeeping.nodes
         for server in flows.resolve_node_agentspec(node).mcp_servers
     }
-    assert {"mercury:0.0.1", "xero:0.0.1", "odoo-accounting:0.0.1"} <= servers
-    assert flows.flow_layers(bookkeeping) == [["bank", "ledger", "erp"], ["expenses", "reconcile"], ["close"]]
+    assert {"mercury:0.0.1", "xero:0.0.1", "karbon:0.0.1"} <= servers
+    assert flows.flow_layers(bookkeeping) == [["bank", "ledger", "deals", "checklist"], ["checks"], ["close"]]
+    assert flows.entry_nodes(bookkeeping) == ["bank", "ledger", "deals", "checklist"]
+    assert flows.exit_nodes(bookkeeping) == ["close"]
+    # Nothing is posted from the flow: a posting asks its own approval.
+    assert "separate approval" in {node.id: node for node in bookkeeping.nodes}["close"].prompt
 
 
 def test_a_person_agent_is_resolved_from_its_own_spec_and_extended_the_same_way():
