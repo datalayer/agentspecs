@@ -1,0 +1,36 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: karbon
+version: 0.0.1
+name: Karbon
+description: >-
+  Karbon’s hosted MCP server for authorized accounting practice data.
+documentation_url: https://developers.karbonhq.com/llms.txt
+signup_url: https://karbonhq.com
+setup: >-
+  Use a Karbon-authorized MCP client. The endpoint advertises mcp:public:read and mcp:public:write. Start with read access and follow [Karbon’s API terms](https://karbonhq.com/karbon-api-terms-of-use/).
+  Set `KARBON_MCP_ACCESS_TOKEN` to the MCP OAuth access token obtained from that flow.
+  Obtain a fresh token when it expires.
+
+enabled: false
+transport: streamable-http
+url: https://mcp.karbonhq.com/mcp
+headers:
+  Authorization: "Bearer ${KARBON_MCP_ACCESS_TOKEN}"
+envvars:
+  - KARBON_MCP_ACCESS_TOKEN:0.0.1
+
+install:
+  type: remote
+  command: ""
+  note: "Hosted server. Obtain provider consent in an OAuth-capable client before connecting from the runtime."
+
+tags: [accounting, practice-management, karbon]
+icon: "@primer/octicons-react:plug"
+emoji: "📋"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

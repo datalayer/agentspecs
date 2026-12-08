@@ -1,0 +1,36 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: xero
+version: 0.0.1
+name: Xero
+description: >-
+  Xero accounting records and actions for organizations that authorized your app.
+documentation_url: https://developer.xero.com/documentation/guides/remote-mcp/overview/
+signup_url: https://www.xero.com
+setup: >-
+  Configure a Xero Developer app with remote MCP access and OAuth 2.0 with PKCE. Use a demo organization for testing and confirm the target organization before writes.
+  Set `XERO_MCP_ACCESS_TOKEN` to the MCP OAuth access token obtained from that flow.
+  Obtain a fresh token when it expires.
+
+enabled: false
+transport: streamable-http
+url: https://api.xero.com/mcp/v1
+headers:
+  Authorization: "Bearer ${XERO_MCP_ACCESS_TOKEN}"
+envvars:
+  - XERO_MCP_ACCESS_TOKEN:0.0.1
+
+install:
+  type: remote
+  command: ""
+  note: "Hosted server. Obtain provider consent in an OAuth-capable client before connecting from the runtime."
+
+tags: [accounting, finance, xero]
+icon: "@primer/octicons-react:plug"
+emoji: "🧾"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

@@ -1,0 +1,13 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: IGNITION_MCP_ACCESS_TOKEN
+version: 0.0.1
+name: Ignition MCP access token
+description: >-
+  OAuth access token issued for the Ignition MCP server. Keep it in Secrets and
+  obtain a fresh access token from the provider when it expires.
+registrationUrl: https://support.ignitionapp.com/en/articles/15516480-using-the-ignition-mcp-with-your-ai-assistant
+tags: [authentication, oauth, ignition]
+icon: key
+emoji: 🔑

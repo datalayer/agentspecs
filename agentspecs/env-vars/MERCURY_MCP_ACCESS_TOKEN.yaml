@@ -1,0 +1,13 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: MERCURY_MCP_ACCESS_TOKEN
+version: 0.0.1
+name: Mercury MCP access token
+description: >-
+  OAuth access token issued for the Mercury MCP server. Keep it in Secrets and
+  obtain a fresh access token from the provider when it expires.
+registrationUrl: https://docs.mercury.com/docs/what-is-mercury-mcp
+tags: [authentication, oauth, mercury]
+icon: key
+emoji: 🔑
