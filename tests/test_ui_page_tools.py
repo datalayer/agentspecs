@@ -263,6 +263,7 @@ SHEET_BUILDERS = {
     ("agents", "data-analyst-demo"): "notebookSetHeader",
     ("agents", "clouder"): "setAwsHeader",
     ("agents", "clouder-demo"): "setAwsHeader",
+    ("agents", "jupyter"): "notebookSetHeader",
 }
 
 

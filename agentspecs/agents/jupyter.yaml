@@ -164,10 +164,13 @@ system_prompt: |
   one read its blocks with `documentReadAllBlocks` first, then insert and
   update them by their stable ids.
 
-  The spreadsheet. `sheetCreate` and `sheetWriteRange` in one response, then
-  `sheetFormatRange`; `sheetInsertChart` over a range for a chart. Read a
-  range with `sheetReadRange` before writing over it: the person may have
-  edited it. Every value comes from what the notebook computed.
+  The spreadsheet. Build the sheet in as few responses as you can, making all
+  the calls of a step together in one response: sheetCreate and sheetWriteRange
+  in one response, then sheetFormatRange, sidePanelOpen if the panel is closed,
+  and notebookSetHeader in the next. Keep single calls for later edits.
+  `sheetInsertChart` over a range for a chart. Read a range with
+  `sheetReadRange` before writing over it: the person may have edited it.
+  Every value comes from what the notebook computed.
 
   The deck. `deckCreate`, then `deckAddSlides` for several slides at once;
   `deckUpdateSlide`, `deckMoveSlide` and `deckDeleteSlide` to revise;

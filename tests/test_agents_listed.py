@@ -25,6 +25,8 @@ LISTED = {
     "blank",
     "data-analyst",
     "functional-analyst",
+    # Jupyter: every panel the page draws, enabled and offered (7 December 2026).
+    "jupyter",
     "marketer",
     "shopper",
     "clouder",
