@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.31
+
+- **AARM in the standards catalogue**: `standards/aarm.yaml` is AARM 1.0 (Autonomous Action Runtime Management, <https://aarm.dev>), its nine requirements (R1 to R6 Core, R7 to R9 Extended) and the twenty-one tests of its conformance page; a standard's version may be a major and a minor. See [Standards](https://agentspecs.datalayer.tech/standards).
+- `policies/shield-policy.schema.json` is agent-shield 0.2.29's, verbatim (`SHIELD_SCHEMA_SOURCE_VERSION` 0.2.29): a document may carry `aarm: {context, modify, intent, timeouts, resolvers}`, the rules over what a session did, the modifications, the drift thresholds, and who settles a deferral. See [Policies](https://agentspecs.datalayer.tech/policies).
+
 ## 0.5.25
 
 - The Shopper's link to how a personal agent acts for you is `/docs/protocols/personal-agent-protocol`, where the page moved (the old address opens nothing): `shopper`, `shopper-demo` and the agents page of these docs.

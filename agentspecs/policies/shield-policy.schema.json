@@ -1,5 +1,57 @@
 {
   "$defs": {
+    "Aarm": {
+      "additionalProperties": false,
+      "description": "The ``aarm`` section of a policy document.",
+      "properties": {
+        "context": {
+          "items": {
+            "$ref": "#/$defs/ContextRule"
+          },
+          "title": "Context",
+          "type": "array"
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Intent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "modify": {
+          "items": {
+            "$ref": "#/$defs/Modify"
+          },
+          "title": "Modify",
+          "type": "array"
+        },
+        "resolvers": {
+          "description": "Who may resolve a deferral: roles or accounts, as the host names them.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolvers",
+          "type": "array"
+        },
+        "timeouts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timeouts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Aarm",
+      "type": "object"
+    },
     "AuthZenAuthorizerConfig": {
       "additionalProperties": false,
       "properties": {
@@ -102,6 +154,82 @@
       "title": "CedarAuthorizerConfig",
       "type": "object"
     },
+    "ContextRule": {
+      "additionalProperties": false,
+      "description": "One context-dependent decision: it matches an action *after* the session carries its labels.",
+      "properties": {
+        "after": {
+          "description": "The labels the session must already carry, all of them: sensitive, external, outside, destructive, open_world, did:<class>, tool:<name>, or a label a host adds (confirmed:<what>).",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "After",
+          "type": "array"
+        },
+        "classes": {
+          "description": "The classes the rule names; empty names every class.",
+          "items": {
+            "enum": [
+              "read",
+              "write",
+              "send",
+              "buy",
+              "delete",
+              "execute"
+            ],
+            "type": "string"
+          },
+          "title": "Classes",
+          "type": "array"
+        },
+        "decision": {
+          "description": "What the rule decides once the session carries the labels: allow, step_up, defer or deny.",
+          "enum": [
+            "allow",
+            "step_up",
+            "defer",
+            "deny"
+          ],
+          "title": "Context decision",
+          "type": "string"
+        },
+        "name": {
+          "description": "A short name; every sentence quotes it.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why; shown in the sentence.",
+          "title": "Reason"
+        },
+        "tools": {
+          "description": "Globs on the tool's name (fnmatch); empty names every tool.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "decision",
+        "after"
+      ],
+      "title": "ContextRule",
+      "type": "object"
+    },
     "Dogwood": {
       "additionalProperties": false,
       "description": "A Dogwood policy set (Cedar, and ``when temporal`` over the session's events).\n\nRead as it is loaded: the temporal clauses parsed, AgentCore's quotas held\n(20 temporal policies, 3 temporal operators in one, a 24-hour window at\nmost) and, when ``cedarpy`` is installed, the Cedar parsed too.",
@@ -127,6 +255,32 @@
         "policies"
       ],
       "title": "Dogwood",
+      "type": "object"
+    },
+    "Drift": {
+      "additionalProperties": false,
+      "description": "How far from its stated intent a session may go, between 0 (the same) and 1 (unrelated).",
+      "properties": {
+        "hard": {
+          "description": "At or above it the action is suspended (DEFER).",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Hard",
+          "type": "number"
+        },
+        "soft": {
+          "description": "At or above it a person is asked (STEP_UP).",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Soft",
+          "type": "number"
+        }
+      },
+      "required": [
+        "soft",
+        "hard"
+      ],
+      "title": "Drift",
       "type": "object"
     },
     "FirewallCeiling": {
@@ -235,6 +389,27 @@
       "title": "Harnesses",
       "type": "object"
     },
+    "Intent": {
+      "additionalProperties": false,
+      "properties": {
+        "drift": {
+          "$ref": "#/$defs/Drift"
+        },
+        "window": {
+          "default": 5,
+          "description": "How many of the latest actions the drift is read over.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "drift"
+      ],
+      "title": "Intent",
+      "type": "object"
+    },
     "Limits": {
       "additionalProperties": false,
       "description": "The stateful limits of a session.\n\nThree count the harness's actions; two count what its model costs: the\n**model budget** in tokens and the **spend** in credits (the deployment's\nspend limit; 100 credits are one USD). Each has a soft threshold, where the\nnext call asks the person, and a hard one, where each further call is\nrefused and the sentence says what would let it go on.",
@@ -330,6 +505,78 @@
         }
       },
       "title": "Mcp",
+      "type": "object"
+    },
+    "Modify": {
+      "additionalProperties": false,
+      "description": "One transformation of an action that goes on (AARM's MODIFY).",
+      "properties": {
+        "classes": {
+          "items": {
+            "enum": [
+              "read",
+              "write",
+              "send",
+              "buy",
+              "delete",
+              "execute"
+            ],
+            "type": "string"
+          },
+          "title": "Classes",
+          "type": "array"
+        },
+        "name": {
+          "description": "A short name; every sentence quotes it.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "redact": {
+          "default": false,
+          "description": "Every credential-looking span of the arguments is replaced.",
+          "title": "Redact",
+          "type": "boolean"
+        },
+        "remove": {
+          "description": "Arguments taken away.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Remove",
+          "type": "array"
+        },
+        "set": {
+          "additionalProperties": true,
+          "description": "Arguments written over the tool's own.",
+          "title": "Set",
+          "type": "object"
+        },
+        "tools": {
+          "description": "Globs on the tool's name; empty names every tool.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Modify",
       "type": "object"
     },
     "Network": {
@@ -605,6 +852,28 @@
       ],
       "title": "Threshold",
       "type": "object"
+    },
+    "Timeouts": {
+      "additionalProperties": false,
+      "description": "How long a suspended action waits; after it, the action is denied.",
+      "properties": {
+        "defer_seconds": {
+          "default": 900,
+          "maximum": 604800,
+          "minimum": 1,
+          "title": "Defer Seconds",
+          "type": "integer"
+        },
+        "step_up_seconds": {
+          "default": 300,
+          "maximum": 86400,
+          "minimum": 1,
+          "title": "Step Up Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "Timeouts",
+      "type": "object"
     }
   },
   "$id": "https://agent-shield.datalayer.tech/schema/policy.schema.json",
@@ -612,6 +881,18 @@
   "additionalProperties": false,
   "description": "One policy document, one scope.",
   "properties": {
+    "aarm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Aarm"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What AARM asks beyond allow, ask and deny (aarm.dev): context-dependent decisions over what the session accumulated, modifications of an action that goes on, the drift from the stated intent that asks or suspends, and how long a step-up and a deferral wait before they are denied."
+    },
     "authorize": {
       "description": "The classes that need an authorizer's allow beside the Rules: a deny wins over any Rule, an unreachable authorizer is a deny. Empty needs none (local-only); Datalayer's documents name read, write, execute, send and buy.",
       "items": {
