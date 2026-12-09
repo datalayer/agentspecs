@@ -6,7 +6,7 @@ title: Guards
 # Guards
 
 A Guard is a reusable verification and protection component: it checks whether
-the output or the action of an agent or an Op is correct, safe, policy-compliant
+the output or the action of an agent is correct, safe, policy-compliant
 and ready for use. Guards check; [Gates](../gates) decide. The idea, and the
 word, are those of the [Intelligence Hub whitepaper](https://github.com/openteams-ai/inthub-whitepaper/blob/main/whitepaper.md) (section 5.1).
 
@@ -57,15 +57,37 @@ required: true
 | `id`, `version`, `name`, `description` | As on every spec. |
 | `extends` | The Policy the Guard extends, `id` or `id:version`. Required; one of the catalogue. |
 | `category` | Which of the seven categories it is. Required. |
-| `stages` | The stages of an Op it may run at: `preflight`, `in_flight`, `post_run`, `continuous`. Required. |
-| `method` | How the check is made: `algorithmic` (code), `cog` (an agent judges), `human` (a person judges). |
+| `stages` | The stages it may run at: `preflight`, `in_flight`, `post_run`, `continuous`. Required; a stage is listed once. |
+| `method` | How the check is made: `algorithmic` (code, the default), `cog` (an agent judges), `human` (a person judges). |
 | `check` | What is verified, written so that code, an agent or a person can run it. Required. |
 | `signals` | What it reports beside pass or fail — `name`, `type` (`boolean`, `number`, `string`) — for a Gate's condition to read. |
-| `required` | Whether the work counts only once the Guard has passed. |
-| `enabled` | Whether an Op may name it today. |
+| `required` | Whether the work counts only once the Guard has passed. Declared; the runtime does not act on it yet. |
+| `enabled` | Whether an agent may name it today. |
+| `tags`, `icon`, `emoji` | How the catalogue shows it. |
 
 A Guard carries nothing of its Policy: a field of a Policy document written
-on a Guard is refused.
+on a Guard is refused, as is any field this table does not list. The file is
+named after the `id`.
+
+## An agent names its Guards
+
+An agent names the Guards and the [Gates](../gates) it runs under in its
+`checks`, each as `id` or `id:version`:
+
+```yaml
+# agents/pipeline-report.yaml
+checks:
+  guards:
+    - required-frame-guard:0.0.1
+    - permission-guard:0.0.1
+    - sensitive-data-guard:0.0.1
+  gates:
+    - configuration-check:0.0.1
+    - sensitive-data-stop:0.0.1
+```
+
+`checks` also takes a `track` and `code`, the checks the agent's own code
+makes. An agent lists every Guard its Gates read.
 
 ## Categories and stages
 
@@ -81,7 +103,7 @@ on a Guard is refused.
 
 | Stage | The question |
 | --- | --- |
-| `preflight` | Is this Op allowed and properly configured? |
+| `preflight` | Is this agent allowed and properly configured? |
 | `in_flight` | Is the work staying within policy and expected bounds? |
 | `post_run` | Is the output correct, useful, safe and ready for action? |
 | `continuous` | Is quality improving, degrading or drifting over time? |
@@ -102,18 +124,42 @@ on a Guard is refused.
 | `expert-sampling-guard` | expert | post_run | human | `default` |
 | `regression-guard` | regression-drift | continuous | algorithmic | `default` |
 | `outcome-guard` | outcome | continuous | human | `default` |
+| `report-quality-guard` | outcome | post_run | cog | `default` |
 
 The Permission Guard checks the launching identity against the Policy's rules:
-each class of action the Op's agents take is one the rules allow or ask about,
+each class of action the agent takes is one the rules allow or ask about,
 none is denied, and none needs an authorization the identity does not hold.
+
+## What the runtime runs
+
+Agent Runtimes runs an agent's Guards at three stages: `preflight`, once at
+the start of a session, before its model is first asked; `in_flight`, on every
+tool call; `post_run`, on the answer. `continuous` is not run.
+
+Five Guards have code behind them and are executed: `required-frame-guard`,
+`permission-guard`, `data-source-authorization-guard`, `tool-use-policy-guard`
+and `sensitive-data-guard`. The others — every Guard judged by an agent or by
+a person, and `confidence-guard`, `schema-guard` and `regression-guard` — are
+not checked: the session says so at its start, and a Gate reading their
+signals does not fire.
+
+A preflight Guard that fails stops the session with its sentence, a Gate
+reading it or not. Each preflight result is written to the session's record
+as a `check` entry, passed or failed; later stages record what does not
+proceed. Whatever its Guards, every agent's stream has credentials removed
+from it.
+
+These checks run for agents of Agent Runtimes, on pydantic-ai and on the
+other frameworks an agent's own code may use. Coding agents (Claude Code,
+Codex, OpenCode) do not run them.
 
 ## Guards declared by a Frame
 
 A [Frame](../frames) declares, inline, the checks its own context implies
-(`totals-reconcile` on the Sales Pipeline Frame). They travel with the Frame
-and reach an Op through its agents, as `frame_guards`. A Guard of this catalogue
+(`totals-reconcile` on the Sales Pipeline Frame). They travel with the Frame;
+the runtime does not execute them yet. A Guard of this catalogue
 is the reusable kind: it extends a Policy, reports signals, and is named by
-an Op at a stage.
+an agent's `checks`.
 
 ## In Python
 

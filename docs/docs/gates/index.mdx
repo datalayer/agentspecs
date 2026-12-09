@@ -5,13 +5,14 @@ title: Gates
 
 # Gates
 
-A Gate is a decision point in an [Op](../ops): the results of one or more
-[Guards](../guards) determine what happens next. Guards check; Gates decide.
+A Gate is a decision point in an agent's work: the results of one or more
+[Guards](../guards) determine what happens next. An agent names its Gates in
+its `checks`, beside the Guards they read. Guards check; Gates decide.
 The idea, and the word, are those of the [Intelligence Hub whitepaper](https://github.com/openteams-ai/inthub-whitepaper/blob/main/whitepaper.md) (section 5.2).
 
 Not every failure is the same — some need a correction, some a review, some an
 escalation, some a stop — and a Gate writes that decision into the workflow.
-It is also where the autonomy an Op was granted ends: the point at which a
+It is also where the autonomy an agent was granted ends: the point at which a
 person can interpret an output, decline it, override it or stop the work.
 
 ```yaml
@@ -35,20 +36,20 @@ reviewers:
 | Field | Meaning |
 | --- | --- |
 | `id`, `version`, `name`, `description` | As on every spec. |
-| `stage` | The stage of an Op the decision is made at. |
-| `guards` | The Guards whose results the Gate reads. |
+| `stage` | The stage the decision is made at; `post_run` by default. |
+| `guards` | The Guards whose results the Gate reads. Required, unless `when` is `always`. |
 | `when` | The condition, on the signals its Guards report. `always` for a Gate every run goes through. Required. |
 | `then` | What happens when the condition holds. Required. |
-| `otherwise` | What happens when it does not; `proceed` by default. |
-| `reviewers` | The roles the decision is handed to. Required when either `then` or `otherwise` hands it to a person. |
+| `otherwise` | What happens when it does not; `proceed` by default, and never the same as `then`. |
+| `reviewers` | The roles the decision is handed to. Required when either `then` or `otherwise` hands it to a person, or is `stop_and_escalate`. |
 | `max_retries` | How many times `retry` may be decided. Required, at least 1, when it can be. |
-| `enabled` | Whether an Op may name it today. |
+| `enabled` | Whether an agent may name it today. |
 
 ## Conditions
 
 A condition is a signal on its own — true when the Guard reported it — or a
-comparison of one with a number, `true`, `false` or a word; several are joined
-by `and` or `or`.
+comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`) of one with a number, `true`,
+`false` or a word; several are joined by `and` or `or`.
 
 ```yaml
 when: sensitive_data_detected
@@ -58,9 +59,11 @@ when: vendor_risk == high
 when: always
 ```
 
-It is deliberately not a language: nothing is evaluated here, and a condition
+It is deliberately not a language: a condition
 that does not read this way is refused, as is one that reads a signal none of
-the Gate's Guards reports.
+the Gate's Guards reports. The runtime compares with numbers and booleans
+only: a comparison with a word, such as `vendor_risk == high`, never holds
+there.
 
 ## Actions
 
@@ -73,8 +76,30 @@ the Gate's Guards reports.
 | `human_review_required` | A person reviews the output before it is used. |
 | `human_approval_required` | A person approves before the action is taken. |
 | `expert_review_required` | A named expert reviews. |
-| `stop` | The Op ends. |
-| `stop_and_escalate` | The Op ends and somebody is told. |
+| `stop` | The work ends. |
+| `stop_and_escalate` | The work ends and somebody is told. |
+
+## What the runtime does
+
+Agent Runtimes reads an agent's Gates at `preflight`, on every tool call
+(`in_flight`) and on the answer (`post_run`); a Gate of the `continuous`
+stage is not read. The first Gate whose condition holds decides. A Gate whose
+condition reads a signal no executed Guard reported does not fire, so a Gate
+fed only by Guards the runtime does not execute (see
+[Guards](../guards)) lets the work go on.
+
+| `then` | What happens today |
+| --- | --- |
+| `stop_and_escalate`, `pause` | The run stops with the Gate's sentence. Nobody is told: `reviewers` is not read yet. |
+| `retry` | The step is sent back to the model to try again, as many times as the agent's own retry limit allows; `max_retries` is not read yet. An agent whose code uses another framework than pydantic-ai is stopped instead. |
+| `human_review_required`, `human_approval_required`, `expert_review_required` | On a tool call, the person in the session is asked to approve it. On the answer, the answer is refused. |
+| `proceed`, `additional_validation`, `stop` | Not run yet: the run stops, and says so. |
+
+`otherwise` is not applied: when the condition does not hold, the work goes
+on. What a Gate decided is written to the session's record as a `check`
+entry naming the stage, the action, the Gate and the Guard.
+
+Coding agents (Claude Code, Codex, OpenCode) do not run Gates.
 
 ## The catalogue
 
