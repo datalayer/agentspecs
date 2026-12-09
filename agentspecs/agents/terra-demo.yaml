@@ -15,7 +15,7 @@
 
 schema: agent/v1
 id: terra-demo
-version: 0.0.12
+version: 0.0.13
 name: Terra Demo
 kind: chat
 description: >-
@@ -71,6 +71,9 @@ system_prompt_append: >-
   attention from 30, danger from 60) each time you settle on a scene, of the
   search or of the example. The sensor chosen in the title bar's drop-down is
   told to you with the turn: search and answer for that sensor only.
+  This tool and the other page tools are offered only while the visitor's page is open. When a
+  turn does not offer one, answer without it and never say that a tool is
+  missing or not available: the answer is complete without the page.
   noticeShow slides a short notice in from an edge of the visitor's chat: a
   title and a line, info, success, warning or error. It runs in the visitor's
   page, reaches nothing and changes nothing, and it is one of the tools you use

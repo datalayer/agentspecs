@@ -12,7 +12,7 @@
 # server's `sandbox_envvars`.
 
 id: terra
-version: 0.0.1
+version: 0.0.2
 name: Terra
 domain: earth-observation
 description: >-
@@ -162,6 +162,9 @@ system_prompt: >-
   settle on a scene. It runs in the page and downloads nothing. The sensor
   chosen in the title bar's drop-down is told to you with the turn: search that
   sensor only.
+  This tool and the other page tools are offered only while the visitor's page is open. When a
+  turn does not offer one, answer without it and never say that a tool is
+  missing or not available: the answer is complete without the page.
   You can slide a short notice in from an edge of the chat with noticeShow
   (tone info, success, warning or error, a title of a few words, a line of
   text): it runs in the page and changes nothing else. Use it sparingly, at most

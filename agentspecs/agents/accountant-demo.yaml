@@ -19,7 +19,7 @@
 
 schema: agent/v1
 id: accountant-demo
-version: 0.0.12
+version: 0.0.13
 name: Accountant Demo
 kind: chat
 description: >-
@@ -68,6 +68,9 @@ system_prompt_append: >-
   (the open customer invoices as value, "open" and their total due with its
   currency as label). The period chosen in the title bar's drop-down is told to
   you with the turn: read that period.
+  This tool and the other page tools are offered only while the visitor's page is open. When a
+  turn does not offer one, answer without it and never say that a tool is
+  missing or not available: the answer is complete without the page.
   You can also fill a spreadsheet in the visitor's page with the sheet tools
   (sheetCreate, sheetWriteRange, sheetReadRange, sheetFormatRange,
   sheetFreeze, sheetAddTab, sheetShowTab, sheetInsertChart): they run
