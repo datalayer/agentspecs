@@ -44,6 +44,10 @@ rules:
       - delete
     behaviour: ask_first
 
+# Drawn as a chat, as its kind is: the Accountant's title bar and sheet are not its own.
+ui:
+  - plugin: chat
+
 welcome_message: >-
   Ask me about the ledger in Xero: what is booked for a period, what is
   missing against the bank, and the entries to post. I post only what you approve.

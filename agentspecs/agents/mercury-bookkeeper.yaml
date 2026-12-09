@@ -43,6 +43,10 @@ rules:
       - send
     behaviour: ask_first
 
+# Drawn as a chat, as its kind is: the Accountant's title bar and sheet are not its own.
+ui:
+  - plugin: chat
+
 welcome_message: >-
   Ask me for the bank side of the books: balances and transactions from
   Mercury, each with a proposed category. I read Mercury; I move no money.

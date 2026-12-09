@@ -35,8 +35,8 @@ presentation: |
   - Opens and saves the notebooks and documents of your Spaces
 
 tags:
-  - jupyter
   - notebook
+  - jupyter
   - sandbox
   - document
   - spreadsheet

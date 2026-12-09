@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 id: accountant
-version: 0.0.2
+version: 0.0.1
 name: Accountant
 domain: accounting
 description: >-
