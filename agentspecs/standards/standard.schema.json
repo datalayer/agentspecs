@@ -423,7 +423,7 @@
       "type": "string"
     },
     "version": {
-      "description": "The standard's version: AIUC-1's quarter (2026.4), ISO's year (2023)",
+      "description": "The standard's version: AIUC-1's quarter (2026.4), ISO's year (2023), AARM's own (1.0)",
       "title": "Version",
       "type": "string"
     }

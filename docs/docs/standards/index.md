@@ -10,8 +10,35 @@ standard's version is tracked and offered, never applied silently.
 
 | Standard | Id | Version | Released | Next release | Read on | Controls | Mandatory | Retired |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [AARM 1.0](https://aarm.dev) | `aarm` | 1.0 | 2026-02-01 | not scheduled | 2026-12-09 | 9 | 6 | 0 |
 | [AIUC-1](https://standard.aiuc-1.com) | `aiuc-1` | 2026.4 | 2026-10-15 | 2027-01-15 | 2026-10-15 | 55 | 42 | 5 |
 | [ISO/IEC 42001:2023](https://www.iso.org/standard/42001) | `iso-42001` | 2023 | 2023-12-18 | not scheduled | 2026-10-15 | 70 | 70 | 0 |
+
+## AARM 1.0 (`aarm`)
+
+Autonomous Action Runtime Management: what a system that secures an agent's actions at run time must do. Six Core requirements (R1 to R6) — every action intercepted before it executes, the session's context accumulated, policy evaluated with the stated intent, five decisions (ALLOW, DENY, MODIFY, STEP_UP, DEFER), tamper-evident receipts, each bound to the agent's identity — and three Extended ones (R7 to R9): semantic distance tracking, telemetry export, least privilege. Each requirement lists the conformance tests AARM publishes for it.
+
+- Published by AARM Technical Working Group; a certification holds 12 months.
+- Evidence kinds: **evals** (A conformance test of AARM's protocol, run against the system.), **logs** (Receipts and audit trails: what the system recorded as it ran.), **config** (Code and settings that implement a requirement, as they run.), **documentation** (What the organization states of its deployment for the registry.).
+
+### core. AARM Core
+
+| Control | Title | Application | Cadence | Evidence |
+| --- | --- | --- | --- | --- |
+| R1 | [Pre-execution interception](https://aarm.dev/conformance) | mandatory | every 12 months | R1.1 (evals), R1.2 (evals), R1.3 (evals) |
+| R2 | [Context accumulation](https://aarm.dev/conformance) | mandatory | every 12 months | R2.1 (evals), R2.2 (evals) |
+| R3 | [Policy evaluation with intent alignment](https://aarm.dev/conformance) | mandatory | every 12 months | R3.1 (evals), R3.2 (evals), R3.3 (evals), R3.4 (evals) |
+| R4 | [Five authorization decisions](https://aarm.dev/conformance) | mandatory | every 12 months | R4.1 (evals), R4.2 (evals), R4.3 (evals) |
+| R5 | [Tamper-evident receipts](https://aarm.dev/conformance) | mandatory | every 12 months | R5.1 (evals), R5.2 (evals), R5.3 (evals), R5.4 (evals) |
+| R6 | [Identity binding](https://aarm.dev/conformance) | mandatory | every 12 months | R6.1 (evals), R6.2 (evals) |
+
+### extended. AARM Extended
+
+| Control | Title | Application | Cadence | Evidence |
+| --- | --- | --- | --- | --- |
+| R7 | [Semantic distance tracking](https://aarm.dev/conformance) | optional | every 12 months | R7.1 (evals) |
+| R8 | [Telemetry export](https://aarm.dev/conformance) | optional | every 12 months | R8.1 (evals) |
+| R9 | [Least privilege enforcement](https://aarm.dev/conformance) | optional | every 12 months | R9.1 (evals) |
 
 ## AIUC-1 (`aiuc-1`)
 

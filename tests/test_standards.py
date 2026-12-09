@@ -22,8 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 LIVE_INDEX = "https://standard.aiuc-1.com/llms.txt"
 
 
-def test_the_catalogue_holds_aiuc_1_and_iso_42001():
-    assert set(standards.STANDARD_CATALOGUE) == {"aiuc-1", "iso-42001"}
+def test_the_catalogue_holds_aiuc_1_iso_42001_and_aarm():
+    assert set(standards.STANDARD_CATALOGUE) == {"aiuc-1", "iso-42001", "aarm"}
     aiuc = standards.get_standard("aiuc-1")
     assert aiuc.version == "2026.4"
     assert aiuc.released_on == date(2026, 10, 15) and aiuc.next_release_on == date(2027, 1, 15)
@@ -167,3 +167,15 @@ def test_a_spec_out_of_step_is_refused_in_a_sentence(tmp_path: pathlib.Path):
     (tmp_path / "bad.yaml").write_text(yaml.safe_dump({**good, "id": "other"}))
     with pytest.raises(standards.StandardError, match="bad.yaml: the file is named for 'bad', the spec says 'other'"):
         standards.load_standards(tmp_path)
+
+
+def test_aarm_is_read_as_its_conformance_page_publishes_it():
+    aarm = standards.get_standard("aarm")
+    assert aarm.version == "1.0" and aarm.maps_to is None
+    assert [c.id for c in aarm.controls] == [f"R{n}" for n in range(1, 10)]
+    assert [c.id for c in aarm.mandatory_controls] == ["R1", "R2", "R3", "R4", "R5", "R6"]
+    assert {c.id: c.domain for c in aarm.controls}["R7"] == "extended"
+    # The twenty-one tests of the conformance page, each an evidence item of its requirement.
+    assert sum(len(c.evidence) for c in aarm.controls) == 21
+    assert aarm.control("R4").summary.endswith("ALLOW, DENY, MODIFY, STEP_UP, or DEFER.")
+    assert all(item.kind == "evals" for c in aarm.controls for item in c.evidence)

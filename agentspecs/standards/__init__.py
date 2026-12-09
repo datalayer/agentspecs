@@ -69,7 +69,7 @@ EVIDENCE_KINDS = ("documentation", "config", "logs", "evals", "report", "demonst
 
 _ID = re.compile(r"^[a-z][a-z0-9-]{0,40}$")
 _CONTROL_ID = re.compile(r"^[A-Z]?\.?[A-Z0-9][A-Za-z0-9.]{0,15}$")
-_VERSION = re.compile(r"^\d{4}(\.\d+)?$")
+_VERSION = re.compile(r"^\d{1,4}(\.\d+)?$")
 
 
 class StandardError(ValueError):
@@ -182,7 +182,7 @@ class StandardSpec(_Strict):
     """One standard."""
 
     id: str = Field(description="Its id, the file's name")
-    version: str = Field(description="The standard's version: AIUC-1's quarter (2026.4), ISO's year (2023)")
+    version: str = Field(description="The standard's version: AIUC-1's quarter (2026.4), ISO's year (2023), AARM's own (1.0)")
     name: str = Field(min_length=1)
     description: str = Field(min_length=1)
     enabled: bool = True
@@ -211,7 +211,7 @@ class StandardSpec(_Strict):
     @classmethod
     def _a_version(cls, value: str) -> str:
         if not _VERSION.fullmatch(value):
-            raise ValueError(f"{value!r} is not a standard's version: a year, or a year and a quarter (2026.4)")
+            raise ValueError(f"{value!r} is not a standard's version: a year, a year and a quarter (2026.4), or a major and a minor (1.0)")
         return value
 
     @field_validator("url", "read_from")
