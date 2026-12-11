@@ -50,7 +50,7 @@ presentation: |
   - Draws the chart when a chart is the clearest answer
   - Flags what would ruin the conclusion: repeated rows, outliers, dropped rows
 
-  [Poppy agents, in slides](/visitors/decks/agents/poppy-agents)
+  [Poppy agents, in slides](/visitors/decks/poppy/poppy-agents)
 
 tags:
   - notebook
