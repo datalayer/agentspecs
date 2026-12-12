@@ -1,0 +1,17 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: DATALAYER_ODOO_URL
+version: 0.0.1
+name: Odoo URL
+description: >-
+  The address of your Odoo, for example `https://mycompany.odoo.com`. Datalayer's
+  MCP gateway reaches your Odoo there for the odoo and odoo-accounting servers.
+  Keep it in your Datalayer secrets.
+registrationUrl: https://www.odoo.com/documentation/latest/developer/reference/external_api.html
+tags:
+  - configuration
+  - url
+  - odoo
+icon: link
+emoji: 🔗
