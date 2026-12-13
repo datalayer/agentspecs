@@ -527,3 +527,15 @@ def test_the_web_investigator_demo_needs_no_github_token() -> None:
     assert "events:0.0.1" in flat.skills
     assert [m.server for m in flat.mcp_servers] == ["tavily:0.0.1"]
     assert flat.memory == ""
+
+
+def test_a_model_id_is_one_identity_and_a_version_is_not() -> None:
+    """Two models of one provider are two entries: only digits and dots after the
+    colon are a version, which the dots of a model's id are not."""
+    from agentspecs.compose import merge_lists
+
+    sonnet = "bedrock:us.anthropic.claude-sonnet-4-6"
+    haiku = "bedrock:us.anthropic.claude-haiku-5-5"
+    assert merge_lists([sonnet, "alibaba:qwen-max"], [haiku]) == [sonnet, "alibaba:qwen-max", haiku]
+    assert merge_lists(["events:0.0.1"], ["events:0.0.2"]) == ["events:0.0.2"]
+    assert merge_lists([sonnet, haiku], [f"!remove {sonnet}"]) == [haiku]

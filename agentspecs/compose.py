@@ -28,6 +28,7 @@ documents the rules also applies them.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Iterable, Optional
 
 #: How deep an inheritance chain may go before it stops being readable.
@@ -59,11 +60,16 @@ class CompositionError(ValueError):
     """A spec graph that cannot be resolved, named plainly."""
 
 
+# A version is digits and dots (`0.0.4`), which a model's id is not
+# (`bedrock:us.anthropic.claude-sonnet-4-6` is one whole identity).
+_VERSION = re.compile(r"\d+(\.\d+)+")
+
+
 def _key_of(entry: Any) -> str:
     """The identity of a list entry, ignoring its version."""
     text = str(entry)
     base, _, version = text.rpartition(":")
-    return base if base and "." in version else text
+    return base if base and _VERSION.fullmatch(version) else text
 
 
 def merge_lists(parent: list[Any], child: list[Any]) -> list[Any]:

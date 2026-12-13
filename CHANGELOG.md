@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.33
+
+- Composition: an agent that extends or includes another keeps every model of one provider. Only digits and dots after the colon are a version (`events:0.0.1`); a model's id (`bedrock:us.anthropic.claude-sonnet-4-6`) is one identity, where two Bedrock models used to count as one entry and the last replaced the others.
+
 ## 0.5.32
 
 - The Month-end Closer (`month-end-close` 0.0.5) reads the trial balance of each month when asked for accounts' totals over a month: it read the general ledger entry by entry, and its scene's expenses beat failed its rehearsal.
