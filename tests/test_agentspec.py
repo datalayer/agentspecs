@@ -964,6 +964,7 @@ EXAMPLES = {
     "clouder-demo": AgentKind.CHAT,
     "data-analyst-demo": AgentKind.CHAT,
     "functional-analyst-demo": AgentKind.CHAT,
+    "team-collaborator-demo": AgentKind.CHAT,
 }
 
 #: Each of the SDK's seven recorded Poppy journeys (agent-runtimes' trace examples) and the example it became.

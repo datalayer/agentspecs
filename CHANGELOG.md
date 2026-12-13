@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.34
+
+- Agents: the Team Collaborator (`team-collaborator`) and its public demo (`team-collaborator-demo`). It makes the documents, spreadsheets and decks a team works from, each in a tab beside the conversation (`page-document`, `page-sheet`, `page-deck`), and opens and saves the items of the person's Datalayer Spaces (`spaces`), where the team finds them. Every tool runs in the page; a visitor without an account does not get the Spaces tab.
+
 ## 0.5.33
 
 - Composition: an agent that extends or includes another keeps every model of one provider. Only digits and dots after the colon are a version (`events:0.0.1`); a model's id (`bedrock:us.anthropic.claude-sonnet-4-6`) is one identity, where two Bedrock models used to count as one entry and the last replaced the others.

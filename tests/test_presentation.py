@@ -31,6 +31,7 @@ DEMOS = {
     "clouder-demo": "clouder",
     "data-analyst-demo": "data-analyst",
     "functional-analyst-demo": "functional-analyst",
+    "team-collaborator-demo": "team-collaborator",
 }
 
 #: The agents that say an interface, with rules and tests: the examples this file holds to account.

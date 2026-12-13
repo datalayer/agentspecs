@@ -264,6 +264,9 @@ SHEET_BUILDERS = {
     ("agents", "clouder"): "setAwsHeader",
     ("agents", "clouder-demo"): "setAwsHeader",
     ("agents", "jupyter"): "notebookSetHeader",
+    # No header of its own: the sheet's second step is its format and the panel.
+    ("agents", "team-collaborator"): None,
+    ("agents", "team-collaborator-demo"): None,
 }
 
 
@@ -289,8 +292,10 @@ def test_a_sheet_is_built_a_step_a_response(where):
     assert "Build the sheet in as few responses as you can" in said, name
     assert "making all the calls of a step together in one response" in said, name
     assert "sheetCreate and sheetWriteRange in one response" in said, name
-    assert (
+    second = (
         f"then sheetFormatRange, sidePanelOpen if the panel is closed, and {header} in the next"
-        in said
-    ), name
+        if header
+        else "then sheetFormatRange and sidePanelOpen if the panel is closed in the next"
+    )
+    assert second in said, name
     assert "Keep single calls for later edits" in said, name
