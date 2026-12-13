@@ -82,7 +82,7 @@ def test_the_examples_are_the_former_applications():
             assert agent["example"] is True, name
             examples.add(name)
     demos = {"accountant-demo", "clouder-demo", "data-analyst-demo", "functional-analyst-demo",
-             "marketer-demo", "online-shop-demo", "shopper-demo", "terra-demo", "traveller-demo", "web-research-demo"}
+             "marketer-demo", "online-shop-demo", "shopper-demo", "terra-demo", "traveller-demo", "web-investigator-demo"}
     assert examples == {entry["id"] for entry in former.values()} | demos | {"clouder"}
     assert len(examples) == 49
 

@@ -21,9 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "agentspecs"
 def test_the_catalogue_holds_the_protocols_the_plan_targets_as_they_stand():
     catalogue = protocols.PROTOCOL_CATALOGUE
     # UCP and ACP in agents at test merchants only; TAP too, a draft profile signing their
-    # purchases there. No protocol is planned.
+    # purchases there. One protocol is planned and not implemented: x402, payment over HTTP 402.
     shipped = {"mcp", "a2a", "a2ui", "ag-ui", "poppy", "pact", "web-bot-auth", "ucp", "acp", "tap"}
-    assert set(catalogue) == shipped
+    assert set(catalogue) == shipped | {"x402"}
+    assert catalogue["x402"].status.value == "planned"
     assert {p for p, spec in catalogue.items() if spec.status.value == "shipped"} == shipped
     assert {p.id: p.agentspec_block.value for p in catalogue.values() if p.agentspec_block} == {
         "poppy": "pap",
@@ -57,6 +58,7 @@ def test_each_protocol_says_the_roles_a_runtime_takes_in_it():
         "poppy": ["personal-agent", "company"],
         "tap": ["signer", "verifier"],
         "ucp": ["shopper"],
+        "x402": ["payer"],
         "web-bot-auth": ["signer", "verifier", "directory"],
     }
 

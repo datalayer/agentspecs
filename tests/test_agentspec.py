@@ -369,8 +369,8 @@ def test_the_mail_tools_are_classed_as_a_person_would() -> None:
 
 def test_the_catalogue_has_one_application_of_each_kind() -> None:
     assert {found.kind for found in APPS.values()} == set(AgentKind)
-    assert get_agent("web-research") is AGENT_CATALOGUE["web-research"]
-    assert get_agent("web-research:0.0.1") is AGENT_CATALOGUE["web-research"]
+    assert get_agent("web-investigator") is AGENT_CATALOGUE["web-investigator"]
+    assert get_agent("web-investigator:0.0.4") is AGENT_CATALOGUE["web-investigator"]
     assert get_agent("nope") is None
     assert [found.id for found in list_agents(AgentKind.WORKER) if found.id in WITH_INTERFACE] == [
         "clouder",
@@ -400,7 +400,7 @@ def test_every_example_says_what_was_verified_and_how() -> None:
 
 def test_what_is_not_enabled_is_said_as_setup_and_not_as_a_mistake() -> None:
     # The chat that only searches the web runs on what is enabled today.
-    assert agent_setup(AGENT_CATALOGUE["web-research"]) == []
+    assert agent_setup(AGENT_CATALOGUE["web-investigator"]) == []
     # Inbox triage's Gmail server is offered; its agent, Mail Triage Assistant, is
     # not enabled: the agent still runs it, and says so as setup.
     triage = AGENT_CATALOGUE["inbox-triage"]
@@ -461,7 +461,7 @@ def test_an_example_is_offered_where_its_agent_works_and_says_why_otherwise() ->
 
 
 def test_each_kind_has_its_layout_unless_it_says_another() -> None:
-    assert AGENT_CATALOGUE["web-research"].layout is Layout.CHAT
+    assert AGENT_CATALOGUE["web-investigator"].layout is Layout.CHAT
     assert AGENT_CATALOGUE["inbox-triage"].layout is Layout.SPLIT
     assert agent().layout is Layout.CHAT
     assert agent(interface={"layout": "split"}).layout is Layout.SPLIT
@@ -656,7 +656,7 @@ def test_what_an_example_is_tried_on_is_published_with_it() -> None:
     assert prices.name in quote.contents
     assert prices.text.splitlines()[0].startswith("plan,term,price_per_seat")
     # What nothing is tried on says nothing of it.
-    assert "samples" not in dump_agent(AGENT_CATALOGUE["web-research"])
+    assert "samples" not in dump_agent(AGENT_CATALOGUE["web-investigator"])
 
 
 def test_the_support_desk_answers_from_two_sample_documents() -> None:
@@ -910,7 +910,7 @@ EXAMPLES = {
     "data-quality": AgentKind.DECISION,
     "model-choice": AgentKind.DECISION,
     "support-desk": AgentKind.CHAT,
-    "web-research": AgentKind.CHAT,
+    "web-investigator": AgentKind.CHAT,
     # The Marketer: X, Bluesky and Discord, with a memory.
     "marketer": AgentKind.CHAT,
     "decide": AgentKind.CHAT,
@@ -2366,8 +2366,8 @@ def test_a_server_classed_by_a_pattern_is_reported_by_that_pattern(
     assert tool_behaviours(writer)["drawer.erase_*"] is Behaviour.ASK_FIRST
 
 
-def test_web_research_only_reads() -> None:
-    research = AGENT_CATALOGUE["web-research"]
+def test_web_investigator_only_reads() -> None:
+    research = AGENT_CATALOGUE["web-investigator"]
     assert research.rules == []
     assert set(tool_behaviours(research).values()) == {Behaviour.DO_IT}
     assert all(is_read_only(classes_of(ref)) for ref in tool_behaviours(research))
@@ -2431,7 +2431,7 @@ def test_the_reference_says_every_field_and_is_the_one_in_the_docs() -> None:
     from agentspecs.agents.reference import EXTRA_EXAMPLES
 
     base = yaml.safe_load(
-        (Path(agentspecs.agents.__file__).parent / "web-research.yaml").read_text()
+        (Path(agentspecs.agents.__file__).parent / "web-investigator.yaml").read_text()
     )
     for key, value in EXTRA_EXAMPLES.items():
         document = {**base, key: value}
@@ -2640,7 +2640,7 @@ def test_the_catalogue_settings_are_forms() -> None:
     assert {
         "quote-calculator",
         "support-desk",
-        "web-research",
+        "web-investigator",
         "customer-interview",
         "report-from-a-file",
     } <= set(with_settings)

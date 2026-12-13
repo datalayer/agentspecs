@@ -11,7 +11,7 @@ import yaml
 import agentspecs.agents
 from agentspecs.agents import PAP_PROFILES, AgentPap, parse_agent
 
-BASE = {**yaml.safe_load((Path(agentspecs.agents.__file__).parent / "web-research.yaml").read_text()), "protocols": ["poppy"]}
+BASE = {**yaml.safe_load((Path(agentspecs.agents.__file__).parent / "web-investigator.yaml").read_text()), "protocols": ["poppy"]}
 
 CONNECTION = {
     "id": "orders",

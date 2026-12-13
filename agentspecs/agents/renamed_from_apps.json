@@ -156,9 +156,9 @@
       "id": "travel-desk",
       "version": "0.0.2"
     },
-    "web-research": {
-      "id": "web-research",
-      "version": "0.0.3"
+    "web-investigator": {
+      "id": "web-investigator",
+      "version": "0.0.4"
     }
   },
   "cogs": {

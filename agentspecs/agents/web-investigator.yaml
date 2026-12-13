@@ -3,11 +3,13 @@
 
 # Agent Specification: Web Investigator
 # A chat that researches the web and cites what it opened. It only reads: it
-# needs no rule, and reaches one server.
+# needs no rule, and reaches one server. The capacity examples mount it too:
+# Agent MCP, and both sides of the codemode comparison (its Tavily tools raw,
+# then composed in code), the side said by the launch, not by the spec.
 
 schema: agent/v1
-id: web-research
-version: 0.0.3
+id: web-investigator
+version: 0.0.4
 example: true
 name: Web Investigator
 kind: chat
@@ -27,6 +29,21 @@ mcp_servers:
   - server: tavily:0.0.1
     access: read
     as: owner
+
+# How it works when launched in codemode: its Tavily tools composed in one
+# script. Read only when codemode is on, in place of the crawler's.
+system_prompt_codemode_addons: >-
+  Codemode is on: do a whole research step in one execute_code call (search,
+  pick what to open, extract, and keep the results in sandbox variables)
+  rather than one tool call per step. Find the Tavily bindings with
+  list_servers, search_tools and get_tool_details, and import them by name
+  from generated.servers. They return plain text, not JSON: a search comes
+  back as blocks of "Title:", "URL:" and "Content:" lines, so take the URL
+  you need with a regular expression in the same script instead of
+  inspecting the text first. Raw tool output stays in the sandbox: print
+  only a short confirmation and at most ten short lines the person needs,
+  never the full search or extraction results. The answer still cites every
+  page it rests on.
 
 # Its interface: the Reactor plugins of agentspecs/ui it is drawn with, each
 # with the renderer it is exposed through outside Datalayer's page, when it is.

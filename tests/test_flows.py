@@ -36,7 +36,7 @@ def _flow(nodes, edges, wire=True, **fields):
     )
 
 
-def _node(node_id, agentspec="web-researcher:0.0.1"):
+def _node(node_id, agentspec="web-investigator:0.0.4"):
     return {"id": node_id, "agentspec": agentspec}
 
 
@@ -86,7 +86,7 @@ def test_a_person_flow_names_their_agents_by_uid_and_may_be_empty_while_drafted(
         ),
         ([_node("a", "Not An Agent")], [], "neither an agent uid"),
         ([_node("a", {"system_prompt_append": "x"})], [], "extends an agentspec"),
-        ([_node("a", {"extends": "web-researcher:0.0.1", "includes": ["x"]})], [], "includes nothing"),
+        ([_node("a", {"extends": "web-investigator:0.0.4", "includes": ["x"]})], [], "includes nothing"),
     ],
 )
 def test_a_flow_that_is_no_dag_is_refused(nodes, edges, refusal):
@@ -159,22 +159,22 @@ def test_a_person_agent_is_resolved_from_its_own_spec_and_extended_the_same_way(
     )
     with pytest.raises(flows.FlowError, match="its spec is needed"):
         flows.resolve_node_agentspec(node)
-    mine = {"id": "my-researcher", "name": "My researcher", "extends": "web-researcher:0.0.1"}
+    mine = {"id": "my-researcher", "name": "My researcher", "extends": "web-investigator:0.0.4"}
     resolved = flows.resolve_node_agentspec(node, person_agent=mine)
     assert resolved.id == "my-researcher"
     # Kept on the catalogue agent it extends: the run starts that agent.
-    assert resolved.extends == "web-researcher:0.0.1"
+    assert resolved.extends == "web-investigator:0.0.4"
     # Its words follow the prompt it inherits: the person wrote none, so they stay an append.
     assert not resolved.system_prompt
     assert resolved.system_prompt_append == "IN THE FLOW"
     from agentspecs.agents import resolve_agent, written
 
     flat = resolve_agent(written(resolved))
-    web = resolve_agent("web-researcher:0.0.1")
+    web = resolve_agent("web-investigator:0.0.4")
     assert flat.system_prompt.startswith(web.system_prompt.strip()[:40])
     assert flat.system_prompt.endswith("IN THE FLOW")
     plain = flows.FlowNode.model_validate({"id": "b", "agentspec": "01M95727WKAS7V92AXK2YVBR4J"})
-    assert flows.resolve_node_agentspec(plain, person_agent=mine).extends == "web-researcher:0.0.1"
+    assert flows.resolve_node_agentspec(plain, person_agent=mine).extends == "web-investigator:0.0.4"
 
 
 def test_every_flow_has_a_start_and_an_end_that_no_agent_takes():

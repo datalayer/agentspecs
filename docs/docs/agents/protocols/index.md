@@ -17,6 +17,7 @@ agent may not list a planned one, and its `pap`, `pact`, `signed_fetch` and
 | [Web Bot Auth](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) | `web-bot-auth` | identity | Cloudflare (IETF draft) | draft-ietf-webbotauth-httpsig-protocol-00 | shipped | Websites, which can tell the application's requests from someone pretending | `signed_fetch` |
 | [Agentic Commerce Protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | `acp` | commerce | OpenAI, Stripe | 2026-04-17 | shipped | Sellers, to check out with a delegated payment |  |
 | [Universal Commerce Protocol](https://github.com/Universal-Commerce-Protocol/ucp) | `ucp` | commerce | Google, with Shopify and retailers | 2026-08-25 | shipped | Merchants, to search, check out and follow orders |  |
+| [x402](https://www.x402.org) | `x402` | commerce | Coinbase, with the x402 Foundation | v2 | planned | Websites and APIs that ask to be paid for a request |  |
 | [A2UI](https://a2ui.org) | `a2ui` | ui | Google | 0.9 | shipped | The person, through components an answer draws |  |
 | [AG-UI](https://docs.ag-ui.com) | `ag-ui` | ui | CopilotKit | 0.0.57 (@ag-ui/core) | shipped | The page a person talks to the agent on |  |
 
@@ -106,3 +107,9 @@ Signed outbound requests (RFC 9421) and the key directory a website checks them 
 - Python: `agent-runtimes`
 - TypeScript: `@datalayer/agent-runtimes`, `web-bot-auth`
 - Its tools' action classes: `protocol-tools/signed-fetch.yaml`
+
+### x402 (`x402`)
+
+Payment over HTTP: a server answers 402 Payment Required with what it asks, and the client pays and asks again with the payment in a header, settled in stablecoins. Planned, not in agents yet: when it is, each payment an exact proposal the person approves, made at most once.
+
+- Roles: `payer`

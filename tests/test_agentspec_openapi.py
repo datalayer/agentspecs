@@ -13,7 +13,7 @@ import agentspecs.agents
 from agentspecs.agents import load_agent, parse_agent
 from agentspecs.openapi import ASK, GALLERY, ask_document, gallery_operation, openapi_operations, openapi_problems
 
-BASE = yaml.safe_load((Path(agentspecs.agents.__file__).parent / "web-research.yaml").read_text())
+BASE = yaml.safe_load((Path(agentspecs.agents.__file__).parent / "web-investigator.yaml").read_text())
 
 DOCUMENT = {
     "openapi": "3.1.0",

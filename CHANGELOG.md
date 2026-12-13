@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.32
+
+- The Month-end Closer (`month-end-close` 0.0.5) reads the trial balance of each month when asked for accounts' totals over a month: it read the general ledger entry by entry, and its scene's expenses beat failed its rehearsal.
+- One Web Investigator and its demo, each id its name's: `web-investigator` 0.0.4 (Web Investigator, was `web-research` 0.0.3) and `web-investigator-demo` 0.0.3 (Web Investigator Demo, was `web-research-demo` 0.0.2, deployed at `/apps/web-investigator-demo`), a version over what each was since the others are folded in. `web-researcher` (Web Researcher) and `web-researcher-codemode-demo` (Web Researcher Demo (Codemode)) are gone: the Web Investigator says how to work in codemode (`system_prompt_codemode_addons`, its Tavily tools composed in one `execute_code` call, the raw results kept in the sandbox), read only when it is launched in codemode, so the codemode comparison and Agent MCP mount it; Research to Report's `research` node runs `web-investigator:0.0.4`. No alias: the four old ids are refused as any unknown id is; `renamed_from_apps.json` names the example `web-investigator` by its own id (the Library ships it), and `web-research` no longer. The Frame `web-research` is unchanged. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
+
 ## 0.5.31
 
 - **AARM in the standards catalogue**: `standards/aarm.yaml` is AARM 1.0 (Autonomous Action Runtime Management, <https://aarm.dev>), its nine requirements (R1 to R6 Core, R7 to R9 Extended) and the twenty-one tests of its conformance page; a standard's version may be a major and a minor. See [Standards](https://agentspecs.datalayer.tech/standards).

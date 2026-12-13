@@ -97,6 +97,6 @@ Pattern: **sequential**. Runs in 3 layers.
 
 | Node | Agent | Given the outputs of |
 | --- | --- | --- |
-| `research` Research | `web-researcher:0.0.1` | the start |
+| `research` Research | `web-investigator:0.0.4` | the start |
 | `summarize` Summarize | `summarize-documents:0.0.2` | `research` |
 | `write` Write the report | `document-writer:0.0.1` | `summarize` |

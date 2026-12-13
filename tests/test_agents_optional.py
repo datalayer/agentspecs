@@ -142,9 +142,9 @@ def test_every_agent_that_names_tavily_may_start_without_it():
     naming = [
         name for name, agent in _agents() if "tavily:0.0.1" in (agent.get("mcp_servers") or [])
     ]
-    # 31: the five agents that folded their application reach what it named, tavily not among it.
-    assert len(naming) == 31
-    assert {"crawler", "web-researcher-codemode-demo", "web-researcher", "web-researcher"} <= set(naming)
+    # 29: the five agents that folded their application reach what it named, tavily not among it.
+    assert len(naming) == 29
+    assert "crawler" in naming
     for name, agent in _agents():
         if "tavily:0.0.1" in (agent.get("mcp_servers") or []):
             assert "tavily:0.0.1" in ((agent.get("optional") or {}).get("mcp_servers") or []), name

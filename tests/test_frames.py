@@ -283,7 +283,7 @@ class TestAgentsUnderFrames:
 
     def test_what_extended_a_cog_extends_its_agent_under_its_frames(self):
         cogs = renamed_ids()["cogs"]
-        for identity in ("bookkeeping-desk", "web-research", "travel-desk"):
+        for identity in ("bookkeeping-desk", "web-investigator", "travel-desk"):
             agent = get_agent(identity)
             assert agent.extends == "crawler:0.0.1" and "web-research:0.0.1" in agent.context, (
                 identity
