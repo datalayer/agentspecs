@@ -16,7 +16,7 @@ the default: an agent built in code that names no engine runs there.
 
 | Engine | Id | Harnesses | Enabled |
 | --- | --- | --- | --- |
-| [Datalayer](https://datalayer.ai/docs/agents) | `datalayer` | any | yes |
+| [Datalayer](https://datalayer.ai/docs/agents/runtimes-engines) | `datalayer` | any | yes |
 | [Kagent](https://kagent.dev) | `kagent` | `pydantic-ai` | yes |
 | [AWS AgentCore](https://aws.amazon.com/bedrock/agentcore/) | `agentcore` | `pydantic-ai` | yes |
 

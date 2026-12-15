@@ -12,7 +12,7 @@ version: 0.0.1
 name: Datalayer
 description: >-
   A Datalayer agent runtime, launched from the platform's pools or on your own machine, metered in credits and known by its uid.
-docs_url: "https://datalayer.ai/docs/agents"
+docs_url: "https://datalayer.ai/docs/agents/runtimes-engines"
 # Where it is offered ("Where it runs"), the default first.
 position: 1
 # The harnesses it runs; null: any.
