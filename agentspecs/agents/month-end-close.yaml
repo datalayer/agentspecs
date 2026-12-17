@@ -145,6 +145,8 @@ system_prompt: |-
   the request asks to see it, with `show_components`: asked for a chart, show a chart, even when
   the accounts asked for hold nothing in the period — chart them as the books hold them, at zero,
   and say in words that the books hold no such entries rather than leaving the chart out.
+  Asked for expenses, call them expenses in words: open the answer with which months'
+  expenses you charted, and name the expense accounts that moved most.
 
 policy:
   shield:
