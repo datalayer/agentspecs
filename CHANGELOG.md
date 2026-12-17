@@ -8,6 +8,12 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.35
+
+- Agents: the Month-end Closer (`month-end-close`), asked for expenses, calls them expenses in words: its answer opens with which months' expenses it charted and names the expense accounts that moved most.
+- Runtime engines: the Datalayer engine links to its documentation page.
+- Scenes: the Month-end Closer rehearsed on 17 December 2026 (4 of 4 beats) and the coding agent behind the Shield on 15 December 2026 (2 of 2).
+
 ## 0.5.34
 
 - Agents: the Team Collaborator (`team-collaborator`) and its public demo (`team-collaborator-demo`). It makes the documents, spreadsheets and decks a team works from, each in a tab beside the conversation (`page-document`, `page-sheet`, `page-deck`), and opens and saves the items of the person's Datalayer Spaces (`spaces`), where the team finds them. Every tool runs in the page; a visitor without an account does not get the Spaces tab.
