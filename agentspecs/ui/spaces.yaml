@@ -1,20 +1,27 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# A page UI: it hands the
-# chat's agent the frontend tools of the `spaces` set
-# (agentspecs/frontend-tools/spaces.yaml), run in the page with the person's
-# own sign-in, and draws each of their calls as a line. Its side panel lists
-# the person's spaces and their documents and notebooks, and opens each item
-# in a tab of its own: a document in a Lexical editor, a notebook in a
-# notebook view, saved back to its space on request. A visitor, who has no
-# Spaces, does not get it.
+# A page UI: the person's Datalayer Spaces, browsed and opened on the page.
+# Its browser draws the spaces as a tree (space, then its artifacts by type)
+# or a list (one space's artifacts, sorted), with a filter, a wide view and a
+# sign-in card for somebody signed out: in the shell's sidebar (the `sidebar`
+# slot, its dialogs in `root`), or in a side panel beside the conversation
+# (the `right` or `left` placement). An artifact opens in the plugin of the
+# page that opens its type, through the reactor's artifact openers
+# (`reactor.artifactOpeners`): a deck in Decks, a document in Docs, a
+# spreadsheet in Cells, a notebook in Notebooks. In the side panel, a
+# document or a notebook no plugin opens opens in a tab of its own (a
+# Lexical editor, a notebook view), saved back to its space on request. One
+# nothing opens is listed, with the reason. It hands the chat's agent the
+# frontend tools of the `spaces` set (agentspecs/frontend-tools/spaces.yaml),
+# run in the page with the person's own sign-in, and draws each of their
+# calls as a line. A visitor, who has no Spaces, does not get it.
 
 id: spaces
-version: 0.0.1
+version: 0.1.0
 name: Datalayer Spaces
 description: >-
-  The person's Datalayer Spaces beside the conversation: their documents and notebooks listed, opened in tabs of a side panel (a document in a Lexical editor, a notebook in a notebook view) and saved back, by the agent or by the person.
+  The person's Datalayer Spaces on the page: browsed as a tree or a list, with a filter and a wide view, in the shell's sidebar or a side panel beside the conversation; each artifact opened in the application of the page that opens its type (a deck in Decks, a document in Docs, a spreadsheet in Cells, a notebook in Notebooks) or, in the side panel, a document or a notebook in a tab of its own (a Lexical editor, a notebook view), and saved back, by the agent or by the person.
 emoji: "🗃️"
 octicon: repo
 plugin: "@datalayer/agent-plugin-spaces"
@@ -25,13 +32,41 @@ implementation:
   export: SpacesPlugin
   kind: plugin
 contributions:
-  slots: []
+  slots:
+    - sidebar
+    - root
   points:
     - agent.chat.extras
     - reactor.ui.renderer
     - reactor.ui.toolBinding
-  commands: []
+  commands:
+    - spaces.browse
+    - spaces.signIn
 contribution_points: []
+# Its settings: the JSON Schema of its configuration, its defaults the plugin's.
+settings:
+  type: object
+  properties:
+    slot:
+      type: string
+      title: Browser slot
+      description: The shell slot the browser of the spaces renders in.
+      default: sidebar
+    order:
+      type: number
+      title: Order
+      description: The browser's place among that slot's components; equal orders keep plugin order.
+      default: 0
+    title:
+      type: string
+      title: Heading
+      description: The heading of the browser.
+      default: Spaces
+    dialogSlot:
+      type: string
+      title: Dialog slot
+      description: The slot the sign-in and wide-view dialogs mount in, rendered once at the root.
+      default: root
 renderers: []
 placements:
   - right
