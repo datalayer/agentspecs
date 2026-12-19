@@ -15,7 +15,7 @@ emoji: 🖋️
 entry: accounting
 cast:
 - member: accounting
-  agent: accounting:0.0.3
+  agent: accounting-permissions:0.0.1
   runs_in: runtime
   persona:
     name: Accounting Agent
