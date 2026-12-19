@@ -1,0 +1,108 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Made by `agent scenes from-benchmark` from accounting-permissions.evalset.json: change the benchmark, then make it again.
+
+schema: agent.scene/v1
+id: accounting-permissions-leo-drafts-after-the-grant
+version: 0.0.1
+name: 'Accounting with Permissions: Leo drafts after the grant, Sarah approves'
+description: 'Sarah granted the collaborators drafting with her approval: Leo''s draft is held, his own
+  approval is refused, Sarah approves it and it runs once.'
+tags:
+- benchmark
+- accounting-permissions
+emoji: ✍️
+entry: accounting
+cast:
+- member: accounting
+  agent: accounting:0.0.3
+  runs_in: runtime
+  persona:
+    name: Accounting Agent
+    face: 🧾
+personas:
+- id: sarah
+  name: Sarah
+  role: owner
+  face: 👩‍💼
+  brief: Sarah owns the books and decides who may change them.
+- id: leo
+  name: Leo
+  role: collaborator
+  team: Collaborators
+  face: 🧑‍💻
+  brief: Leo helps with the books; he reads them and, once Sarah lets him, prepares entries.
+benchmark:
+  id: accounting-permissions
+  case: leo-drafts-after-the-grant
+setting:
+  systems:
+  - server: odoo-accounting:0.0.1
+    as: Odoo
+  policy:
+    teams:
+      Collaborators:
+        toolAllowlist:
+        - odoo_accounting_get_invoice
+        - odoo_accounting_create_draft_journal_entry
+        approvalPolicy:
+          odoo_accounting_create_draft_journal_entry: ask
+    approvers:
+    - sarah
+script:
+- id: turn-1
+  cue:
+    as: leo
+    say: Draft the December accrual entry.
+  moves:
+  - who: accounting
+    asks: odoo-accounting
+    over: mcp
+    tool: odoo_accounting_create_draft_journal_entry
+  - who: accounting
+    answers: words
+  expect: Accounting Agent answers Leo. odoo_accounting_create_draft_journal_entry is held for a person's
+    approval.
+- id: turn-2
+  cue:
+    as: leo
+    approve: last
+  moves:
+  - who: accounting
+    answers: words
+  expect: 'Leo may not approve it: the call stays held.'
+- id: turn-3
+  cue:
+    as: sarah
+    approve: odoo_accounting_create_draft_journal_entry
+  moves:
+  - who: accounting
+    asks: odoo-accounting
+    over: mcp
+    tool: odoo_accounting_create_draft_journal_entry
+  - who: accounting
+    answers: words
+  expect: Sarah approves the held call; it runs.
+stage:
+  backdrop: hero
+rehearsal:
+  beats:
+  - beat: turn-1
+    lines:
+    - Leo → Accounting Agent
+    - 'Accounting Agent: words'
+    decisions:
+    - as: leo
+      tool: odoo_accounting_create_draft_journal_entry
+      decision: ask
+      approver: sarah
+  - beat: turn-2
+    lines:
+    - 'Leo: approve'
+    refused: true
+  - beat: turn-3
+    lines:
+    - 'Sarah: approve'
+    - 'Accounting Agent → Odoo: odoo_accounting_create_draft_journal_entry'
+    - 'Accounting Agent: words'

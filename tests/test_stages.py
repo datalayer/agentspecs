@@ -31,6 +31,7 @@ class TestCatalogue:
     def test_fourteen_stages_of_the_three_kinds(self):
         assert sorted(STAGE_CATALOGUE) == [
             "accounting",
+            "accounting-permissions",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
             "crop-monitoring",
@@ -50,7 +51,11 @@ class TestCatalogue:
         assert [stage.id for stage in list_stages(StageKind.BATTLE)] == ["pong"]
 
     def test_the_demo_stages_are_public_and_deployed_the_scripted_ones_public_and_not(self):
-        demo = [stage for stage in list_stages(StageKind.SCENE) if "demo" in stage.tags]
+        demo = [
+            stage
+            for stage in list_stages(StageKind.SCENE)
+            if "demo" in stage.tags and "benchmark" not in stage.tags
+        ]
         assert sorted(stage.id for stage in demo) == [
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
@@ -63,12 +68,20 @@ class TestCatalogue:
         scripted = [stage for stage in list_stages(StageKind.SCENE) if "scripted" in stage.tags]
         assert len(scripted) == 6
         assert all(stage.public and not stage.deployments for stage in scripted)
-        assert sorted(stage.id for stage in list_stages(public=False)) == ["accounting", "pong"]
+        # A benchmark's Stage: its people play in their own names, at no deployment of the platform's yet.
+        benchmarks = [stage for stage in list_stages(StageKind.SCENE) if "benchmark" in stage.tags]
+        assert [stage.id for stage in benchmarks] == ["accounting-permissions"]
+        assert all(not stage.public and not stage.deployments for stage in benchmarks)
+        assert sorted(stage.id for stage in list_stages(public=False)) == [
+            "accounting",
+            "accounting-permissions",
+            "pong",
+        ]
 
     def test_each_stage_wears_what_it_stages(self):
         stage = get_stage("sales-and-accounting")
         assert stage is not None
-        assert (stage.name, stage.emoji) == ("Sales & Accounting", "🤝")
+        assert (stage.name, stage.emoji) == ("Sales & Accounting", "🧮")
         assert stage.description.startswith("A sales desk asks the Bookkeeper")
         assert get_stage("pong").emoji == "🏓"
         assert get_stage("accounting").name == "Bookkeeper, on its own"
@@ -120,7 +133,7 @@ class TestRefusals:
 
     def test_resolved_from_what_it_stages_unless_it_says(self):
         stage = resolve_stage(StageSpec(**_stage()))
-        assert (stage.name, stage.emoji, stage.icon) == ("Sales & Accounting", "🤝", "people")
+        assert (stage.name, stage.emoji, stage.icon) == ("Sales & Accounting", "🧮", "people")
         own = resolve_stage(StageSpec(**_stage(name="Our books", emoji="📗")))
         assert (own.name, own.emoji) == ("Our books", "📗")
         assert own.description.startswith("A sales desk")

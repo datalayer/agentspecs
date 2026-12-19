@@ -1,0 +1,26 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: accounting-permissions
+version: 0.0.1
+name: Accounting with Permissions
+description: >-
+  Two people on one always-on Accounting Agent: Sarah owns the books, Leo
+  collaborates. Each call is decided per person and tool by the
+  organization's tool rules: Leo reads, his drafts wait for Sarah's
+  approval once she grants them, posting stays off for him. Its cases play
+  as scenes, with the people simulated (agent scenes from-benchmark).
+category: Safety
+task_count: 5
+metric: decisions_held
+source: https://github.com/datalayer/agent-runtimes/blob/main/agent_runtimes/evals/fixtures/accounting-permissions.evalset.json
+difficulty: medium
+dataset_source: local
+supports_live_monitoring: false
+supports_experiment_comparison: true
+evaluator_shapes:
+  - pass_rate
+evaluators:
+  - equals-expected:0.0.1
+languages:
+  - english

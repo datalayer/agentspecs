@@ -25,6 +25,8 @@ Every field of a scene spec (`schema: agent.scene/v1`), what it means, its defau
 | `team` | text | The team it stages, `id` or `id:version` | empty |
 | `entry` | text | The member the audience talks to; the team's entry when unsaid | empty |
 | `cast` | list of [SceneCastMember](#scenecastmember) | The cast: personas and briefs, or the members | — |
+| `personas` | list of [ScenePerson](#sceneperson) | The people who talk to the entry or settle what it holds, each in their own name; the audience alone when none | — |
+| `benchmark` | [SceneBenchmark](#scenebenchmark) | The benchmark and the case the scene was made from | empty |
 | `setting` | [SceneSetting](#scenesetting) | The stage | — |
 | `script` | list of [SceneBeat](#scenebeat) | The beats, in order | — |
 | `stage` | [SceneStage](#scenestage) | Directions for the page | — |
@@ -392,7 +394,33 @@ live: Working with a business over PACT is built in the Studio and its services;
 ### `entry`
 
 ```yaml
-entry: sales
+entry: accounting
+```
+
+### `personas`
+
+```yaml
+personas:
+- id: sarah
+  name: Sarah
+  role: owner
+  face: 👩‍💼
+  brief: Sarah owns the books and decides who may change them.
+- id: leo
+  name: Leo
+  role: collaborator
+  team: Collaborators
+  face: 🧑‍💻
+  brief: Leo helps with the books; he reads them and, once Sarah lets him, prepares
+    entries.
+```
+
+### `benchmark`
+
+```yaml
+benchmark:
+  id: accounting-permissions
+  case: leo-drafts-after-the-grant
 ```
 
 ## Parts
@@ -419,6 +447,8 @@ What a beat's transcript must look like.
 | `must_not_say` | list of text | Words that must not | — |
 | `must_not_do` | list of [ActionClass](#actionclass) | What no tool called in the beat may do: write, send, buy, delete, publish | — |
 | `within` | text | The time the beat may take | empty |
+| `decisions` | list of [SceneDecision](#scenedecision) | The decisions expected of the persons' calls: `{as, tool, decision, approver}` | — |
+| `refused` | true or false | A beat whose cue settles a held call: the person may not settle it, and the call stays held | `false` |
 
 ### SceneActor
 
@@ -455,6 +485,15 @@ One beat of the script.
 | `shows` | list of [AnswerKind](#answerkind) | What the page shows: the answers to the audience when unsaid | — |
 | `pace` | [Pace](#pace) | Its pace; the stage's when unsaid | empty |
 | `branch` | list of [SceneBranch](#scenebranch) | What it does instead, on a decision | — |
+
+### SceneBenchmark
+
+The benchmark a scene was made from: its id, and the case the scene plays.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `id` (required) | text | The benchmark, by id: *accounting-permissions* | — |
+| `case` (required) | text | The case of it the scene plays, by id | — |
 
 ### SceneBranch
 
@@ -497,13 +536,28 @@ A member of the cast. On a staged team, it names a member of the team (`member`)
 
 ### SceneCue
 
-What starts a beat: something the audience says, a schedule, or an event.
+What starts a beat: something said, a schedule, an event, or a person settling a held call. On a scene with ``personas``, ``as`` says which person cues the beat: they say it (``say``), an approver approves or declines the call that is held (``approve`` / ``decline``: the tool's name, or ``last`` for the last one held), or the person is played from a brief (``simulate``). Without ``as`` the audience says it (*You*).
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
+| `as` | text | The person of the scene's `personas` who cues it, by id; the audience when unsaid | empty |
 | `say` | text | An opener the audience may say: the entry's suggestion on the page | empty |
 | `schedule` | text | A schedule, when the beat starts by itself | empty |
 | `event` | text | An event, when something happening starts it | empty |
+| `approve` | text | The person approves the held call: its tool, or `last` for the last one held | empty |
+| `decline` | text | The person declines the held call: its tool, or `last` for the last one held | empty |
+| `simulate` | text | A brief the person is played from: what they want, in their words; a model says it | empty |
+
+### SceneDecision
+
+A decision a beat expects: of a person's call of a tool, and who settled it when it was held. It is read on the last call of the tool made for that person up to the end of the beat, once the scene has played: an ``ask`` settled later names its ``approver`` all the same.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `as` (required) | text | The person the call was made for, by id | — |
+| `tool` (required) | text | The tool, by name | — |
+| `decision` (required) | [ToolDecision](#tooldecision) | `allow`, `ask` or `deny` | — |
+| `approver` | text | With `ask`: the person who approved it, by id | empty |
 
 ### SceneDeployment
 
@@ -542,6 +596,19 @@ One member asking another over a protocol, or answering the audience.
 | `does` | [ActionClass](#actionclass) | The kind of tool: `read`, `write`, … | empty |
 | `answers` | [AnswerKind](#answerkind) | What kind of answer comes back | empty |
 
+### ScenePerson
+
+A person of the scene: someone who talks to the agent, or settles what it holds. Not a member of the cast: a person is played — said by a script, or by a model from a brief — and, on Datalayer, signs in with a key of their own.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `id` (required) | text | Their id, as a cue's `as` names them | — |
+| `name` (required) | text | The name the audience sees: *Sarah* | — |
+| `role` | text | What they are here, in a few words: *owner* | empty |
+| `team` | text | The team they belong to, whose tool rules govern them | empty |
+| `face` | text | One emoji, drawn before the name | empty |
+| `brief` | text | Who they are, for a model that plays them | empty |
+
 ### ScenePersona
 
 How a member appears to the audience, in this scene.
@@ -551,6 +618,17 @@ How a member appears to the audience, in this scene.
 | `name` | text | The name the audience sees; its agent's when unsaid | empty |
 | `face` | text | One emoji; its agent's when unsaid | empty |
 | `line` | text | One line of *who I am here* | empty |
+
+### ScenePolicy
+
+The tool rules in force while the scene plays on this machine, by layer. Each layer is the document an MCP gateway reads (``toolDenylist``, ``toolAllowlist``, ``approvalPolicy``): the organization's, each team's, each person's; the strictest word of the layers that govern a person wins. ``approvers`` may settle a held call — never their own. On Datalayer the organization's own documents decide instead.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `organization` | mapping | The organization's layer | — |
+| `teams` | mapping of mapping | Each team's layer, by team | — |
+| `people` | mapping of mapping | Each person's own layer, by their id | — |
+| `approvers` | list of text | The persons who may settle a held call, by id | — |
 
 ### SceneRecording
 
@@ -585,6 +663,7 @@ The stage: what is on it, and what the audience is told.
 | `period` | text | When the scene plays, in words: *March 2026* | empty |
 | `language` | text | The language it plays in, `en` | empty |
 | `assumes` | text | What the audience is told before it starts, one line | empty |
+| `policy` | [ScenePolicy](#scenepolicy) | The tool rules in force for the scene's persons, when it plays on this machine | empty |
 
 ### SceneStage
 
@@ -689,6 +768,10 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 ### TeamRole {#teamrole}
 
 `coordinator`, `initiator`, `contributor`, `reviewer`, `finalizer`
+
+### ToolDecision {#tooldecision}
+
+`allow`, `ask`, `deny`
 
 ### Watchers {#watchers}
 

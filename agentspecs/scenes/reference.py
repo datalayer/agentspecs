@@ -29,7 +29,11 @@ EXTRA_EXAMPLES: Dict[str, Any] = {
 
 
 def _catalogue_files() -> List[Path]:
-    return sorted(Path(__file__).resolve().parent.glob("*.yaml"))
+    # The scenes written by hand first: one made from a benchmark is an example of its own fields only.
+    return sorted(
+        Path(__file__).resolve().parent.glob("*.yaml"),
+        key=lambda path: ("\nbenchmark:" in path.read_text(), path.name),
+    )
 
 
 def examples() -> Dict[str, Any]:
