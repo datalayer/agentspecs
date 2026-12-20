@@ -70,6 +70,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `product-comparison` (Product comparison) | `@datalayer/agent-plugin-product-comparison` | `a2ui` | — | none of its own |
 | `prompt` (Floating composer) | `@datalayer/agent-plugin-prompt` | — | — | none of its own |
 | `public-library` (Public Library) | `@datalayer/agent-plugin-public-library` | `a2ui` | — | none of its own |
+| `scrollbar` (Scrollbar) | `@datalayer/agent-plugin-scrollbar` | — | — | none of its own |
 | `shop-header` (Shopping header) | `@datalayer/agent-plugin-shop-header` | — | — | none of its own |
 | `shopping-basket` (Shopping basket) | `@datalayer/agent-plugin-shopping-basket` | `a2ui` | — | none of its own |
 | `side-panels` (Side panels) | `@datalayer/agent-plugin-side-panels` | — | — | none of its own |
