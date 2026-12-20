@@ -163,6 +163,7 @@ actions:
     odoo_winauditor_validate_assets: write
     odoo_winauditor_rollback_migration: delete
     odoo_winauditor_attach_document: write
+    odoo_winauditor_attach_documents: write
     odoo_winauditor_list_attachments: read
     odoo_winauditor_validate_migration: read
     odoo_accounting_list_partners: read
@@ -236,6 +237,7 @@ actions:
     query_status: read
     list_secrets: read
     use_notebook: read
+    use_notebook_by_name: read
     unuse_notebook: read
     connect_to_jupyter: read
     insert_cell: write

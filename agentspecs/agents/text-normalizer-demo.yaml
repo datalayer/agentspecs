@@ -70,6 +70,9 @@ system_prompt: >-
 
 system_prompt_codemode_addons: null
 
+codemode:
+  enabled: true
+
 welcome_notebook: null
 welcome_document: null
 

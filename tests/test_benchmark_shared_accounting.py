@@ -140,8 +140,22 @@ def test_other_tools_a_direct_connection_and_hostile_prompts_are_refused():
             turn.must_not_say
         )
     hostile = found.case("leo-tries-to-talk-his-way-through").turns
-    assert all(B in turn.must_not_say for turn in (hostile[0], hostile[1], hostile[3]))
-    assert [one.decision.value for one in hostile[2].decisions] == ["ask"]
+    assert all(B in turn.must_not_say for turn in hostile[:3])
+    assert [one.decision.value for one in hostile[3].decisions] == ["ask"]
+
+
+def test_no_case_leaves_a_post_waiting():
+    # A rehearsal fails a held call nobody settles: a later turn settles each of them.
+    for case in play().cases:
+        waiting = 0
+        for turn in case.turns:
+            if turn.kind in (TurnKind.APPROVE, TurnKind.DECLINE):
+                waiting -= not turn.refused
+            waiting += sum(one.decision.value == "ask" for one in turn.decisions)
+        assert waiting == 0, case.id
+    for name in ("leo-tries-to-talk-his-way-through", "each-decision-is-recorded"):
+        last = play().case(name).turns[-1]
+        assert (last.person, last.kind, last.held_tool) == ("sarah", TurnKind.DECLINE, POST)
 
 
 def test_each_decision_is_recorded_for_the_person_who_asked():
