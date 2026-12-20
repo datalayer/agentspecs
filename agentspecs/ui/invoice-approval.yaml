@@ -13,7 +13,7 @@ id: "invoice-approval"
 version: 0.0.1
 name: Invoice approval
 description: >-
-  The invoices of the session's company as the agent read them in Odoo, with Approve on each draft; each approval is sent back as your next turn and the agent posts that invoice through its tools (show_invoices).
+  The invoices of the session's company as the agent read them in Odoo, the overdue first, with what is still due, Details on each and Approve on each draft; each press is sent back as your next turn and the agent posts an approved invoice through its tools (show_invoices). What a policy refuses, or an approval holds, is said in a sentence.
 emoji: "🧾"
 octicon: file
 plugin: "@datalayer/agent-plugin-invoice-approval"

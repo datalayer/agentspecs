@@ -113,7 +113,7 @@ deployment:
 | `code_tools` | Tools of its own, written in its code (`@app.tool` in an `app.py`): each a `name`, a `description` for the agent, its `parameters` as the JSON Schema of an object, and what it `does` by class of action. See *Written in its code* below. |
 | `context` | The [Frames](../frames) it works under: the catalogue's, or its organization's own (`org-…`). |
 | `contents` | The documents and datasets it answers from. |
-| `mcp_servers`, `optional` | The MCP servers it reaches, each a reference or `{server, access, as, only}` (see *Connections*), and what it starts without when its secrets are not set up. |
+| `mcp_servers`, `optional` | The MCP servers it reaches, each a reference or `{server, access, as, only, lent}` (see *Connections*), and what it starts without when its secrets are not set up. |
 | `protocols` | The agent protocols it speaks, ids of the [protocols catalogue](../agents/protocols): `poppy`, `pact`, `ucp`, `acp`, `web-bot-auth`… A `pap`, `pact`, `commerce` or `signed_fetch` block needs its protocol listed here. |
 | `pap`, `pact`, `commerce`, `signed_fetch`, `pair` | Companies, businesses, merchants and websites it works with over those protocols, or is itself. See *Companies and businesses, over agent protocols* below. |
 | `openapi` | What it answers when called, as an OpenAPI 3.1 document: its MCP tools, its REST endpoints and its Personal Agent Protocol operations all come from it. Without it, the agent answers one operation, `ask`. See *What it answers when called* below. |
@@ -314,6 +314,33 @@ are not carried over: what the agent can touch is the list under
 | `access` | How far: `read`, or `write`. A connection that only reads carries no tool that acts. |
 | `as` | In whose name: `owner` (the builder's account, for everybody) or `user` (each user's own). |
 | `only` | Optionally, the tools it may use, by name or pattern (`*gmail*`): `*` is any run of characters, `?` any one, and nothing else is special. A tool left out is not reached at all. |
+| `lent` | Optionally `true`: the agent's owner lends their own connection to the sessions other people open on the agent. `false` unless said. See *A lent connection*. |
+
+### A lent connection
+
+An `as: user` connection reaches its server with the account of the person
+who asks, so each of them has to set one up. On an agent shared with a team,
+its owner can lend theirs instead:
+
+```yaml
+mcp_servers:
+  - server: odoo-accounting:0.0.1
+    access: write
+    as: user      # each call is decided for the person who asks
+    lent: true    # over the connection the owner lends
+    only: [odoo_accounting_list_invoices, odoo_accounting_post_invoice]
+```
+
+Datalayer's MCP gateway then reads the owner's secrets for whoever opens a
+session on the agent. Nothing else changes: each call is decided, held for
+approval and recorded for the person who asks, under their own policy, and no
+secret reaches them or the agent's runtime. Each person first lets the
+agent act in their name, as for every `as: user` connection.
+
+`lent: true` is refused on an `as: owner` connection, which is the owner's
+already, and on a server whose spec does not say `lendable: true`: today
+[`odoo` and `odoo-accounting`](../agents/mcp-servers) say it. The two reach
+Odoo with the same secrets: an agent connected to both lends both, or neither.
 
 ### Companies and businesses, over agent protocols
 

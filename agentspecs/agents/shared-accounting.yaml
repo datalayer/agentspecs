@@ -5,7 +5,8 @@
 # One accounting agent its owner launches and shares: each collaborator opens
 # a session of their own on it, and lists and approves the invoices of their
 # own company. It reaches Odoo only through the Datalayer MCP gateway, in
-# the name of whoever asks (`as: user`), and only with the five tools below:
+# the name of whoever asks (`as: user`) over the connection its owner lends
+# (`lent: true`), and only with the five tools below:
 # the companies it may work in and the session's context (`odoo`), then the
 # invoices, one invoice, and the post of a draft (`odoo-accounting`). Which
 # company a session works in, and which companies it sees, is the gateway's
@@ -49,16 +50,22 @@ memory: ephemeral
 # whoever asks (`as: user`), never its owner's: a call in the owner's name
 # reaches the gateway with the runtime's own token, so the gateway would decide
 # it for the owner (who sees every company), not for the collaborator asking.
+# Lent (`lent: true`): the owner lends their own Odoo connection to the
+# sessions other people open on the agent. The gateway reads the owner's Odoo
+# secrets, so a collaborator sets up no Odoo of their own, and still decides
+# each call for the person who asks: their team's policy, their company.
 mcp_servers:
   - server: odoo:0.0.1
     access: read
     as: user
+    lent: true
     only:
       - odoo_list_companies
       - odoo_get_context
   - server: odoo-accounting:0.0.1
     access: write
     as: user
+    lent: true
     only:
       - odoo_accounting_list_invoices
       - odoo_accounting_get_invoice

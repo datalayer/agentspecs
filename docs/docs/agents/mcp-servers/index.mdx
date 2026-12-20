@@ -332,6 +332,11 @@ session against. The gateway reaches Odoo with the `DATALAYER_ODOO_URL` and
 not name one) kept in the person's Datalayer environment; the runtime holds
 only `DATALAYER_API_KEY`. Odoo's own access rights apply to that key.
 
+Both say `lendable: true`: the owner of a shared agent may lend their
+connection (`lent: true` on an `as: user` connection, see
+[A lent connection](../agentspec#a-lent-connection)). The gateway then reads
+the owner's Odoo secrets, and decides each call for the person who asks.
+
 #### The `odoo` tools
 
 | Tool | Class | What it does |

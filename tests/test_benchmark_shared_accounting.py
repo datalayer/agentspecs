@@ -72,7 +72,8 @@ def test_the_stage_plays_the_benchmark_and_the_agent_is_the_spec():
     agent = load_agents()["shared-accounting"]
     tools = [tool for connection in agent.mcp_servers for tool in connection.only]
     assert sorted(tools) == sorted(FIVE)
-    assert {connection.acts_as.value for connection in agent.mcp_servers} == {"user"}
+    # In the name of whoever asks, over the connection its owner lends.
+    assert {(c.acts_as.value, c.lent) for c in agent.mcp_servers} == {("user", True)}
     assert agent.skills == [] and agent.frontend_tools == []
     assert list(agent.backend_tools) == ["show-invoices:0.0.1"]
     assert not (agent.permissions.computer.shell or agent.permissions.computer.files)

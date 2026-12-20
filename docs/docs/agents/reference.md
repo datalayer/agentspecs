@@ -33,7 +33,7 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `model_config` | mapping | The model's configuration: `temperature`, `max_tokens` | empty |
 | `inference_provider` | `local` \\| `datalayer` | `local` (the model provider, called directly) or `datalayer` (Datalayer's AI inference) | `"local"` |
 | `goal` | text | What it works toward; a worker's is said | empty |
-| `mcp_servers` | list of text or [AgentConnection](#agentconnection) | The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) or `{server, access, as, only}` | — |
+| `mcp_servers` | list of text or [AgentConnection](#agentconnection) | The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) or `{server, access, as, only, lent}` | — |
 | `skills` | list of text | Skills of the catalogue, `id:version` | — |
 | `backend_tools` | list of text | Backend tools of the catalogue (`backend-tools/`), `id:version` | — |
 | `frontend_tools` | list of text | Frontend tools of the catalogue (`frontend-tools/`): run on the page | — |
@@ -1361,6 +1361,7 @@ An MCP server the agent reaches: an entry of its `mcp_servers`. Written as a ref
 | `access` | [Access](#access) | How far: `read`, or `write` | `"read"` |
 | `as` | [ActsAs](#actsas) | In whose name: `owner` (the builder's account) or `user` (each user's own) | `"owner"` |
 | `only` | list of text | The tools of the server the agent may use, by name or pattern (`*gmail*`: `*` is any run of characters, `?` any one); all of them when empty. A tool left out is not reached at all | — |
+| `lent` | true or false | Whether its owner lends it: an `as: user` connection to a server the catalogue says is `lendable`, reached with the owner's secrets for whoever opens a session on the agent, each call still decided for the person who asks | `false` |
 
 ### AgentCriterion
 

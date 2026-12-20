@@ -89,6 +89,7 @@ from ..actions import (
     split_ref,
 )
 from ..compose import REMOVE_PREFIX, REPLACE_MARKER, CompositionError, resolve_spec
+from ..mcp_servers import server_is_lendable
 from ..presentation import PRESENTATION_MAX, presentation_problems
 from ..ui import UiChoice, ui_choices_problems
 
@@ -305,6 +306,15 @@ class AgentConnection(_Strict):
             "A tool left out is not reached at all"
         ),
     )
+    lent: bool = Field(
+        default=False,
+        strict=True,
+        description=(
+            "Whether its owner lends it: an `as: user` connection to a server the catalogue "
+            "says is `lendable`, reached with the owner's secrets for whoever opens a session "
+            "on the agent, each call still decided for the person who asks"
+        ),
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -313,10 +323,31 @@ class AgentConnection(_Strict):
             return {"server": data}
         return data
 
+    @model_validator(mode="after")
+    def _lent_where_lendable(self) -> AgentConnection:
+        if not self.lent:
+            return self
+        if self.acts_as is not ActsAs.USER:
+            raise ValueError(
+                f"The connection to {self.server!r} is lent only in the name of who uses "
+                "the agent (`as: user`): an `as: owner` connection is the owner's already."
+            )
+        if not server_is_lendable(_catalogue("mcp-servers").get(_id_of(self.server)) or {}):
+            raise ValueError(
+                f"The connection to {self.server!r} cannot be lent: the catalogue does not say "
+                "its server is `lendable`."
+            )
+        return self
+
     @property
     def at_defaults(self) -> bool:
         """Whether it says nothing but the server: written as its ref alone."""
-        return self.access is Access.READ and self.acts_as is ActsAs.OWNER and not self.only
+        return (
+            self.access is Access.READ
+            and self.acts_as is ActsAs.OWNER
+            and not self.only
+            and not self.lent
+        )
 
     def reaches(self, tool_name: str) -> bool:
         """Whether the connection lets the agent use a tool of its server."""
@@ -3988,7 +4019,7 @@ class AgentSpec(_Strict):
         default_factory=list,
         description=(
             "The MCP servers it reaches: each a ref (`tavily:0.0.1`, read, in the builder's name, every tool) "
-            "or `{server, access, as, only}`"
+            "or `{server, access, as, only, lent}`"
         ),
     )
     skills: List[str] = Field(

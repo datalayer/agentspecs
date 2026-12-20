@@ -43,6 +43,13 @@ url: "https://mcp.datalayer.run/mcp?only=odoo"
 headers:
   Authorization: "Bearer ${DATALAYER_API_KEY}"
 
+# Lendable: an agent's owner may lend an `as: user` connection to it
+# (`lent: true`). The gateway then reads the owner's Odoo secrets for
+# whoever opens a session on the agent, and still decides each call for
+# the person who asks: their team's policy, their own company. The
+# runtime is given no Odoo key either way.
+lendable: true
+
 # On: the gateway acts with the person's own Odoo
 # key, so Odoo's access rights, record rules and field permissions decide what
 # a session reaches.

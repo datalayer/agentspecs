@@ -1847,6 +1847,21 @@ def test_an_application_is_translated_in_its_spec() -> None:
         ),
         ({"mcp_servers": [{"server": "tavily"}, {"server": "tavily:0.0.1"}]}, "same server twice"),
         ({"mcp_servers": [{"server": "tavily", "as": "me"}]}, "mcp_servers.0.as"),
+        ({"mcp_servers": [{"server": "odoo", "lent": True}]}, "lent only in the name of who uses"),
+        (
+            {"mcp_servers": [{"server": "odoo", "as": "owner", "lent": True}]},
+            "an `as: owner` connection is the owner's already",
+        ),
+        (
+            {"mcp_servers": [{"server": "tavily", "as": "user", "lent": True}]},
+            "does not say its server is `lendable`",
+        ),
+        (
+            {"mcp_servers": [{"server": "no-such-server", "as": "user", "lent": True}]},
+            "does not say its server is `lendable`",
+        ),
+        ({"mcp_servers": [{"server": "odoo", "as": "user", "lent": "true"}]}, "mcp_servers.0.lent"),
+        ({"mcp_servers": [{"server": "odoo", "as": "user", "lent": 1}]}, "mcp_servers.0.lent"),
         ({"record": {"keep_for": "forever"}}, "cannot read the retention"),
         ({"evals": {"ready_at": 1.5}}, "evals.ready_at"),
         ({"deployment": {"embedded": {"origins": ["example.com/page"]}}}, "is not an origin"),
@@ -1913,6 +1928,22 @@ def test_an_application_is_translated_in_its_spec() -> None:
 def test_what_is_wrong_is_refused_in_a_sentence(changes: dict, says: str) -> None:
     with pytest.raises(AgentError, match=says):
         agent(**changes)
+
+
+def test_an_owner_lends_a_connection_in_the_name_of_who_uses_it() -> None:
+    """`lent: true` on an `as: user` connection to a lendable server; never its ref alone."""
+    found = agent(
+        mcp_servers=[
+            {"server": "odoo:0.0.1", "as": "user", "lent": True},
+            {"server": "odoo-accounting:0.0.1", "as": "user", "lent": False},
+            "tavily:0.0.1",
+        ]
+    )
+    lent, own, plain = found.mcp_servers
+    assert (lent.lent, lent.acts_as, lent.at_defaults) == (True, ActsAs.USER, False)
+    assert (own.lent, own.at_defaults) == (False, False)
+    assert (plain.lent, plain.at_defaults) == (False, True)
+    assert lent.model_dump(by_alias=True)["lent"] is True
 
 
 def test_a_worker_trigger_says_when() -> None:
@@ -2408,6 +2439,7 @@ def test_the_schema_names_the_fields_as_the_yaml_does() -> None:
         schema["properties"]
     )
     assert "as" in schema["$defs"]["AgentConnection"]["properties"]
+    assert schema["$defs"]["AgentConnection"]["properties"]["lent"]["type"] == "boolean"
     assert schema["additionalProperties"] is False
     # A validator outside Python refuses another version too.
     assert schema["properties"]["schema"]["const"] == AGENT_SCHEMA

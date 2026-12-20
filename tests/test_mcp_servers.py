@@ -9,7 +9,12 @@ from __future__ import annotations
 import pytest
 import yaml
 
-from agentspecs.mcp_servers import MCP_SERVERS_DIR, check_mcp_servers, mcp_server_problems
+from agentspecs.mcp_servers import (
+    MCP_SERVERS_DIR,
+    check_mcp_servers,
+    mcp_server_problems,
+    server_is_lendable,
+)
 
 
 def _gateway(**changes):
@@ -71,3 +76,39 @@ def test_a_catalogue_with_a_wrong_server_is_refused(tmp_path):
     )
     with pytest.raises(ValueError, match="my-gateway"):
         check_mcp_servers(tmp_path)
+
+
+def test_the_gateways_odoo_toolsets_are_the_lendable_servers():
+    """As the platform's own list (`CONNECTION_SECRET_NAMES`) reads them, of the catalogue."""
+    lendable = {name for name, spec in check_mcp_servers().items() if server_is_lendable(spec)}
+    assert lendable == {"odoo", "odoo-accounting"}
+
+
+@pytest.mark.parametrize(
+    "changes, said",
+    [
+        ({"lendable": "yes"}, "`lendable` is `true` or `false`"),
+        ({"lendable": True, "command": "npx"}, "a lendable server is remote"),
+        ({"lendable": True, "transport": "stdio"}, "a lendable server is remote"),
+        ({"lendable": True, "url": "http://mcp.example/mcp"}, "a lendable server is remote"),
+    ],
+)
+def test_what_a_lendable_server_may_not_be(changes, said):
+    spec = {
+        "id": "lendable-example",
+        "transport": "streamable-http",
+        "url": "https://mcp.example/mcp",
+    }
+    spec.update(changes)
+    assert any(said in problem for problem in mcp_server_problems(spec))
+
+
+def test_a_remote_server_may_say_it_is_lendable_or_not():
+    spec = {
+        "id": "lendable-example",
+        "transport": "streamable-http",
+        "url": "https://mcp.example/mcp",
+    }
+    assert mcp_server_problems({**spec, "lendable": True}) == []
+    assert mcp_server_problems({**spec, "lendable": False}) == []
+    assert not server_is_lendable(spec) and not server_is_lendable({**spec, "lendable": "true"})
