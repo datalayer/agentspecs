@@ -237,91 +237,6 @@ class SceneSystem(_Strict):
         return self.shown_as or self.id
 
 
-#: The keys of a layer of tool rules, as an MCP gateway reads one (agent-shield's `tool_verdict`).
-TOOL_RULE_KEYS = ("toolDenylist", "toolAllowlist", "approvalPolicy")
-
-#: What a layer's ``approvalPolicy`` may say of a tool.
-APPROVAL_WORDS = ("ask", "allow")
-
-
-def _tool_rules(rules: Dict[str, Any], what: str) -> Dict[str, Any]:
-    """A layer of tool rules, checked: its keys, its lists of tools, its approval words."""
-    unknown = sorted(set(rules) - set(TOOL_RULE_KEYS))
-    if unknown:
-        raise ValueError(
-            f"{what} says {', '.join(unknown)}: a layer says {', '.join(TOOL_RULE_KEYS)}"
-        )
-    for key in ("toolDenylist", "toolAllowlist"):
-        listed = rules.get(key, [])
-        if not isinstance(listed, list) or not all(isinstance(tool, str) and tool for tool in listed):
-            raise ValueError(f"{what}'s `{key}` is a list of tools")
-    approvals = rules.get("approvalPolicy", {})
-    if not isinstance(approvals, dict):
-        raise ValueError(f"{what}'s `approvalPolicy` maps a tool to `ask` or `allow`")
-    for tool, word in approvals.items():
-        if word not in APPROVAL_WORDS:
-            raise ValueError(
-                f"{what}'s `approvalPolicy` says {word!r} of {tool!r}: `ask` or `allow`"
-            )
-    return rules
-
-
-class ScenePerson(_Strict):
-    """A person of the scene: someone who talks to the agent, or settles what it holds.
-
-    Not a member of the cast: a person is played — said by a script, or by a
-    model from a brief — and, on Datalayer, signs in with a key of their own.
-    """
-
-    id: str = Field(..., description="Their id, as a cue's `as` names them")
-    name: str = Field(..., description="The name the audience sees: *Sarah*")
-    role: str = Field(default="", description="What they are here, in a few words: *owner*")
-    team: str = Field(default="", description="The team they belong to, whose tool rules govern them")
-    face: str = Field(default="", description="One emoji, drawn before the name")
-    brief: str = Field(default="", description="Who they are, for a model that plays them")
-
-    @field_validator("id")
-    @classmethod
-    def _an_id(cls, value: str) -> str:
-        if not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", value):
-            raise ValueError(f"{value!r} is not a person's id: lower case, digits and `-`")
-        return value
-
-    @field_validator("face")
-    @classmethod
-    def _one_emoji(cls, face: str) -> str:
-        return _is_a_face(face, "a person's `face`") if face.strip() else ""
-
-
-class ScenePolicy(_Strict):
-    """The tool rules in force while the scene plays on this machine, by layer.
-
-    Each layer is the document an MCP gateway reads (``toolDenylist``,
-    ``toolAllowlist``, ``approvalPolicy``): the organization's, each team's,
-    each person's; the strictest word of the layers that govern a person
-    wins. ``approvers`` may settle a held call — never their own. On
-    Datalayer the organization's own documents decide instead.
-    """
-
-    organization: Dict[str, Any] = Field(default_factory=dict, description="The organization's layer")
-    teams: Dict[str, Dict[str, Any]] = Field(default_factory=dict, description="Each team's layer, by team")
-    people: Dict[str, Dict[str, Any]] = Field(
-        default_factory=dict, description="Each person's own layer, by their id"
-    )
-    approvers: List[str] = Field(
-        default_factory=list, description="The persons who may settle a held call, by id"
-    )
-
-    @model_validator(mode="after")
-    def _layers(self) -> "ScenePolicy":
-        _tool_rules(self.organization, "the organization's layer")
-        for team, rules in self.teams.items():
-            _tool_rules(rules, f"the layer of team {team!r}")
-        for person, rules in self.people.items():
-            _tool_rules(rules, f"the layer of {person!r}")
-        return self
-
-
 class SceneSetting(_Strict):
     """The stage: what is on it, and what the audience is told."""
 
@@ -341,10 +256,6 @@ class SceneSetting(_Strict):
     assumes: str = Field(
         default="", description="What the audience is told before it starts, one line"
     )
-    policy: Optional[ScenePolicy] = Field(
-        default=None,
-        description="The tool rules in force for the scene's persons, when it plays on this machine",
-    )
 
     def system(self, name: str) -> Optional[SceneSystem]:
         """A system by its id, its reference or the name the audience reads, whatever the case."""
@@ -358,81 +269,25 @@ class SceneSetting(_Strict):
 # --- the script ------------------------------------------------------------------------
 
 
-#: What a held call is named by in a cue that settles it: the last one held.
-LAST_HELD = "last"
-
-
 class SceneCue(_Strict):
-    """What starts a beat: something said, a schedule, an event, or a person settling a held call.
+    """What starts a beat: something the audience says, a schedule, or an event."""
 
-    On a scene with ``personas``, ``as`` says which person cues the beat: they
-    say it (``say``), an approver approves or declines the call that is held
-    (``approve`` / ``decline``: the tool's name, or ``last`` for the last one
-    held), or the person is played from a brief (``simulate``). Without
-    ``as`` the audience says it (*You*).
-    """
-
-    said_by: str = Field(
-        default="",
-        alias="as",
-        description="The person of the scene's `personas` who cues it, by id; the audience when unsaid",
-    )
     say: str = Field(
         default="", description="An opener the audience may say: the entry's suggestion on the page"
     )
     schedule: str = Field(default="", description="A schedule, when the beat starts by itself")
     event: str = Field(default="", description="An event, when something happening starts it")
-    approve: str = Field(
-        default="",
-        description="The person approves the held call: its tool, or `last` for the last one held",
-    )
-    decline: str = Field(
-        default="",
-        description="The person declines the held call: its tool, or `last` for the last one held",
-    )
-    simulate: str = Field(
-        default="",
-        description="A brief the person is played from: what they want, in their words; a model says it",
-    )
 
     @model_validator(mode="after")
     def _one_of_them(self) -> "SceneCue":
-        given = [
-            name
-            for name in ("say", "schedule", "event", "approve", "decline", "simulate")
-            if getattr(self, name).strip()
-        ]
-        if len(given) != 1:
-            raise ValueError(
-                "a cue is one of `say`, `schedule`, `event`, `approve`, `decline` or `simulate`"
-            )
-        if given[0] in ("approve", "decline", "simulate") and not self.said_by:
-            raise ValueError(f"a cue that says `{given[0]}` says who does it (`as`)")
-        if self.said_by and given[0] in ("schedule", "event"):
-            raise ValueError(f"a cue that is a `{given[0]}` is said by nobody: no `as`")
+        if sum(1 for given in (self.say, self.schedule, self.event) if given.strip()) != 1:
+            raise ValueError("a cue is one of `say`, `schedule` or `event`")
         return self
 
     @property
     def text(self) -> str:
         """The cue, whichever kind it is."""
-        return (
-            self.say or self.schedule or self.event or self.approve or self.decline or self.simulate
-        ).strip()
-
-    @property
-    def settles(self) -> str:
-        """``approve`` or ``decline`` when the cue settles a held call, else empty."""
-        if self.approve.strip():
-            return "approve"
-        if self.decline.strip():
-            return "decline"
-        return ""
-
-    @property
-    def held_tool(self) -> str:
-        """The held call a settling cue names: a tool, or empty for the last one held."""
-        named = (self.approve or self.decline).strip()
-        return "" if named == LAST_HELD else named
+        return (self.say or self.schedule or self.event).strip()
 
 
 class AnswerKind(str, Enum):
@@ -706,38 +561,6 @@ def parse_line(text: str) -> TranscriptLine:
     raise ValueError(f"the line {text!r} is neither an ask (`A → B`) nor an answer (`A: …`)")
 
 
-class ToolDecision(str, Enum):
-    """What the tool rules decided of a call: it ran, it waited for a person, or it was refused."""
-
-    ALLOW = "allow"
-    ASK = "ask"
-    DENY = "deny"
-
-
-class SceneDecision(_Strict):
-    """A decision a beat expects: of a person's call of a tool, and who settled it when it was held.
-
-    It is read on the last call of the tool made for that person up to the
-    end of the beat, once the scene has played: an ``ask`` settled later
-    names its ``approver`` all the same.
-    """
-
-    person: str = Field(..., alias="as", description="The person the call was made for, by id")
-    tool: str = Field(..., description="The tool, by name")
-    decision: ToolDecision = Field(..., description="`allow`, `ask` or `deny`")
-    approver: str = Field(
-        default="", description="With `ask`: the person who approved it, by id"
-    )
-
-    @model_validator(mode="after")
-    def _approver_on_ask(self) -> "SceneDecision":
-        if self.approver and self.decision is not ToolDecision.ASK:
-            raise ValueError(
-                f"an approver settles a held call: `{self.tool}` for '{self.person}' is `{self.decision.value}`"
-            )
-        return self
-
-
 class RehearsalBeat(_Strict):
     """What a beat's transcript must look like."""
 
@@ -754,14 +577,6 @@ class RehearsalBeat(_Strict):
     )
     within: str = Field(
         default="", pattern=rf"^(?:{DURATION})?$", description="The time the beat may take"
-    )
-    decisions: List[SceneDecision] = Field(
-        default_factory=list,
-        description="The decisions expected of the persons' calls: `{as, tool, decision, approver}`",
-    )
-    refused: bool = Field(
-        default=False,
-        description="A beat whose cue settles a held call: the person may not settle it, and the call stays held",
     )
 
     @field_validator("lines")
@@ -970,13 +785,6 @@ class SceneLine(_Strict):
     )
 
 
-class SceneBenchmark(_Strict):
-    """The benchmark a scene was made from: its id, and the case the scene plays."""
-
-    id: str = Field(..., description="The benchmark, by id: *accounting-permissions*")
-    case: str = Field(..., description="The case of it the scene plays, by id")
-
-
 class SceneSpec(_Strict):
     """Specification for a scene: a team, staged — or, `kind: scripted`, lines written out."""
 
@@ -1003,13 +811,6 @@ class SceneSpec(_Strict):
     )
     cast: List[SceneCastMember] = Field(
         default_factory=list, description="The cast: personas and briefs, or the members"
-    )
-    personas: List[ScenePerson] = Field(
-        default_factory=list,
-        description="The people who talk to the entry or settle what it holds, each in their own name; the audience alone when none",
-    )
-    benchmark: Optional[SceneBenchmark] = Field(
-        default=None, description="The benchmark and the case the scene was made from"
     )
     setting: SceneSetting = Field(default_factory=SceneSetting, description="The stage")
     script: List[SceneBeat] = Field(default_factory=list, description="The beats, in order")
@@ -1064,58 +865,11 @@ class SceneSpec(_Strict):
             if beat.id in beats:
                 raise ValueError(f"the script has two beats named '{beat.id}'")
             beats.add(beat.id)
-        self._persons_fit()
         return self
-
-    def _persons_fit(self) -> None:
-        """The persons, and every place that names one: cues, decisions, the policy."""
-        ids: set = set()
-        names = {AUDIENCE.lower(), WORKSPACE.lower()}
-        for person in self.personas:
-            if person.id in ids:
-                raise ValueError(f"the personas name '{person.id}' twice")
-            if person.name.strip().lower() in names:
-                raise ValueError(f"two persons, or a person and the audience, are named {person.name!r}")
-            ids.add(person.id)
-            names.add(person.name.strip().lower())
-
-        def known(person: str, where: str) -> None:
-            if not self.personas:
-                raise ValueError(f"{where} names '{person}', and the scene has no `personas`")
-            if person not in ids:
-                raise ValueError(
-                    f"{where} names '{person}', who is not among the personas: {', '.join(sorted(ids))}"
-                )
-
-        held = False
-        for beat in self.script:
-            if beat.cue.said_by:
-                known(beat.cue.said_by, f"the cue of beat '{beat.id}'")
-            if beat.cue.settles and not held:
-                raise ValueError(
-                    f"beat '{beat.id}' {beat.cue.settles}s a held call, and no beat before it could make one"
-                )
-            held = held or bool(beat.cue.said_by and not beat.cue.settles)
-        settling = {beat.id for beat in self.script if beat.cue.settles}
-        for rehearsal in self.rehearsal.beats:
-            for expected in rehearsal.decisions:
-                known(expected.person, f"the rehearsal of '{rehearsal.beat}'")
-                if expected.approver:
-                    known(expected.approver, f"the rehearsal of '{rehearsal.beat}'")
-            if rehearsal.refused and rehearsal.beat not in settling:
-                raise ValueError(
-                    f"the rehearsal of '{rehearsal.beat}' expects a settlement refused, and its cue settles nothing"
-                )
-        policy = self.setting.policy
-        if policy is not None:
-            for person in [*policy.people, *policy.approvers]:
-                known(person, "the policy")
 
     def _is_written_out(self) -> "SceneSpec":
         """A scripted scene: actors and lines, and nothing of a team."""
-        staged = [
-            name for name in ("team", "entry", "cast", "script", "personas") if getattr(self, name)
-        ]
+        staged = [name for name in ("team", "entry", "cast", "script") if getattr(self, name)]
         if staged:
             raise ValueError(
                 f"a scripted scene stages no team: it has no {', '.join(f'`{name}`' for name in staged)}"
@@ -1331,10 +1085,6 @@ def harness_of(member: TeamMember) -> str:
 def _names(scene: SceneSpec, cast: List[SceneCastMember]) -> Dict[str, str]:
     """Every name the transcript may use, to the id it stands for."""
     names: Dict[str, str] = {AUDIENCE: AUDIENCE, WORKSPACE: WORKSPACE}
-    # A person speaks as the audience does: *Sarah → Accounting Agent*.
-    for person in scene.personas:
-        names[person.id] = person.id
-        names[person.name] = person.id
     for member in cast:
         names[member.member] = member.member
         names[member.persona.name] = member.member
@@ -1844,7 +1594,6 @@ __all__ = [
     "DURATION",
     "Inspector",
     "KNOWN_SCHEMAS",
-    "LAST_HELD",
     "LANGUAGE",
     "Pace",
     "RehearsalBeat",
@@ -1854,23 +1603,19 @@ __all__ = [
     "SceneActor",
     "SceneAudience",
     "SceneBeat",
-    "SceneBenchmark",
     "SceneBranch",
     "SceneCard",
     "SceneCardKind",
     "SceneCastMember",
     "SceneCue",
-    "SceneDecision",
     "SceneDeployment",
     "SceneError",
     "SceneKind",
     "SceneLine",
     "SceneMove",
-    "ScenePerson",
     "ScenePersona",
     "ScenePlayed",
     "ScenePlayedBeat",
-    "ScenePolicy",
     "SceneRecording",
     "SceneRehearsal",
     "SceneSetting",
@@ -1880,8 +1625,6 @@ __all__ = [
     "SceneTranscript",
     "SceneTurn",
     "StagePosition",
-    "TOOL_RULE_KEYS",
-    "ToolDecision",
     "TranscriptLine",
     "Watchers",
     "Withheld",

@@ -8,6 +8,12 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.36
+
+- Benchmarks: a benchmark card may name the evalset bundled beside it (`evalset:`); such a benchmark is playable as a Stage (`agentspecs.benchmarks`: its agent, its systems, its people, the tool rules, and its cases with their turns and what each expects). Accounting with Permissions is the first, its evalset now in the catalogue; the other cards point at an external dataset and are not playable.
+- Stages: a Stage may put a playable benchmark on stage (`benchmark:`), played case by case, as an alternative to a scene, an agent or a Battle. The Stage `accounting-permissions` stages the benchmark directly.
+- Scenes: the five scenes made from the accounting benchmark are gone, and with them what a scene carried only for a benchmark (`personas`, `benchmark`, a cue's `as` / `approve` / `decline` / `simulate`, `setting.policy`, a rehearsal beat's `decisions` and `refused`).
+
 ## 0.5.35
 
 - Agents: the Month-end Closer (`month-end-close`), asked for expenses, calls them expenses in words: its answer opens with which months' expenses it charted and names the expense accounts that moved most.

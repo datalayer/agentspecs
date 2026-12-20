@@ -5,26 +5,31 @@
 """Stage specifications.
 
 A *Stage* is something of the catalogue put on stage: a scene played whole,
-one agent, or a Battle — and where it plays. It composes what the
-catalogue already holds; it is not a second notion beside Scenes,
-Agents and Battles. A Stage says:
+one agent, a Battle, or a benchmark played case by case — and where it
+plays. It composes what the catalogue already holds; it is not a second
+notion beside Scenes, Agents, Battles and Benchmarks. A Stage says:
 
-- what is on it: exactly one of `scene`, `agent` and `battle`, by `id` or
-  `id:version`;
+- what is on it: exactly one of `scene`, `agent`, `battle` and
+  `benchmark`, by `id` or `id:version`; a benchmark only when it is
+  playable (its cases are bundled: `agentspecs.benchmarks`), each case an
+  act, its people beside the agent it tests;
 - where its members play on Datalayer: `deployments`, each member of the
-  scene (or the agent itself) to the slug of the deployment that
-  answers for it — the platform account's, for the always-on Stages
-  Datalayer declares; nothing for a scripted scene, which plays in the page, and
-  nothing for a Battle, which plays on the visitor's own key;
+  scene (or the agent itself, or the agent a benchmark tests) to the slug
+  of the deployment that answers for it — the platform account's, for the
+  always-on Stages Datalayer declares; nothing for a scripted scene, which
+  plays in the page, and nothing for a Battle, which plays on the
+  visitor's own key;
 - whether it has a page of its own that needs no account: `public`.
 
 Its name, its face and its description are what it stages says of itself,
 unless the Stage says otherwise.
 
-A Stage refuses, as it is read: two of `scene`, `agent` and `battle`, or none;
-a scene, an agent or a Battle the catalogue does not hold; a member in
-`deployments` that is not on the scene's stage; deployments on a scripted
-scene or on a Battle; an id or a slug that is not one.
+A Stage refuses, as it is read: two of `scene`, `agent`, `battle` and
+`benchmark`, or none; a scene, an agent, a Battle or a benchmark the
+catalogue does not hold; a benchmark that is not playable; a member in
+`deployments` that is not on the scene's stage (or is not the agent the
+benchmark tests); deployments on a scripted scene or on a Battle; an id
+or a slug that is not one.
 """
 
 from __future__ import annotations
@@ -52,6 +57,8 @@ class StageKind(str, Enum):
     AGENT = "agent"
     #: A Battle of the catalogue.
     BATTLE = "battle"
+    #: A benchmark of the catalogue, played case by case.
+    BENCHMARK = "benchmark"
 
 
 _ID = re.compile(r"^[a-z][a-z0-9-]*$")
@@ -71,6 +78,9 @@ class StageSpec(_Strict):
     scene: str = Field(default="", description="A scene of the catalogue, `id` or `id:version`, played whole")
     agent: str = Field(default="", description="An agent of the catalogue, `id` or `id:version`")
     battle: str = Field(default="", description="A Battle of the catalogue, `id` or `id:version`")
+    benchmark: str = Field(
+        default="", description="A playable benchmark of the catalogue, `id` or `id:version`, played case by case"
+    )
     deployments: Dict[str, str] = Field(
         default_factory=dict,
         description="Each member on a runtime to the slug of the deployment that answers for it on Datalayer",
@@ -100,10 +110,19 @@ class StageSpec(_Strict):
 
     @model_validator(mode="after")
     def _one_thing_on_it(self) -> "StageSpec":
-        named = [kind for kind, ref in (("scene", self.scene), ("agent", self.agent), ("battle", self.battle)) if ref]
+        named = [
+            kind
+            for kind, ref in (
+                ("scene", self.scene),
+                ("agent", self.agent),
+                ("battle", self.battle),
+                ("benchmark", self.benchmark),
+            )
+            if ref
+        ]
         if len(named) != 1:
             raise ValueError(
-                f"stage {self.id!r} puts one thing on stage: a `scene`, an `agent` or a `battle`, "
+                f"stage {self.id!r} puts one thing on stage: a `scene`, an `agent`, a `battle` or a `benchmark`, "
                 f"not {', '.join(named) if named else 'nothing'}"
             )
         if self.battle and self.deployments:
@@ -113,12 +132,16 @@ class StageSpec(_Strict):
     @property
     def kind(self) -> StageKind:
         """What is on it."""
-        return StageKind.SCENE if self.scene else StageKind.AGENT if self.agent else StageKind.BATTLE
+        if self.scene:
+            return StageKind.SCENE
+        if self.agent:
+            return StageKind.AGENT
+        return StageKind.BATTLE if self.battle else StageKind.BENCHMARK
 
     @property
     def stages(self) -> str:
-        """What it stages: the scene's, the agent's or the Battle's reference."""
-        return self.scene or self.agent or self.battle
+        """What it stages: the scene's, the agent's, the Battle's or the benchmark's reference."""
+        return self.scene or self.agent or self.battle or self.benchmark
 
 
 def _versioned(stage: StageSpec, ref: str, found: Any, what: str) -> Any:
@@ -143,7 +166,7 @@ def _members_of(scene: Any) -> List[str]:
 
 
 def staged_of(stage: StageSpec) -> Any:
-    """What a Stage stages, from the catalogue: the scene, the agent or the Battle; raised when it is not there."""
+    """What a Stage stages, from the catalogue: the scene, the agent, the Battle or the benchmark; raised when it is not there."""
     # Imported here: the catalogues are heavy, and a Stage read on its own stays light.
     if stage.scene:
         from ..scenes import get_scene  # noqa: PLC0415
@@ -153,6 +176,16 @@ def staged_of(stage: StageSpec) -> Any:
         from ..agents import get_agent  # noqa: PLC0415
 
         return _versioned(stage, stage.agent, get_agent(stage.agent), "an agent")
+    if stage.benchmark:
+        from ..benchmarks import get_benchmark  # noqa: PLC0415
+
+        found = _versioned(stage, stage.benchmark, get_benchmark(stage.benchmark), "a benchmark")
+        if not found.playable:
+            raise StageError(
+                f"stage {stage.id!r} names benchmark {stage.benchmark!r}, which is not playable: "
+                "its cases are not in the catalogue (the card names no evalset)"
+            )
+        return found
     from ..battles import get_battle  # noqa: PLC0415
 
     return _versioned(stage, stage.battle, get_battle(stage.battle), "a Battle")
@@ -176,6 +209,13 @@ def _check_references(stage: StageSpec) -> Any:
         for member in stage.deployments:
             if member != staged.id:
                 raise StageError(f"stage {stage.id!r} deploys {member!r}; the one agent on it is {staged.id!r}")
+    elif stage.benchmark:
+        tested = staged.play.agent.member
+        for member in stage.deployments:
+            if member != tested:
+                raise StageError(
+                    f"stage {stage.id!r} deploys {member!r}; the agent benchmark {staged.id!r} tests is {tested!r}"
+                )
     return staged
 
 

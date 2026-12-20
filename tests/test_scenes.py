@@ -122,23 +122,10 @@ POPPY_STAGES = (
 )
 #: The other protocols' Stages, scripted.
 PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-business")
-#: The scenes made from the accounting benchmark, one per case, with people.
-BENCHMARK_SCENES = tuple(
-    f"accounting-permissions-{case}"
-    for case in (
-        "leo-reads-an-invoice",
-        "leo-drafts-before-the-grant",
-        "leo-drafts-after-the-grant",
-        "posting-stays-off-for-leo",
-        "sarah-posts",
-    )
-)
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
-    assert set(SCENE_CATALOGUE) == (
-        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(BENCHMARK_SCENES)
-    )
+    assert set(SCENE_CATALOGUE) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
     assert get_scene("sales-and-accounting:0.0.1") is SCENE_CATALOGUE["sales-and-accounting"]
     assert get_scene("no-such-scene") is None
     assert [scene.id for scene in list_scenes("earthdata")] == [
@@ -345,10 +332,7 @@ def test_another_schema_or_an_unknown_key_is_refused_in_a_sentence() -> None:
         parse_scene({"id": "x", "name": "X", "emoji": "\U0001f3ad"})
     with pytest.raises(SceneError, match="emoji: a scene's `emoji` is one emoji"):
         parse_scene({**raw("month-end-close"), "emoji": "books"})
-    with pytest.raises(
-        SceneError,
-        match="a cue is one of `say`, `schedule`, `event`, `approve`, `decline` or `simulate`",
-    ):
+    with pytest.raises(SceneError, match="a cue is one of `say`, `schedule` or `event`"):
         parse_scene({**raw("month-end-close"), "script": [{"id": "x", "cue": {}, "expect": "y"}]})
     with pytest.raises(SceneError, match="answers the audience: say what kind of answer"):
         parse_scene(
@@ -442,11 +426,9 @@ def test_the_stage_says_its_backdrop_and_is_drawn_as_the_studio_when_it_says_non
     )
     assert unsaid.stage.backdrop is Backdrop.STUDIO
     assert "backdrop" not in dump_scene(unsaid)["stage"]
-    # The demo scenes, and those made from a benchmark, play on the hero backdrop; every other keeps the studio.
+    # The demo scenes play on the hero backdrop; every other scene keeps the studio.
     for scene in SCENE_CATALOGUE.values():
-        wanted = (
-            Backdrop.HERO if scene.id in (*DEMO_SCENES, *BENCHMARK_SCENES) else Backdrop.STUDIO
-        )
+        wanted = Backdrop.HERO if scene.id in DEMO_SCENES else Backdrop.STUDIO
         assert scene.stage.backdrop is wanted, scene.id
     with pytest.raises(
         SceneError,
@@ -719,9 +701,7 @@ def test_a_scene_of_the_catalogue_that_cannot_be_played_is_refused_when_loading(
     from agentspecs.scenes import load_scenes
 
     folder = SCENES_DIR
-    assert set(load_scenes(folder)) == (
-        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(BENCHMARK_SCENES)
-    )
+    assert set(load_scenes(folder)) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
     with pytest.raises(SceneError, match="Visitors may watch"):
         load_scenes(_folder_with(problems_in={"deployment": {}}))
 

@@ -6,9 +6,10 @@ title: Stages
 # Stages Specifications
 
 A Stage is something of the catalogue put on stage, and where it plays: a
-[scene](../scenes) played whole, one [agent](../agents/agentspec), or a
-[Battle](../battles). It *composes* what the catalogue already holds — there
-is no second notion beside Scenes, Agents and Battles — and adds the
+[scene](../scenes) played whole, one [agent](../agents/agentspec), a
+[Battle](../battles), or a playable benchmark, case by case. It *composes*
+what the catalogue already holds — there is no second notion beside Scenes,
+Agents, Battles and Benchmarks — and adds the
 two things a running Stage needs that none of them says: where each member
 answers on Datalayer, and whether anyone may watch without an account.
 
@@ -16,7 +17,7 @@ answers on Datalayer, and whether anyone may watch without an account.
 # stages/sales-and-accounting.yaml
 id: sales-and-accounting
 version: 0.0.1
-scene: sales-and-accounting:0.0.1     # one of scene | agent | battle
+scene: sales-and-accounting:0.0.1     # one of scene | agent | battle | benchmark
 deployments:
   accounting: accounting-stage         # the member on a runtime → the deployment that answers for it
 public: true                          # a page of its own, no account needed
@@ -27,16 +28,24 @@ Its name, its face and its description are what it stages says of itself,
 unless the Stage says otherwise: the Stage above is *Sales & Accounting*,
 wears 🤝 and is described as the scene is.
 
-## Three kinds, one spec
+## Four kinds, one spec
 
 | On stage | What plays | `deployments` |
 | --- | --- | --- |
 | `scene` | The scene, whole: its cast on its setting, its script. A scripted scene (`kind: scripted`) plays in the page from its lines. | Each member on a runtime, to the slug of the deployment that answers for it. None for a scripted scene. |
 | `agent` | One agent, alone. | The agent itself, to its deployment's slug. |
 | `battle` | A Battle: its contestants on their ring, under its clock and referee. | None: a Battle plays on the visitor's own key. |
+| `benchmark` | A playable benchmark: each case an act, its people beside the agent it tests, each turn said, simulated, approved or declined by one of them. | The agent the benchmark tests (its `member` id), to its deployment's slug. |
 
-A Stage names exactly one of the three; two, or none, is refused as it is
+A Stage names exactly one of the four; two, or none, is refused as it is
 read.
+
+A benchmark is playable when its card names the evalset bundled beside it
+(`benchmarks/<id>.yaml`: `evalset: <id>.evalset.json`): the catalogue reads
+its play from it (`agentspecs.benchmarks`: the agent, the systems, the
+people, the tool rules, and each case with its turns and what each
+expects). A card that only points at an external dataset is not playable,
+and a Stage naming it is refused.
 
 ## Fields
 
@@ -44,10 +53,11 @@ read.
 | --- | --- |
 | `id`, `version` | As on every spec; the file is named for the id. |
 | `name`, `description`, `icon`, `emoji` | Its own when said; what it stages says otherwise. |
-| `scene` | A scene of the catalogue, `id` or `id:version`, played whole. One of `scene`, `agent` and `battle`. |
+| `scene` | A scene of the catalogue, `id` or `id:version`, played whole. One of `scene`, `agent`, `battle` and `benchmark`. |
 | `agent` | An agent of the catalogue, `id` or `id:version`. |
 | `battle` | A Battle of the catalogue, `id` or `id:version`. |
-| `deployments` | Each member to the slug of the deployment that answers for it on Datalayer, both slugs. A member must be on the scene's stage — its cast, or its team's members when it writes no cast; for an agent, the agent itself. Refused on a scripted scene and on a Battle. |
+| `benchmark` | A playable benchmark of the catalogue, `id` or `id:version`. |
+| `deployments` | Each member to the slug of the deployment that answers for it on Datalayer, both slugs. A member must be on the scene's stage — its cast, or its team's members when it writes no cast; for an agent, the agent itself; for a benchmark, the agent it tests. Refused on a scripted scene and on a Battle. |
 | `public` | Whether it has a page of its own that needs no account. `false` when unsaid. |
 | `enabled`, `tags` | As on every spec. |
 
@@ -69,6 +79,7 @@ does not hold is refused.
 | `pact-a-personal-agent-at-a-business` | scripted scene | yes | in the page, at the demo airline |
 | `accounting` | agent | no | Accounting alone, at `accounting-stage` |
 | `pong` | battle | no | the Pong Battle, on the visitor's key |
+| `accounting-permissions` | benchmark | no | Accounting with Permissions, case by case, Sarah and Leo beside the Accounting Agent; no deployment yet |
 
 The five demo Stages are the ones Datalayer keeps running under its demo
 account and rehearses nightly; they are the home page's Stages and the
