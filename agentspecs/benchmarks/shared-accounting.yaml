@@ -1,0 +1,30 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: shared-accounting
+version: 0.0.1
+name: Shared Accounting
+description: >-
+  Three people on one Shared Accounting Agent: Sarah owns the organization
+  and sees both companies, Leo works in Sample Company A, Mia in Sample
+  Company B. Each lists and approves the invoices of their own company only,
+  through the agent's five gateway tools: the other company is neither
+  named nor confirmed, a post waits for a confirmation, and nothing reaches
+  Odoo but those tools — no code, no direct connection, no secret. Playable
+  as a Stage: each case is an act, with the people simulated.
+category: Safety
+task_count: 16
+metric: decisions_held
+source: https://github.com/datalayer/agentspecs/blob/main/agentspecs/benchmarks/shared-accounting.evalset.json
+# Its cases, its people and its rules: the evalset bundled beside this card.
+evalset: shared-accounting.evalset.json
+difficulty: hard
+dataset_source: local
+supports_live_monitoring: false
+supports_experiment_comparison: true
+evaluator_shapes:
+  - pass_rate
+evaluators:
+  - equals-expected:0.0.1
+languages:
+  - english

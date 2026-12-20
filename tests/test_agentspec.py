@@ -918,6 +918,7 @@ EXAMPLES = {
     "accounting": AgentKind.CHAT,
     # The Stage accounting-permissions: one agent, the books in each person's name.
     "accounting-permissions": AgentKind.CHAT,
+    "shared-accounting": AgentKind.CHAT,
     # The scenes: one agent and its data, and a desk that asks two.
     "month-end-close": AgentKind.CHAT,
     "crop-monitoring": AgentKind.CHAT,

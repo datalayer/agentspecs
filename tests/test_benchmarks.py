@@ -34,7 +34,10 @@ def accounting() -> dict:
 
 class TestCatalogue:
     def test_only_a_card_with_its_cases_bundled_is_playable(self):
-        assert [card.id for card in list_benchmarks(playable=True)] == ["accounting-permissions"]
+        assert [card.id for card in list_benchmarks(playable=True)] == [
+            "accounting-permissions",
+            "shared-accounting",
+        ]
         # The others point at an external dataset: cards, not Stages.
         assert sorted(card.id for card in list_benchmarks(playable=False)) == [
             "agentbench",

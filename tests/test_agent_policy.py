@@ -34,7 +34,13 @@ def test_every_agents_policy_holds():
 #: Agents that name the exact hosts they reach instead of ``*`` (the Steward, the
 #: Accountant, Terra, and the Belgian Federal Assistant, which reads every Belgian source
 #: through the gateway).
-EXACT_EGRESS = {"clouder.yaml", "accountant.yaml", "terra.yaml", "belgian-federal.yaml"}
+EXACT_EGRESS = {
+    "clouder.yaml",
+    "accountant.yaml",
+    "terra.yaml",
+    "belgian-federal.yaml",
+    "shared-accounting.yaml",
+}
 #: Agents that reach the web only: any public address on 80 and 443.
 WEB_EGRESS = {"marketer.yaml", "shopper.yaml", "traveller.yaml"}
 

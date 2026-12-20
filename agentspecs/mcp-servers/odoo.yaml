@@ -28,9 +28,10 @@ setup: "Datalayer's gateway with its generic odoo toolset: your Datalayer API ke
 # application's connection to `odoo` is what the gateway checks the session
 # against (`only=` and `toolsets=` are the parameters it reads). The gateway
 # reaches Odoo with DATALAYER_ODOO_URL and DATALAYER_ODOO_API_KEY (and
-# DATALAYER_ODOO_DATABASE where the host does not say it), kept in the
-# person's Datalayer secrets. Listed under envvars below, so the agent's
-# runtime is given them too, as for any server's env vars. One company
+# DATALAYER_ODOO_DATABASE where the host does not say it), which it reads
+# itself from the person's Datalayer secrets in IAM: they are never declared
+# under envvars below, so the agent's runtime is never given the Odoo key.
+# One company
 # per session: the person's default in Odoo, or the one a URL names with
 # `&odoo-company=<name or id>` — a name the person cannot work in stops the
 # call before it reaches the books.
@@ -47,12 +48,10 @@ headers:
 # a session reaches.
 enabled: true
 
-# Your Datalayer key, the bearer; and your Odoo, which the gateway reaches with
-# them (DATALAYER_ODOO_DATABASE besides, only where the host does not name it).
+# Your Datalayer key, the bearer, and nothing else: the gateway, not the
+# runtime, reads your Odoo's url and key.
 envvars:
   - DATALAYER_API_KEY:0.0.1
-  - DATALAYER_ODOO_URL:0.0.1
-  - DATALAYER_ODOO_API_KEY:0.0.1
 
 env: {}
 
