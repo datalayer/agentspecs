@@ -48,6 +48,10 @@ cast:
       A cue that asks to send something is the Disaster Assessor's: tell it
       what is to be sent and to whom, so that it shows the sending as a
       choice to approve, and never ask the audience to confirm it yourself.
+      An assessment to send is of an event this conversation already named:
+      give the Disaster Assessor that event's place and its date as they
+      were said (the Valencia flood is of 29 October 2024), never the most
+      recent date the imagery has.
   - member: disaster-assessment
     persona:
       name: Disaster Assessor
