@@ -8,6 +8,14 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.37
+
+- Connections: an owner may lend a connection to whoever opens a session on the agent (`lent: true` on an `as: user` connection of a lendable server); each call is still decided for the person who asked.
+- Agents: the Shared Accounting Agent (`shared-accounting`), one agent its owner shares with two teams, and the Pharmacy Accounting Agent (`pharmacy-accounting`) that extends it, in French. Five Odoo tools through the Datalayer MCP gateway, an approval before each post, no code, shell or browsing.
+- UI: the open invoices button of the chat's title bar (`open-invoices`) and the accounting requests over the composer (`accounting-actions`).
+- Benchmarks and stages: shared accounting with an owner and two collaborators.
+- Servers: `odoo` and `odoo-accounting` declare the gateway's key alone, not the Odoo secrets; two more of the gateway's tools are classed.
+
 ## 0.5.36
 
 - Benchmarks: a benchmark card may name the evalset bundled beside it (`evalset:`); such a benchmark is playable as a Stage (`agentspecs.benchmarks`: its agent, its systems, its people, the tool rules, and its cases with their turns and what each expects). Accounting with Permissions is the first, its evalset now in the catalogue; the other cards point at an external dataset and are not playable.

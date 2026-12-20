@@ -309,14 +309,15 @@ def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with()
         # A header UI is the agent's own addition (its agent's title bar), not its kind's, whether
         # its agent sets it (`header`) or it reads it itself (the Marketer's X budget, placed there);
         # so is a page UI, which hands its agent a set of frontend tools (a deck, a sheet in the page),
-        # and the Composer's button, which a demo adds to show how it is built.
+        # the Composer's button, which a demo adds to show how it is built, and the accounting
+        # requests over the composer, which an accounting agent adds.
         drawn = [
             c.model_dump(exclude_none=True)
             for c in agent.ui
             if ui.UI_CATALOGUE[c.plugin].header is None
             and [p.value for p in ui.UI_CATALOGUE[c.plugin].placements[:1]] != ["header"]
             and not ui.hands_frontend_tools(c.plugin)
-            and c.plugin != "composer-portal"
+            and c.plugin not in ("composer-portal", "accounting-actions")
             # The notebook in the page is a page UI too: it binds the notebook tool sets to its tab.
             and c.plugin != "page-notebook"
         ]

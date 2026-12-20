@@ -94,8 +94,8 @@ def test_the_odoo_accounting_server_is_the_datalayer_server_with_one_toolset():
     assert spec["url"] == "https://mcp.datalayer.run/mcp?only=odoo-accounting"
     assert spec["transport"] == "streamable-http" and "command" not in spec
     assert spec["headers"] == datalayer["headers"]
-    # Beside the gateway's key, the two an Odoo connection of the caller's own names.
-    assert spec["envvars"] == datalayer["envvars"] + ["DATALAYER_ODOO_URL:0.0.1", "DATALAYER_ODOO_API_KEY:0.0.1"]
+    # The gateway's key alone: it reads the Odoo secrets itself, the runtime holds none.
+    assert spec["envvars"] == datalayer["envvars"]
     accounting = {
         name: classes
         for name, classes in datalayer["actions"]["tools"].items()
@@ -113,8 +113,8 @@ def test_the_odoo_server_is_the_datalayer_server_with_its_generic_toolset():
     assert spec["url"] == "https://mcp.datalayer.run/mcp?only=odoo"
     assert spec["transport"] == "streamable-http" and "command" not in spec and spec["env"] == {}
     assert spec["headers"] == datalayer["headers"]
-    # Beside the gateway's key, the two an Odoo connection of the caller's own names.
-    assert spec["envvars"] == datalayer["envvars"] + ["DATALAYER_ODOO_URL:0.0.1", "DATALAYER_ODOO_API_KEY:0.0.1"]
+    # The gateway's key alone: it reads the Odoo secrets itself, the runtime holds none.
+    assert spec["envvars"] == datalayer["envvars"]
     assert spec["enabled"] is True
     generic = {
         name: classes

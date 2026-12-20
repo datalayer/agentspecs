@@ -13,6 +13,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | --- | --- | --- | --- | --- |
 | `a2ui-surface` (Surfaces in the conversation) | `@datalayer/agent-plugin-a2ui-surface` | `a2ui` | a2ui/v0.9 | 25 |
 | `a2ui-view` (Surface view) | `@datalayer/agent-plugin-a2ui` | `a2ui` | — | none of its own |
+| `accounting-actions` (Accounting actions) | `@datalayer/agent-plugin-accounting-actions` | — | — | none of its own |
 | `agentspecs` (Agent picker) | `@datalayer/agent-plugin-agentspecs` | — | — | none of its own |
 | `analysis-header` (Analysis header) | `@datalayer/agent-plugin-analysis-header` | — | — | none of its own |
 | `app-activity` (Activity) | `@datalayer/agent-plugin-app-activity` (one per agent) | — | — | none of its own |
@@ -46,6 +47,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `earth-index` (Index and change) | `@datalayer/agent-plugin-earth-index` | `a2ui` | — | none of its own |
 | `earth-scenes` (Satellite scenes) | `@datalayer/agent-plugin-earth-scenes` | `a2ui` | — | none of its own |
 | `input-prompt` (Composer) | `@datalayer/agent-plugin-input-prompt` | — | — | none of its own |
+| `invoice-approval` (Invoice approval) | `@datalayer/agent-plugin-invoice-approval` | — | — | none of its own |
 | `linkedin-link` (Link LinkedIn) | `@datalayer/agent-plugin-linkedin-link` | — | — | none of its own |
 | `linkedin-post-preview` (LinkedIn post preview) | `@datalayer/agent-plugin-linkedin-post-preview` | `a2ui` | — | none of its own |
 | `models` (Models) | `@datalayer/agent-plugin-models` | — | — | none of its own |
@@ -55,6 +57,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `notebook-view` (Notebook button) | `@datalayer/agent-plugin-notebook-view` | — | — | none of its own |
 | `notices` (Notices) | `@datalayer/agent-plugin-notices` | — | — | none of its own |
 | `odoo-context` (Odoo company and period) | `@datalayer/agent-plugin-odoo-context` | — | — | none of its own |
+| `open-invoices` (Open invoices) | `@datalayer/agent-plugin-open-invoices` | — | — | none of its own |
 | `page-deck` (Deck in the page) | `@datalayer/agent-plugin-page-deck` | — | — | none of its own |
 | `page-document` (Document in the page) | `@datalayer/agent-plugin-page-document` | — | — | none of its own |
 | `page-excalidraw` (Excalidraw in the page) | `@datalayer/agent-plugin-page-excalidraw` | — | — | none of its own |

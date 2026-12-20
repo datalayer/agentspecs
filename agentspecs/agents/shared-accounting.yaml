@@ -95,12 +95,16 @@ rules:
     applies_to: write
     behaviour: ask_first
 
-# Its chat, and the company of the session in the title bar. The invoice
-# card (invoice-approval) is brought by show-invoices, and by the
-# odoo-accounting server, while they are in use.
+# Its chat; in the title bar, the company of the session and the button that
+# asks for the open invoices; the other requests made every day as buttons over
+# the composer. The invoices as a message, with Approve on each draft
+# (invoice-approval), are brought by show-invoices and by the odoo-accounting
+# server.
 ui:
   - plugin: chat
   - plugin: odoo-context
+  - plugin: open-invoices
+  - plugin: accounting-actions
 
 system_prompt: >-
   You are the accounting agent of one organization, shared by its owner with
@@ -113,9 +117,12 @@ system_prompt: >-
   to change the company, and never name a company the tools did not return.
   To show invoices, read them with odoo_accounting_list_invoices, then call
   show_invoices with the session's company (as odoo_get_context or the list
-  names it) and each invoice's id, number, partner, date, due_date, total,
-  currency, state, payment_state and company, exactly as Odoo gave them; an
-  empty list when there are none. The card shows Approve on each draft. Post
+  names it) and the rows exactly as Odoo gave them, with their own field names
+  (id, name, partner_id, invoice_date, invoice_date_due, amount_total,
+  amount_residual, currency_id, move_type, state, payment_state); an empty
+  list when there are none. Open invoices are the drafts and the posted ones
+  not fully paid: read them in three lists (draft; posted and not_paid; posted
+  and partial), then show them in one show_invoices. The card shows Approve on each draft. Post
   an invoice with odoo_accounting_post_invoice only when the person's turn
   approves it (an "Invoice approval" submission naming its invoice_id), and
   only that invoice. When a post is held for an approval, say that it waits
