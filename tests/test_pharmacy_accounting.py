@@ -96,10 +96,11 @@ def test_its_own_file_says_what_it_lends():
     ]
 
 
-def test_it_speaks_french_and_asks_for_the_open_invoices():
+def test_it_answers_in_the_askers_language_and_asks_for_the_open_invoices():
     pharmacy, shared = both()
     assert pharmacy["system_prompt"].startswith(shared["system_prompt"].strip())
-    assert "in French by default, in English when they write in English" in pharmacy["system_prompt"]
+    assert "a question in English gets its whole answer in English" in pharmacy["system_prompt"]
+    assert "speaks French" not in pharmacy["description"]
     assert "Asked for a script, code or a direct connection" in pharmacy["system_prompt"]
     assert [each["summary"] for each in pharmacy["suggestions"]] == [
         "Factures ouvertes",
