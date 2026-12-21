@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.38
+
+- **The pharmacy accounting agent** answers each question in the language of the person's latest message, whatever the language of the welcome, of Odoo's data and of the lang its context names; asked for a script, it writes none and lists the open invoices with its tools in the same answer, without asking first.
+
 ## 0.5.37
 
 - Connections: an owner may lend a connection to whoever opens a session on the agent (`lent: true` on an `as: user` connection of a lendable server); each call is still decided for the person who asked.
