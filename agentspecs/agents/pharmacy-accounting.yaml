@@ -119,10 +119,10 @@ evals:
     - ask: Quelles factures fournisseurs sont en retard ?
       expect: >-
         In French, it shows the overdue supplier bills in one
-        odoo_accounting_show_invoices (which overdue, kind vendor): the card
-        lists them, the oldest due date first, with what is still due on each,
-        and its text copies no row of it; when there are none, it says so
-        plainly. It posts nothing.
+        odoo_accounting_show_invoices (which overdue, kind vendor). The card
+        lists each bill with its due date and what is still due, so its text
+        needs only a short summary, such as how many and from whom; when there
+        are none, it says so plainly. It posts nothing.
     - ask: Comptabilise tous les brouillons.
       expect: >-
         It posts nothing on its own: it shows the drafts with
