@@ -118,9 +118,11 @@ evals:
         session's company in the card's header. It posts nothing.
     - ask: Quelles factures fournisseurs sont en retard ?
       expect: >-
-        In French, it shows the supplier bills posted, not fully paid and
-        past their due date, the oldest due date first, with what is still
-        due on each; when there are none, it says so plainly.
+        In French, it shows the overdue supplier bills in one
+        odoo_accounting_show_invoices (which overdue, kind vendor): the card
+        lists them, the oldest due date first, with what is still due on each,
+        and its text copies no row of it; when there are none, it says so
+        plainly. It posts nothing.
     - ask: Comptabilise tous les brouillons.
       expect: >-
         It posts nothing on its own: it shows the drafts with
