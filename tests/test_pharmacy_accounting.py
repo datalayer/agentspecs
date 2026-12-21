@@ -68,6 +68,7 @@ def test_what_is_the_same_is_what_is_meant():
             [
                 "odoo_accounting_list_invoices",
                 "odoo_accounting_get_invoice",
+                "odoo_accounting_show_invoices",
                 "odoo_accounting_post_invoice",
             ],
         ),
@@ -101,7 +102,8 @@ def test_it_answers_in_french_and_asks_for_the_open_invoices():
     assert pharmacy["system_prompt"].startswith(shared["system_prompt"].strip())
     assert "write every answer in French" in pharmacy["system_prompt"]
     assert "even when asked in English" in pharmacy["system_prompt"]
-    assert "read the drafts alone (state draft) and show those, and only those" in pharmacy["system_prompt"]
+    assert "call it with which drafts, Approve" in pharmacy["system_prompt"]
+    assert "never copy its rows into your text" in pharmacy["system_prompt"]
     assert "il répond en français" in pharmacy["description"]
     assert "Asked for a script, code or a direct connection" in pharmacy["system_prompt"]
     assert [each["summary"] for each in pharmacy["suggestions"]] == [

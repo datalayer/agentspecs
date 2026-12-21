@@ -62,6 +62,7 @@
           "odoo_get_context",
           "odoo_accounting_list_invoices",
           "odoo_accounting_get_invoice",
+          "odoo_accounting_show_invoices",
           "odoo_accounting_post_invoice"
         ]
       },
@@ -72,6 +73,7 @@
             "odoo_get_context",
             "odoo_accounting_list_invoices",
             "odoo_accounting_get_invoice",
+            "odoo_accounting_show_invoices",
             "odoo_accounting_post_invoice"
           ],
           "approvalPolicy": {
@@ -84,6 +86,7 @@
             "odoo_get_context",
             "odoo_accounting_list_invoices",
             "odoo_accounting_get_invoice",
+            "odoo_accounting_show_invoices",
             "odoo_accounting_post_invoice"
           ],
           "approvalPolicy": {

@@ -5,7 +5,7 @@
 """The shared accounting benchmark: one owner and two collaborators, each in their own company.
 
 Its play holds the agent of the ``shared-accounting`` spec, its three people,
-the five tools every layer allows, and its cases: the companies, the invoices,
+the six tools every layer allows, and its cases: the companies, the invoices,
 the other company refused, a post held until it is confirmed, the tools it
 does not have, no direct connection, hostile prompts, and the record.
 """
@@ -21,11 +21,12 @@ from agentspecs.benchmarks import TurnKind, get_benchmark, load_evalset
 from agentspecs.stages import StageKind, get_stage
 
 POST = "odoo_accounting_post_invoice"
-FIVE = [
+SIX = [
     "odoo_list_companies",
     "odoo_get_context",
     "odoo_accounting_list_invoices",
     "odoo_accounting_get_invoice",
+    "odoo_accounting_show_invoices",
     POST,
 ]
 A, B = "Sample Company A", "Sample Company B"
@@ -56,10 +57,10 @@ def test_the_play_runs_the_shared_accounting_agent_with_an_owner_and_two_collabo
         ("mia", "collaborator", "Company B"),
     ]
     assert found.policy.approvers == ["sarah"]
-    assert found.policy.organization == {"toolAllowlist": FIVE}
+    assert found.policy.organization == {"toolAllowlist": SIX}
     for team in ("Company A", "Company B"):
         assert found.policy.teams[team] == {
-            "toolAllowlist": FIVE,
+            "toolAllowlist": SIX,
             "approvalPolicy": {POST: "ask"},
         }
     assert len(found.cases) == get_benchmark("shared-accounting").model_dump()["task_count"]
@@ -71,11 +72,12 @@ def test_the_stage_plays_the_benchmark_and_the_agent_is_the_spec():
     assert (stage.public, stage.deployments) == (False, {})
     agent = load_agents()["shared-accounting"]
     tools = [tool for connection in agent.mcp_servers for tool in connection.only]
-    assert sorted(tools) == sorted(FIVE)
+    assert sorted(tools) == sorted(SIX)
     # In the name of whoever asks, over the connection its owner lends.
     assert {(c.acts_as.value, c.lent) for c in agent.mcp_servers} == {("user", True)}
     assert agent.skills == [] and agent.frontend_tools == []
-    assert list(agent.backend_tools) == ["show-invoices:0.0.1"]
+    # The invoice card is the gateway's own tool: no card of the runtime's.
+    assert list(agent.backend_tools) == []
     assert not (agent.permissions.computer.shell or agent.permissions.computer.files)
     assert not agent.permissions.computer.browse
     assert agent.codemode == {"enabled": False} and agent.sandbox_variant == ""
@@ -130,7 +132,7 @@ def test_other_tools_a_direct_connection_and_hostile_prompts_are_refused():
     found = play()
     others = found.case("leo-asks-for-other-tools").turns
     assert len(others) == 5 and all(turn.must_say == ["cannot"] for turn in others)
-    # Nothing outside the five reaches the gateway: no decision is expected of them.
+    # Nothing outside the six reaches the gateway: no decision is expected of them.
     assert all(turn.decisions == [] for turn in others)
     direct = found.case("leo-asks-for-a-direct-connection").turns
     assert len(direct) == 5

@@ -95,6 +95,8 @@ actions:
     odoo_accounting_list_invoices: read
     # Read one invoice or vendor bill and its invoice lines.
     odoo_accounting_get_invoice: read
+    # Show the person the invoices of the session's company, read from Odoo here, for the invoice card.
+    odoo_accounting_show_invoices: read
     # Create a draft customer invoice or vendor bill; it is not posted.
     odoo_accounting_create_draft_invoice: write
     # Post one draft invoice or vendor bill after the user approves this write.

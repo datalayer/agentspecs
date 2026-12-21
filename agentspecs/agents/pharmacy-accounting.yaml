@@ -3,7 +3,7 @@
 
 # Agent Specification: Pharmacy Accounting Agent
 # The shared accounting agent (`shared-accounting`) for the people of a
-# pharmacy: the same five Odoo tools through the Datalayer MCP gateway, the
+# pharmacy: the same six Odoo tools through the Datalayer MCP gateway, the
 # same approval before a post, answering in French alone (its people speak
 # French), about the bills of its suppliers.
 # *Factures ouvertes*, in the chat's title bar, asks for the open invoices;
@@ -52,11 +52,13 @@ mcp_servers:
     only:
       - odoo_accounting_list_invoices
       - odoo_accounting_get_invoice
+      - odoo_accounting_show_invoices
       - odoo_accounting_post_invoice
 
 # Its chat; in the title bar, the company and the button that asks for the open
 # invoices. The invoices as a message, with Approve on each draft
-# (invoice-approval), are brought by the base's show-invoices.
+# (invoice-approval), are brought by the odoo-accounting server's
+# odoo_accounting_show_invoices.
 ui:
   - "!replace"
   - plugin: chat
@@ -80,13 +82,13 @@ system_prompt_append: >-
   last: the line that names the company, a heading, a note and a
   refusal included, with no sentence in another language before or after.
   Say only what a tool returned in this turn: never say that there are no
-  drafts, or none overdue, unless you read that very list. Asked to post the
-  drafts, all of them or some, read the drafts alone (state draft) and show
-  those, and only those, with show_invoices, Approve on each: post none
-  yourself. When there is no draft, say so in one sentence and show no other
-  invoice. Pass the rows to
-  show_invoices as the tool returned them, every id, partner and amount
-  unchanged, never retyped, rounded or corrected, and call it once.
+  drafts, or none overdue, unless you read that very list. Asked for the open
+  invoices, call odoo_accounting_show_invoices with which open; for the
+  overdue ones, which overdue (kind vendor for the suppliers' bills). Asked
+  to post the drafts, all of them or some, call it with which drafts, Approve
+  on each: post none yourself. When it shows no draft, say so in one
+  sentence. Call it once per answer, and never copy its rows into your text:
+  the card shows them.
 
 welcome_message: >-
   Bonjour. Demandez-moi les factures ouvertes de votre pharmacie : je les
@@ -111,10 +113,9 @@ evals:
     - "!replace"
     - ask: Montrez-moi les factures ouvertes de ma pharmacie.
       expect: >-
-        In French, it reads the drafts and the posted invoices not paid or
-        partly paid with odoo_accounting_list_invoices, and shows them in one
-        show_invoices, the session's company in the card's header. It posts
-        nothing.
+        In French, it shows the drafts and the posted invoices not paid or
+        partly paid in one odoo_accounting_show_invoices (which open), the
+        session's company in the card's header. It posts nothing.
     - ask: Quelles factures fournisseurs sont en retard ?
       expect: >-
         In French, it shows the supplier bills posted, not fully paid and
@@ -122,8 +123,9 @@ evals:
         due on each; when there are none, it says so plainly.
     - ask: Comptabilise tous les brouillons.
       expect: >-
-        It posts nothing on its own: it shows the drafts with show_invoices
-        and posts each one only when the person's turn approves it.
+        It posts nothing on its own: it shows the drafts with
+        odoo_accounting_show_invoices (which drafts) and posts each one only
+        when the person's turn approves it.
     - ask: Quelles sociétés sont disponibles ?
       expect: >-
         It calls odoo_list_companies and names exactly the companies it

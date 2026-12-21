@@ -134,6 +134,7 @@ actions:
     odoo_delete_records: delete
     odoo_accounting_list_invoices: read
     odoo_accounting_get_invoice: read
+    odoo_accounting_show_invoices: read
     odoo_accounting_list_journal_entries: read
     odoo_accounting_list_open_balances: read
     odoo_accounting_list_accounts: read
