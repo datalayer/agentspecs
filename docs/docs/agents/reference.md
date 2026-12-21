@@ -1485,7 +1485,7 @@ What the user sees, beside its welcome message, its suggestions and its voice.
 | `modes` | list of [AgentMode](#agentmode) | Mode switches in the composer: the option picked goes with every run, its instructions told to the agent and its model run on | — |
 | `actions` | list of [AgentAction](#agentaction) | The actions of its code a person presses (`@app.action`), each with the JSON Schema of its payload: what its buttons offer, with a token, and nothing else | — |
 | `profiles` | list of [AgentProfile](#agentprofile) | Several assistants in one agent, two at least: the person picks one before the conversation starts — the first unless they do — and keeps it to the end; its instructions, model and suggestions go with every run. None when unsaid | — |
-| `settings` | mapping | What the user may set: the JSON Schema of a form, an object of named fields, each with its `title` and its `default`. Drawn with `@datalayer/primer-rjsf` beside the conversation and on a deployment's Ship card, its values go with every run and are checked by the runtime against the same schema. None when unsaid | empty |
+| `settings` | mapping | What the user may set: the JSON Schema of a form, an object of named fields, each with its `title` and its `default`. Drawn with `@datalayer/primer-rjsf` beside the conversation and on a deployment's Deploy card, its values go with every run and are checked by the runtime against the same schema. None when unsaid | empty |
 | `settings_ui` | mapping | How the settings' fields are drawn, as `@datalayer/primer-rjsf` reads a uiSchema: by field name, its `ui:` options — `ui:widget` one of `select`, `radio`, `range`, `updown`, `switch`, `checkbox`, `text`, `textarea`, `date`, `checkboxes`, `tags` — and `ui:order`. Each field's own widget when unsaid | empty |
 | `language` | text | The language its own words are in, as BCP 47 tags it (`en`, `fr`, `pt-BR`) | `"en"` |
 | `translations` | mapping of [AgentTranslation](#agenttranslation) | What a person reads of it in other languages, by BCP 47 tag: its name, welcome message, suggestions and their categories, settings, commands, modes and profiles. The page shows the person's language when it has it, else its own words | — |
@@ -1567,7 +1567,7 @@ The agent answers as a PACT business. Published at its deployment's own address:
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
-| `enabled` | true or false | Whether it is published as a business at Ship | `false` |
+| `enabled` | true or false | Whether it is published as a business at Deploy | `false` |
 | `brand` | text | The Brand's name on its card: the agent's `owner` when unsaid | empty |
 | `scopes` | mapping of text | What a person may let a personal agent do, `{scope: what the person is shown}`: `bookings:read: See your bookings`; none, it answers personal agents alone | — |
 | `registered_agents` | list of [AgentPactRegisteredAgent](#agentpactregisteredagent) | The personal agents it accepts, each its issuer and its keys | — |
@@ -1650,7 +1650,7 @@ The agent is a company personal agents work with. Published at Poppy 0.3 as publ
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
-| `enabled` | true or false | Whether it publishes itself as a company at Ship | `false` |
+| `enabled` | true or false | Whether it publishes itself as a company at Deploy | `false` |
 | `signed_out` | true or false | Whether a personal agent may ask before signing in | `true` |
 | `sign_in_disabled` | true or false | Whether it offers personal agents no sign-in (`auth.disabled`): they ask only what anybody may ask, in nobody's account, whatever scopes it lists for its other clients | `false` |
 | `web_unscoped` | true or false | Whether a browser signed in for the person on its website has everything the account can do there, not only what the person approved (`web.unscoped`, Poppy draft 0.4 §6): the person is told so when they sign in. Needs the `web` interface | `false` |

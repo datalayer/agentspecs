@@ -684,7 +684,7 @@ class AgentPapCompany(_Strict):
     """
 
     enabled: bool = Field(
-        default=False, description="Whether it publishes itself as a company at Ship"
+        default=False, description="Whether it publishes itself as a company at Deploy"
     )
     signed_out: bool = Field(
         default=True, description="Whether a personal agent may ask before signing in"
@@ -945,7 +945,7 @@ class AgentPactBusiness(_Strict):
     """
 
     enabled: bool = Field(
-        default=False, description="Whether it is published as a business at Ship"
+        default=False, description="Whether it is published as a business at Deploy"
     )
     brand: str = Field(
         default="",
@@ -2532,8 +2532,8 @@ class AgentInterface(_Strict):
         description=(
             "What the user may set: the JSON Schema of a form, an object of named fields, each with "
             "its `title` and its `default`. Drawn with `@datalayer/primer-rjsf` beside "
-            "the conversation and on a deployment's Ship card, its values go with every run and are "
-            "checked by the runtime against the same schema. None when unsaid"
+            "the conversation and on a deployment's Deploy card, its values go with every run and "
+            "are checked by the runtime against the same schema. None when unsaid"
         ),
     )
     settings_ui: Optional[Dict[str, Any]] = Field(
