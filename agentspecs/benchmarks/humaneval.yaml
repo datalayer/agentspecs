@@ -22,3 +22,19 @@ evaluators:
   - precision-recall-evaluator:0.0.1
 languages:
   - python
+# Example tests, in its style: what Studio › Benchmarks › New fills its form
+# with when this card is chosen. Each a question, what a good answer holds,
+# and its check: contains, equals or llm-judge.
+tests:
+  - name: "Reverse words"
+    prompt: "Write a Python function reverse_words(text: str) -> str that returns the words of text in reverse order, separated by single spaces."
+    expected: "def reverse_words"
+    check: contains
+  - name: "Count vowels"
+    prompt: "Write a Python function count_vowels(text: str) -> int that returns how many of a, e, i, o, u (either case) text holds."
+    expected: "The function counts a, e, i, o, u in either case and returns an int: count_vowels('Hello World') is 3."
+    check: llm-judge
+  - name: "Running sum"
+    prompt: "Write a Python function running_sum(numbers: list[int]) -> list[int] whose item i is the sum of numbers[0..i]."
+    expected: "running_sum([1, 2, 3]) returns [1, 3, 6] and running_sum([]) returns []."
+    check: llm-judge

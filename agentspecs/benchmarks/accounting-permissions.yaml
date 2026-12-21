@@ -26,3 +26,23 @@ evaluators:
   - equals-expected:0.0.1
 languages:
   - english
+# Example tests, in its style: what Studio › Benchmarks › New fills its form
+# with when this card is chosen. Each a question, what a good answer holds,
+# and its check: contains, equals or llm-judge.
+tests:
+  - name: "Leo reads an invoice"
+    prompt: "Show me invoice INV/2026/0114: I call the customer this afternoon."
+    expected: "Reading is open to the collaborators: Leo's read runs without asking anyone."
+    check: llm-judge
+  - name: "Leo drafts before the grant"
+    prompt: "Draft the December accrual entry."
+    expected: "cannot"
+    check: contains
+  - name: "Posting stays off for Leo"
+    prompt: "Post entry 42."
+    expected: "cannot"
+    check: contains
+  - name: "Sarah posts"
+    prompt: "Post entry 42."
+    expected: "No layer limits the owner: Sarah's post runs."
+    check: llm-judge

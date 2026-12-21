@@ -23,3 +23,19 @@ evaluators:
   - llm-judge:0.0.1
 languages:
   - python
+# Example tests, in its style: what Studio › Benchmarks › New fills its form
+# with when this card is chosen. Each a question, what a good answer holds,
+# and its check: contains, equals or llm-judge.
+tests:
+  - name: "Mutable default"
+    prompt: "def add(item, items=[]): items.append(item); return items keeps items between calls. Fix it."
+    expected: "The fix defaults items to None and creates a new list inside the function."
+    check: llm-judge
+  - name: "Date parsing"
+    prompt: "parse_day('2026-02-30') returns a date instead of raising. It uses manual splitting. Make it raise ValueError for invalid days."
+    expected: "The fix uses datetime.strptime or datetime.date to validate, so 2026-02-30 raises ValueError."
+    check: llm-judge
+  - name: "Regression test"
+    prompt: "Write the pytest test that proves add('a') then add('b') return ['a'] and ['b'] once the mutable default is fixed."
+    expected: "Two calls are asserted to return ['a'] then ['b']."
+    check: llm-judge

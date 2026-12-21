@@ -23,3 +23,19 @@ evaluators:
   - llm-judge:0.0.1
 languages:
   - python
+# Example tests, in its style: what Studio › Benchmarks › New fills its form
+# with when this card is chosen. Each a question, what a good answer holds,
+# and its check: contains, equals or llm-judge.
+tests:
+  - name: "Off by one"
+    prompt: "This Python function should return the last n items of a list but returns one too few: def tail(items, n): return items[len(items) - n + 1:]. Fix it."
+    expected: "The fix returns items[len(items) - n:] or items[-n:] guarded for n == 0."
+    check: llm-judge
+  - name: "None check"
+    prompt: "def name_of(user): return user['name'].strip() fails with TypeError when user is None. Fix it to return an empty string then."
+    expected: "The fix returns '' when user is None and keeps user['name'].strip() otherwise."
+    check: llm-judge
+  - name: "Test first"
+    prompt: "Write a pytest test that fails before and passes after the fix of: def is_even(n): return n % 2 == 1."
+    expected: "A test asserts is_even(2) is True (and is_even(3) is False)."
+    check: llm-judge
