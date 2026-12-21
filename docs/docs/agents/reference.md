@@ -49,6 +49,7 @@ Every field of an Agentspec (`schema: agent/v1`), what it means, its default, an
 | `transport` | text | How a page reaches it: `vercel-ai`, `ag-ui`, `a2a` or `acp`; `protocols` says what it speaks to the world | empty |
 | `protocols` | list of text | The agent protocols it speaks, ids of the protocols catalogue: its `pap`, `pact`, `signed_fetch` and `a2a` blocks, and each merchant of `commerce`, are refused unless their protocol is listed, and a planned protocol only while it is not offered | — |
 | `ui` | list of [UiChoice](#uichoice) | Its UI plugins, added to those of the agent it extends: that agent's `ui` first, then these, each plugin once, an entry here replacing that agent's for the same plugin. Each `{plugin, renderer}`: a plugin of `agentspecs/ui`, each once, and the renderer of `agentspecs/ui-renderers` it is exposed through, when it is — one the plugin may be exposed through, and one that is not enabled only while the agent is not offered. Its chat has the Composer button (`composer-portal`) in its toolbar besides, listed or not, unless `interface.composer_portal_disabled` leaves it out; and the plugins manager's button (`plugin-manager`) in its footer, listed or not, unless `interface.plugin_manager_disabled` leaves it out | — |
+| `custom_ui` | list of [CustomUi](#customui) | The UI plugins its builder defined in the Studio, without code, at most 12: each a `message` card drawn with a tool's result (its `fields` and `actions`), a `button` sending a turn in the person's name, or an `indicator` showing a value of a tool's latest result. Data only: no HTML, no link, no address | — |
 | `pap` | [AgentPap](#agentpap) | Personal Agent Protocol: companies it works with, or being one | — |
 | `pact` | [AgentPact](#agentpact) | PACT: businesses it asks for each person | — |
 | `commerce` | [AgentCommerce](#agentcommerce) | UCP and ACP: merchants it shops at for each person | — |
@@ -1247,6 +1248,30 @@ avatar: '@datalayer/icons-react:AstronautIcon'
 banner: SvgTutorialsHero
 ```
 
+### `custom_ui`
+
+```yaml
+custom_ui:
+- id: order-card
+  kind: message
+  name: Order
+  tool: lookup_order
+  fields:
+  - label: Number
+    path: order.number
+  - label: Total
+    path: order.total
+    format: money
+  actions:
+  - label: Track it
+    send: Track order {{order.number}}
+- id: my-orders
+  kind: button
+  name: My orders
+  icon: package
+  send: Show me my open orders.
+```
+
 ## Parts
 
 ### AgentA2A
@@ -1959,6 +1984,43 @@ Its voice: whether it listens, whether it speaks, with which voice, in which lan
 | `voice` | text | The voice it speaks with, an id of the voice catalogue (`kokoro-af-heart`); the language's first when unsaid | empty |
 | `language` | text | The language it listens and speaks in, BCP 47 (`en-US`, `fr-FR`); the person's when unsaid | empty |
 | `where` | [VoiceWhere](#voicewhere) | Where its speech runs: `auto`, `device` (the person's browser) or `server` (Datalayer's) | `"auto"` |
+
+### CustomUi
+
+A UI plugin its builder defined in the Studio, without code: data only.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `id` (required) | text | Its id, unique within the agent | — |
+| `kind` (required) | `message` \\| `button` \\| `indicator` | `message` (a card with a tool's result), `button` or `indicator` | — |
+| `name` (required) | text | What it is called | — |
+| `tool` | text | Message and indicator: the tool whose result it reads | empty |
+| `fields` | list of [CustomUiField](#customuifield) | Message: the values it shows, up to 12 | empty |
+| `actions` | list of [CustomUiAction](#customuiaction) | Message: its buttons, up to 3 | empty |
+| `icon` | `alert` \\| `bell` \\| `briefcase` \\| `calendar` \\| `check` \\| `check-circle` \\| `clock` \\| `comment` \\| `credit-card` \\| `database` \\| `file` \\| `globe` \\| `graph` \\| `heart` \\| `inbox` \\| `info` \\| `list-unordered` \\| `location` \\| `package` \\| `paper-airplane` \\| `people` \\| `person` \\| `rocket` \\| `search` \\| `shield-check` \\| `star` \\| `sync` \\| `tag` \\| `tasklist` \\| `trophy` \\| `x-circle` \\| `zap` | Button and indicator: an octicon of the fixed list | empty |
+| `send` | text | Button: the turn it sends in the person's name, with no `{{path}}` | empty |
+| `path` | text | Indicator: the value it shows | empty |
+| `format` | `text` \\| `number` \\| `money` \\| `percent` \\| `date` | Indicator: how the value is shown | empty |
+| `placement` | `header` \\| `toolbar` \\| `footer` | Button and indicator: `header` by default for an indicator, `toolbar` for a button | empty |
+
+### CustomUiAction
+
+A button of a custom message card: the turn it sends in the person's name.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `label` (required) | text | What the button says | — |
+| `send` (required) | text | The turn it sends in the person's name, each `{{path}}` filled from the result as plain text | — |
+
+### CustomUiField
+
+A field of a custom message card: a label and the value at ``path`` of the tool's result.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `label` (required) | text | What it is called | — |
+| `path` (required) | text | A dotted path into the tool's result: `total`, `invoice.amount`, `items.0.name` | — |
+| `format` | `text` \\| `number` \\| `money` \\| `percent` \\| `date` | How the value is shown; as text when unsaid | empty |
 
 ### EmbeddedDeployment
 

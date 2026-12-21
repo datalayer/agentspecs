@@ -150,6 +150,26 @@ EXTRA_EXAMPLES: Dict[str, Any] = {
     "capabilities": [{"type": "budget", "max_cost_usd": 2}],
     "avatar": "@datalayer/icons-react:AstronautIcon",
     "banner": "SvgTutorialsHero",
+    "custom_ui": [
+        {
+            "id": "order-card",
+            "kind": "message",
+            "name": "Order",
+            "tool": "lookup_order",
+            "fields": [
+                {"label": "Number", "path": "order.number"},
+                {"label": "Total", "path": "order.total", "format": "money"},
+            ],
+            "actions": [{"label": "Track it", "send": "Track order {{order.number}}"}],
+        },
+        {
+            "id": "my-orders",
+            "kind": "button",
+            "name": "My orders",
+            "icon": "package",
+            "send": "Show me my open orders.",
+        },
+    ],
 }
 
 

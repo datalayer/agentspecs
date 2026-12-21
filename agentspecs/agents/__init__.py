@@ -91,6 +91,7 @@ from ..actions import (
 from ..compose import REMOVE_PREFIX, REPLACE_MARKER, CompositionError, resolve_spec
 from ..mcp_servers import server_is_lendable
 from ..presentation import PRESENTATION_MAX, presentation_problems
+from ..custom_ui import CustomUi, checked_custom_ui
 from ..ui import UiChoice, ui_choices_problems
 
 _ROOT = Path(__file__).parent.parent
@@ -4107,6 +4108,22 @@ class AgentSpec(_Strict):
             "(`plugin-manager`) in its footer, listed or not, unless `interface.plugin_manager_disabled` leaves it out"
         ),
     )
+    custom_ui: List[CustomUi] = Field(
+        default_factory=list,
+        max_length=12,
+        description=(
+            "The UI plugins its builder defined in the Studio, without code, at most 12: "
+            "each a `message` card drawn with a tool's result (its `fields` and `actions`), "
+            "a `button` sending a turn in the person's name, or an `indicator` showing a value "
+            "of a tool's latest result. Data only: no HTML, no link, no address"
+        ),
+    )
+
+    @field_validator("custom_ui", mode="before")
+    @classmethod
+    def _custom_ui_rules(cls, value: Any) -> Any:
+        """The rules the page draws them by, in its sentences, before the models."""
+        return checked_custom_ui(value)
     pap: AgentPap = Field(
         default_factory=AgentPap,
         description="Personal Agent Protocol: companies it works with, or being one",
