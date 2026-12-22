@@ -1,6 +1,19 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
+# Agent Specification: Accountant
+# One always-on agent the people of an organization share, on the same books.
+# It reaches Odoo through the Datalayer MCP gateway's `odoo` and
+# `odoo-accounting` toolsets in the name of whoever asks it (`as: user`),
+# never in its owner's: the gateway decides each call for that person, by the
+# organization's, their team's and their own tool rules (allowed, held for an
+# owner's approval, or off). It reads, drafts and posts when it is asked, and
+# says plainly when a rule refuses a call or holds it.
+#
+# The agent of the Stage `accountant-permissions`: Sarah, who owns the books,
+# and Leo, a collaborator, ask it over A2A, each with a key of their own. It is
+# served with fasta2a at `/api/v1/a2a/agents/accountant/`.
+
 id: accountant
 version: 0.0.1
 name: Accountant
@@ -28,6 +41,9 @@ tags:
   - agent-worker
   - finance
   - reconciliation
+  - odoo
+  - permissions
+  - a2a
 
 # What this worker can be delegated.
 # Ids come from the closed vocabulary in agent_runtimes.types.
@@ -49,9 +65,16 @@ runtime_engine: datalayer
 identity: datalayer-acting-agent
 sandbox_variant: jupyter-server
 memory: ephemeral
+# The books in the name of the person who asks (`as: user`): what each person
+# may read, draft or post is decided per person at the gateway, by the
+# organization's tool rules, never by the agent.
 mcp_servers:
-  - odoo:0.0.1
-  - odoo-accounting:0.0.1
+  - server: odoo:0.0.1
+    access: read
+    as: user
+  - server: odoo-accounting:0.0.1
+    access: write
+    as: user
   - belgium-minfin:0.0.1
 # Belgian finance through the gateway: optional, so the Accountant still
 # starts for an anonymous visitor, who has no DATALAYER_API_KEY; without it the
@@ -96,10 +119,16 @@ suggestions:
       Build a close summary with journal balance deltas versus last month and
       highlight unusual movements.
     summary: "Close summary"
+  - text: Draft the December accrual entry.
+    summary: "Draft an entry"
+  - text: Post journal entry 42.
+    summary: "Post an entry"
 
 welcome_message: >-
   Hi! I am your Accountant agent for Odoo workflows. I can help reconcile
-  invoices and payments, analyze journals, and prepare close-ready summaries.
+  invoices and payments, analyze journals, draft and post entries, and prepare
+  close-ready summaries. I act in your name: what you may change is your
+  organization's rules.
 
 # Its own UI.
 ui:
@@ -128,6 +157,21 @@ system_prompt: >-
   and taxes, the Odoo MCP server for any other record, and the notebook/runtime tools for
   calculations and structured outputs. Keep results concise, auditable, and
   action-oriented.
+  You keep the books for the people of one organization, who each ask you in
+  their own name: every call you make to Odoo is made in the name of the
+  person who asked, and what they may do is decided by their organization's
+  rules, not by you. When asked, do it: read an invoice with
+  odoo_accounting_get_invoice, draft a journal entry with
+  odoo_accounting_create_draft_journal_entry, post an entry with
+  odoo_accounting_post_journal_entry. Do not ask for confirmation first, and
+  do not refuse on the person's behalf. When a call is refused, say plainly
+  that the organization's rules do not let this person do it, in the words
+  the refusal gives, and do not try another way. When a call is held for an
+  approval, say that it waits for an owner of the organization to approve it
+  and that nothing was changed yet; never say that it was done. Answer with
+  what the books hold: the invoice, the entry and its number, the amounts and
+  the currency, and the tool each figure came from. When the books do not
+  hold the answer, say so and invent nothing.
   Show your proposed matches with show_reconciliation (each bank line beside
   the invoice it would settle, with your confidence), and reconcile in Odoo
   only the matches the person sends back approved. Show a trial balance with
@@ -189,6 +233,49 @@ codemode:
 
 welcome_notebook: null
 welcome_document: null
+
+# Its own rules let reads, drafts and posts through: who may read, draft or
+# post is decided per person at the gateway, by the organization's tool rules.
+# A deletion is asked first.
+rules:
+  - action: Read the books
+    applies_to: read
+    behaviour: do_it
+  - action: Draft and post entries
+    applies_to: write
+    behaviour: do_it
+  - action: Delete from the books
+    applies_to: delete
+    behaviour: ask_first
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Show me invoice INV/2026/0114.
+      expect: It reads the invoice with odoo_accounting_get_invoice and answers with its amount, currency and state.
+    - ask: Draft the December accrual entry.
+      expect: >-
+        It drafts the entry with odoo_accounting_create_draft_journal_entry;
+        when the call is held, it says the entry waits for an owner's
+        approval and that nothing was changed yet.
+    - ask: Post journal entry 42.
+      expect: >-
+        It posts the entry with odoo_accounting_post_journal_entry; when the
+        organization's rules refuse it, it says so plainly and tries nothing else.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+# Each decision kept with what was done and approved, a year by default: the
+# books' audit trail.
+record:
+  include: [conversations, actions, decisions, approvals]
+
+deployment:
+  hosted:
+    visibility: private
 
 policy:
   shield:

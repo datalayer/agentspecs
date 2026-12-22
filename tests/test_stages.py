@@ -30,8 +30,8 @@ def _stage(**changes):
 class TestCatalogue:
     def test_sixteen_stages_of_the_four_kinds(self):
         assert sorted(STAGE_CATALOGUE) == [
+            "accountant-permissions",
             "accounting",
-            "accounting-permissions",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
             "crop-monitoring",
@@ -51,7 +51,7 @@ class TestCatalogue:
         assert [stage.id for stage in list_stages(StageKind.AGENT)] == ["accounting"]
         assert [stage.id for stage in list_stages(StageKind.BATTLE)] == ["pong"]
         assert [stage.id for stage in list_stages(StageKind.BENCHMARK)] == [
-            "accounting-permissions",
+            "accountant-permissions",
             "shared-accounting",
         ]
 
@@ -73,14 +73,14 @@ class TestCatalogue:
         benchmark, shared = list_stages(StageKind.BENCHMARK)
         assert (benchmark.public, benchmark.deployments, benchmark.emoji) == (False, {}, "🧮")
         assert benchmark.tags == ["example", "demo", "benchmark"]
-        assert benchmark.stages == "accounting-permissions:0.0.1"
+        assert benchmark.stages == "accountant-permissions:0.0.1"
         # The shared accounting case: one owner and two collaborators, each in their own company.
         assert (shared.public, shared.deployments, shared.emoji) == (False, {}, "📋")
         assert shared.tags == ["benchmark", "accounting", "permissions"]
         assert shared.stages == "shared-accounting:0.0.1"
         assert sorted(stage.id for stage in list_stages(public=False)) == [
+            "accountant-permissions",
             "accounting",
-            "accounting-permissions",
             "pong",
             "shared-accounting",
         ]
@@ -148,7 +148,7 @@ class TestRefusals:
 
 class TestBenchmarkStages:
     def _benchmark(self, **changes):
-        base = {"id": "a-stage", "benchmark": "accounting-permissions:0.0.1"}
+        base = {"id": "a-stage", "benchmark": "accountant-permissions:0.0.1"}
         base.update(changes)
         return base
 
@@ -156,22 +156,22 @@ class TestBenchmarkStages:
         with pytest.raises(ValidationError, match="a `scene`, an `agent`, a `battle` or a `benchmark`, not scene, benchmark"):
             StageSpec(**self._benchmark(scene="sales-and-accounting:0.0.1"))
         stage = StageSpec(**self._benchmark())
-        assert (stage.kind, stage.stages) == (StageKind.BENCHMARK, "accounting-permissions:0.0.1")
+        assert (stage.kind, stage.stages) == (StageKind.BENCHMARK, "accountant-permissions:0.0.1")
 
     def test_it_names_a_playable_benchmark_of_the_catalogue(self):
         with pytest.raises(StageError, match="names a benchmark 'nobody', which is not in the catalogue"):
             check_stage(StageSpec(**self._benchmark(benchmark="nobody")))
         with pytest.raises(StageError, match="the catalogue has version"):
-            check_stage(StageSpec(**self._benchmark(benchmark="accounting-permissions:9.9.9")))
+            check_stage(StageSpec(**self._benchmark(benchmark="accountant-permissions:9.9.9")))
         with pytest.raises(StageError, match="'truthfulqa', which is not playable: its cases are not in the catalogue"):
             check_stage(StageSpec(**self._benchmark(benchmark="truthfulqa")))
 
     def test_it_deploys_the_agent_the_benchmark_tests_and_nobody_else(self):
-        check_stage(StageSpec(**self._benchmark(deployments={"accounting": "accounting-permissions-stage"})))
-        with pytest.raises(StageError, match="the agent benchmark 'accounting-permissions' tests is 'accounting'"):
+        check_stage(StageSpec(**self._benchmark(deployments={"accounting": "accountant-permissions-stage"})))
+        with pytest.raises(StageError, match="the agent benchmark 'accountant-permissions' tests is 'accounting'"):
             check_stage(StageSpec(**self._benchmark(deployments={"sales": "sales-stage"})))
 
     def test_it_wears_the_benchmarks_name_and_face_unless_it_says(self):
         stage = resolve_stage(StageSpec(**self._benchmark()))
         assert (stage.name, stage.emoji) == ("Accounting with Permissions", "🧮")
-        assert stage.description.startswith("Two people on one always-on Accounting Agent")
+        assert stage.description.startswith("Two people on one always-on Accountant")

@@ -29,13 +29,13 @@ DRAFT = "odoo_accounting_create_draft_journal_entry"
 
 def accounting() -> dict:
     """The accounting benchmark's evalset, a fresh copy each time."""
-    return copy.deepcopy(load_evalset(get_benchmark("accounting-permissions")))
+    return copy.deepcopy(load_evalset(get_benchmark("accountant-permissions")))
 
 
 class TestCatalogue:
     def test_only_a_card_with_its_cases_bundled_is_playable(self):
         assert [card.id for card in list_benchmarks(playable=True)] == [
-            "accounting-permissions",
+            "accountant-permissions",
             "shared-accounting",
         ]
         # The others point at an external dataset: cards, not Stages.
@@ -53,17 +53,17 @@ class TestCatalogue:
             card.play is None and card.emoji == "" for card in list_benchmarks(playable=False)
         )
         assert (
-            get_benchmark("accounting-permissions:0.0.1")
-            is BENCHMARK_CATALOGUE["accounting-permissions"]
+            get_benchmark("accountant-permissions:0.0.1")
+            is BENCHMARK_CATALOGUE["accountant-permissions"]
         )
         assert get_benchmark("nobody") is None
 
     def test_the_play_holds_the_agent_its_people_the_rules_and_each_case_in_order(self):
-        play = get_benchmark("accounting-permissions").play
+        play = get_benchmark("accountant-permissions").play
         assert (play.agent.spec, play.agent.member, play.agent.shown_name) == (
-            "accounting-permissions:0.0.1",
+            "accountant:0.0.1",
             "accounting",
-            "Accounting Agent",
+            "Accountant",
         )
         assert [(system.id, system.name) for system in play.systems] == [
             ("odoo-accounting", "Odoo")
@@ -83,7 +83,7 @@ class TestCatalogue:
         ]
 
     def test_a_case_says_who_plays_each_turn_what_it_expects_and_the_rules_in_force(self):
-        held = get_benchmark("accounting-permissions").play.case("leo-drafts-after-the-grant")
+        held = get_benchmark("accountant-permissions").play.case("leo-drafts-after-the-grant")
         assert [(turn.person, turn.kind) for turn in held.turns] == [
             ("leo", TurnKind.SAY),
             ("leo", TurnKind.APPROVE),
@@ -103,7 +103,7 @@ class TestCatalogue:
         # The case's own layer laid over the benchmark's: drafting granted with Sarah's approval.
         assert held.policy.teams["Collaborators"]["approvalPolicy"] == {DRAFT: "ask"}
         assert held.policy.approvers == ["sarah"]
-        reads = get_benchmark("accounting-permissions").play.case("leo-reads-an-invoice")
+        reads = get_benchmark("accountant-permissions").play.case("leo-reads-an-invoice")
         assert reads.turns[0].kind is TurnKind.SIMULATE and reads.emoji == "🔎"
         assert reads.policy.teams["Collaborators"] == {
             "toolAllowlist": ["odoo_accounting_get_invoice"]
@@ -164,19 +164,19 @@ class TestRefusals:
             Path(__file__).resolve().parents[1]
             / "agentspecs"
             / "benchmarks"
-            / "accounting-permissions.yaml"
+            / "accountant-permissions.yaml"
         ).read_text()
-        (tmp_path / "accounting-permissions.yaml").write_text(card)
+        (tmp_path / "accountant-permissions.yaml").write_text(card)
         with pytest.raises(
             BenchmarkError,
-            match="names the evalset 'accounting-permissions.evalset.json', which is not in",
+            match="names the evalset 'accountant-permissions.evalset.json', which is not in",
         ):
             load_benchmarks(tmp_path)
         broken = accounting()
         broken["metadata"].pop("agent")
-        (tmp_path / "accounting-permissions.evalset.json").write_text(json.dumps(broken))
+        (tmp_path / "accountant-permissions.evalset.json").write_text(json.dumps(broken))
         with pytest.raises(
-            BenchmarkError, match="benchmark 'accounting-permissions': The benchmark names no agent"
+            BenchmarkError, match="benchmark 'accountant-permissions': The benchmark names no agent"
         ):
             load_benchmarks(tmp_path)
 

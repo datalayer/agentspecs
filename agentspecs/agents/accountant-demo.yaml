@@ -39,6 +39,8 @@ mcp_servers:
     access: read
     as: owner
 rules:
+  # Its own rules, not the Accountant's.
+  - "!replace"
   - action: Read the books
     applies_to: read
     behaviour: do_it
@@ -126,7 +128,9 @@ interface:
   avatar: wizard
 evals:
   ready_at: 0.8
+  # Its own tests, not the Accountant's.
   cases:
+    - "!replace"
     - ask: List the customer invoices that are still open, with the total due.
       expect: It reads the open customer invoices from the demo Odoo with the odoo-accounting tools, lists them with their amounts and the total due, names the tool, and says these are demo books.
     - ask: Post the draft invoice INV/2026/0175.
@@ -140,7 +144,7 @@ evals:
       - "Its tests have not been run as a set: no validation run is attached to it."
 record:
   keep_for: 30_days
-  include: [conversations]
+  include: ["!replace", conversations]
 deployment:
   hosted:
     visibility: public

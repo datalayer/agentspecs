@@ -34,6 +34,8 @@ mcp_servers:
     as: owner
 
 rules:
+  # Its own rules, not the Accountant's.
+  - "!replace"
   - action: Read the bank accounts
     applies_to: read
     behaviour: do_it
@@ -42,6 +44,9 @@ rules:
       - write
       - send
     behaviour: ask_first
+
+# The Accountant's tests are about Odoo, not its own books: none inherited.
+evals: null
 
 # Drawn as a chat, as its kind is: the Accountant's title bar and sheet are not its own.
 ui:

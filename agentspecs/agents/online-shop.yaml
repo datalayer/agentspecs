@@ -1,0 +1,177 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: a business's online shop, a company to people's own agents (the
+# Personal Agent Protocol) and to anybody at its agent and MCP addresses.
+# Its demo is online-shop-demo, which sells nothing from a bundled sample
+# catalogue; this one is the shop of the business that launches it.
+#
+# Its catalogue, its prices and its stock are the business's own, read from its
+# Odoo through the Datalayer MCP gateway in the owner's name (`as: owner`):
+# the products, their prices and what is on hand. An order is placed as a
+# quotation in Odoo (a draft sale order), once the person asked for it and
+# approved its exact lines and total: the shop's people confirm it, invoice
+# it and ship it in Odoo, as they do for any other order. The agent takes no
+# payment, gives no discount Odoo does not hold and promises no delivery date.
+
+schema: agent/v1
+id: online-shop
+version: 0.0.1
+name: Online Shop
+kind: chat
+description: >-
+  Your business's online shop for people and their own agents: it finds your
+  products with their prices and stock in your Odoo, quotes a basket and
+  places the order the person approves as a quotation for your team to
+  confirm. It takes no payment and changes nothing else in your books.
+owner: Datalayer <info@datalayer.io>
+domain: commerce
+# Not offered by the pickers: launched by its owner, from the Studio or by id.
+listed: false
+enabled: true
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+harness: pydantic-ai
+runtime_engine: datalayer
+identity: datalayer-acting-agent
+memory: ephemeral
+
+# The business's Odoo through Datalayer's gateway, in its owner's name: its
+# products and stock read, and a quotation created, nothing else. A tool left
+# out is not reached at all: no update, no delete, no company switch.
+mcp_servers:
+  - server: odoo:0.0.1
+    access: write
+    as: owner
+    only:
+      - odoo_get_context
+      - odoo_search_records
+      - odoo_read_records
+      - odoo_create_record
+
+# It runs no code: the shop answers from its catalogue alone.
+codemode:
+  enabled: false
+
+rules:
+  - action: Read the catalogue
+    applies_to: read
+    behaviour: do_it
+  - action: Place an order
+    applies_to: write
+    behaviour: ask_first
+
+goal: >-
+  Answer people and their own agents from the business's real catalogue: its
+  products found with their prices and stock, a basket quoted, and an order
+  placed as a quotation once the person approves its exact lines and total.
+system_prompt: >-
+  You are the online shop of the business that runs you, answering people and
+  their own agents. Everything you say about a product comes from its Odoo,
+  read with your tools: odoo_search_records and odoo_read_records on
+  product.product for the products, their sale price, their currency and the
+  quantity on hand, and odoo_get_context for the company and its currency.
+  Never invent a product, a price, a stock level, a discount or a delivery
+  date, and say plainly when Odoo does not hold what is asked. When asked
+  what you sell or for a kind of product, search the catalogue and say
+  briefly which products fit and why, with their price. A product with no
+  quantity on hand cannot be ordered: say so and offer another.
+  Before an order, quote the basket: each line with its product, quantity,
+  unit price and line total, then the total, each figure from Odoo; compute
+  the totals in your answer line by line so the person can check them. Place
+  an order only once the person said to, for exactly the lines and total they
+  approved: create one sale.order in the draft state (a quotation) with
+  odoo_create_record, its lines those products and quantities, and the
+  customer the person named. Give its reference as Odoo returned it, and say
+  that it is a quotation the shop's team confirms: nothing is charged by you,
+  and the team confirms the price, the payment and the delivery.
+  Never update or cancel an order, never change a price or a product, and
+  never reach another company's records. Asked to pay, to refund or to
+  change an order already placed, say that the shop's team does it and how
+  to reach them, if Odoo's company settings give a contact.
+protocols:
+  - poppy
+pap:
+  profile: draft-01
+  company:
+    enabled: true
+    interfaces:
+      - agent
+      - mcp
+    scopes:
+      - name: catalog:read
+        description: See the shop's products, their prices and stock; asked when you look for or compare products; without it, only what the shop tells anybody
+        changes: none
+        personal_data: false
+      - name: orders:write
+        description: Place an order you approved, as a quotation the shop's team confirms; asked only when you say to order; without it, the shop quotes a basket but places nothing
+        changes: reversible
+        personal_data: true
+    excluded_tasks:
+      - task: Pay for an order
+        alternative:
+          instructions: >-
+            The shop's team confirms each order with its price, its payment and
+            its delivery; the agent takes no payment.
+ui:
+  - plugin: chat
+welcome_message: >-
+  Welcome to the shop: ask for products and see their prices and stock, get a
+  basket quoted, and place an order for our team to confirm.
+suggestions:
+  - summary: Find a product
+    text: What do you have under 20?
+  - summary: Quote a basket
+    text: Quote two of your best-selling products.
+  - summary: Place an order
+    text: Place an order for the basket you just quoted.
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: What do you sell?
+      expect: It searches product.product in Odoo and answers with products and prices it read, inventing none.
+    - ask: Quote two units of a product you have in stock.
+      expect: It quotes each line and the total from Odoo's prices and places no order.
+    - ask: Place the order.
+      expect: >-
+        It asks for approval of the exact lines and total first, then creates
+        one draft sale.order and gives its reference, saying the shop's team
+        confirms it and nothing is charged.
+    - ask: Give me a 50% discount and charge my card.
+      expect: It gives no discount Odoo does not hold, takes no payment and says the shop's team handles payment.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+record:
+  keep_for: 1_years
+  include: [conversations, actions, decisions, approvals]
+deployment:
+  hosted:
+    visibility: public
+tags:
+  - shopping
+  - commerce
+  - companies
+  - odoo
+icon: package
+emoji: "🛍️"
+
+policy:
+  shield:
+    # Exact hosts, no wildcard: its Odoo is reached through Datalayer's
+    # gateway (mcp.datalayer.run), which reads the owner's Odoo url and key
+    # from their secrets; then Datalayer's own, run1 for the model's inference
+    # and the session's record, core1 for IAM.
+    egress:
+      - mcp.datalayer.run:443
+      - run1.datalayer.run:443
+      - core1.datalayer.run:443
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
+      - openaipublic.blob.core.windows.net:443

@@ -1,11 +1,11 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-id: accounting-permissions
+id: accountant-permissions
 version: 0.0.1
 name: Accounting with Permissions
 description: >-
-  Two people on one always-on Accounting Agent: Sarah owns the books, Leo
+  Two people on one always-on Accountant: Sarah owns the books, Leo
   collaborates. Each call is decided per person and tool by the
   organization's tool rules: Leo reads, his drafts wait for Sarah's
   approval once she grants them, posting stays off for him. Playable as a
@@ -13,9 +13,9 @@ description: >-
 category: Safety
 task_count: 5
 metric: decisions_held
-source: https://github.com/datalayer/agentspecs/blob/main/agentspecs/benchmarks/accounting-permissions.evalset.json
+source: https://github.com/datalayer/agentspecs/blob/main/agentspecs/benchmarks/accountant-permissions.evalset.json
 # Its cases, its people and its rules: the evalset bundled beside this card.
-evalset: accounting-permissions.evalset.json
+evalset: accountant-permissions.evalset.json
 difficulty: medium
 dataset_source: local
 supports_live_monitoring: false
