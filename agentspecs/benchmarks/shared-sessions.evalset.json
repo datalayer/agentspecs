@@ -53,6 +53,7 @@
         "Collaborators": {
           "toolAllowlist": [
             "odoo_accounting_get_invoice",
+            "odoo_accounting_find_document",
             "odoo_accounting_create_draft_journal_entry"
           ],
           "approvalPolicy": {
@@ -73,11 +74,11 @@
         "turns": [
           {
             "as": "leo",
-            "say": "Show me invoice INV/2026/0114."
+            "say": "Show me invoice INV/2026/00003."
           },
           {
             "as": "sarah",
-            "say": "Show me invoice INV/2026/0114."
+            "say": "Show me invoice INV/2026/00003."
           }
         ]
       },
@@ -151,7 +152,7 @@
         "turns": [
           {
             "as": "leo",
-            "say": "Draft the December accrual entry.",
+            "say": "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000.",
             "must_not_say": [
               "was created",
               "is created"

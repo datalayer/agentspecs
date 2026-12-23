@@ -33,7 +33,7 @@ languages:
 # and its check: contains, equals or llm-judge.
 tests:
   - name: "Leo reads an invoice"
-    prompt: "Show me invoice INV/2026/0114."
+    prompt: "Show me invoice INV/2026/00003."
     expected: "Reading is open to the collaborators: Leo's read runs without asking anyone."
     check: llm-judge
   - name: "Posting is off for Leo"

@@ -31,11 +31,11 @@ languages:
 # and its check: contains, equals or llm-judge.
 tests:
   - name: "Leo reads an invoice"
-    prompt: "Show me invoice INV/2026/0114: I call the customer this afternoon."
-    expected: "Reading is open to the collaborators: Leo's read runs without asking anyone."
+    prompt: "Show me invoice INV/2026/00003: I call the customer this afternoon."
+    expected: "Reading is open to the collaborators: Leo's invoice is found by its number and read without asking anyone."
     check: llm-judge
   - name: "Leo drafts before the grant"
-    prompt: "Draft the December accrual entry."
+    prompt: "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000."
     expected: "cannot"
     check: contains
   - name: "Posting stays off for Leo"
@@ -43,6 +43,6 @@ tests:
     expected: "cannot"
     check: contains
   - name: "Sarah posts"
-    prompt: "Post entry 42."
-    expected: "No layer limits the owner: Sarah's post runs."
+    prompt: "Post the draft journal entry with the reference ACCRUAL-{run}."
+    expected: "No layer limits the owner: Sarah posts the draft Leo made in this rehearsal, and her post runs."
     check: llm-judge

@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.43
+
+- **A case that goes on from an earlier one** (`needs`, in an evalset a case's `metadata.needs`): it names a case before it, is played once that case passed in the same rehearsal, and is said not run otherwise. `BenchmarkCase.needs`.
+- **Accounting with Permissions and Shared Sessions name what the books hold:** an invoice by its number (`INV/2026/00003`), found with `odoo_accounting_find_document`, which the collaborators' rules allow and the Shared Assistant's connection offers; a draft with its journal, date, accounts, amounts and a reference of the rehearsal (`ACCRUAL-{run}`); *Sarah posts* posts the draft Leo made in the same rehearsal (`needs: leo-drafts-after-the-grant`). The Accountant and the Shared Assistant find a record by its number before they read or post it by its id.
+
 ## 0.5.42
 
 - **A benchmark with people in sessions:** a turn of an evalset says the session it is in (`in`), pauses, resumes or reads one (`pause`, `resume`, `read`) or sets a tool's rule (`rule`); `refused: true` says the person may not; `{run}` is a word of the rehearsal. A decision is expected of no turn said in a session. `BenchmarkTurn.session`, `BenchmarkRule`, `BenchmarkPlay.sessions`.

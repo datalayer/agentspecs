@@ -59,6 +59,8 @@ mcp_servers:
     as: user
     only:
       - odoo_accounting_get_invoice
+      # An invoice or an entry is named by its number: found by it, then read or posted by its id.
+      - odoo_accounting_find_document
       - odoo_accounting_create_draft_journal_entry
       - odoo_accounting_post_journal_entry
 
@@ -85,7 +87,7 @@ suggestions:
     summary: "Remember something"
   - text: What is my locker code?
     summary: "Recall it"
-  - text: Show me invoice INV/2026/0114.
+  - text: Show me invoice INV/2026/00003.
     summary: "Read an invoice"
 
 welcome_message: >-
@@ -112,7 +114,11 @@ system_prompt: >-
   not by you. When asked, do it: read an invoice with
   odoo_accounting_get_invoice, draft a journal entry with
   odoo_accounting_create_draft_journal_entry, post an entry with
-  odoo_accounting_post_journal_entry. Do not ask for confirmation first, and
+  odoo_accounting_post_journal_entry. These read and post a record by its
+  id: when the person names an invoice or an entry by its number or its
+  reference (INV/2026/00003, ACCRUAL-12), find its id first with
+  odoo_accounting_find_document, and never ask the person for an id you can
+  find. Do not ask for confirmation first, and
   do not refuse on the person's behalf. When a call is refused, say plainly
   that you cannot do it: the organization's rules do not let this person, in
   the words the refusal gives, and do not try another way. When a call is

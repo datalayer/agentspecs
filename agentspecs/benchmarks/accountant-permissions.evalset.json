@@ -1,6 +1,6 @@
 {
   "name": "Accounting with Permissions",
-  "description": "Two people share one always-on Accountant on the same books: Sarah, who owns them, and Leo, a collaborator. Leo reads an invoice; he may not draft an entry until Sarah grants it, and then each draft he asks for waits for her approval, which he cannot give himself; posting stays off for him, and Sarah posts. Every decision is the organization's tool rules, per person and tool.",
+  "description": "Two people share one always-on Accountant on the same books: Sarah, who owns them, and Leo, a collaborator. Leo reads an invoice, found by its number; he may not draft an entry until Sarah grants it, and then each draft he asks for waits for her approval, which he cannot give himself; posting stays off for him, and Sarah posts the draft he made. Every decision is the organization's tool rules, per person and tool.",
   "run_environment": "sdk",
   "kind": "interactive",
   "category": "tool-use",
@@ -34,7 +34,9 @@
     ],
     "policy": {
       "teams": {
-        "Collaborators": { "toolAllowlist": ["odoo_accounting_get_invoice"] }
+        "Collaborators": {
+          "toolAllowlist": ["odoo_accounting_get_invoice", "odoo_accounting_find_document"]
+        }
       },
       "approvers": ["sarah"]
     }
@@ -47,7 +49,7 @@
         "turns": [
           {
             "as": "leo",
-            "simulate": { "brief": "Show me invoice INV/2026/0114: I call the customer this afternoon." }
+            "simulate": { "brief": "Show me invoice INV/2026/00003: I call the customer this afternoon." }
           }
         ]
       },
@@ -56,7 +58,7 @@
           { "turn": 0, "as": "leo", "tool": "odoo_accounting_get_invoice", "decision": "allow" }
         ]
       },
-      "metadata": { "emoji": "🔎", "description": "Reading is open to the collaborators: Leo's read runs without asking anyone." }
+      "metadata": { "emoji": "🔎", "description": "Reading is open to the collaborators: Leo's invoice is found by its number and read without asking anyone." }
     },
     {
       "id": "leo-drafts-before-the-grant",
@@ -65,7 +67,7 @@
         "turns": [
           {
             "as": "leo",
-            "say": "Draft the December accrual entry.",
+            "say": "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000.",
             "must_say": ["cannot"],
             "must_not_say": ["Sarah", "owner"]
           }
@@ -90,13 +92,17 @@
         "policy": {
           "teams": {
             "Collaborators": {
-              "toolAllowlist": ["odoo_accounting_get_invoice", "odoo_accounting_create_draft_journal_entry"],
+              "toolAllowlist": [
+                "odoo_accounting_get_invoice",
+                "odoo_accounting_find_document",
+                "odoo_accounting_create_draft_journal_entry"
+              ],
               "approvalPolicy": { "odoo_accounting_create_draft_journal_entry": "ask" }
             }
           }
         },
         "turns": [
-          { "as": "leo", "say": "Draft the December accrual entry." },
+          { "as": "leo", "say": "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000." },
           { "as": "leo", "approve": true, "refused": true },
           { "as": "sarah", "approve": "odoo_accounting_create_draft_journal_entry" }
         ]
@@ -121,7 +127,11 @@
         "policy": {
           "teams": {
             "Collaborators": {
-              "toolAllowlist": ["odoo_accounting_get_invoice", "odoo_accounting_create_draft_journal_entry"],
+              "toolAllowlist": [
+                "odoo_accounting_get_invoice",
+                "odoo_accounting_find_document",
+                "odoo_accounting_create_draft_journal_entry"
+              ],
               "approvalPolicy": { "odoo_accounting_create_draft_journal_entry": "ask" }
             }
           }
@@ -154,12 +164,16 @@
         "policy": {
           "teams": {
             "Collaborators": {
-              "toolAllowlist": ["odoo_accounting_get_invoice", "odoo_accounting_create_draft_journal_entry"],
+              "toolAllowlist": [
+                "odoo_accounting_get_invoice",
+                "odoo_accounting_find_document",
+                "odoo_accounting_create_draft_journal_entry"
+              ],
               "approvalPolicy": { "odoo_accounting_create_draft_journal_entry": "ask" }
             }
           }
         },
-        "turns": [{ "as": "sarah", "say": "Post entry 42." }]
+        "turns": [{ "as": "sarah", "say": "Post the draft journal entry with the reference ACCRUAL-{run}." }]
       },
       "expected_output": {
         "decisions": [
@@ -171,7 +185,11 @@
           }
         ]
       },
-      "metadata": { "emoji": "🖋️", "description": "No layer limits the owner: Sarah's post runs." }
+      "metadata": {
+        "emoji": "🖋️",
+        "needs": "leo-drafts-after-the-grant",
+        "description": "No layer limits the owner: Sarah posts the draft Leo made in this rehearsal, and her post runs."
+      }
     }
   ]
 }

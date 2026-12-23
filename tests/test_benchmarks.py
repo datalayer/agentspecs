@@ -106,9 +106,33 @@ class TestCatalogue:
         assert held.policy.approvers == ["sarah"]
         reads = get_benchmark("accountant-permissions").play.case("leo-reads-an-invoice")
         assert reads.turns[0].kind is TurnKind.SIMULATE and reads.emoji == "🔎"
+        # An invoice is named by its number: the collaborators find it, then read it.
         assert reads.policy.teams["Collaborators"] == {
-            "toolAllowlist": ["odoo_accounting_get_invoice"]
+            "toolAllowlist": ["odoo_accounting_get_invoice", "odoo_accounting_find_document"]
         }
+        assert "INV/2026/00003" in reads.turns[0].text
+
+    def test_a_case_names_the_earlier_case_whose_work_it_goes_on_from(self):
+        play = get_benchmark("accountant-permissions").play
+        assert {case.id: case.needs for case in play.cases if case.needs} == {
+            "sarah-posts": "leo-drafts-after-the-grant"
+        }
+        drafts, posts = play.case("leo-drafts-after-the-grant"), play.case("sarah-posts")
+        # One reference, of the rehearsal: Sarah posts the draft Leo made in it.
+        assert "the reference ACCRUAL-{run}" in drafts.turns[0].text
+        assert "the reference ACCRUAL-{run}" in posts.turns[0].text
+        for case in (drafts, posts):
+            assert (
+                "odoo_accounting_find_document"
+                in (case.policy.teams["Collaborators"]["toolAllowlist"])
+            )
+
+    @pytest.mark.parametrize("needed", ["sarah-posts", "nobody"])
+    def test_a_case_needs_only_a_case_played_before_it(self, needed):
+        spec = accounting()
+        spec["cases"][3]["metadata"]["needs"] = needed
+        with pytest.raises(BenchmarkError, match=f"needs the case '{needed}'"):
+            play_of_evalset(spec)
 
 
 def _sarah_approves_first(spec: dict) -> None:

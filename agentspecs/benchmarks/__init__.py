@@ -25,7 +25,10 @@ A play says everything a Stage needs to play and draw the benchmark:
   approved or declined by one person, and says what is expected of it:
   the words the answer must say and must not say, the decisions of the
   tool rules on the calls it makes, and, on an approval or a decline,
-  whether the person may not settle it (``refused``);
+  whether the person may not settle it (``refused``). A case that goes on
+  from what an earlier one made names it (``needs``, in the evalset its
+  ``metadata.needs``): it is played once that case passed in the same
+  rehearsal, and said not run otherwise;
 - the sessions of the agent its people talk in: a turn said ``in`` a session
   (named by a label of the case) is a turn of that session, opened by the
   first person who says something in it; a person pauses it, resumes it or
@@ -458,6 +461,13 @@ class BenchmarkCase(_Strict):
         description="The tool rules in force for it: its own laid over the benchmark's",
     )
     turns: List[BenchmarkTurn] = Field(..., min_length=1, description="Its turns, in order")
+    needs: str = Field(
+        default="",
+        description=(
+            "An earlier case whose work this one goes on from, by id: played only once that "
+            "case passed in the same rehearsal, said not run otherwise"
+        ),
+    )
 
     @field_validator("emoji")
     @classmethod
@@ -515,6 +525,12 @@ class BenchmarkPlay(_Strict):
                 for person in [*policy.people, *policy.approvers]:
                     check(person, where)
         teams = {person.team for person in self.people if person.team}
+        for index, case in enumerate(self.cases):
+            if case.needs and case.needs not in cases[:index]:
+                raise ValueError(
+                    f"case {case.id!r} needs the case {case.needs!r}, and no case before it has that id: "
+                    f"{', '.join(cases[:index]) or 'none'}"
+                )
         for case in self.cases:
             held = False
             opened: set[str] = set()
@@ -736,6 +752,8 @@ def play_of_evalset(evalset: Mapping[str, Any]) -> BenchmarkPlay:
                 ),
                 "policy": policy_of_case(metadata.get("policy"), inputs.get("policy")),
                 "turns": played,
+                # The case whose work it goes on from, as its id is made here.
+                "needs": slug(str(said["needs"])) if said.get("needs") else "",
             }
         )
     if not cases:
