@@ -28,7 +28,7 @@ def _stage(**changes):
 
 
 class TestCatalogue:
-    def test_sixteen_stages_of_the_four_kinds(self):
+    def test_seventeen_stages_of_the_four_kinds(self):
         assert sorted(STAGE_CATALOGUE) == [
             "accountant-permissions",
             "accounting",
@@ -45,6 +45,7 @@ class TestCatalogue:
             "poppy-your-application-a-company",
             "sales-and-accounting",
             "shared-accounting",
+            "shared-sessions",
             "ucp-a-purchase-approved",
         ]
         assert {stage.kind for stage in list_stages()} == set(StageKind)
@@ -53,6 +54,7 @@ class TestCatalogue:
         assert [stage.id for stage in list_stages(StageKind.BENCHMARK)] == [
             "accountant-permissions",
             "shared-accounting",
+            "shared-sessions",
         ]
 
     def test_the_demo_stages_are_public_and_deployed_the_scripted_ones_public_and_not(self):
@@ -70,7 +72,7 @@ class TestCatalogue:
         assert len(scripted) == 6
         assert all(stage.public and not stage.deployments for stage in scripted)
         # A benchmark's Stage: its people play in their own names, at no deployment of the platform's yet.
-        benchmark, shared = list_stages(StageKind.BENCHMARK)
+        benchmark, shared, sessions = list_stages(StageKind.BENCHMARK)
         assert (benchmark.public, benchmark.deployments, benchmark.emoji) == (False, {}, "🧮")
         assert benchmark.tags == ["example", "demo", "benchmark"]
         assert benchmark.stages == "accountant-permissions:0.0.1"
@@ -78,11 +80,15 @@ class TestCatalogue:
         assert (shared.public, shared.deployments, shared.emoji) == (False, {}, "📋")
         assert shared.tags == ["benchmark", "accounting", "permissions"]
         assert shared.stages == "shared-accounting:0.0.1"
+        # The shared sessions case: an owner and a collaborator on one agent, each in sessions of their own.
+        assert (sessions.public, sessions.deployments, sessions.emoji) == (False, {}, "🗂️")
+        assert sessions.stages == "shared-sessions:0.0.1"
         assert sorted(stage.id for stage in list_stages(public=False)) == [
             "accountant-permissions",
             "accounting",
             "pong",
             "shared-accounting",
+            "shared-sessions",
         ]
 
     def test_each_stage_wears_what_it_stages(self):

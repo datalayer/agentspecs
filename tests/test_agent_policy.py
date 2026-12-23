@@ -40,6 +40,8 @@ EXACT_EGRESS = {
     "terra.yaml",
     "belgian-federal.yaml",
     "shared-accounting.yaml",
+    # One agent an owner shares, its memory per person: the same hosts.
+    "shared-assistant.yaml",
     # The real counterparts of two demos: a shop on its Odoo, and a normaliser that reaches nothing.
     "online-shop.yaml",
     "text-normalizer.yaml",

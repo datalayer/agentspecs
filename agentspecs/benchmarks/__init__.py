@@ -25,7 +25,14 @@ A play says everything a Stage needs to play and draw the benchmark:
   approved or declined by one person, and says what is expected of it:
   the words the answer must say and must not say, the decisions of the
   tool rules on the calls it makes, and, on an approval or a decline,
-  whether the person may not settle it (``refused``).
+  whether the person may not settle it (``refused``);
+- the sessions of the agent its people talk in: a turn said ``in`` a session
+  (named by a label of the case) is a turn of that session, opened by the
+  first person who says something in it; a person pauses it, resumes it or
+  reads it (``pause``, ``resume``, ``read``), and sets one tool's rule at a
+  level (``rule``). Each of these may be expected ``refused``: the person
+  may not. ``{run}`` in a turn's words is a word made anew for each
+  rehearsal, so that a fact found again was told in this rehearsal.
 
 A card that points only at an external dataset is not playable: it has no
 play, and a Stage cannot name it.
@@ -68,6 +75,15 @@ DEFAULT_EMOJI = "\U0001f9ea"
 
 #: What a held call is named by in a turn that settles it: the last one held.
 LAST_HELD = "last"
+
+#: In a turn's words, and in those it must and must not say: a word made anew for each rehearsal.
+RUN_WORD = "{run}"
+
+#: The levels a person sets a tool's rule at.
+RULE_LEVELS = ("organization", "team", "personal")
+
+#: What a rule says of a tool: a decision, or `inherit`, which takes the level's word back.
+RULE_WORDS = ("allow", "ask", "deny", "inherit")
 
 #: The keys of a layer of tool rules, as an MCP gateway reads one (agent-shield's `tool_verdict`).
 TOOL_RULE_KEYS = ("toolDenylist", "toolAllowlist", "approvalPolicy")
@@ -281,6 +297,43 @@ class TurnKind(str, Enum):
     APPROVE = "approve"
     #: The person declines the held call.
     DECLINE = "decline"
+    #: The person pauses a session of the agent.
+    PAUSE = "pause"
+    #: The person resumes a paused session.
+    RESUME = "resume"
+    #: The person reads a session's messages, each with who wrote it.
+    READ = "read"
+    #: The person sets one tool's rule at a level.
+    RULE = "rule"
+
+
+#: The kinds of turn that act on a session rather than say something in it.
+SESSION_KINDS = (TurnKind.PAUSE, TurnKind.RESUME, TurnKind.READ)
+
+
+class BenchmarkRule(_Strict):
+    """One tool's rule a person sets at a level: what the tool rules say of it from then on."""
+
+    tool: str = Field(..., description="The tool, by name")
+    decision: str = Field(
+        ..., description="`allow`, `ask`, `deny`, or `inherit` to take the level's word back"
+    )
+    level: str = Field(..., description="`organization`, `team` or `personal`")
+    team: str = Field(default="", description="With `team`: the team whose layer it is")
+
+    @model_validator(mode="after")
+    def _a_rule(self) -> BenchmarkRule:
+        if not self.tool.strip():
+            raise ValueError("a rule names a tool")
+        if self.decision not in RULE_WORDS:
+            raise ValueError(f"a rule says one of {', '.join(RULE_WORDS)}, not {self.decision!r}")
+        if self.level not in RULE_LEVELS:
+            raise ValueError(
+                f"a rule is set at one of {', '.join(RULE_LEVELS)}, not {self.level!r}"
+            )
+        if (self.level == "team") != bool(self.team.strip()):
+            raise ValueError("a rule names a team at the `team` level, and at no other")
+        return self
 
 
 class BenchmarkTurn(_Strict):
@@ -292,14 +345,34 @@ class BenchmarkTurn(_Strict):
         alias="as",
         description="Who plays it, by id; the asker when the benchmark names no people",
     )
-    kind: TurnKind = Field(..., description="`say`, `simulate`, `approve` or `decline`")
+    kind: TurnKind = Field(
+        ...,
+        description="`say`, `simulate`, `approve`, `decline`, `pause`, `resume`, `read` or `rule`",
+    )
     text: str = Field(
         default="",
-        description="What is said; the brief a model plays from; or the held call settled: its tool, or `last`",
+        description=(
+            "What is said; the brief a model plays from; the held call settled: its tool, or `last`; "
+            "the session paused, resumed or read; or the rule set, in words"
+        ),
+    )
+    session: str = Field(
+        default="",
+        alias="in",
+        description=(
+            "The session of the agent the turn is played in, by its label in the case; "
+            "none: the person's conversation"
+        ),
+    )
+    rule: Optional[BenchmarkRule] = Field(
+        default=None, description="On a `rule` turn: the rule set"
     )
     refused: bool = Field(
         default=False,
-        description="An approval or a decline the person may not give: the call stays held",
+        description=(
+            "What the person may not do: settle the held call, post in the session, pause, resume "
+            "or read it, or set the rule; nothing changes"
+        ),
     )
     must_say: List[str] = Field(default_factory=list, description="Words the answer must say")
     must_not_say: List[str] = Field(
@@ -318,11 +391,37 @@ class BenchmarkTurn(_Strict):
             raise ValueError(
                 f"turn {self.id!r} says nothing: a turn says, simulates, approves or declines something"
             )
-        if self.refused and not self.settles:
-            raise ValueError(f"turn {self.id!r} is refused: only an approval or a decline is")
+        if self.session and not _ID.fullmatch(self.session):
+            raise ValueError(
+                f"turn {self.id!r} names the session {self.session!r}: a label is lower case, digits and `-`"
+            )
+        if self.kind in SESSION_KINDS and not self.session:
+            raise ValueError(f"turn {self.id!r} {self.kind.value}s a session, and names none")
+        if self.settles and self.session:
+            raise ValueError(f"turn {self.id!r} settles a held call: it is played in no session")
+        if (self.kind is TurnKind.RULE) != (self.rule is not None):
+            raise ValueError(
+                f"turn {self.id!r}: a `rule` turn says its rule, and no other turn does"
+            )
+        if self.kind is TurnKind.RULE and self.session:
+            raise ValueError(f"turn {self.id!r} sets a rule: it is played in no session")
+        if self.refused and not (self.settles or self.acts or self.session):
+            raise ValueError(
+                f"turn {self.id!r} is refused: an approval, a decline, a turn in a session, "
+                "a pause, a resume, a read or a rule is"
+            )
         if self.settles and self.decisions:
             raise ValueError(
                 f"turn {self.id!r} settles a held call: the decisions are of the turn that made it"
+            )
+        if self.acts and self.decisions:
+            raise ValueError(
+                f"turn {self.id!r} is a {self.acts}: decisions are of a turn that asks the agent"
+            )
+        if self.session and self.decisions:
+            raise ValueError(
+                f"turn {self.id!r} is played in the session {self.session!r}: a session's turn is judged "
+                "on its words, and a decision is expected of a turn asked outside a session"
             )
         return self
 
@@ -330,6 +429,16 @@ class BenchmarkTurn(_Strict):
     def settles(self) -> str:
         """``approve`` or ``decline`` when the turn settles a held call, else empty."""
         return self.kind.value if self.kind in (TurnKind.APPROVE, TurnKind.DECLINE) else ""
+
+    @property
+    def acts(self) -> str:
+        """``pause``, ``resume``, ``read`` or ``rule`` when the turn acts rather than says or settles, else empty."""
+        return self.kind.value if self.kind in (*SESSION_KINDS, TurnKind.RULE) else ""
+
+    @property
+    def asks(self) -> bool:
+        """Whether the turn asks the agent something: said, or simulated."""
+        return self.kind in (TurnKind.SAY, TurnKind.SIMULATE)
 
     @property
     def held_tool(self) -> str:
@@ -405,15 +514,29 @@ class BenchmarkPlay(_Strict):
             if policy is not None:
                 for person in [*policy.people, *policy.approvers]:
                     check(person, where)
+        teams = {person.team for person in self.people if person.team}
         for case in self.cases:
             held = False
+            opened: set[str] = set()
             for turn in case.turns:
                 check(turn.person, f"turn {turn.id!r} of case {case.id!r}")
                 if turn.settles and not held:
                     raise ValueError(
                         f"turn {turn.id!r} of case {case.id!r} {turn.settles}s a held call, and no turn before it could make one"
                     )
-                held = held or not turn.settles
+                held = held or turn.asks
+                if turn.session and (turn.acts or turn.refused) and turn.session not in opened:
+                    raise ValueError(
+                        f"turn {turn.id!r} of case {case.id!r} names the session {turn.session!r}, "
+                        "and no turn before it said anything in it"
+                    )
+                if turn.session and turn.asks and not turn.refused:
+                    opened.add(turn.session)
+                if turn.rule is not None and turn.rule.team and turn.rule.team not in teams:
+                    raise ValueError(
+                        f"turn {turn.id!r} of case {case.id!r} sets a rule of the team {turn.rule.team!r}, "
+                        f"which no person belongs to: {', '.join(sorted(teams)) or 'none'}"
+                    )
                 for expected in turn.decisions:
                     check(expected.person, f"a decision of turn {turn.id!r} of case {case.id!r}")
                     if expected.approver:
@@ -421,6 +544,11 @@ class BenchmarkPlay(_Strict):
                             expected.approver, f"a decision of turn {turn.id!r} of case {case.id!r}"
                         )
         return self
+
+    @property
+    def sessions(self) -> bool:
+        """Whether a turn is played in a session of the agent: the play needs where its sessions are served."""
+        return any(turn.session for case in self.cases for turn in case.turns)
 
     def persons(self) -> List[BenchmarkPerson]:
         """Who plays the turns: the people, or the asker alone."""
@@ -471,6 +599,19 @@ def policy_of_case(
     if approvers:
         policy["approvers"] = list(approvers)
     return policy
+
+
+def rule_words(rule: Mapping[str, Any]) -> str:
+    """A rule in words, as a turn's cue says it: *odoo_accounting_post_journal_entry: allow, for the team Collaborators*."""
+    level = str(rule.get("level") or "")
+    where = (
+        f"the team {rule.get('team')}"
+        if level == "team"
+        else "themselves"
+        if level == "personal"
+        else f"the {level}"
+    )
+    return f"{rule.get('tool')}: {rule.get('decision')}, for {where}"
 
 
 def _system_of_tool(tool: str, systems: List[Dict[str, Any]]) -> str:
@@ -536,12 +677,20 @@ def play_of_evalset(evalset: Mapping[str, Any]) -> BenchmarkPlay:
             for refused in ("choose", "press"):
                 if refused in turn:
                     raise BenchmarkError(
-                        f"Case {own!r}, turn {number}: a Stage plays a turn said, simulated, approved or declined, "
-                        f"not one that is a `{refused}`."
+                        f"Case {own!r}, turn {number}: a Stage plays a turn said, simulated, approved, declined, "
+                        f"paused, resumed, read or ruled, not one that is a `{refused}`."
                     )
+            rule: Optional[Dict[str, Any]] = None
+            session = str(turn.get("in") or "").strip()
             if "approve" in turn or "decline" in turn:
                 kind = "approve" if "approve" in turn else "decline"
                 text = LAST_HELD if turn[kind] is True else str(turn[kind]).strip()
+            elif any(act in turn for act in ("pause", "resume", "read")):
+                kind = next(act for act in ("pause", "resume", "read") if act in turn)
+                session = text = str(turn[kind] or "").strip()
+            elif "rule" in turn:
+                kind, rule = "rule", dict(turn["rule"] or {})
+                text = rule_words(rule)
             elif "simulate" in turn:
                 kind, text = "simulate", str((turn["simulate"] or {}).get("brief") or "")
             else:
@@ -555,6 +704,10 @@ def play_of_evalset(evalset: Mapping[str, Any]) -> BenchmarkPlay:
                 made["as"] = str(turn["as"])
             if kind in ("approve", "decline") and text != LAST_HELD:
                 made["system"] = _system_of_tool(text, systems)
+            if session:
+                made["in"] = session
+            if rule is not None:
+                made["rule"] = rule
             for key in ("refused", "must_say", "must_not_say"):
                 if turn.get(key):
                     made[key] = turn[key]
@@ -718,6 +871,10 @@ __all__ = [
     "BENCHMARK_BACKDROP",
     "BENCHMARK_CATALOGUE",
     "LAST_HELD",
+    "RULE_LEVELS",
+    "RULE_WORDS",
+    "RUN_WORD",
+    "SESSION_KINDS",
     "TOOL_RULE_KEYS",
     "BenchmarkAgent",
     "BenchmarkCard",
@@ -727,6 +884,7 @@ __all__ = [
     "BenchmarkPerson",
     "BenchmarkPlay",
     "BenchmarkPolicy",
+    "BenchmarkRule",
     "BenchmarkSystem",
     "BenchmarkTurn",
     "ToolDecision",
@@ -738,5 +896,6 @@ __all__ = [
     "load_evalset",
     "play_of_evalset",
     "policy_of_case",
+    "rule_words",
     "slug",
 ]

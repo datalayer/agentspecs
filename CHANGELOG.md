@@ -8,6 +8,12 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.42
+
+- **A benchmark with people in sessions:** a turn of an evalset says the session it is in (`in`), pauses, resumes or reads one (`pause`, `resume`, `read`) or sets a tool's rule (`rule`); `refused: true` says the person may not; `{run}` is a word of the rehearsal. A decision is expected of no turn said in a session. `BenchmarkTurn.session`, `BenchmarkRule`, `BenchmarkPlay.sessions`.
+- **The Shared Sessions benchmark and Stage** (`shared-sessions`): an owner and a collaborator on one agent, eight cases over the owner's rules, sessions paused and resumed, a session's memory found again in it and never told to the other person, and whose session is whose.
+- **The Shared Assistant agent** (`shared-assistant`, not listed): the agent the benchmark tests, with a memory per session through its own memory tools.
+
 ## 0.5.41
 
 - **Runtime engines say `agent-runtimes run`:** Kagent's Harness and AgentCore's image run `agent-runtimes run --target kagent|agentcore` (agent-runtimes 1.13.82 renamed `serve` to `run`); the runtime engines' descriptions, the kagent-chat agent and the docs say so.

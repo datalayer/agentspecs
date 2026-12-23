@@ -37,6 +37,7 @@ class TestCatalogue:
         assert [card.id for card in list_benchmarks(playable=True)] == [
             "accountant-permissions",
             "shared-accounting",
+            "shared-sessions",
         ]
         # The others point at an external dataset: cards, not Stages.
         assert sorted(card.id for card in list_benchmarks(playable=False)) == [
