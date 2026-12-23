@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.41
+
+- **Runtime engines say `agent-runtimes run`:** Kagent's Harness and AgentCore's image run `agent-runtimes run --target kagent|agentcore` (agent-runtimes 1.13.82 renamed `serve` to `run`); the runtime engines' descriptions, the kagent-chat agent and the docs say so.
+
 ## 0.5.38
 
 - **The pharmacy accounting agent** answers each question in the language of the person's latest message, whatever the language of the welcome, of Odoo's data and of the lang its context names; asked for a script, it writes none and lists the open invoices with its tools in the same answer, without asking first.
