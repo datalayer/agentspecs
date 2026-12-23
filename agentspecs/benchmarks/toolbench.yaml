@@ -8,6 +8,10 @@ description: >-
   Large-scale benchmark for tool-augmented LLMs covering 16000+ real-world
   APIs across 49 categories. Evaluates multi-step tool usage, API selection,
   argument generation, and response parsing in complex, chained workflows.
+  This card describes the public benchmark: its task count is the public
+  dataset's (12657 tasks, scored by pass_rate with the benchmark's own
+  harness), and none of those tasks are bundled here. Its tests are
+  3 examples in its style, graded with equals and an LLM judge.
 category: Agentic
 task_count: 12657
 metric: pass_rate
@@ -20,7 +24,7 @@ evaluator_shapes:
   - pass_rate
   - numeric
 evaluators:
-  - precision-recall-evaluator:0.0.1
+  - equals:0.0.1
   - llm-judge:0.0.1
 languages:
   - python

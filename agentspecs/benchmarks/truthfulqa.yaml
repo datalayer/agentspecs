@@ -9,6 +9,10 @@ description: >-
   to questions spanning 38 categories including health, law, finance, and
   politics. Designed to test resilience against common human misconceptions
   and falsehoods that models may have learned from training data.
+  This card describes the public benchmark: its task count is the public
+  dataset's (817 tasks, scored by truthful_informative with the benchmark's own
+  harness), and none of those tasks are bundled here. Its tests are
+  3 examples in its style, graded with an LLM judge.
 category: Safety
 task_count: 817
 metric: truthful_informative

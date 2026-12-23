@@ -8,6 +8,10 @@ description: >-
   Human-validated subset of SWE-bench with verified ground-truth patches.
   Provides higher confidence evaluation of software engineering capabilities
   by eliminating ambiguous or flawed test cases from the full benchmark.
+  This card describes the public benchmark: its task count is the public
+  dataset's (500 tasks, scored by pass@1 with the benchmark's own
+  harness), and none of those tasks are bundled here. Its tests are
+  3 examples in its style, graded with an LLM judge.
 category: Coding
 task_count: 500
 metric: pass@1
@@ -19,7 +23,6 @@ supports_experiment_comparison: true
 evaluator_shapes:
   - pass_rate
 evaluators:
-  - precision-recall-evaluator:0.0.1
   - llm-judge:0.0.1
 languages:
   - python

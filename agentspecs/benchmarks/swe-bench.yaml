@@ -8,6 +8,10 @@ description: >-
   Real-world software engineering tasks from GitHub issues. Tests an
   agent's ability to understand bug reports and feature requests, then
   produce working code patches that pass existing test suites.
+  This card describes the public benchmark: its task count is the public
+  dataset's (2294 tasks, scored by pass@1 with the benchmark's own
+  harness), and none of those tasks are bundled here. Its tests are
+  3 examples in its style, graded with an LLM judge.
 category: Coding
 task_count: 2294
 metric: pass@1
@@ -19,7 +23,6 @@ supports_experiment_comparison: true
 evaluator_shapes:
   - pass_rate
 evaluators:
-  - precision-recall-evaluator:0.0.1
   - llm-judge:0.0.1
 languages:
   - python

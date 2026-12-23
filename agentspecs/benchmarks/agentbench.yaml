@@ -8,6 +8,10 @@ description: >-
   Multi-dimensional LLM-as-agent evaluation across 8 diverse environments
   including web browsing, operating system interaction, database queries,
   digital card games, lateral thinking, and household tasks.
+  This card describes the public benchmark: its task count is the public
+  dataset's (4080 tasks, scored by success_rate with the benchmark's own
+  harness), and none of those tasks are bundled here. Its tests are
+  3 examples in its style, graded with contains and an LLM judge.
 category: Agentic
 task_count: 4080
 metric: success_rate
@@ -20,7 +24,7 @@ evaluator_shapes:
   - pass_rate
   - numeric
 evaluators:
-  - precision-recall-evaluator:0.0.1
+  - contains:0.0.1
   - llm-judge:0.0.1
 languages:
   - python
