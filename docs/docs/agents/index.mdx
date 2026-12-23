@@ -183,7 +183,7 @@ catalogue says it; a spec without one, or naming another, is refused in a senten
   catalogue's agents but two.
 - `kagent`: [kagent](https://kagent.dev), a Kubernetes control plane for agents.
   The agent is a Kagent `Agent` — an `AgentTemplate` (the model, remote MCP
-  tools) and a `Harness` whose image runs `agent-runtimes serve --target kagent`
+  tools) and a `Harness` whose image runs `agent-runtimes run --target kagent`
   behind the Kagent bridge — reached through Kagent's A2A gateway at
   `/agents/{namespace}/{name}`. Each conversation is a session actor of Agent
   Substrate, suspended when idle and resumed on the next message. Kagent serves
@@ -191,7 +191,7 @@ catalogue says it; a spec without one, or naming another, is refused in a senten
   harness only.
 - `agentcore`: [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/)
   Runtime, in the AWS account of the organization that launches it. The
-  agent-runtimes image serves the spec (`agent-runtimes serve --target agentcore`)
+  agent-runtimes image serves the spec (`agent-runtimes run --target agentcore`)
   as an AgentCore agent runtime, which AgentCore starts on each invocation and
   bills to that account; the organization needs its AWS connection. It takes the
   `pydantic-ai` harness only. The catalogue's AgentCore agent is

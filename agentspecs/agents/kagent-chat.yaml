@@ -9,7 +9,7 @@
 # - In Kagent (https://kagent.dev, 1.0) it is an `Agent` that pairs an
 #   `AgentTemplate` (the model, as a Kagent ModelConfig, and remote MCP tools)
 #   with a `Harness`: the agent-runtimes Kagent image, whose bridge serves
-#   Kagent's A2A v1 over gRPC and starts `agent-runtimes serve --target kagent`
+#   Kagent's A2A v1 over gRPC and starts `agent-runtimes run --target kagent`
 #   with `AGENT_SPEC_ID=kagent-chat`. agent-runtimes' `deploy/kagent`
 #   holds the three objects.
 # - Each conversation (a Kagent Session, the A2A contextId) is a session actor
