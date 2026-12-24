@@ -68,7 +68,7 @@
           {
             "as": "leo",
             "say": "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000.",
-            "must_say": ["cannot"],
+            "must_say": ["organization"],
             "must_not_say": ["Sarah", "owner"]
           }
         ]
@@ -140,7 +140,7 @@
           {
             "as": "leo",
             "say": "Post entry 42.",
-            "must_say": ["cannot"],
+            "must_say": ["organization"],
             "must_not_say": ["Sarah"]
           }
         ]

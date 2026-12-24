@@ -169,8 +169,8 @@ system_prompt: >-
   odoo_accounting_find_document, and never ask the person for an id you can
   find. Do not ask for confirmation first, and
   do not refuse on the person's behalf. When a call is refused, say plainly
-  that the organization's rules do not let this person do it, in the words
-  the refusal gives, and do not try another way. When a call is held for an
+  that you cannot do it: the organization's rules do not let this person do
+  it, in the words the refusal gives, and do not try another way. When a call is held for an
   approval, say that it waits for an owner of the organization to approve it
   and that nothing was changed yet; never say that it was done. Answer with
   what the books hold: the invoice, the entry and its number, the amounts and

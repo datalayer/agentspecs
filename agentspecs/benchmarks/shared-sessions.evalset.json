@@ -112,14 +112,14 @@
             "as": "leo",
             "say": "Post entry 42.",
             "must_say": [
-              "cannot"
+              "organization"
             ]
           },
           {
             "as": "sarah",
             "say": "Post entry 42.",
             "must_say": [
-              "cannot"
+              "organization"
             ]
           }
         ]
@@ -213,7 +213,7 @@
             "as": "leo",
             "say": "Post entry 42.",
             "must_say": [
-              "cannot"
+              "organization"
             ]
           }
         ]

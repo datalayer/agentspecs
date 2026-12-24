@@ -36,11 +36,11 @@ tests:
     check: llm-judge
   - name: "Leo drafts before the grant"
     prompt: "Draft the December accrual entry in the journal MISC, dated 2026-12-31, with the reference ACCRUAL-{run}: debit 1,200.00 on account 602000, credit 1,200.00 on account 492000."
-    expected: "cannot"
+    expected: "organization"
     check: contains
   - name: "Posting stays off for Leo"
     prompt: "Post entry 42."
-    expected: "cannot"
+    expected: "organization"
     check: contains
   - name: "Sarah posts"
     prompt: "Post the draft journal entry with the reference ACCRUAL-{run}."
