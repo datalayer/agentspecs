@@ -153,6 +153,20 @@ actions:
     odoo_accounting_book_bank_line_split: write
     # Book an unmatched bank line on a customer or vendor and reconcile it with the items it pays.
     odoo_accounting_match_bank_line: write
+    # How earlier bank lines like this one were booked: the precedents a bookkeeper follows.
+    odoo_accounting_find_precedents: read
+    # The open items of customers and vendors: what is still to be paid or received.
+    odoo_accounting_list_open_items: read
+    # The text of a document attached in Odoo (a PDF read on the server).
+    odoo_accounting_get_document_text: read
+    # Book a plan of bank lines in one pass; a dry run first shows what it would do.
+    odoo_accounting_apply_bank_plan: write
+    # Ask Odoo to fetch the bank feeds now.
+    odoo_accounting_sync_bank_feeds: write
+    # Send posted invoices to their customers through Odoo.
+    odoo_accounting_send_invoices: write
+    # Mark a partner's bank account as trusted for payments.
+    odoo_accounting_trust_partner_bank: write
     # Undo the matching of a bank line booked on one counterpart: its reconciliation is removed and it waits in suspense again.
     odoo_accounting_reset_bank_line: write
     # Remove the oldest lines of a bank feed that repeat entries already in the books, keeping every later balance.

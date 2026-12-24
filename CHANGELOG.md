@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.45
+
+- The gateway's seven Odoo accounting routines are classed: `find_precedents`, `list_open_items` and `get_document_text` read; `apply_bank_plan`, `sync_bank_feeds`, `send_invoices` and `trust_partner_bank` write.
+
 ## 0.5.44
 
 - **A refused call is read by whose rules refused it:** in Accounting with Permissions and Shared Sessions, a refused turn must name the organization (*organization*, where it had to say *cannot*): asked what the organization's rules refuse, the agents answered "I can't" or "I couldn't" and named the organization's rules, which is what the person needs to read. The Accountant and the Shared Assistant are told the same sentence for a refused call: they cannot do it, the organization's rules do not let this person.
