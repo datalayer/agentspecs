@@ -36,6 +36,7 @@ def test_every_agents_policy_holds():
 #: through the gateway).
 EXACT_EGRESS = {
     "clouder.yaml",
+    "security-auditor.yaml",
     "accountant.yaml",
     "terra.yaml",
     "belgian-federal.yaml",

@@ -1,0 +1,66 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Team Specification: Security Operations
+# AI Security Operations, one coordinated audit. The Security Auditor reads
+# the customer's AWS account from inside it; the Security Coordinator, on
+# Datalayer, supervises: it answers after the auditor, briefed with its
+# findings, records each remediation for a person's approval and writes the
+# report.
+#
+# Where the auditor sits is the run's, not the team's: launched on the
+# organization's Amazon Bedrock AgentCore as a team seat
+# (POST /api/ai-agents/v1/agents/agentcore/agents, "as_seat": true), its
+# deployment is placed in the seat `auditor` when the run starts
+# (POST /api/ai-agents/v1/orchestration/executions/with-agentcore-seats,
+# "seats": {"auditor": "<deployment uid>"}), and the coordinator's run asks
+# it over A2A through Datalayer's relay. Left unplaced, the seat is a worker
+# brought up on Datalayer, which reads nothing without the read role.
+
+id: security-operations
+version: 0.0.1
+name: Security Operations
+description: >-
+  The Security Auditor audits your AWS account from inside it, in your own
+  Amazon Bedrock AgentCore; the Security Coordinator, on Datalayer, turns its
+  findings into remediations you approve and a report your team edits.
+tags:
+  - security
+  - agentcore
+  - aws
+  - a2a
+enabled: true
+icon: shield
+emoji: "🛡️"
+color: red
+
+orchestration_protocol: datalayer
+execution_mode: sequential
+
+supervisor:
+  name: Security Coordinator
+  agent: security-coordinator:0.0.1
+  can_terminate: true
+
+routing_instructions: >-
+  The Security Auditor audits the account first, read only; the Security
+  Coordinator answers after it, from its findings and their evidence alone.
+
+agents:
+  - id: auditor
+    name: Security Auditor
+    agent: security-auditor:0.0.1
+    role: initiator
+    goal: >-
+      Audit the AWS account with the read role — the AgentCore agents, their
+      execution roles, Security Hub's open findings and CloudWatch — and
+      answer each finding with its evidence; change nothing.
+
+suggestions:
+  - text: Audit the AgentCore agents of our AWS account and write the security report.
+    summary: "An audit and its report"
+    icon: shield
+    emoji: "🛡️"
+
+validation:
+  timeout: 900s

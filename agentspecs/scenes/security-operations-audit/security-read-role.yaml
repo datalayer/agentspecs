@@ -1,0 +1,120 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  The read role of the Security Auditor (AI Security Operations on Datalayer).
+  The auditor, running in Amazon Bedrock AgentCore in your account, assumes
+  it from its AgentCore execution role, with your organization's external
+  id, to audit the account: Security Hub's findings, IAM, the AgentCore
+  agents and CloudWatch. It grants exactly the read calls the auditor's
+  tools make, and denies every other action. Nothing of this role creates,
+  changes or deletes anything. Deploy it in each account the auditor reads.
+
+Parameters:
+
+  ExecutionRoleArn:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:iam::\d{12}:role/.+$'
+    ConstraintDescription: An IAM role ARN.
+    Description: >
+      The role the auditor runs with: the ExecutionRoleArn output of the
+      Datalayer AgentCore stack (agentcore-cross-account-role.yaml).
+
+  ExternalId:
+    Type: String
+    MinLength: 16
+    MaxLength: 1224
+    AllowedPattern: '^[\w+=,.@:/-]+$'
+    ConstraintDescription: >
+      16 to 1224 characters: letters, digits and +=,.@:/-_ (IAM's rule for
+      sts:ExternalId).
+    Description: >
+      Your organization's external id, as shown in your organization's AWS
+      settings on Datalayer.
+
+Resources:
+
+  ReadRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: datalayer-security-read
+      Description: Read-only access for the Security Auditor.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: TheAgentsExecutionRole
+            Effect: Allow
+            Principal:
+              AWS:
+                Ref: ExecutionRoleArn
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId:
+                  Ref: ExternalId
+      Policies:
+        - PolicyName: datalayer-security-read
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: SecurityHubFindings
+                Effect: Allow
+                Action:
+                  - securityhub:GetFindings
+                Resource: '*'
+              - Sid: Iam
+                Effect: Allow
+                Action:
+                  - iam:GetAccountSummary
+                  - iam:ListRoles
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListRolePolicies
+                Resource: '*'
+              - Sid: AgentCoreAgents
+                Effect: Allow
+                Action:
+                  - bedrock-agentcore:ListAgentRuntimes
+                  - bedrock-agentcore:GetAgentRuntime
+                  - bedrock-agentcore:ListAgentRuntimeEndpoints
+                  - bedrock-agentcore:ListGateways
+                  - bedrock-agentcore:ListWorkloadIdentities
+                Resource: '*'
+              - Sid: CloudWatch
+                Effect: Allow
+                Action:
+                  - cloudwatch:DescribeAlarms
+                  - logs:DescribeLogGroups
+                Resource: '*'
+              # Nothing else, whatever another policy of the account may add.
+              - Sid: NothingElse
+                Effect: Deny
+                NotAction:
+                  - securityhub:GetFindings
+                  - iam:GetAccountSummary
+                  - iam:ListRoles
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListRolePolicies
+                  - bedrock-agentcore:ListAgentRuntimes
+                  - bedrock-agentcore:GetAgentRuntime
+                  - bedrock-agentcore:ListAgentRuntimeEndpoints
+                  - bedrock-agentcore:ListGateways
+                  - bedrock-agentcore:ListWorkloadIdentities
+                  - cloudwatch:DescribeAlarms
+                  - logs:DescribeLogGroups
+                Resource: '*'
+
+Outputs:
+
+  ReadRoleArn:
+    Description: >
+      The read role; save it as the read role of your organization's AWS
+      connection on Datalayer, which passes it to the auditor as
+      DATALAYER_AWS_ACCOUNT_READ_ROLE_ARN.
+    Value:
+      Fn::GetAtt: [ReadRole, Arn]
+
+  ExternalId:
+    Description: >
+      The external id the role requires; passed to the auditor as
+      DATALAYER_AWS_ACCOUNT_EXTERNAL_ID.
+    Value:
+      Ref: ExternalId

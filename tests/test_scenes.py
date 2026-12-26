@@ -122,10 +122,14 @@ POPPY_STAGES = (
 )
 #: The other protocols' Stages, scripted.
 PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-business")
+#: The markets' Stages, scripted.
+MARKET_STAGES = ("security-operations-audit",)
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
-    assert set(SCENE_CATALOGUE) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
+    assert set(SCENE_CATALOGUE) == (
+        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES)
+    )
     assert get_scene("sales-and-accounting:0.0.1") is SCENE_CATALOGUE["sales-and-accounting"]
     assert get_scene("no-such-scene") is None
     assert [scene.id for scene in list_scenes("earthdata")] == [
@@ -701,7 +705,9 @@ def test_a_scene_of_the_catalogue_that_cannot_be_played_is_refused_when_loading(
     from agentspecs.scenes import load_scenes
 
     folder = SCENES_DIR
-    assert set(load_scenes(folder)) == set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES)
+    assert set(load_scenes(folder)) == (
+        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES)
+    )
     with pytest.raises(SceneError, match="Visitors may watch"):
         load_scenes(_folder_with(problems_in={"deployment": {}}))
 
@@ -913,6 +919,27 @@ def test_the_protocol_stages_are_scripted_from_the_test_counterparts() -> None:
     assert business.lines[-1].card.kind.value == "record"
     assert [scene.id for scene in list_scenes("ucp")] == ["ucp-a-purchase-approved"]
     assert [scene.id for scene in list_scenes("pact")] == ["pact-a-personal-agent-at-a-business"]
+
+
+def test_the_security_audit_is_scripted_from_the_security_operations_team() -> None:
+    """A coordinator on Datalayer, an auditor in the customer's AgentCore: every remediation waits."""
+    from agentspecs.teams import get_team
+
+    scene = SCENE_CATALOGUE["security-operations-audit"]
+    assert scene.kind is SceneKind.SCRIPTED and "stage" in scene.tags and "a2a" in scene.tags
+    assert [actor.id for actor in scene.actors] == ["ciso", "coordinator", "auditor", "account"]
+    # The coordinator asks the auditor; only the auditor reads the account.
+    assert ("coordinator", "auditor") in [(line.from_, line.to) for line in scene.lines]
+    assert [line.from_ for line in scene.lines if line.to == "account"] == ["auditor"]
+    kinds = [line.card.kind.value for line in scene.lines if line.card]
+    assert kinds == ["found", "approval", "done", "record"]
+    [approval] = [line for line in scene.lines if line.turn]
+    assert approval.turn.no and "dismissed" in approval.turn.declined
+    # The live path: the team that stages it, the auditor on AgentCore, the coordinator on Datalayer.
+    team = get_team("security-operations")
+    assert team is not None and team.execution_mode == "sequential"
+    assert [member.id for member in team.agents] == ["auditor"]
+    assert (pathlib.Path(SCENES_DIR) / "security-operations-audit" / "security-read-role.yaml").is_file()
 
 
 def test_a_cast_member_may_override_its_application_s_model_and_the_model_is_one_of_the_catalogue() -> (

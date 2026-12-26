@@ -1,0 +1,29 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# The account's Amazon Bedrock AgentCore, read with the account's read role:
+# the agent runtimes, one in detail, their endpoints, the Gateways and the
+# workload identities. It calls List… and Get… operations of AgentCore's
+# control plane and nothing else: a reader.
+
+id: aws-agentcore-inventory
+version: 0.0.1
+name: AWS AgentCore Inventory
+description: >-
+  Read the agents of the AWS account's Amazon Bedrock AgentCore — each agent
+  runtime, one in detail with its execution role, network and authorizer,
+  their endpoints, the Gateways and the workload identities — with the read
+  role, answered as evidence.
+tags:
+  - aws
+  - security
+  - agentcore
+enabled: true
+action: read
+approval: auto
+runtime:
+  language: python
+  package: agent_runtimes.tools.aws_security
+  method: aws_agentcore_inventory
+icon: "@primer/octicons-react:dependabot"
+emoji: "🤖"

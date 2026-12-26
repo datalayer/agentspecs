@@ -30,6 +30,9 @@ LISTED = {
     "marketer",
     "shopper",
     "clouder",
+    # AI Security Operations: the auditor in the customer's AgentCore, its coordinator.
+    "security-auditor",
+    "security-coordinator",
     "terra",
     "traveller",
 }

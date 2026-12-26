@@ -38,6 +38,17 @@ the `studio` backdrop:
 | `poppy-your-application-a-company` | 🏪 | An agent built in the Studio answers people’s own agents as a company does. |
 | `ucp-a-purchase-approved` | 🛍️ | Ada’s Shopping Desk fills a basket at a test shop, and buys only once she approves the exact purchase. |
 
+One more stages a market, AI Security Operations, played as written on a
+test account; its live path is the team `security-operations`, the
+Security Auditor launched in the customer's own Amazon Bedrock AgentCore as a
+team seat and asked over A2A by the Security Coordinator on Datalayer. The
+read role the customer deploys for it is beside the scene,
+`scenes/security-operations-audit/security-read-role.yaml`:
+
+| Scene | Face | What it shows |
+| --- | --- | --- |
+| `security-operations-audit` | 🛡️ | A coordinator on Datalayer asks the security agent in the customer's AWS account to audit it, and every remediation waits for the head of security's approval. |
+
 ```yaml
 # scenes/sales-and-accounting.yaml
 schema: agent.scene/v1

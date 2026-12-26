@@ -1,0 +1,28 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# The account's CloudWatch, read with the account's read role: the alarms,
+# and the log groups of the AgentCore runtimes with their retention and
+# encryption. It calls DescribeAlarms and DescribeLogGroups and nothing
+# else: a reader.
+
+id: aws-cloudwatch
+version: 0.0.1
+name: AWS CloudWatch
+description: >-
+  Read the AWS account's CloudWatch alarms and the log groups of its
+  AgentCore runtimes, with their retention and encryption, with the read
+  role, answered as evidence.
+tags:
+  - aws
+  - security
+  - observability
+enabled: true
+action: read
+approval: auto
+runtime:
+  language: python
+  package: agent_runtimes.tools.aws_security
+  method: aws_cloudwatch
+icon: "@primer/octicons-react:pulse"
+emoji: "📈"
