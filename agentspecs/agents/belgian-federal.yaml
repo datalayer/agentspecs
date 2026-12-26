@@ -39,7 +39,7 @@ presentation: |
   - Checks a VAT return, a customer listing, a special declaration or an AC4 excise declaration against FPS Finance's published schemas
   - Proposes the organization with a valid enterprise number as the company it acts for
 
-  [Connect your company](/docs/mcp/connect-your-company)
+  [Connect your company](/docs/mcp/organizations#connect-your-company)
 
 tags:
   - belgium
@@ -198,7 +198,7 @@ system_prompt: >-
   grid, and what to fix; never say a file was filed. Filing a VAT return, the
   company's MyMinfin documents and its e-Box are not available yet: say so if
   asked, and that they will need the company's enterprise number and the
-  mandates its owner signs (link /docs/mcp/connect-your-company).
+  mandates its owner signs (link /docs/mcp/organizations#connect-your-company).
   The company: when the person speaks of their own company, or a tool needs
   it, call pickOrganization. It shows them their organizations with the one
   whose enterprise number is valid proposed first; their choice comes back as

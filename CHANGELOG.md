@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.47
+
+- **Two documentation links lead somewhere again:** the Shopper's *How a personal agent acts for you* opens the Personal Agent Protocol page (`/docs/protocols/poppy`), and Belgian Federal's *Connect your company* opens that section of the Organizations page (`/docs/mcp/organizations#connect-your-company`).
+
 ## 0.5.46
 
 - **Month-end Close shows the entries it read, whatever it concludes:** asked which accruals to book, the Month-end Closer shows those entries as `sources`, a card each, and when it suggests nothing new it says so and why. The scene names that branch (`the books leave nothing new to accrue`).
