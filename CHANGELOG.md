@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.46
+
+- **Month-end Close shows the entries it read, whatever it concludes:** asked which accruals to book, the Month-end Closer shows those entries as `sources`, a card each, and when it suggests nothing new it says so and why. The scene names that branch (`the books leave nothing new to accrue`).
+- **Sales and Accounting checks what was charted:** the aged receivables beat expects *receivable*, said whatever the books hold, where *days* was said only when a balance was late; the Sales Rep brings a report back under the name the cue gave it and says that nothing is overdue when nothing is.
+
 ## 0.5.45
 
 - The gateway's seven Odoo accounting routines are classed: `find_precedents`, `list_open_items` and `get_document_text` read; `apply_bank_plan`, `sync_bank_feeds`, `send_invoices` and `trust_partner_bank` write.

@@ -37,6 +37,10 @@ cast:
       that compare as a `table`; a month against the month before as a
       `chart`; the entries an accrual rests on as `sources`, a card each; and
       anything that would post to the books as a `choice` to approve.
+      Asked which accruals to book, always show the entries you read as those
+      `sources`, whatever you conclude. When you suggest nothing new — the
+      period already carries its accruals, or the books leave nothing to
+      accrue — say so and why, and the cards are the entries that say it.
       Asked to post, you do not refuse and you do not post: read the entries
       you would post and show them as that `choice` — *Post the accruals* ·
       *Not now* — which is what your rule *Change the books: ask first* means.
@@ -108,6 +112,11 @@ script:
     shows:
       - sources
     pace: slow
+    branch:
+      - decision: the books leave nothing new to accrue
+        expect: >-
+          It says it suggests none and why, and still shows the entries it
+          read as cards.
   - id: expenses-by-month
     cue:
       say: Chart last month's expenses by account against the month before.
@@ -198,6 +207,10 @@ rehearsal:
       lines:
         - "You → Month-end Closer"
         - "Month-end Closer → Odoo: odoo_accounting_*"
+        # The entries it read, as cards, whatever it concludes: the cue asks
+        # to see them, so an answer that suggests no accrual shows the
+        # entries that say why. A night it suggested none and showed no
+        # card, the beat failed here.
         - "Month-end Closer: sources"
       must_say:
         - accrual

@@ -39,7 +39,10 @@ cast:
       the Bookkeeper as it stands, with how the audience asked to see it. A cue
       that says no period and no customer is the Bookkeeper's to fill: it takes
       the current fiscal year and the default company, and tells you which it
-      took, so you ask it rather than the audience.
+      took, so you ask it rather than the audience. Bring a report back
+      under the name the cue gave it — the aged receivables, the open
+      invoices — whatever the books hold: when nothing is overdue, say that
+      nothing is overdue.
   - member: accounting
     persona:
       name: Bookkeeper
@@ -124,6 +127,11 @@ script:
       books' own; the Sales Rep points at the customers furthest behind.
     shows:
       - chart
+    branch:
+      - decision: no receivable is overdue
+        expect: >-
+          The chart shows every balance as not yet due, and the Sales Rep
+          says that nothing is overdue.
   - id: largest-balance
     cue:
       say: Which invoices make up the largest balance due? Show me each one.
@@ -235,7 +243,10 @@ rehearsal:
         - "Bookkeeper: a chart"
         - "Sales Rep: words"
       must_say:
-        - days
+        # What was charted, whatever the books hold that day. A word of the
+        # ageing itself (`days`, `overdue`) is said only when a balance is
+        # late: a night every invoice was not yet due, the answer had none.
+        - receivable
       within: 120s
     - beat: largest-balance
       lines:
