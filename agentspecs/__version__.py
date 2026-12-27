@@ -4,4 +4,4 @@
 
 """Agentspecs."""
 
-__version__ = "0.5.48"
+__version__ = "0.5.49"
