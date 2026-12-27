@@ -64,7 +64,7 @@ actions:
     Read off the gateway's own table of what it serves (datalayer-mcp-server's
     tool_policy), every toolset included: the base surface and those a URL turns
     on (contents, library, odoo, earthdata, overture, marimo, the belgium-* toolsets,
-    documents, decks, spreadsheets, notebooks-sync). Running code is a write:
+    documents, decks, spreadsheets, notebooks-loro). Running code is a write:
     what it changes is what it is given. Launching a sandbox spends credits; a
     snapshot of one is storage that is billed. An application's connection to
     this server is what the gateway grants it, tool by tool, by these classes:
@@ -280,7 +280,7 @@ actions:
     cancel_query: write
     save_query_as_revision: write
     mount_local_folder: read
-    # Working together in an open item (documents, decks, spreadsheets, notebooks-sync).
+    # Working together in an open item (documents, decks, spreadsheets, notebooks-loro).
     deck_delete_component: delete
     deck_delete_slide: delete
     deck_delete_slide_field: delete
