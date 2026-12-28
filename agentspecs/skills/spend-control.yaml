@@ -1,0 +1,31 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Spend Control, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: spend-control
+version: 0.0.1
+name: Spend Limits
+description: "Reads and updates the spend limits of a mock company's teams."
+
+module: agent_runtimes.agent.scenes.live.worlds.ucp
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: GET
+    target_pattern: "https://spend-policy.mock/*"
+  - over: http
+    method: PUT
+    target_pattern: "https://spend-policy.mock/limits/*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:control-knobs"
+emoji: 🎛️

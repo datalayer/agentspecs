@@ -46,6 +46,8 @@ EXACT_EGRESS = {
     # The real counterparts of two demos: a shop on its Odoo, and a normaliser that reaches nothing.
     "online-shop.yaml",
     "text-normalizer.yaml",
+    # The actor of the market stages: its world is on loopback.
+    "market-stage-actor.yaml",
 }
 #: Agents that reach the web only: any public address on 80 and 443.
 WEB_EGRESS = {"marketer.yaml", "shopper.yaml", "traveller.yaml"}

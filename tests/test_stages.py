@@ -28,12 +28,15 @@ def _stage(**changes):
 
 
 class TestCatalogue:
-    def test_seventeen_stages_of_the_four_kinds(self):
+    def test_twenty_stages_of_the_four_kinds(self):
         assert sorted(STAGE_CATALOGUE) == [
             "accountant-permissions",
             "accounting",
+            "ai-accounting-operations",
+            "ai-security-operations",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
+            "collaborative-data-analysis",
             "crop-monitoring",
             "disaster-assessment",
             "month-end-close",
@@ -60,8 +63,11 @@ class TestCatalogue:
     def test_the_demo_stages_are_public_and_deployed_the_scripted_ones_public_and_not(self):
         demo = [stage for stage in list_stages(StageKind.SCENE) if "demo" in stage.tags]
         assert sorted(stage.id for stage in demo) == [
+            "ai-accounting-operations",
+            "ai-security-operations",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
+            "collaborative-data-analysis",
             "crop-monitoring",
             "disaster-assessment",
             "month-end-close",

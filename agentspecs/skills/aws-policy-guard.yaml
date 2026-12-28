@@ -1,0 +1,40 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Policy Guard, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: aws-policy-guard
+version: 0.0.1
+name: Policy Tightening
+description: "Tightens the policies of a mock bucket, role and database snapshot."
+
+module: agent_runtimes.agent.scenes.live.worlds.aws
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: POST
+    target_pattern: "s3:PutPublicAccessBlock:*"
+  - over: http
+    method: POST
+    target_pattern: "s3:PutBucketPolicy:*"
+  - over: http
+    method: POST
+    target_pattern: "iam:DetachRolePolicy:*"
+  - over: http
+    method: POST
+    target_pattern: "iam:PutRolePolicy:*"
+  - over: http
+    method: POST
+    target_pattern: "rds:ModifyDBSnapshotAttribute:*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:shield"
+emoji: 🛡️

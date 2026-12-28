@@ -1,0 +1,31 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Threat Hunting, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: aws-threat-hunting
+version: 0.0.1
+name: Threat Hunting
+description: "Reads a mock account's audit trail and API gateway logs for signs of an attack."
+
+module: agent_runtimes.agent.scenes.live.worlds.aws
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: POST
+    target_pattern: "cloudtrail:LookupEvents*"
+  - over: http
+    method: GET
+    target_pattern: "https://api.gateway.mock/logs*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:eye"
+emoji: 🔭

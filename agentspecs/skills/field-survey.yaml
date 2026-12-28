@@ -1,0 +1,31 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Field Survey, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: field-survey
+version: 0.0.1
+name: Survey Answers
+description: "Adds survey answers to a mock field survey and reads them back."
+
+module: agent_runtimes.agent.scenes.live.worlds.data
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: POST
+    target_pattern: "https://survey.mock/responses"
+  - over: http
+    method: GET
+    target_pattern: "https://survey.mock/*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:compass"
+emoji: 🧭

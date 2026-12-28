@@ -601,6 +601,12 @@ policy:
     - openaipublic.blob.core.windows.net:443
 ```
 
+### `avatar`
+
+```yaml
+avatar: '@datalayer/icons-react:LedgerIcon'
+```
+
 ### `transport`
 
 ```yaml
@@ -1252,12 +1258,6 @@ memory_config:
 capabilities:
 - type: budget
   max_cost_usd: 2
-```
-
-### `avatar`
-
-```yaml
-avatar: '@datalayer/icons-react:AstronautIcon'
 ```
 
 ### `banner`

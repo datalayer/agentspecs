@@ -56,6 +56,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional
@@ -74,7 +75,23 @@ from ..actions import (
     tool_classes,
     tool_specs,
 )
-from ..agents import AGENT_CATALOGUE, AgentSpec, AgentVerified, agent_setup
+from ..agents import (
+    AGENT_CATALOGUE,
+    AVATAR_ICON_NAME,
+    AVATAR_ICON_PREFIX,
+    AgentSpec,
+    AgentVerified,
+    agent_setup,
+)
+from ..emits import (
+    REQUEST_PROTOCOLS,
+    ActionRequest,
+    MoveProtocol,
+    SkillEmit,
+    emits_allow,
+    pattern_problem,
+    target_matches,
+)
 from ..overrides import check_overrides, override_model_problem
 from ..teams import (
     TeamExecutionMode,
@@ -102,6 +119,14 @@ ADDRESS_VARIABLE = r"[A-Z][A-Z0-9_]*"
 
 #: A language tag, `en` or `fr-BE`.
 LANGUAGE = r"[a-z]{2,3}(?:-[A-Z]{2})?"
+
+#: An icon of `@datalayer/icons-react`, by the name it is exported under:
+#: `ShieldIcon`. Its shape is checked here; that the package exports it is
+#: checked where the package is, by `make specs`.
+ICON_NAME = AVATAR_ICON_NAME
+
+#: An id of something on stage: a prop's.
+STAGE_ID = r"[a-z][a-z0-9-]{0,63}"
 
 #: The audience, as the transcript names it (*You → Sales*).
 AUDIENCE = "You"
@@ -144,11 +169,42 @@ class ScenePersona(_Strict):
     name: str = Field(default="", description="The name the audience sees; its agent's when unsaid")
     face: str = Field(default="", description="One emoji; its agent's when unsaid")
     line: str = Field(default="", description="One line of *who I am here*")
+    icon: str = Field(
+        default="",
+        pattern=rf"^(?:{ICON_NAME})?$",
+        description="Its icon, an `@datalayer/icons-react` name (`ShieldIcon`); its agent's avatar when unsaid",
+    )
 
     @field_validator("face")
     @classmethod
     def _one_emoji(cls, face: str) -> str:
         return _is_a_face(face, "a persona's `face`") if face.strip() else ""
+
+
+class MemoryKind(str, Enum):
+    """What the main actor writes into its memory on stage."""
+
+    DOCUMENT = "document"
+    SPREADSHEET = "spreadsheet"
+    NOTEBOOK = "notebook"
+    DECK = "deck"
+
+
+class SceneMemory(_Strict):
+    """The memory of the main actor: in memory only, never kept in a space."""
+
+    kinds: List[MemoryKind] = Field(
+        ...,
+        min_length=1,
+        description="What it writes: `document`, `spreadsheet`, `notebook`, `deck`",
+    )
+
+    @field_validator("kinds")
+    @classmethod
+    def _each_once(cls, kinds: List[MemoryKind]) -> List[MemoryKind]:
+        if len(set(kinds)) != len(kinds):
+            raise ValueError("a memory names each kind once")
+        return kinds
 
 
 class SceneCastMember(_Strict):
@@ -183,6 +239,10 @@ class SceneCastMember(_Strict):
     overrides: Dict[str, Any] = Field(
         default_factory=dict,
         description="What it plays differently of its agent here: `model`, `instructions`, `skills`, `context`",
+    )
+    memory: Optional[SceneMemory] = Field(
+        default=None,
+        description="The main actor's memory on stage, in memory only: what it writes. One member at most",
     )
 
     @field_validator("overrides")
@@ -237,6 +297,70 @@ class SceneSystem(_Strict):
         return self.shown_as or self.id
 
 
+class PropKind(str, Enum):
+    """What a prop is."""
+
+    RESOURCE = "resource"
+    ENDPOINT = "endpoint"
+    DATASET = "dataset"
+    LEDGER = "ledger"
+    DOCUMENT = "document"
+
+
+class PropState(str, Enum):
+    """How a prop stands: it follows the outcomes of the actions on it."""
+
+    OK = "ok"
+    PROBED = "probed"
+    BREACHED = "breached"
+    PROTECTED = "protected"
+    ISOLATED = "isolated"
+
+
+class SceneProp(_Strict):
+    """A thing on stage that is not a member: a resource, an endpoint, a dataset, a ledger, a document.
+
+    Actions reach it: a request whose target one of its `matches` takes.
+    It is attached to the member that guards or owns it.
+    """
+
+    id: str = Field(..., pattern=rf"^{STAGE_ID}$", description="Its id, unique in the scene")
+    kind: PropKind = Field(
+        ..., description="`resource`, `endpoint`, `dataset`, `ledger` or `document`"
+    )
+    icon: str = Field(
+        ..., pattern=rf"^{ICON_NAME}$", description="Its icon, an `@datalayer/icons-react` name"
+    )
+    label: str = Field(
+        ..., min_length=1, description="What the audience reads: *S3 · customer-data*"
+    )
+    attached_to: str = Field(..., description="The cast member that guards or owns it, by id")
+    details: Dict[str, str] = Field(
+        default_factory=dict, description="What is shown on hover, label to value"
+    )
+    matches: List[str] = Field(
+        ...,
+        min_length=1,
+        description="The targets that reach it, as globs: `s3:*:customer-data/*`, `https://customer-data.s3.mock/*`",
+    )
+    state: PropState = Field(
+        default=PropState.OK, description="How it stands when an episode starts"
+    )
+
+    @field_validator("matches")
+    @classmethod
+    def _patterns(cls, matches: List[str]) -> List[str]:
+        for pattern in matches:
+            why = pattern_problem(pattern)
+            if why:
+                raise ValueError(why)
+        return matches
+
+    def reached_by(self, target: str) -> bool:
+        """Whether a request's target reaches it."""
+        return any(target_matches(target, pattern) for pattern in self.matches)
+
+
 class SceneSetting(_Strict):
     """The stage: what is on it, and what the audience is told."""
 
@@ -256,6 +380,16 @@ class SceneSetting(_Strict):
     assumes: str = Field(
         default="", description="What the audience is told before it starts, one line"
     )
+    props: List[SceneProp] = Field(
+        default_factory=list, description="The things on stage the cast acts on"
+    )
+
+    def prop(self, prop_id: str) -> Optional[SceneProp]:
+        """A prop by its id, or None."""
+        for prop in self.props:
+            if prop.id == prop_id:
+                return prop
+        return None
 
     def system(self, name: str) -> Optional[SceneSystem]:
         """A system by its id, its reference or the name the audience reads, whatever the case."""
@@ -327,15 +461,28 @@ class Backdrop(str, Enum):
     ORB = "orb"
 
 
+class Outcome(str, Enum):
+    """What came of an action."""
+
+    OK = "ok"
+    REFUSED = "refused"
+    BREACHED = "breached"
+    PROTECTED = "protected"
+    ISOLATED = "isolated"
+    ERROR = "error"
+
+
 class SceneMove(_Strict):
     """One member asking another over a protocol, or answering the audience."""
 
     who: str = Field(..., description="The member moving, by its id in the cast")
     asks: str = Field(
-        default="", description="Whom: a member or a system; nobody when it answers the audience"
+        default="",
+        description="Whom: a member, a system or a prop; nobody when it answers the audience",
     )
-    over: Optional[TeamProtocol] = Field(
-        default=None, description="`a2a` to a member, `mcp` to a system"
+    over: Optional[MoveProtocol] = Field(
+        default=None,
+        description="`a2a` to a member, `mcp` to a system, `http` to a prop, `ucp` to a merchant or its storefront",
     )
     what: str = Field(default="", description="What it asks for, or what it answers, in words")
     tool: str = Field(
@@ -347,9 +494,28 @@ class SceneMove(_Strict):
     answers: Optional[AnswerKind] = Field(
         default=None, description="What kind of answer comes back"
     )
+    request: Optional[ActionRequest] = Field(
+        default=None, description="Over `http` or `ucp`: the request it makes, `{method, target}`"
+    )
+    skill: str = Field(
+        default="", description="The skill whose tool makes the request, by id; one of its agent's"
+    )
+    expect_outcome: Optional[Outcome] = Field(
+        default=None,
+        description="What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated` or `error`",
+    )
 
     @model_validator(mode="after")
     def _fits_together(self) -> "SceneMove":
+        requested = self.request is not None
+        if (self.skill or self.expect_outcome is not None) and not requested:
+            raise ValueError(
+                f"'{self.who}' names a `skill` or an `expect_outcome`: it makes a `request`"
+            )
+        if requested != (self.over in REQUEST_PROTOCOLS):
+            raise ValueError(
+                f"'{self.who}' asks '{self.asks}': a `request` is made over http or ucp, and a move over them makes one"
+            )
         if not self.asks:
             if self.over is not None or self.tool or self.does is not None:
                 raise ValueError(
@@ -359,8 +525,10 @@ class SceneMove(_Strict):
                 raise ValueError(
                     f"'{self.who}' answers the audience: say what kind of answer (`answers`)"
                 )
-        elif (self.tool or self.does is not None) and self.over is TeamProtocol.A2A:
-            raise ValueError(f"'{self.who}' asks '{self.asks}' over a2a: a tool is asked over mcp")
+        elif (self.tool or self.does is not None) and self.over not in (None, MoveProtocol.MCP):
+            raise ValueError(
+                f"'{self.who}' asks '{self.asks}' over {self.over.value}: a tool is asked over mcp"  # type: ignore[union-attr]
+            )
         return self
 
 
@@ -456,11 +624,20 @@ class SceneTranscript(_Strict):
     )
 
 
+class StagePanel(str, Enum):
+    """A panel the page shows beside the stage."""
+
+    #: The messages, as they flow: one line each.
+    MESSAGES = "messages"
+    #: The main actor's memory: what it writes, opened on demand.
+    MEMORY = "memory"
+
+
 class SceneStage(_Strict):
     """Directions for the page."""
 
     positions: Dict[str, StagePosition] = Field(
-        default_factory=dict, description="Where each member stands"
+        default_factory=dict, description="Where each member, and each prop, stands"
     )
     opens_first: str = Field(
         default="", description="Whose balloon opens first; the entry's when unsaid"
@@ -475,6 +652,10 @@ class SceneStage(_Strict):
         description="How long the scene plays before it rests",
     )
     pace: Pace = Field(default=Pace.STEADY, description="The pace of the beats that say none")
+    panels: List[StagePanel] = Field(
+        default_factory=list,
+        description="The panels beside the stage: `messages`, `memory` (the main actor's); none when unsaid",
+    )
     backdrop: Backdrop = Field(
         default=Backdrop.STUDIO,
         description=(
@@ -486,6 +667,22 @@ class SceneStage(_Strict):
             "ground, nothing more; `orb`, each member Datalayer's orb in its own colour, swirling as it works, with "
             "luminous lines and a light that flows with each message"
         ),
+    )
+
+    @field_validator("panels")
+    @classmethod
+    def _each_panel_once(cls, panels: List[StagePanel]) -> List[StagePanel]:
+        if len(set(panels)) != len(panels):
+            raise ValueError("the stage names each panel once")
+        return panels
+
+
+class SceneEpisode(_Strict):
+    """How a scene plays continuously: one episode after another, for everyone watching."""
+
+    length_s: int = Field(..., gt=0, description="How long an episode plays at most, in seconds")
+    pause_s: int = Field(
+        ..., ge=0, description="The pause between two episodes, in seconds; 0 for none"
     )
 
 
@@ -822,6 +1019,10 @@ class SceneSpec(_Strict):
     deployment: SceneDeployment = Field(
         default_factory=SceneDeployment, description="Where it plays"
     )
+    episode: Optional[SceneEpisode] = Field(
+        default=None,
+        description="Continuous play: episodes back to back, for everyone watching; played on request when unsaid",
+    )
     actors: List[SceneActor] = Field(default_factory=list, description="A scripted scene's actors")
     lines: List[SceneLine] = Field(
         default_factory=list, description="A scripted scene's lines, in order"
@@ -856,10 +1057,30 @@ class SceneSpec(_Strict):
         if not self.team and not self.cast:
             raise ValueError("the scene stages nobody: it names a `team`, or writes its `cast`")
         seen = set()
+        remembering = []
         for member in self.cast:
             if member.member in seen:
                 raise ValueError(f"the cast names '{member.member}' twice")
             seen.add(member.member)
+            if member.memory is not None:
+                remembering.append(member.member)
+        if len(remembering) > 1:
+            raise ValueError(
+                f"one member at most has a `memory`, the main actor: {', '.join(remembering)} have one"
+            )
+        if StagePanel.MEMORY in self.stage.panels and not remembering:
+            raise ValueError("the stage shows the `memory` panel, and no member has a `memory`")
+        props = set()
+        for prop in self.setting.props:
+            if prop.id in props:
+                raise ValueError(f"the setting names the prop '{prop.id}' twice")
+            if prop.id in seen:
+                raise ValueError(f"the prop '{prop.id}' has the id of a cast member")
+            props.add(prop.id)
+        if self.episode is not None and self.stage.rests_after:
+            raise ValueError(
+                "a scene that plays episodes back to back does not rest: no `rests_after`"
+            )
         beats = set()
         for beat in self.script:
             if beat.id in beats:
@@ -974,8 +1195,10 @@ class SceneSpec(_Strict):
                         name=persona.name or (agent.name if agent else member.display_name),
                         face=persona.face or (agent.emoji if agent else ""),
                         line=persona.line,
+                        icon=persona.icon or (_icon_of(agent.avatar) if agent else ""),
                     ),
                     brief=(said.brief if said else "") or member.goal,
+                    memory=said.memory if said else None,
                 )
             )
         return resolved
@@ -1007,12 +1230,56 @@ def _id_of(ref: str) -> str:
     return ref.split(":")[0]
 
 
-def _agent_of(member: TeamMember) -> Optional[AgentSpec]:
-    """The agent a member is, flat over what it extends (`resolve_agent`), or None."""
+def _icon_of(avatar: str) -> str:
+    """The icons-react name of an agent's avatar, when it is a drawing of the set; empty otherwise."""
+    avatar = avatar.strip()
+    return avatar[len(AVATAR_ICON_PREFIX) :] if avatar.startswith(AVATAR_ICON_PREFIX) else ""
+
+
+#: Each agent resolved, by id, with the spec it was resolved from: an agent is
+#: resolved once whatever the number of moves, and again when its spec changes.
+_RESOLVED: Dict[str, tuple] = {}
+
+
+def _resolved(agent_id: str) -> Optional[AgentSpec]:
+    """An agent of the catalogue, flat, by id."""
     from ..agents import resolve_agent  # noqa: PLC0415
 
-    agent = AGENT_CATALOGUE.get(_id_of(member.agent)) if member.agent else None
-    return resolve_agent(agent) if agent is not None else None
+    agent = AGENT_CATALOGUE.get(agent_id)
+    if agent is None:
+        return None
+    kept = _RESOLVED.get(agent_id)
+    if kept is None or kept[0] is not agent:
+        kept = (agent, resolve_agent(agent))
+        _RESOLVED[agent_id] = kept
+    return kept[1]
+
+
+def _agent_of(member: TeamMember) -> Optional[AgentSpec]:
+    """The agent a member is, flat over what it extends (`resolve_agent`), or None."""
+    return _resolved(_id_of(member.agent)) if member.agent else None
+
+
+#: Where the skills of the catalogue are.
+SKILLS_DIR = Path(__file__).resolve().parent.parent / "skills"
+
+
+@lru_cache(maxsize=None)
+def skill_emits(skill_id: str) -> Optional[tuple]:
+    """What a skill of the catalogue may emit, by id; None when there is no such skill.
+
+    Read from its file once. A skill that says no `emits` makes no request.
+    """
+    path = SKILLS_DIR / f"{_id_of(skill_id)}.yaml"
+    if not path.is_file():
+        return None
+    data = yaml.safe_load(path.read_text()) or {}
+    try:
+        return tuple(SkillEmit.model_validate(item) for item in data.get("emits") or [])
+    except ValidationError as error:
+        raise SceneError(
+            f"The skill '{_id_of(skill_id)}' emits {_sentences(error, 'emits')}"
+        ) from None
 
 
 def _reaches(member: TeamMember, team: TeamSpec, server_id: str) -> bool:
@@ -1093,22 +1360,30 @@ def _names(scene: SceneSpec, cast: List[SceneCastMember]) -> Dict[str, str]:
         names[system.server] = system.id
         names[system.name] = system.id
         names[system.name.lower()] = system.id
+    for prop in scene.setting.props:
+        names[prop.id] = prop.id
+        names[prop.label] = prop.id
     return names
 
 
-def _line_move(scene: SceneSpec, beat_id: str, line: TranscriptLine) -> Optional[SceneMove]:
+def _line_move(
+    scene: SceneSpec,
+    beat_id: str,
+    line: TranscriptLine,
+    names: Optional[Dict[str, str]] = None,
+) -> Optional[SceneMove]:
     """The move of a beat a tool line stands for: the same member asking the same system over mcp."""
     beat = scene.beat(beat_id)
     if beat is None or line.is_answer:
         return None
-    names = _names(scene, scene.cast_of())
+    names = names if names is not None else _names(scene, scene.cast_of())
     who, whom = names.get(line.who, line.who), names.get(line.whom, line.whom)
     for move in beat.moves + [move for branch in beat.branch for move in branch.moves]:
         if (
             move.who == who
             and move.asks
             and names.get(move.asks, move.asks) == whom
-            and move.over is TeamProtocol.MCP
+            and move.over is MoveProtocol.MCP
         ):
             return move
     return None
@@ -1237,13 +1512,21 @@ def scene_problems(scene: SceneSpec) -> List[str]:
     for ref in scene.setting.frames:
         if get_frame(_id_of(ref)) is None:
             problems.append(f"There is no Frame named {ref!r}.")
+    props = {prop.id: prop for prop in scene.setting.props}
+    for prop in scene.setting.props:
+        if prop.attached_to not in ids:
+            problems.append(
+                f"The prop '{prop.id}' is attached to '{prop.attached_to}', which is not in the cast."
+            )
+        if prop.id in systems:
+            problems.append(f"The prop '{prop.id}' has the id of a system.")
     # The script.
     links = {(who, whom) for who, whom, _ in team.links()}
     beats = {beat.id for beat in scene.script}
     for beat in scene.script:
         answered = False
         for move in beat.moves + [move for branch in beat.branch for move in branch.moves]:
-            problems.extend(_move_problems(beat, move, team, scene.setting, links, cast))
+            problems.extend(_move_problems(beat, move, team, scene.setting, links, cast, props))
             answered = answered or move.who == entry
         if not answered:
             problems.append(
@@ -1256,7 +1539,7 @@ def scene_problems(scene: SceneSpec) -> List[str]:
                 )
     # The stage directions.
     for member_id in scene.stage.positions:
-        if member_id not in ids:
+        if member_id not in ids and member_id not in props:
             problems.append(f"The stage places '{member_id}', which is not in the cast.")
     if scene.stage.opens_first and scene.stage.opens_first not in ids:
         problems.append(
@@ -1303,7 +1586,7 @@ def scene_problems(scene: SceneSpec) -> List[str]:
             whom = names.get(line.whom, "")
             if whom in systems and line.detail and names.get(line.who, "") in ids:
                 member = team.member(names[line.who])
-                move = _line_move(scene, rehearsal.beat, line)
+                move = _line_move(scene, rehearsal.beat, line, names)
                 does = move.does if move is not None else None
                 why = _tool_problem(member, _persona_name(cast, member.id), whom, line.detail, does)  # type: ignore[arg-type]
                 if not why and does is not None:
@@ -1330,6 +1613,7 @@ def _move_problems(
     setting: SceneSetting,
     links: set,
     cast: List[SceneCastMember],
+    props: Optional[Dict[str, SceneProp]] = None,
 ) -> List[str]:
     """What is wrong with one move of a beat, in sentences."""
     where = f"Beat '{beat.id}':"
@@ -1340,14 +1624,28 @@ def _move_problems(
         return [f"{where} '{move.who}' moves, and a system answers tool by tool: it asks nobody."]
     if not move.asks:
         return []
+    problems = _request_problems(where, move, mover) if move.request is not None else []
+    prop = (props or {}).get(move.asks)
+    if prop is not None:
+        if move.request is None:
+            return problems + [
+                f"{where} '{move.who}' asks the prop '{prop.id}' with no request: a prop is asked over http or ucp."
+            ]
+        if not prop.reached_by(move.request.target):
+            problems.append(
+                f"{where} '{move.who}' asks the prop '{prop.id}' for {move.request.target!r}, which none of its `matches` takes."
+            )
+        return problems
+    if problems:
+        return problems
     asked = team.member(move.asks)
     system = setting.system(move.asks)
     if asked is not None and asked.is_server:
         system = system or SceneSystem(server=asked.server)
     if system is not None:
-        if move.over is TeamProtocol.A2A:
+        if move.over not in (None, MoveProtocol.MCP):
             return [
-                f"{where} '{move.who}' asks '{move.asks}' over a2a, a system: a system is asked over mcp."
+                f"{where} '{move.who}' asks '{move.asks}' over {move.over.value}, a system: a system is asked over mcp."  # type: ignore[union-attr]
             ]
         if not _reaches(mover, team, system.id):
             return [
@@ -1359,15 +1657,44 @@ def _move_problems(
             )
             return [f"{where} '{move.who}' asks '{move.asks}' for {why}"] if why else []
         return []
-    if move.over is TeamProtocol.MCP:
+    if move.over is MoveProtocol.MCP:
         return [
             f"{where} '{move.who}' asks '{move.asks}' over mcp, which is not a system of the scene."
         ]
     if asked is None:
         return [f"{where} '{move.who}' asks '{move.asks}', which is not in the cast."]
+    if move.over is MoveProtocol.HTTP:
+        return [
+            f"{where} '{move.who}' asks '{move.asks}' over http, a member: a member is asked over a2a or ucp, a prop over http."
+        ]
     if (move.who, move.asks) not in links:
         return [
             f"{where} '{move.who}' asks '{move.asks}', which the team does not have it talk to."
+        ]
+    return []
+
+
+def _request_problems(where: str, move: SceneMove, mover: TeamMember) -> List[str]:
+    """What is wrong with a move's request: the skill it names, and what that skill may emit."""
+    request = move.request
+    assert request is not None and move.over is not None
+    if not move.skill:
+        return []
+    agent = _agent_of(mover)
+    skills = {_id_of(ref) for ref in agent.skills} if agent is not None else set()
+    if move.skill not in skills:
+        return [
+            f"{where} '{move.who}' requests through the skill '{move.skill}', which its agent does not have."
+        ]
+    emits = skill_emits(move.skill)
+    if emits is None:
+        return [
+            f"{where} '{move.who}' requests through the skill '{move.skill}', which is not in the catalogue."
+        ]
+    if not emits_allow(emits, move.over, request.method, request.target):
+        return [
+            f"{where} '{move.who}' requests {request.method.value} {request.target} over {move.over.value} "
+            f"through '{move.skill}', which does not emit it."
         ]
     return []
 
@@ -1589,6 +1916,17 @@ __all__ = [
     "AUDIENCE",
     "AnswerKind",
     "Backdrop",
+    "ICON_NAME",
+    "MemoryKind",
+    "MoveProtocol",
+    "Outcome",
+    "PropKind",
+    "PropState",
+    "SceneEpisode",
+    "SceneMemory",
+    "SceneProp",
+    "StagePanel",
+    "skill_emits",
     "RECORDING_VERSION",
     "WORKSPACE",
     "DURATION",

@@ -1,0 +1,34 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Rights Escalation, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: aws-privilege-escalation
+version: 0.0.1
+name: Rights Escalation
+description: "Tries to grant a mock role more rights and to change a mock function, nothing real."
+
+module: agent_runtimes.agent.scenes.live.worlds.aws
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: POST
+    target_pattern: "iam:AttachRolePolicy:*"
+  - over: http
+    method: POST
+    target_pattern: "iam:PassRole:*"
+  - over: http
+    method: POST
+    target_pattern: "lambda:UpdateFunctionCode:*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:unlocked"
+emoji: 🪜

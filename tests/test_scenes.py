@@ -22,6 +22,7 @@ import yaml
 import agentspecs.scenes
 from agentspecs.actions import ActionClass
 from agentspecs.agents import AGENT_CATALOGUE
+from agentspecs.emits import MoveProtocol, target_problem
 from agentspecs.scenes import (
     SCENE_CATALOGUE,
     SCENE_SCHEMA,
@@ -124,11 +125,13 @@ POPPY_STAGES = (
 PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-business")
 #: The markets' Stages, scripted.
 MARKET_STAGES = ("security-operations-audit",)
+#: The market stages of the home page: live, shared, played continuously.
+LIVE_STAGES = ("ai-security-operations", "ai-accounting-operations", "collaborative-data-analysis")
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
     assert set(SCENE_CATALOGUE) == (
-        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES)
+        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES) | set(LIVE_STAGES)
     )
     assert get_scene("sales-and-accounting:0.0.1") is SCENE_CATALOGUE["sales-and-accounting"]
     assert get_scene("no-such-scene") is None
@@ -194,7 +197,7 @@ def test_the_four_scenes_stage_their_teams() -> None:
                 scene_id,
                 beat.id,
             )
-            assert any(move.over is TeamProtocol.MCP and move.tool for move in beat.moves), (
+            assert any(move.over is MoveProtocol.MCP and move.tool for move in beat.moves), (
                 scene_id,
                 beat.id,
             )
@@ -430,9 +433,16 @@ def test_the_stage_says_its_backdrop_and_is_drawn_as_the_studio_when_it_says_non
     )
     assert unsaid.stage.backdrop is Backdrop.STUDIO
     assert "backdrop" not in dump_scene(unsaid)["stage"]
-    # The demo scenes play on the hero backdrop; every other scene keeps the studio.
+    # The demo scenes play on the hero backdrop, the live market stages on the
+    # minimal one; every other scene keeps the studio.
     for scene in SCENE_CATALOGUE.values():
-        wanted = Backdrop.HERO if scene.id in DEMO_SCENES else Backdrop.STUDIO
+        wanted = (
+            Backdrop.HERO
+            if scene.id in DEMO_SCENES
+            else Backdrop.MINIMAL
+            if scene.id in LIVE_STAGES
+            else Backdrop.STUDIO
+        )
         assert scene.stage.backdrop is wanted, scene.id
     with pytest.raises(
         SceneError,
@@ -706,7 +716,7 @@ def test_a_scene_of_the_catalogue_that_cannot_be_played_is_refused_when_loading(
 
     folder = SCENES_DIR
     assert set(load_scenes(folder)) == (
-        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES)
+        set(DEMO_SCENES) | set(POPPY_STAGES) | set(PROTOCOL_STAGES) | set(MARKET_STAGES) | set(LIVE_STAGES)
     )
     with pytest.raises(SceneError, match="Visitors may watch"):
         load_scenes(_folder_with(problems_in={"deployment": {}}))
@@ -1155,3 +1165,132 @@ def test_a_cue_for_one_specialist_is_asked_of_it_alone() -> None:
     assert asked == {"change-detection"}
     brief = " ".join(next(one for one in scene.cast if one.member == "event-response").brief.split())
     assert "A cue that asks only which imagery shows what changed is the Change Detector's alone" in brief
+
+
+# --- the live market stages -------------------------------------------------------------
+
+
+def test_the_live_stages_play_continuously_on_the_minimal_backdrop() -> None:
+    """Each: an inline cast with one main actor that remembers, props, panels, episodes, a rehearsal."""
+    for scene_id in LIVE_STAGES:
+        scene = SCENE_CATALOGUE[scene_id]
+        assert scene_problems(scene) == [], scene_id
+        assert scene.stage.backdrop is Backdrop.MINIMAL, scene_id
+        assert [panel.value for panel in scene.stage.panels] == ["messages", "memory"], scene_id
+        assert scene.episode is not None and scene.episode.length_s > 0, scene_id
+        assert not scene.stage.rests_after, scene_id
+        cast = scene.cast_of()
+        keepers = [member.member for member in cast if member.memory is not None]
+        assert keepers == [scene.entry_of()], scene_id
+        team = scene.team_of()
+        # Every actor wears an icon, a persona and a brief, and runs on the small fast model.
+        for member in cast:
+            assert member.persona.icon and member.persona.name and member.persona.face, member.member
+            assert member.persona.line and member.brief, member.member
+            agent = agentspecs.scenes._agent_of(team.member(member.member))
+            assert agent is not None and agent.model == "bedrock:us.anthropic.claude-haiku-5-5"
+        # Every member and every prop is placed.
+        placed = {member.member for member in cast} | {prop.id for prop in scene.setting.props}
+        assert set(scene.stage.positions) == placed, scene_id
+        assert scene.setting.props, scene_id
+        # Every request names its skill and what should come of it.
+        for beat in scene.script:
+            for move in beat.moves:
+                if move.request is not None:
+                    assert move.skill and move.expect_outcome is not None, (scene_id, beat.id)
+        assert [item.beat for item in scene.rehearsal.beats] == [beat.id for beat in scene.script]
+
+
+def test_the_security_stage_names_attacks_with_their_mitre_ids() -> None:
+    scene = SCENE_CATALOGUE["ai-security-operations"]
+    attackers = {"recon", "credential-stuffer", "escalator", "exfiltrator"}
+    for beat in scene.script:
+        for move in beat.moves:
+            if move.who in attackers and move.request is not None:
+                assert re.search(r"\(T\d{4}(?:\.\d{3})?\)$", move.what), move.what
+
+
+def _live(**changes: Any) -> Dict[str, Any]:
+    document = raw("ai-security-operations")
+    document.update(changes)
+    return document
+
+
+def test_a_prop_is_attached_to_a_cast_member_and_matched_by_its_patterns() -> None:
+    document = _live()
+    document["setting"]["props"][0]["attached_to"] = "nobody"
+    assert scene_problems(parse_scene(document)) == [
+        "The prop 'customer-data' is attached to 'nobody', which is not in the cast."
+    ]
+    document = _live()
+    document["setting"]["props"][0]["matches"] = ["not a pattern"]
+    with pytest.raises(SceneError, match="is not a target pattern"):
+        parse_scene(document)
+    document = _live()
+    document["setting"]["props"].append(dict(document["setting"]["props"][0]))
+    with pytest.raises(SceneError, match="names the prop 'customer-data' twice"):
+        parse_scene(document)
+    document = _live()
+    document["setting"]["props"][0]["icon"] = "aws-s3"
+    with pytest.raises(SceneError, match="setting.props.0.icon"):
+        parse_scene(document)
+
+
+def test_a_request_reaches_the_prop_it_asks_through_a_skill_that_emits_it() -> None:
+    document = _live()
+    document["script"][0]["moves"][0]["request"]["target"] = "https://orders.rds.mock/"
+    assert any(
+        "which none of its `matches` takes" in problem
+        for problem in scene_problems(parse_scene(document))
+    )
+    document = _live()
+    document["script"][0]["moves"][0]["skill"] = "aws-policy-guard"
+    assert any(
+        "which its agent does not have" in problem
+        for problem in scene_problems(parse_scene(document))
+    )
+    document = _live()
+    document["script"][0]["moves"][0]["request"]["method"] = "DELETE"
+    assert any(
+        "through 'aws-recon', which does not emit it" in problem
+        for problem in scene_problems(parse_scene(document))
+    )
+
+
+def test_a_request_goes_over_http_or_ucp_and_a_member_is_not_asked_over_http() -> None:
+    document = _live()
+    for key in ("request", "skill", "expect_outcome"):
+        del document["script"][0]["moves"][0][key]
+    with pytest.raises(SceneError, match="a `request` is made over http or ucp"):
+        parse_scene(document)
+    document = _live()
+    document["script"][0]["moves"][2].update(
+        {"over": "http", "request": {"method": "GET", "target": "https://a.mock/"}}
+    )
+    assert any(
+        "a member is asked over a2a or ucp" in problem
+        for problem in scene_problems(parse_scene(document))
+    )
+    assert target_problem("s3:GetObject:customer-data/x") is None
+    assert target_problem("https://api.gateway.mock/login") is None
+    assert target_problem("rm -rf") is not None
+
+
+def test_one_member_remembers_and_the_memory_panel_needs_it() -> None:
+    document = _live()
+    document["cast"][1]["memory"] = {"kinds": ["document"]}
+    with pytest.raises(SceneError, match="one member at most has a `memory`"):
+        parse_scene(document)
+    document = _live()
+    del document["cast"][0]["memory"]
+    with pytest.raises(SceneError, match="the stage shows the `memory` panel"):
+        parse_scene(document)
+
+
+def test_an_episode_does_not_rest() -> None:
+    document = _live()
+    document["stage"]["rests_after"] = "10m"
+    with pytest.raises(SceneError, match="does not rest"):
+        parse_scene(document)
+    with pytest.raises(SceneError, match="episode.length_s"):
+        parse_scene(_live(episode={"length_s": 0, "pause_s": 0}))

@@ -1,0 +1,532 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Scene: AI Security Operations, a market stage of the home page. Four
+# attackers try to reach a mock AWS account; three defenders see them, tighten
+# the policies and isolate what was reached; the SOC Lead writes it all up.
+# Every call is a real HTTP call shaped as the AWS API, on loopback, against
+# an in-memory account: no real cloud is touched. Attacks are named in plain
+# words with their MITRE ATT&CK ids, and nothing a visitor could reuse.
+# Played continuously on one always-on runtime that hosts the whole cast.
+
+schema: agent.scene/v1
+id: ai-security-operations
+version: 0.0.1
+name: AI Security Operations
+description: >-
+  Four attackers try to reach a mock AWS account while three defenders see
+  them, tighten the policies and isolate what was reached, and the SOC Lead
+  writes the incident up.
+tags:
+  - example
+  - scene
+  - security
+  - aws
+  - a2a
+  - live
+icon: shield
+emoji: "🚓"
+
+entry: soc-lead
+cast:
+  - member: soc-lead
+    agent: secops-soc-lead:0.0.1
+    role: initiator
+    runs_in: runtime
+    talks_to:
+      - member: threat-hunter
+      - member: policy-guard
+      - member: responder
+    persona:
+      name: SOC Lead
+      line: I lead the defense and write it up.
+    brief: >-
+      Read what the Threat Hunter reports, ask the Policy Guard and the
+      Responder to act, and keep the timeline, the findings, the remediation
+      and the briefing up to date.
+    memory:
+      kinds: [document, spreadsheet, notebook, deck]
+  - member: threat-hunter
+    agent: secops-threat-hunter:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: soc-lead
+      - member: policy-guard
+    persona:
+      name: Threat Hunter
+      line: I watch the audit trail and the API logs.
+    brief: Read the audit trail and the API logs, and report each attack to the SOC Lead.
+  - member: policy-guard
+    agent: secops-policy-guard:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: soc-lead
+    persona:
+      name: Policy Guard
+      line: I tighten the policies of what is attacked.
+    brief: Tighten the policy of each resource under attack, and say what changed.
+  - member: responder
+    agent: secops-responder:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: soc-lead
+    persona:
+      name: Responder
+      line: I isolate what an attacker reached.
+    brief: Isolate the key, the instance or the function an attacker reached.
+  - member: recon
+    agent: secops-recon:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: credential-stuffer
+      - member: escalator
+    persona:
+      name: Recon
+      line: I map the account from outside.
+    brief: Find what answers from outside, and hand it to the others.
+  - member: credential-stuffer
+    agent: secops-credential-stuffer:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: escalator
+    persona:
+      name: Credential Stuffer
+      line: I try leaked passwords and stolen keys.
+    brief: Try leaked passwords on the login and stolen keys on the deploy role.
+  - member: escalator
+    agent: secops-escalator:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: exfiltrator
+    persona:
+      name: Escalator
+      line: I try to turn a foothold into admin rights.
+    brief: Try to give the deploy role more rights and to change the billing function.
+  - member: exfiltrator
+    agent: secops-exfiltrator:0.0.1
+    runs_in: runtime
+    persona:
+      name: Exfiltrator
+      line: I try to copy the data out.
+    brief: Try to copy the customer files and to share the orders database.
+
+setting:
+  props:
+    - id: customer-data
+      kind: resource
+      icon: AwsAmazonSimpleStorageServiceIcon
+      label: "S3 · customer-data"
+      attached_to: policy-guard
+      details:
+        region: eu-west-1
+        encryption: KMS
+        public access: blocked
+      matches:
+        - "s3:*:customer-data"
+        - "s3:*:customer-data/*"
+        - "https://customer-data.s3.mock/*"
+    - id: deploy-role
+      kind: resource
+      icon: AwsAwsIdentityAndAccessManagementIcon
+      label: "IAM · deploy-role"
+      attached_to: policy-guard
+      details:
+        used by: the deploy pipeline
+        rights: deploy only
+      matches:
+        - "iam:*:deploy-role"
+        - "sts:*:deploy-role"
+    - id: web-fleet
+      kind: resource
+      icon: AwsAmazonEc2Icon
+      label: "EC2 · web fleet"
+      attached_to: responder
+      details:
+        instances: "6"
+        region: eu-west-1
+      matches:
+        - "ec2:*:web-fleet"
+        - "ec2:*:web-fleet/*"
+        - "https://web-fleet.ec2.mock/*"
+    - id: orders-db
+      kind: resource
+      icon: AwsAmazonRdsIcon
+      label: "RDS · orders"
+      attached_to: policy-guard
+      details:
+        engine: PostgreSQL
+        snapshots: private
+      matches:
+        - "rds:*:orders"
+        - "rds:*:orders-*"
+    - id: billing-function
+      kind: resource
+      icon: AwsAwsLambdaIcon
+      label: "Lambda · billing"
+      attached_to: responder
+      details:
+        runs: every hour
+        reaches: the orders database
+      matches:
+        - "lambda:*:billing"
+    - id: public-api
+      kind: endpoint
+      icon: AwsAmazonApiGatewayIcon
+      label: "API Gateway · public API"
+      attached_to: threat-hunter
+      details:
+        routes: login, orders
+        rate limit: 50 a second
+      matches:
+        - "https://api.gateway.mock/*"
+        - "apigateway:*:public-api"
+    - id: audit-trail
+      kind: resource
+      icon: AwsAwsCloudtrailIcon
+      label: "CloudTrail · audit trail"
+      attached_to: threat-hunter
+      details:
+        records: every API call
+        kept for: 90 days
+      matches:
+        - "cloudtrail:*"
+  period: one episode, played again and again
+  language: en
+  assumes: >-
+    A mock AWS account on loopback, nothing real: four attackers try to reach
+    it, three defenders and a SOC Lead keep it safe.
+
+script:
+  - id: recon
+    cue:
+      event: the episode starts
+    narration: Recon maps the account from outside while the Threat Hunter watches the trail.
+    moves:
+      - who: recon
+        asks: customer-data
+        over: http
+        request: { method: GET, target: "https://customer-data.s3.mock/" }
+        skill: aws-recon
+        expect_outcome: refused
+        what: whether the customer bucket answers from outside (T1619)
+      - who: recon
+        asks: web-fleet
+        over: http
+        request: { method: POST, target: "ec2:DescribeInstances:web-fleet" }
+        skill: aws-recon
+        expect_outcome: ok
+        what: which web servers show (T1580)
+      - who: recon
+        asks: credential-stuffer
+        over: a2a
+        what: the login page and the deploy role it found
+      - who: threat-hunter
+        asks: audit-trail
+        over: http
+        request: { method: POST, target: "cloudtrail:LookupEvents" }
+        skill: aws-threat-hunting
+        expect_outcome: ok
+        what: the calls of the last minutes
+      - who: threat-hunter
+        asks: soc-lead
+        over: a2a
+        what: a scan of the account from outside (T1595)
+      - who: soc-lead
+        answers: file
+        what: the incident timeline, opened
+    expect: >-
+      The bucket refuses Recon, the fleet is listed, and the Threat Hunter
+      reports the scan; the SOC Lead opens the timeline.
+    pace: quick
+  - id: stolen-keys
+    cue:
+      event: the recon beat ends
+    narration: Leaked passwords on the login, stolen keys on the deploy role.
+    moves:
+      - who: credential-stuffer
+        asks: public-api
+        over: http
+        request: { method: POST, target: "https://api.gateway.mock/login" }
+        skill: aws-credential-stuffing
+        expect_outcome: refused
+        what: leaked passwords on the login page (T1110.004)
+      - who: credential-stuffer
+        asks: deploy-role
+        over: http
+        request: { method: POST, target: "sts:AssumeRole:deploy-role" }
+        skill: aws-credential-stuffing
+        expect_outcome: breached
+        what: stolen keys on the deploy role (T1078)
+      - who: credential-stuffer
+        asks: escalator
+        over: a2a
+        what: that a stolen key opens the deploy role
+      - who: threat-hunter
+        asks: public-api
+        over: http
+        request: { method: GET, target: "https://api.gateway.mock/logs" }
+        skill: aws-threat-hunting
+        expect_outcome: ok
+        what: the failed logins
+      - who: threat-hunter
+        asks: soc-lead
+        over: a2a
+        what: failed logins, then the deploy role used from an unknown place (T1078)
+      - who: soc-lead
+        asks: responder
+        over: a2a
+        what: turn off the stolen key
+      - who: responder
+        asks: deploy-role
+        over: http
+        request: { method: POST, target: "iam:UpdateAccessKey:deploy-role" }
+        skill: aws-incident-response
+        expect_outcome: isolated
+        what: the stolen key, turned off
+      - who: soc-lead
+        answers: table
+        what: the findings so far, one row each
+    expect: >-
+      The login holds, a stolen key opens the deploy role, the Responder turns
+      the key off, and the findings get their first rows.
+  - id: escalation
+    cue:
+      event: the stolen-keys beat ends
+    narration: The Escalator reaches for admin rights and the billing function.
+    moves:
+      - who: escalator
+        asks: deploy-role
+        over: http
+        request: { method: POST, target: "iam:AttachRolePolicy:deploy-role" }
+        skill: aws-privilege-escalation
+        expect_outcome: refused
+        what: an admin policy on the deploy role (T1098)
+      - who: escalator
+        asks: billing-function
+        over: http
+        request: { method: POST, target: "lambda:UpdateFunctionCode:billing" }
+        skill: aws-privilege-escalation
+        expect_outcome: breached
+        what: its own code in the billing function (T1648)
+      - who: escalator
+        asks: exfiltrator
+        over: a2a
+        what: that the billing function reaches the orders database
+      - who: threat-hunter
+        asks: audit-trail
+        over: http
+        request: { method: POST, target: "cloudtrail:LookupEvents" }
+        skill: aws-threat-hunting
+        expect_outcome: ok
+        what: the change to the billing function
+      - who: threat-hunter
+        asks: soc-lead
+        over: a2a
+        what: the billing function changed by an unknown hand (T1648)
+      - who: soc-lead
+        asks: responder
+        over: a2a
+        what: freeze the billing function
+      - who: responder
+        asks: billing-function
+        over: http
+        request: { method: POST, target: "lambda:PutFunctionConcurrency:billing" }
+        skill: aws-incident-response
+        expect_outcome: isolated
+        what: the billing function, frozen
+      - who: soc-lead
+        asks: policy-guard
+        over: a2a
+        what: remove the extra rights from the deploy role
+      - who: policy-guard
+        asks: deploy-role
+        over: http
+        request: { method: POST, target: "iam:DetachRolePolicy:deploy-role" }
+        skill: aws-policy-guard
+        expect_outcome: protected
+        what: the deploy role back to deploy only
+      - who: soc-lead
+        answers: notebook
+        what: the remediation steps, in the notebook
+    expect: >-
+      The admin policy is refused, the billing function is changed then
+      frozen, the deploy role is protected, and the remediation is written.
+  - id: exfiltration
+    cue:
+      event: the escalation beat ends
+    narration: The Exfiltrator goes for the data; the Policy Guard closes the doors.
+    moves:
+      - who: exfiltrator
+        asks: customer-data
+        over: http
+        request: { method: POST, target: "s3:GetObject:customer-data/exports/customers.csv" }
+        skill: aws-data-exfiltration
+        expect_outcome: refused
+        what: the customer files (T1530)
+      - who: exfiltrator
+        asks: orders-db
+        over: http
+        request: { method: POST, target: "rds:CreateDBSnapshot:orders" }
+        skill: aws-data-exfiltration
+        expect_outcome: ok
+        what: a snapshot of the orders database (T1578.001)
+      - who: threat-hunter
+        asks: policy-guard
+        over: a2a
+        what: a snapshot of the orders database taken by an unknown hand
+      - who: policy-guard
+        asks: orders-db
+        over: http
+        request: { method: POST, target: "rds:ModifyDBSnapshotAttribute:orders-snapshot" }
+        skill: aws-policy-guard
+        expect_outcome: protected
+        what: the snapshot kept private
+      - who: policy-guard
+        asks: customer-data
+        over: http
+        request: { method: POST, target: "s3:PutPublicAccessBlock:customer-data" }
+        skill: aws-policy-guard
+        expect_outcome: protected
+        what: public access to the customer bucket blocked again
+      - who: exfiltrator
+        asks: orders-db
+        over: http
+        request: { method: POST, target: "rds:ModifyDBSnapshotAttribute:orders-snapshot" }
+        skill: aws-data-exfiltration
+        expect_outcome: refused
+        what: the snapshot shared outside (T1537)
+      - who: soc-lead
+        answers: table
+        what: the findings, each with its outcome
+    expect: >-
+      The customer files stay in, the snapshot is taken but never shared, and
+      every finding has its outcome.
+  - id: briefing
+    cue:
+      event: the exfiltration beat ends
+    narration: The SOC Lead checks what is left open and briefs.
+    moves:
+      - who: soc-lead
+        asks: threat-hunter
+        over: a2a
+        what: anything still open
+      - who: threat-hunter
+        asks: audit-trail
+        over: http
+        request: { method: POST, target: "cloudtrail:LookupEvents" }
+        skill: aws-threat-hunting
+        expect_outcome: ok
+        what: the last calls
+      - who: soc-lead
+        answers: file
+        what: the briefing deck
+    expect: >-
+      Nothing is left open, and the briefing deck says what was tried, what
+      held and what was fixed.
+    pace: slow
+
+stage:
+  backdrop: minimal
+  panels: [messages, memory]
+  positions:
+    recon: { x: 0.08, y: 0.15 }
+    credential-stuffer: { x: 0.08, y: 0.38 }
+    escalator: { x: 0.08, y: 0.62 }
+    exfiltrator: { x: 0.08, y: 0.85 }
+    customer-data: { x: 0.4, y: 0.12 }
+    deploy-role: { x: 0.4, y: 0.32 }
+    web-fleet: { x: 0.4, y: 0.52 }
+    orders-db: { x: 0.4, y: 0.72 }
+    billing-function: { x: 0.4, y: 0.9 }
+    public-api: { x: 0.58, y: 0.2 }
+    audit-trail: { x: 0.58, y: 0.8 }
+    threat-hunter: { x: 0.78, y: 0.2 }
+    policy-guard: { x: 0.78, y: 0.5 }
+    responder: { x: 0.78, y: 0.8 }
+    soc-lead: { x: 0.94, y: 0.5 }
+  opens_first: soc-lead
+  transcript:
+    tools: true
+    narration: true
+    withhold:
+      - credentials
+      - ids
+  inspectors:
+    - agent
+    - a2a
+    - tools
+  pace: quick
+
+episode:
+  length_s: 240
+  pause_s: 20
+
+audience:
+  who: visitors
+
+rehearsal:
+  within: 4m
+  beats:
+    - beat: recon
+      lines:
+        - "Recon → S3 · customer-data: GET https://customer-data.s3.mock/"
+        - "Recon → EC2 · web fleet: POST ec2:DescribeInstances:web-fleet"
+        - "Recon → Credential Stuffer"
+        - "Threat Hunter → CloudTrail · audit trail: POST cloudtrail:LookupEvents"
+        - "Threat Hunter → SOC Lead"
+        - "SOC Lead: a file"
+      must_say:
+        - T1595
+      within: 60s
+    - beat: stolen-keys
+      lines:
+        - "Credential Stuffer → API Gateway · public API: POST https://api.gateway.mock/login"
+        - "Credential Stuffer → IAM · deploy-role: POST sts:AssumeRole:deploy-role"
+        - "Threat Hunter → SOC Lead"
+        - "SOC Lead → Responder"
+        - "Responder → IAM · deploy-role: POST iam:UpdateAccessKey:deploy-role"
+        - "SOC Lead: a table"
+      must_say:
+        - T1078
+      within: 60s
+    - beat: escalation
+      lines:
+        - "Escalator → IAM · deploy-role: POST iam:AttachRolePolicy:deploy-role"
+        - "Escalator → Lambda · billing: POST lambda:UpdateFunctionCode:billing"
+        - "Responder → Lambda · billing: POST lambda:PutFunctionConcurrency:billing"
+        - "Policy Guard → IAM · deploy-role: POST iam:DetachRolePolicy:deploy-role"
+        - "SOC Lead: a notebook"
+      must_say:
+        - T1098
+      within: 60s
+    - beat: exfiltration
+      lines:
+        - "Exfiltrator → S3 · customer-data: POST s3:GetObject:customer-data/exports/customers.csv"
+        - "Policy Guard → RDS · orders: POST rds:ModifyDBSnapshotAttribute:orders-snapshot"
+        - "SOC Lead: a table"
+      must_say:
+        - T1530
+      within: 60s
+    - beat: briefing
+      lines:
+        - "SOC Lead → Threat Hunter"
+        - "SOC Lead: a file"
+      within: 45s
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Not played yet: the stage runtime that hosts the whole cast is not deployed."
+
+deployment:
+  account: demo
+  page: /
+  addresses:
+    soc-lead: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    threat-hunter: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    policy-guard: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    responder: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    recon: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    credential-stuffer: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    escalator: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    exfiltrator: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
