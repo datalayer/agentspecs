@@ -118,6 +118,7 @@ cast:
   persona:
     name: Accountant
     line: I book every purchase and keep the books in balance.
+    group: Accountant
   brief: Book each purchase and payment in the ledger, and keep the invoices, the
     journal entries, the VAT summary and the P&L up to date.
   memory:
@@ -136,6 +137,7 @@ cast:
   persona:
     name: Controller
     line: I set the spend limits and approve what fits.
+    group: Finance
   brief: Approve a purchase within its team's limit, refuse one above it, and ask
     Treasury to pay.
 - member: treasury
@@ -146,6 +148,7 @@ cast:
   persona:
     name: Treasury
     line: I pay what the Controller approved.
+    group: Finance
   brief: Pay each approved purchase from the bank account, and tell the Accountant.
 - member: procurement
   agent: acctops-procurement:0.0.1
@@ -158,6 +161,7 @@ cast:
   persona:
     name: Procurement
     line: I buy what the team needs at the best offer.
+    group: Buyers
   brief: Compare the offers, ask for approval above the limit, buy, and tell the Accountant.
 - member: marketing
   agent: acctops-marketing:0.0.1
@@ -169,6 +173,7 @@ cast:
   persona:
     name: Marketing
     line: I buy for the next customer event.
+    group: Buyers
   brief: Buy for the event, ask for approval above the limit, and tell the Accountant.
 - member: cloud-credits-vendor
   agent: acctops-cloud-credits-vendor:0.0.1
@@ -176,6 +181,7 @@ cast:
   persona:
     name: Cloud Credits Vendor
     line: I sell cloud credits over UCP.
+    group: Sellers
   brief: Answer from your catalogue and your offers, and confirm each checkout.
 - member: office-supplies-vendor
   agent: acctops-office-supplies-vendor:0.0.1
@@ -183,6 +189,7 @@ cast:
   persona:
     name: Office Supplies Vendor
     line: I sell office supplies over UCP.
+    group: Sellers
   brief: Answer from your catalogue and your offers, and confirm each checkout.
 - member: coffee-roaster
   agent: acctops-coffee-roaster:0.0.1
@@ -190,6 +197,7 @@ cast:
   persona:
     name: Coffee Roaster
     line: I roast and sell coffee over UCP.
+    group: Sellers
   brief: Answer from your catalogue and your offers, and confirm each checkout.
 ```
 
@@ -936,6 +944,7 @@ How a member appears to the audience, in this scene.
 | `face` | text | One emoji; its agent's when unsaid | empty |
 | `line` | text | One line of *who I am here* | empty |
 | `icon` | text | Its icon, an `@datalayer/icons-react` name (`ShieldIcon`); its agent's avatar when unsaid | empty |
+| `group` | text | The role it plays with others, as the stage labels its column: *Attackers*, *Sellers* | empty |
 
 ### SceneProp
 

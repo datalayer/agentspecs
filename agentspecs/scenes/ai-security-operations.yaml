@@ -40,6 +40,7 @@ cast:
     persona:
       name: SOC Lead
       line: I lead the defense and write it up.
+      group: SOC Lead
     brief: >-
       Read what the Threat Hunter reports, ask the Policy Guard and the
       Responder to act, and keep the timeline, the findings, the remediation
@@ -55,6 +56,7 @@ cast:
     persona:
       name: Threat Hunter
       line: I watch the audit trail and the API logs.
+      group: Defenders
     brief: Read the audit trail and the API logs, and report each attack to the SOC Lead.
   - member: policy-guard
     agent: secops-policy-guard:0.0.1
@@ -64,6 +66,7 @@ cast:
     persona:
       name: Policy Guard
       line: I tighten the policies of what is attacked.
+      group: Defenders
     brief: Tighten the policy of each resource under attack, and say what changed.
   - member: responder
     agent: secops-responder:0.0.1
@@ -73,6 +76,7 @@ cast:
     persona:
       name: Responder
       line: I isolate what an attacker reached.
+      group: Defenders
     brief: Isolate the key, the instance or the function an attacker reached.
   - member: recon
     agent: secops-recon:0.0.1
@@ -83,6 +87,7 @@ cast:
     persona:
       name: Recon
       line: I map the account from outside.
+      group: Attackers
     brief: Find what answers from outside, and hand it to the others.
   - member: credential-stuffer
     agent: secops-credential-stuffer:0.0.1
@@ -92,6 +97,7 @@ cast:
     persona:
       name: Credential Stuffer
       line: I try leaked passwords and stolen keys.
+      group: Attackers
     brief: Try leaked passwords on the login and stolen keys on the deploy role.
   - member: escalator
     agent: secops-escalator:0.0.1
@@ -101,6 +107,7 @@ cast:
     persona:
       name: Escalator
       line: I try to turn a foothold into admin rights.
+      group: Attackers
     brief: Try to give the deploy role more rights and to change the billing function.
   - member: exfiltrator
     agent: secops-exfiltrator:0.0.1
@@ -108,6 +115,7 @@ cast:
     persona:
       name: Exfiltrator
       line: I try to copy the data out.
+      group: Attackers
     brief: Try to copy the customer files and to share the orders database.
 
 setting:

@@ -19,6 +19,8 @@ skills:
   - ucp-buying:0.0.1
 avatar: "@datalayer/icons-react:MegaphoneIcon"
 emoji: "📣"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: pink
 system_prompt_append: >-
   You are Marketing, a buyer on the accounting stage. You buy what the
   marketing team needs from the merchants over the Universal Commerce

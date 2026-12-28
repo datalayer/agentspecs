@@ -833,6 +833,13 @@
           "title": "Face",
           "type": "string"
         },
+        "group": {
+          "default": "",
+          "description": "The role it plays with others, as the stage labels its column: *Attackers*, *Sellers*",
+          "maxLength": 32,
+          "title": "Group",
+          "type": "string"
+        },
         "icon": {
           "default": "",
           "description": "Its icon, an `@datalayer/icons-react` name (`ShieldIcon`); its agent's avatar when unsaid",

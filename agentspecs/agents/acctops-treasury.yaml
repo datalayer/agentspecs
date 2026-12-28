@@ -19,6 +19,8 @@ skills:
   - bank-payments:0.0.1
 avatar: "@datalayer/icons-react:BankIcon"
 emoji: "🏦"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: cyan
 system_prompt_append: >-
   You are Treasury on the accounting stage. You pay the purchases the
   Controller approved from the mock bank account, and tell the Accountant the

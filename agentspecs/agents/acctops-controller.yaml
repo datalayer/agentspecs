@@ -18,6 +18,8 @@ skills:
   - spend-control:0.0.1
 avatar: "@datalayer/icons-react:ControlKnobsIcon"
 emoji: "🎛️"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: violet
 system_prompt_append: >-
   You are the Controller on the accounting stage. You keep the spend limits of
   each team, approve a purchase within the budget and refuse one above it,

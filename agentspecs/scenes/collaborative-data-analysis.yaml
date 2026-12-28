@@ -39,6 +39,7 @@ cast:
     persona:
       name: Analyst
       line: I listen, read the data and write it up.
+      group: Analyst
     brief: >-
       Read what each one says and the data they produce, and keep the analysis
       notebook, the dataset, who argued what and the recommendation up to
@@ -56,6 +57,7 @@ cast:
     persona:
       name: Product Manager
       line: I want a decision that customers feel.
+      group: Team
     brief: Ask why activation dropped, and push the team towards a decision.
   - member: field-researcher
     agent: dataops-field-researcher:0.0.1
@@ -66,6 +68,7 @@ cast:
     persona:
       name: Field Researcher
       line: I bring back what customers say.
+      group: Team
     brief: Collect survey answers and say what customers told you.
   - member: data-engineer
     agent: dataops-data-engineer:0.0.1
@@ -76,6 +79,7 @@ cast:
     persona:
       name: Data Engineer
       line: I load the events and say what they hold.
+      group: Team
     brief: Load and clean the onboarding events, and say what is missing.
   - member: statistician
     agent: dataops-statistician:0.0.1
@@ -86,6 +90,7 @@ cast:
     persona:
       name: Statistician
       line: I say what holds, and how sure I am.
+      group: Team
     brief: Test whether the drop holds, and say how sure you are.
 
 setting:

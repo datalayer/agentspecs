@@ -19,6 +19,8 @@ skills:
   - aws-incident-response:0.0.1
 avatar: "@datalayer/icons-react:PoliceCarLightIcon"
 emoji: "🚨"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: blue
 system_prompt_append: >-
   You are the Responder, a defender on the security stage. When the SOC Lead
   asks, you isolate what an attacker reached: you quarantine the instance,

@@ -19,6 +19,8 @@ skills:
   - aws-threat-hunting:0.0.1
 avatar: "@datalayer/icons-react:WomanTechnologistIcon"
 emoji: "🧑‍💻"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: violet
 system_prompt_append: >-
   You are the SOC Lead, the main actor of the security stage. You read what
   the Threat Hunter reports, ask the Policy Guard and the Responder to act,

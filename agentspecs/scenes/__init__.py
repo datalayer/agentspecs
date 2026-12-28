@@ -174,6 +174,11 @@ class ScenePersona(_Strict):
         pattern=rf"^(?:{ICON_NAME})?$",
         description="Its icon, an `@datalayer/icons-react` name (`ShieldIcon`); its agent's avatar when unsaid",
     )
+    group: str = Field(
+        default="",
+        max_length=32,
+        description="The role it plays with others, as the stage labels its column: *Attackers*, *Sellers*",
+    )
 
     @field_validator("face")
     @classmethod
@@ -1196,12 +1201,25 @@ class SceneSpec(_Strict):
                         face=persona.face or (agent.emoji if agent else ""),
                         line=persona.line,
                         icon=persona.icon or (_icon_of(agent.avatar) if agent else ""),
+                        group=persona.group,
                     ),
                     brief=(said.brief if said else "") or member.goal,
                     memory=said.memory if said else None,
                 )
             )
         return resolved
+
+    def colors_of(self) -> Dict[str, str]:
+        """Each member's colour, by id: its agent's `color` (a palette name or a hex), empty when it has none.
+
+        A scene says no colour of its own: a member wears its agent's, as the
+        team graph draws it.
+        """
+        return {
+            member.id: (agent.color if agent is not None else "")
+            for member in self.team_of().agents
+            for agent in (_agent_of(member),)
+        }
 
     def cues(self) -> List[str]:
         """What the audience may say, in the script's order: the entry's suggestions on the page."""

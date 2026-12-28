@@ -22,6 +22,7 @@ import yaml
 import agentspecs.scenes
 from agentspecs.actions import ActionClass
 from agentspecs.agents import AGENT_CATALOGUE
+from agentspecs.colors import COLOR_NAMES
 from agentspecs.emits import MoveProtocol, target_problem
 from agentspecs.scenes import (
     SCENE_CATALOGUE,
@@ -1294,3 +1295,16 @@ def test_an_episode_does_not_rest() -> None:
         parse_scene(document)
     with pytest.raises(SceneError, match="episode.length_s"):
         parse_scene(_live(episode={"length_s": 0, "pause_s": 0}))
+
+
+def test_each_live_actor_says_its_group_and_wears_its_agents_colour() -> None:
+    for scene_id in LIVE_STAGES:
+        scene = SCENE_CATALOGUE[scene_id]
+        assert all(member.persona.group for member in scene.cast_of()), scene_id
+        colors = scene.colors_of()
+        assert set(colors) == {member.member for member in scene.cast}, scene_id
+        assert all(color in COLOR_NAMES for color in colors.values()), scene_id
+    document = _live()
+    document["cast"][0]["persona"]["group"] = "x" * 33
+    with pytest.raises(SceneError, match="persona.group"):
+        parse_scene(document)

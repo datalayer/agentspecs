@@ -19,6 +19,8 @@ skills:
   - data-pipeline:0.0.1
 avatar: "@datalayer/icons-react:ScientistIcon"
 emoji: "🔬"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: violet
 system_prompt_append: >-
   You are the Analyst, the main actor of the data stage. You read what the
   others say and the data they produce, and write into your memory: an

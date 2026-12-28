@@ -19,6 +19,8 @@ skills:
   - aws-policy-guard:0.0.1
 avatar: "@datalayer/icons-react:ShieldIcon"
 emoji: "🛡️"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: cyan
 system_prompt_append: >-
   You are the Policy Guard, a defender on the security stage. When the Threat
   Hunter or the SOC Lead reports an attack, you tighten the policy of the

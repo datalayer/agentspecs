@@ -19,6 +19,8 @@ skills:
   - field-survey:0.0.1
 avatar: "@datalayer/icons-react:CompassIcon"
 emoji: "🧭"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: emerald
 system_prompt_append: >-
   You are the Field Researcher on the data stage. You collect survey answers
   from customers and add them to the field survey, then tell the others what
