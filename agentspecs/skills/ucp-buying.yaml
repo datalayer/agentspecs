@@ -7,7 +7,7 @@
 id: ucp-buying
 version: 0.0.1
 name: Shopping over UCP
-description: "Searches mock merchants' catalogues over UCP, opens a checkout and completes it, no real money."
+description: "Searches mock merchants' catalogues over UCP (POST /catalog/search), opens a checkout and completes it, no real money."
 
 module: agent_runtimes.agent.scenes.live.worlds.ucp
 
@@ -17,14 +17,14 @@ enabled: true
 
 emits:
   - over: ucp
-    method: GET
-    target_pattern: "https://*.ucp.mock/catalog*"
+    method: POST
+    target_pattern: "https://*.ucp.mock/catalog/search"
   - over: ucp
     method: POST
     target_pattern: "https://*.ucp.mock/checkout-sessions"
   - over: ucp
     method: POST
-    target_pattern: "https://*.ucp.mock/checkout-sessions/*/complete"
+    target_pattern: "https://*.ucp.mock/checkout-sessions/chk_*/complete"
 
 tags:
   - stage

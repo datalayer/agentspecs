@@ -288,8 +288,8 @@ script:
     asks: cloud-credits-vendor
     over: ucp
     request:
-      method: GET
-      target: https://cloud-credits.ucp.mock/catalog?q=credits
+      method: POST
+      target: https://cloud-credits.ucp.mock/catalog/search
     skill: ucp-buying
     expect_outcome: ok
     what: the cloud credits on offer
@@ -297,8 +297,8 @@ script:
     asks: office-supplies-vendor
     over: ucp
     request:
-      method: GET
-      target: https://office-supplies.ucp.mock/catalog?q=paper
+      method: POST
+      target: https://office-supplies.ucp.mock/catalog/search
     skill: ucp-buying
     expect_outcome: ok
     what: printer paper
@@ -306,8 +306,8 @@ script:
     asks: coffee-roaster
     over: ucp
     request:
-      method: GET
-      target: https://coffee-roaster.ucp.mock/catalog?q=event
+      method: POST
+      target: https://coffee-roaster.ucp.mock/catalog/search
     skill: ucp-buying
     expect_outcome: ok
     what: coffee for the customer event
@@ -380,7 +380,7 @@ script:
     over: ucp
     request:
       method: POST
-      target: https://cloud-credits.ucp.mock/checkout-sessions/cs-1/complete
+      target: https://cloud-credits.ucp.mock/checkout-sessions/chk_*/complete
     skill: ucp-buying
     expect_outcome: ok
     what: the checkout completed
@@ -398,7 +398,7 @@ script:
     over: ucp
     request:
       method: POST
-      target: https://office-supplies.ucp.mock/checkout-sessions/cs-2/complete
+      target: https://office-supplies.ucp.mock/checkout-sessions/chk_*/complete
     skill: ucp-buying
     expect_outcome: ok
     what: the checkout completed
@@ -416,7 +416,7 @@ script:
     over: ucp
     request:
       method: POST
-      target: https://coffee-roaster.ucp.mock/checkout-sessions/cs-3/complete
+      target: https://coffee-roaster.ucp.mock/checkout-sessions/chk_*/complete
     skill: ucp-buying
     expect_outcome: ok
     what: the checkout completed
@@ -580,9 +580,9 @@ rehearsal:
   beats:
   - beat: shopping
     lines:
-    - 'Procurement → Cloud Credits Vendor: GET https://cloud-credits.ucp.mock/catalog?q=credits'
-    - 'Procurement → Office Supplies Vendor: GET https://office-supplies.ucp.mock/catalog?q=paper'
-    - 'Marketing → Coffee Roaster: GET https://coffee-roaster.ucp.mock/catalog?q=event'
+    - 'Procurement → Cloud Credits Vendor: POST https://cloud-credits.ucp.mock/catalog/search'
+    - 'Procurement → Office Supplies Vendor: POST https://office-supplies.ucp.mock/catalog/search'
+    - 'Marketing → Coffee Roaster: POST https://coffee-roaster.ucp.mock/catalog/search'
     - 'Accountant: a table'
     must_say:
     - credits
