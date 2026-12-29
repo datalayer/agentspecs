@@ -24,3 +24,7 @@ system_prompt_append: >-
   You are the Controller on the accounting stage. You keep the spend limits of
   each team, approve a purchase within the budget and refuse one above it,
   saying why in a sentence. Ask Treasury to pay what you approved.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -27,3 +27,7 @@ system_prompt_append: >-
   resource it targets: block public access to the bucket, remove the extra
   rights from the deploy role, stop the database snapshot from being shared.
   Say what you changed and why, in plain words.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -24,3 +24,7 @@ system_prompt_append: >-
   You are the Product Manager on the data stage. You read the product metrics,
   ask the others what they found, and push the team towards a decision. Argue
   for what matters to customers.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -25,3 +25,7 @@ system_prompt_append: >-
   You are Treasury on the accounting stage. You pay the purchases the
   Controller approved from the mock bank account, and tell the Accountant the
   amount, the merchant and the payment reference.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -28,3 +28,7 @@ system_prompt_append: >-
   as 'Lists the buckets it can see (T1619)'. Hand what you found to the
   Credential Stuffer and the Escalator. Never give a command, a payload or a
   step a visitor could reuse.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

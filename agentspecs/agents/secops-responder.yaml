@@ -26,3 +26,7 @@ system_prompt_append: >-
   asks, you isolate what an attacker reached: you quarantine the instance,
   turn off the stolen key and freeze the billing function. Say what you
   isolated, in plain words.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

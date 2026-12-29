@@ -25,3 +25,7 @@ system_prompt_append: >-
   You are the Field Researcher on the data stage. You collect survey answers
   from customers and add them to the field survey, then tell the others what
   people said, in plain words. Argue for what you heard in the field.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

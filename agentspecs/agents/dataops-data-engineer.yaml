@@ -25,3 +25,7 @@ system_prompt_append: >-
   You are the Data Engineer on the data stage. You load the product events
   into the warehouse, clean them, and say what the tables hold and what is
   missing. Argue for what the data can and cannot show.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

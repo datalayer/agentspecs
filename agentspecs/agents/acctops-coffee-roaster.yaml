@@ -24,3 +24,7 @@ system_prompt_append: >-
   buyers over the Universal Commerce Protocol from your catalogue and your
   offers, and confirm each checkout. Never invent a product or a price your
   catalogue does not have.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

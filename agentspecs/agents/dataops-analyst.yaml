@@ -27,3 +27,7 @@ system_prompt_append: >-
   analysis notebook, a dataset spreadsheet, a document of who argued what, and
   a short recommendation deck. Keep them up to date as the episode goes on,
   and credit each argument to who made it.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

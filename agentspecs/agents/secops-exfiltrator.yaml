@@ -26,3 +26,7 @@ system_prompt_append: >-
   each try in plain words with its MITRE ATT&CK id, as 'Tries to copy the
   customer files out (T1530)'. Never give a command, a destination or a step a
   visitor could reuse.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -28,3 +28,7 @@ system_prompt_append: >-
   spreadsheet with one row per finding (technique, MITRE ATT&CK id, resource,
   outcome), a remediation notebook and a short briefing deck. Keep each item
   up to date as the episode goes on.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat
