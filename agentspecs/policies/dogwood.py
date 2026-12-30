@@ -54,6 +54,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any, Union
 
 #: AgentCore's quotas on temporal policies.
@@ -295,6 +296,11 @@ class DogwoodSet:
         """The policies with a temporal clause."""
         return [policy for policy in self.policies if policy.temporal]
 
+    @cached_property
+    def reach(self) -> int:
+        """How far back the set reads the session's history, in seconds: 0 for a set with no temporal clause."""
+        return max((reach_of(cond) for _, cond in self.slots()), default=0)
+
     def slots(self) -> list[tuple[str, Cond]]:
         """Each temporal clause's slot and its condition, in order."""
         found: list[tuple[str, Cond]] = []
@@ -316,6 +322,16 @@ def windows_of(cond: Any) -> list[Window]:
     """Every window in a condition."""
     own = [cond.window] if isinstance(cond, (Formerly, Previous, Since)) else []
     return own + [w for child in _children(cond) for w in windows_of(child)]
+
+
+def reach_of(cond: Any) -> int:
+    """How far back a condition reads, in seconds: its window and the furthest its parts read from there.
+
+    A window inside another starts where the outer one's witness is, so the
+    two add up.
+    """
+    own = cond.window.seconds if isinstance(cond, (Formerly, Previous, Since)) else 0
+    return own + max((reach_of(child) for child in _children(cond)), default=0)
 
 
 def _children(node: Any) -> list[Any]:
@@ -1009,6 +1025,7 @@ __all__ = [
     "parse_set",
     "parse_temporal",
     "quota_problems",
+    "reach_of",
     "validate",
     "windows_of",
 ]
