@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# The online shop's catalogue, a snapshot bundled with the online-shop application
-# (apps/online-shop/catalog.json): read in process, never from the network; it
+# The online shop's catalogue, a snapshot bundled with the online-shop-demo agent
+# (agents/online-shop-demo/catalog.json): read in process, never from the network; it
 # changes nothing anywhere (agent_runtimes.tools.online_shop).
 
 id: online-shop-place-test-order
@@ -13,7 +13,7 @@ description: >-
 tags:
   - shopping
   - demo
-  - online-shop
+  - online-shop-demo
 enabled: true
 action: read
 approval: auto

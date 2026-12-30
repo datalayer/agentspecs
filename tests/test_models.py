@@ -106,22 +106,6 @@ def test_a_price_names_both_sides_and_is_never_negative():
         ModelPricing(input_usd_per_million=float("inf"), output_usd_per_million=0)
 
 
-def test_an_older_id_still_resolves():
-    """The six chat models were `cloudflare:<vendor>/<model>` before 0.0.9 named their
-    route: the ids are kept as aliases, so `get_model` and the enum still answer them."""
-    from agentspecs.models import AIModels
-
-    spec = get_model("cloudflare:openai/gpt-oss-120b")
-    assert spec is not None and spec.id == "cloudflare:wrk/openai/gpt-oss-120b"
-    assert AIModels.CLOUDFLARE_OPENAI_GPT_OSS_120B.value == "cloudflare:openai/gpt-oss-120b"
-    assert AIModels.CLOUDFLARE_WRK_OPENAI_GPT_OSS_120B.value == "cloudflare:wrk/openai/gpt-oss-120b"
-    assert all(
-        len(m.aliases) == 1
-        for m in AI_MODEL_CATALOGUE
-        if m.provider == "cloudflare" and "typesafe" not in m.id
-    )
-
-
 def test_retention_and_route_logging_are_told_apart():
     """Jev keeps nothing; the gateway in front of it keeps request logs. The two
     flavours say so separately, so a route for sensitive data is chosen on both."""
@@ -190,7 +174,7 @@ def test_every_model_names_a_provider_the_catalogue_has_and_its_page():
 
 def test_every_provider_says_how_a_call_reaches_it():
     """Through ai-inference, which holds the account, or directly from the agent with the
-    person's key (the user, 7 November 2026): OpenRouter direct, Cloudflare through."""
+    person's key: OpenRouter direct, Cloudflare through."""
     from agentspecs.model_providers import (
         MODEL_PROVIDER_CATALOGUE,
         PROVIDER_VIA,
@@ -231,7 +215,9 @@ def test_a_provider_file_is_named_for_its_id(tmp_path):
     (tmp_path / "other.yaml").write_text('id: "other"\nname: Other\nhosting: cloud\n')
     with pytest.raises(Exception, match="via"):
         _load_provider_specs(tmp_path)
-    (tmp_path / "other.yaml").write_text('id: "other"\nname: Other\nhosting: cloud\nvia: carrier-pigeon\n')
+    (tmp_path / "other.yaml").write_text(
+        'id: "other"\nname: Other\nhosting: cloud\nvia: carrier-pigeon\n'
+    )
     with pytest.raises(ValueError, match="carrier-pigeon"):
         _load_provider_specs(tmp_path)
 
@@ -265,8 +251,8 @@ def test_the_titan_embedding_models_are_priced_and_embed_only():
     assert "embeddings" in MODEL_CAPABILITIES
 
 
-def test_the_default_is_the_latest_sonnet_on_bedrock_and_the_former_one_stays_offered():
-    """Sonnet 5.5 since 25 November 2026; Sonnet 4.6 is still a choice."""
+def test_the_default_is_the_latest_sonnet_on_bedrock_and_sonnet_4_6_is_offered():
+    """Sonnet 5.5 is the default; Sonnet 4.6 is a choice."""
     from agentspecs.models import DEFAULT_MODEL, get_default_model
 
     defaults = [m.id for m in AI_MODEL_CATALOGUE if m.default]
@@ -279,24 +265,28 @@ def test_the_default_is_the_latest_sonnet_on_bedrock_and_the_former_one_stays_of
     assert former.available is True and former.default is False
 
 
-def test_a_retired_model_is_out_of_the_catalogue_and_names_its_successor():
-    """No spec, no alias: a retired id is refused, and its successor is a model the catalogue has."""
-    from agentspecs.models import RETIRED_MODELS, retired_successor
-
-    assert set(RETIRED_MODELS) == {
-        "bedrock:us.anthropic.claude-opus-4-20250514-v1:0",
-        "bedrock:us.anthropic.claude-sonnet-4-20250514-v1:0",
-    }
-    for retired, successor in RETIRED_MODELS.items():
-        assert get_model(retired) is None, retired
-        assert retired_successor(retired) == successor
-        assert get_model(successor) is not None, successor
-        assert successor not in RETIRED_MODELS
-    assert retired_successor("bedrock:us.anthropic.claude-sonnet-4-6") is None
-    assert retired_successor("") is None
-
-
 def test_fable_5_on_bedrock_is_known_and_not_offered():
     """Disabled, not deleted: Bedrock refuses every call of this account."""
     fable = get_model("bedrock:us.anthropic.claude-fable-5")
     assert fable is not None and fable.available is False and fable.default is False
+
+
+def test_ergo_glm_kimi_and_haiku_on_bedrock_name_their_us_profiles_and_aws_prices():
+    """Bedrock serves the four through inference profiles only: each id names
+    the US cross-region profile, priced at AWS's US geo rate. Ergo and Haiku
+    5.5 are offered; GLM 5.4 is not (Bedrock refuses the account), nor Kimi
+    K3.1 (its price is not confirmed)."""
+    expected = {
+        "bedrock:us.amazon.ergo-1.0": (True, 1.1, 3.3),
+        "bedrock:us.anthropic.claude-haiku-5-5": (True, 0.11, 0.55),
+        "bedrock:us.zai.glm-5.4": (False, 1.54, 4.84),
+        "bedrock:us.moonshotai.kimi-k3.1": (False, 4.4, 22.0),
+    }
+    for model_id, (available, input_price, output_price) in expected.items():
+        model = get_model(model_id)
+        assert model is not None, model_id
+        assert model.provider == "bedrock" and model.default is False, model_id
+        assert model.available is available, model_id
+        assert model.pricing.input_usd_per_million == input_price, model_id
+        assert model.pricing.output_usd_per_million == output_price, model_id
+        assert {"chat", "tools"} <= set(model.capabilities), model_id

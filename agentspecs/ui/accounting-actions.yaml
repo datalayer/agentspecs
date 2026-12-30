@@ -1,0 +1,87 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# UI Specification: Accounting actions — the Reactor plugin `@datalayer/agent-plugin-accounting-actions`.
+#
+# Read from the plugin's registration in agent-runtimes (src/agents/plugins/accounting-actions):
+# its Slots, Contributions, Commands and Contribution Points are what the
+# reactor registers for it, held to it by agent-runtimes' ui-specs test.
+# Brought to the chat by the agent that names it under `ui`. The requests it
+# sends are for an agent with the invoice tools of the `odoo-accounting`
+# server and the `show-invoices` card.
+
+id: "accounting-actions"
+version: 0.0.1
+name: Accounting actions
+description: >-
+  Buttons for the accounting requests made every day (unpaid bills, overdue bills, drafts to approve, unpaid customer invoices, this month, the company): choices on the empty conversation, then one line over the composer. Each sends its request as your turn; the plugin calls no tool. In French and English.
+emoji: "🔘"
+octicon: checklist
+plugin: "@datalayer/agent-plugin-accounting-actions"
+folder: "accounting-actions"
+# Its implementation: `import { accountingActionsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/accounting-actions"`
+# is what makes the plugin, whose manifest says what this spec says.
+implementation:
+  package: "@datalayer/agent-runtimes"
+  module: "lib/agents/plugins/accounting-actions"
+  export: "accountingActionsPlugin"
+  kind: factory
+# Its Contributions: the Slots it fills, the Contribution Points it
+# contributes to, the Commands it adds (the composer's `/` commands by name).
+contributions:
+  slots: []
+  points:
+  - "agent.chat.suggestion"
+  - "agent.prompt.panel"
+  commands: []
+# The Contribution Points it offers to other plugins.
+contribution_points: []
+# Its settings: the JSON Schema of its configuration, its defaults the plugin's.
+settings:
+  type: object
+  properties:
+    language:
+      type: string
+      title: Language
+      description: The language of the buttons and of their requests, fr or en; empty, the language the chat speaks.
+      enum: ['', en, fr]
+      default: ''
+    actions:
+      type: array
+      title: Buttons
+      description: >-
+        The buttons, in order, in place of the plugin's own; empty, its own. One that names the id of one of its own (unpaid-bills, overdue-bills, drafts, unpaid-customer-invoices, this-month, company) changes only what it says; a new one has a label and a prompt.
+      default: []
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            title: Id
+            description: One of the plugin's own, to keep or change it, or a new one's.
+          label:
+            type: string
+            title: Label
+            description: Its words on the button.
+          description:
+            type: string
+            title: Description
+            description: What it shows, in a line, on the empty conversation.
+          prompt:
+            type: string
+            title: Request
+            description: What is sent as the person's turn; {today}, {month_start} and {month_end} are filled with their dates.
+          icon:
+            type: string
+            title: Icon
+            description: Its octicon.
+            enum: [alert, calendar, checklist, clock, credit-card, file, organization, people, question, search]
+          group:
+            type: string
+            title: Group
+            description: The heading it stands under on the empty conversation; the line over the composer is divided between groups.
+# The UI renderers (agentspecs/ui-renderers) it may be exposed through.
+renderers: []
+# Where in the chat it goes, its default first (agentspecs 0.0.197).
+placements:
+- footer

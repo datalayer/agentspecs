@@ -3,9 +3,7 @@
 
 # UI Specification: AWS header — the Reactor plugin `@datalayer/agent-plugin-aws-header`.
 #
-# A header UI (the user, 18 November 2026: "plugins to show suited buttons in
-# the header for the other seed agents ... a drop-down choice, or visual
-# indicators; the chat can interact to share visual indications"): what it
+# A header UI: what it
 # puts in the chat's title bar is declared under `header`, and drawn by
 # agent-runtimes from this declaration (src/apps/plugins/aws-header). Its
 # indicators are set by the agent with the frontend tool `set_aws_header`, run in
@@ -21,11 +19,11 @@ emoji: "💸"
 octicon: graph
 plugin: "@datalayer/agent-plugin-aws-header"
 folder: "aws-header"
-# Its implementation: `import { awsHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/aws-header"`
+# Its implementation: `import { awsHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/aws-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/aws-header"
+  module: "lib/agents/plugins/aws-header"
   export: "awsHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Demo Subagents
-# Runtime agent used by AgentSubagentsExample.
+# Agent used by AgentSubagentsExample.
 
 id: research-writer
 version: 0.0.1
@@ -100,7 +100,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

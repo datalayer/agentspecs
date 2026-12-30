@@ -15,7 +15,7 @@ name: Odoo Accounting
 description: >-
   An accountant's day in Odoo — invoices, bills, journal entries, reconciliations,
   bank lines, payments and tax returns — in one company, through the Datalayer MCP server
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://datalayer.ai/docs/accountant
 signup_url: https://datalayer.ai/signin
 api_key_url: https://datalayer.ai/settings/api-keys
@@ -30,25 +30,35 @@ setup: "Datalayer's gateway with its odoo-accounting toolset: your Datalayer API
 # gateway checks the session against (`only=` and `toolsets=` are the
 # parameters it reads). The gateway reaches Odoo with DATALAYER_ODOO_URL and
 # DATALAYER_ODOO_API_KEY (and DATALAYER_ODOO_DATABASE where the host does not
-# say it), kept in the person's Datalayer environment and never handed to the
-# runtime. One company per session: the person's default in Odoo, or the one
-# a URL names with `&odoo-company=<name or id>`.
+# say it), which it reads itself from the person's Datalayer secrets in IAM:
+# they are never declared under envvars below, so the agent's runtime is
+# never given the Odoo key and holds no way to reach Odoo but the gateway's
+# tools. One company per session: the person's default in Odoo, or the one a
+# URL names with `&odoo-company=<name or id>`.
 #
 # A remote server: no command, the runtime connects to the url itself over
 # Streamable HTTP and sends the headers with every request, the bearer's
-# `${DATALAYER_API_KEY}` expanded as it starts (the `npx -y mcp-remote` shim
-# this went through could never start on a runtime: its pod reaches the
-# gateway and no package registry — 28 October 2026).
+# `${DATALAYER_API_KEY}` expanded as it starts (a runtime pod reaches the
+# gateway and no package registry, so no stdio shim could start there).
 transport: streamable-http
 url: "https://mcp.datalayer.run/mcp?only=odoo-accounting"
 headers:
   Authorization: "Bearer ${DATALAYER_API_KEY}"
 
-# On (the user, 8 November 2026). It writes to somebody's books: the gateway
+# Lendable: an agent's owner may lend an `as: user` connection to it
+# (`lent: true`). The gateway then reads the owner's Odoo secrets for
+# whoever opens a session on the agent, and still decides each call for
+# the person who asks: their team's policy, their own company. The
+# runtime is given no Odoo key either way.
+lendable: true
+
+# On. It writes to somebody's books: the gateway
 # acts with the person's own Odoo key, drafting and posting are separate
 # tools so a client can ask before the financial transition.
 enabled: true
 
+# Your Datalayer key, the bearer, and nothing else: the gateway, not the
+# runtime, reads your Odoo's url and key.
 envvars:
   - DATALAYER_API_KEY:0.0.1
 
@@ -85,6 +95,8 @@ actions:
     odoo_accounting_list_invoices: read
     # Read one invoice or vendor bill and its invoice lines.
     odoo_accounting_get_invoice: read
+    # Show the person the invoices of the session's company, read from Odoo here, for the invoice card.
+    odoo_accounting_show_invoices: read
     # Create a draft customer invoice or vendor bill; it is not posted.
     odoo_accounting_create_draft_invoice: write
     # Post one draft invoice or vendor bill after the user approves this write.
@@ -141,6 +153,20 @@ actions:
     odoo_accounting_book_bank_line_split: write
     # Book an unmatched bank line on a customer or vendor and reconcile it with the items it pays.
     odoo_accounting_match_bank_line: write
+    # How earlier bank lines like this one were booked: the precedents a bookkeeper follows.
+    odoo_accounting_find_precedents: read
+    # The open items of customers and vendors: what is still to be paid or received.
+    odoo_accounting_list_open_items: read
+    # The text of a document attached in Odoo (a PDF read on the server).
+    odoo_accounting_get_document_text: read
+    # Book a plan of bank lines in one pass; a dry run first shows what it would do.
+    odoo_accounting_apply_bank_plan: write
+    # Ask Odoo to fetch the bank feeds now.
+    odoo_accounting_sync_bank_feeds: write
+    # Send posted invoices to their customers through Odoo.
+    odoo_accounting_send_invoices: write
+    # Mark a partner's bank account as trusted for payments.
+    odoo_accounting_trust_partner_bank: write
     # Undo the matching of a bank line booked on one counterpart: its reconciliation is removed and it waits in suspense again.
     odoo_accounting_reset_bank_line: write
     # Remove the oldest lines of a bank feed that repeat entries already in the books, keeping every later balance.
@@ -228,11 +254,12 @@ actions:
     # Record that a reviewed return was filed on Intervat: its receipt attached, its state submitted, a note in its chatter.
     odoo_accounting_record_return_submission: write
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: bank-reconciliation
     renderer: a2ui
+  - plugin: invoice-approval
   - plugin: trial-balance
   - plugin: vat-summary
   - plugin: odoo-context

@@ -3,9 +3,7 @@
 
 # UI Specification: Shopping header — the Reactor plugin `@datalayer/agent-plugin-shop-header`.
 #
-# A header UI (the user, 18 November 2026: "plugins to show suited buttons in
-# the header for the other seed agents ... a drop-down choice, or visual
-# indicators; the chat can interact to share visual indications"): what it
+# A header UI: what it
 # puts in the chat's title bar is declared under `header`, and drawn by
 # agent-runtimes from this declaration (src/apps/plugins/shop-header). Its
 # indicators are set by the agent with the frontend tool `set_shop_header`, run in
@@ -21,11 +19,11 @@ emoji: "🛍️"
 octicon: package
 plugin: "@datalayer/agent-plugin-shop-header"
 folder: "shop-header"
-# Its implementation: `import { shopHeaderPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/shop-header"`
+# Its implementation: `import { shopHeaderPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/shop-header"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/shop-header"
+  module: "lib/agents/plugins/shop-header"
   export: "shopHeaderPlugin"
   kind: factory
 # Its Contributions: the Slots it fills, the Contribution Points it

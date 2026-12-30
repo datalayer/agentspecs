@@ -7,25 +7,27 @@ title: Components
 
 # The catalog of visual components
 
-Every UI plugin, and the visual components each renders, by the name a surface gives them. A component no UI plugin renders is not in the catalog: an Appspec that names one is refused (see [UI](./index.mdx)).
+Every UI plugin, and the visual components each renders, by the name a surface gives them. A component no UI plugin renders is not in the catalog: an Agentspec that names one is refused (see [UI](./index.mdx)).
 
 | UI plugin | Registered as | Renderers | Catalog | Components |
 | --- | --- | --- | --- | --- |
 | `a2ui-surface` (Surfaces in the conversation) | `@datalayer/agent-plugin-a2ui-surface` | `a2ui` | a2ui/v0.9 | 25 |
 | `a2ui-view` (Surface view) | `@datalayer/agent-plugin-a2ui` | `a2ui` | — | none of its own |
+| `accounting-actions` (Accounting actions) | `@datalayer/agent-plugin-accounting-actions` | — | — | none of its own |
 | `agentspecs` (Agent picker) | `@datalayer/agent-plugin-agentspecs` | — | — | none of its own |
 | `analysis-header` (Analysis header) | `@datalayer/agent-plugin-analysis-header` | — | — | none of its own |
-| `app-activity` (Activity) | `@datalayer/agent-plugin-app-activity` (one per application) | — | — | none of its own |
-| `app-components` (Your own components) | `@datalayer/agent-plugin-app-components` (one per application) | `a2ui` | — | none of its own |
-| `app-computer` (Computer) | `@datalayer/agent-plugin-app-computer` (one per application) | — | — | none of its own |
+| `app-activity` (Activity) | `@datalayer/agent-plugin-app-activity` (one per agent) | — | — | none of its own |
+| `app-components` (Your own components) | `@datalayer/agent-plugin-app-components` (one per agent) | `a2ui` | — | none of its own |
+| `app-computer` (Computer) | `@datalayer/agent-plugin-app-computer` (one per agent) | — | — | none of its own |
 | `app-elements` (Side panel and pages) | `@datalayer/agent-plugin-app-elements` | `a2ui` | — | none of its own |
-| `app-page` (Application page) | `@datalayer/agent-plugin-app-page` (one per application) | `a2ui`, `mcp-apps` | — | none of its own |
-| `app-rules` (Rules and approvals) | `@datalayer/agent-plugin-app-rules` (one per application) | — | — | none of its own |
+| `app-page` (Agent page) | `@datalayer/agent-plugin-app-page` (one per agent) | `a2ui`, `mcp-apps` | — | none of its own |
+| `app-rules` (Rules and approvals) | `@datalayer/agent-plugin-app-rules` (one per agent) | — | — | none of its own |
 | `aws-header` (AWS header) | `@datalayer/agent-plugin-aws-header` | — | — | none of its own |
 | `aws-savings` (AWS savings) | `@datalayer/agent-plugin-aws-savings` | `a2ui` | — | none of its own |
 | `aws-savings-badge` (Savings found) | `@datalayer/agent-plugin-aws-savings-badge` | — | — | none of its own |
 | `bank-reconciliation` (Bank reconciliation) | `@datalayer/agent-plugin-bank-reconciliation` | `a2ui` | — | none of its own |
 | `basket-total` (Basket total) | `@datalayer/agent-plugin-basket-total` | — | — | none of its own |
+| `belgian-federal` (Belgian federal services) | `@datalayer/agent-plugin-belgian-federal` | — | — | none of its own |
 | `bluesky-post-preview` (Bluesky post preview) | `@datalayer/agent-plugin-bluesky-post-preview` | `a2ui` | — | none of its own |
 | `books-header` (Books header) | `@datalayer/agent-plugin-books-header` | — | — | none of its own |
 | `browser-session` (Browser sessions) | `@datalayer/agent-plugin-browser-session` | — | — | none of its own |
@@ -45,6 +47,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `earth-index` (Index and change) | `@datalayer/agent-plugin-earth-index` | `a2ui` | — | none of its own |
 | `earth-scenes` (Satellite scenes) | `@datalayer/agent-plugin-earth-scenes` | `a2ui` | — | none of its own |
 | `input-prompt` (Composer) | `@datalayer/agent-plugin-input-prompt` | — | — | none of its own |
+| `invoice-approval` (Invoice approval) | `@datalayer/agent-plugin-invoice-approval` | — | — | none of its own |
 | `linkedin-link` (Link LinkedIn) | `@datalayer/agent-plugin-linkedin-link` | — | — | none of its own |
 | `linkedin-post-preview` (LinkedIn post preview) | `@datalayer/agent-plugin-linkedin-post-preview` | `a2ui` | — | none of its own |
 | `models` (Models) | `@datalayer/agent-plugin-models` | — | — | none of its own |
@@ -54,6 +57,7 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `notebook-view` (Notebook button) | `@datalayer/agent-plugin-notebook-view` | — | — | none of its own |
 | `notices` (Notices) | `@datalayer/agent-plugin-notices` | — | — | none of its own |
 | `odoo-context` (Odoo company and period) | `@datalayer/agent-plugin-odoo-context` | — | — | none of its own |
+| `open-invoices` (Open invoices) | `@datalayer/agent-plugin-open-invoices` | — | — | none of its own |
 | `page-deck` (Deck in the page) | `@datalayer/agent-plugin-page-deck` | — | — | none of its own |
 | `page-document` (Document in the page) | `@datalayer/agent-plugin-page-document` | — | — | none of its own |
 | `page-excalidraw` (Excalidraw in the page) | `@datalayer/agent-plugin-page-excalidraw` | — | — | none of its own |
@@ -62,13 +66,14 @@ Every UI plugin, and the visual components each renders, by the name a surface g
 | `page-notebook` (Notebook in the page) | `@datalayer/agent-plugin-page-notebook` | — | — | none of its own |
 | `page-react-flow` (React Flow in the page) | `@datalayer/agent-plugin-page-react-flow` | — | — | none of its own |
 | `page-sheet` (Sheet in the page) | `@datalayer/agent-plugin-page-sheet` | — | — | none of its own |
-| `pap-purchase` (Approve a purchase) | `@datalayer/agent-plugin-pap-purchase` | — | — | none of its own |
-| `pap-sign-in` (Sign in at a company) | `@datalayer/agent-plugin-pap-sign-in` | `mcp-ui` | — | none of its own |
 | `plugin-manager` (Plugins) | `@datalayer/agent-plugin-plugin-manager` | — | — | none of its own |
+| `poppy-purchase` (Approve a purchase) | `@datalayer/agent-plugin-poppy-purchase` | — | — | none of its own |
+| `poppy-sign-in` (Sign in at a company) | `@datalayer/agent-plugin-poppy-sign-in` | `mcp-ui` | — | none of its own |
 | `product-cards` (Product cards) | `@datalayer/agent-plugin-product-cards` | — | — | none of its own |
 | `product-comparison` (Product comparison) | `@datalayer/agent-plugin-product-comparison` | `a2ui` | — | none of its own |
 | `prompt` (Floating composer) | `@datalayer/agent-plugin-prompt` | — | — | none of its own |
 | `public-library` (Public Library) | `@datalayer/agent-plugin-public-library` | `a2ui` | — | none of its own |
+| `scrollbar` (Scrollbar) | `@datalayer/agent-plugin-scrollbar` | — | — | none of its own |
 | `shop-header` (Shopping header) | `@datalayer/agent-plugin-shop-header` | — | — | none of its own |
 | `shopping-basket` (Shopping basket) | `@datalayer/agent-plugin-shopping-basket` | `a2ui` | — | none of its own |
 | `side-panels` (Side panels) | `@datalayer/agent-plugin-side-panels` | — | — | none of its own |
@@ -117,13 +122,13 @@ Catalog `a2ui/v0.9`: 18 standard components, named and drawn as the protocol say
 | [`ChoicePicker`](#choicepicker) | 🔽 Select | input | 0.9.0 | yes | One choice, or several, among options the builder lists or the data gives. |
 | [`Slider`](#slider) | 🎚️ Slider | input | 0.9.0 | yes | A number chosen along a range: a weight, a budget, a threshold. |
 | [`DateTimeInput`](#datetimeinput) | 📅 Date and time | input | 0.9.0 | yes | A date, a time, or both, chosen from a calendar. |
-| [`Table`](#table) | 📋 Table | data | 1.0.0 | no | Rows the application found or keeps, with the columns the builder chooses. |
-| [`Chart`](#chart) | 📊 Chart | data | 1.0.0 | no | Numbers drawn: a bar, a line, a scatter of what the application measured. |
-| [`FileUpload`](#fileupload) | 📎 File upload | input | 1.0.0 | no | A file the person gives the application: a document to read, a sheet to check. |
-| [`Chat`](#chat) | 💬 Chat | conversation | 1.0.0 | no | The conversation with the application: its welcome, its starters, the composer. |
+| [`Table`](#table) | 📋 Table | data | 1.0.0 | no | Rows the agent found or keeps, with the columns the builder chooses. |
+| [`Chart`](#chart) | 📊 Chart | data | 1.0.0 | no | Numbers drawn: a bar, a line, a scatter of what the agent measured. |
+| [`FileUpload`](#fileupload) | 📎 File upload | input | 1.0.0 | no | A file the person gives the agent: a document to read, a sheet to check. |
+| [`Chat`](#chat) | 💬 Chat | conversation | 1.0.0 | no | The conversation with the agent: its welcome, its starters, the composer. |
 | [`Evidence`](#evidence) | 🔎 Evidence | data | 1.0.0 | no | What an answer rests on: the sources opened, the passages cited, each with its link. |
 | [`Form`](#form) | 🧾 Form | input | 1.1.0 | no | Several fields asked at once, from a JSON Schema, checked as they are filled and again when they arrive (drawn with @datalayer/primer-rjsf). |
-| [`Download`](#download) | 📄 File to download | data | 1.0.0 | no | A file the application gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL. |
+| [`Download`](#download) | 📄 File to download | data | 1.0.0 | no | A file the agent gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL. |
 
 ## Surfaces in the conversation: standard components
 
@@ -996,7 +1001,7 @@ Its properties, as a JSON Schema:
 
 ### `Table`
 
-📋 **Table** · data · version 1.0.0 — Rows the application found or keeps, with the columns the builder chooses.
+📋 **Table** · data · version 1.0.0 — Rows the agent found or keeps, with the columns the builder chooses.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1062,7 +1067,7 @@ columns:
 
 ### `Chart`
 
-📊 **Chart** · data · version 1.0.0 — Numbers drawn: a bar, a line, a scatter of what the application measured.
+📊 **Chart** · data · version 1.0.0 — Numbers drawn: a bar, a line, a scatter of what the agent measured.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1133,7 +1138,7 @@ y: pass rate
 
 ### `FileUpload`
 
-📎 **File upload** · input · version 1.0.0 — A file the person gives the application: a document to read, a sheet to check.
+📎 **File upload** · input · version 1.0.0 — A file the person gives the agent: a document to read, a sheet to check.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1198,7 +1203,7 @@ accept:
 
 ### `Chat`
 
-💬 **Chat** · conversation · version 1.0.0 — The conversation with the application: its welcome, its starters, the composer.
+💬 **Chat** · conversation · version 1.0.0 — The conversation with the agent: its welcome, its starters, the composer.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -1371,7 +1376,7 @@ schema:
 
 ### `Download`
 
-📄 **File to download** · data · version 1.0.0 — A file the application gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL.
+📄 **File to download** · data · version 1.0.0 — A file the agent gives, to save: a report, a sheet, an export — by its link, or the file itself as a data: URL.
 
 | Property | Type | Meaning | Default |
 | --- | --- | --- | --- |

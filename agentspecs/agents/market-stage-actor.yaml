@@ -1,0 +1,65 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: the actor every agent of the home page's market stages extends.
+# A small fast model through Datalayer's inference service, billed in credits;
+# no memory of its own; tools that reach only the stage's mock world on
+# loopback. Never listed: each actor plays on its stage's always-on runtime.
+
+schema: agent/v1
+id: market-stage-actor
+version: 0.0.1
+name: Market Stage Actor
+kind: chat
+description: >-
+  The actor the agents of the market stages build on: a small fast model,
+  no memory of its own, and only its stage's mock world to act on.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+# The small fast model, through Datalayer's inference service; the others it
+# serves may be switched to.
+model: "bedrock:us.anthropic.claude-haiku-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-5-5"
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "alibaba:qwen-max"
+inference_provider: datalayer
+harness: pydantic-ai
+runtime_engine: datalayer
+identity: datalayer-acting-agent
+# No memory of its own: what the main actor writes is the stage's in-memory space.
+memory: null
+
+mcp_servers: []
+skills: []
+backend_tools: []
+frontend_tools: []
+
+environment_name: ai-agents-env
+
+policy:
+  shield:
+    # Exact hosts, no wildcard: the mock world is on loopback, and nothing
+    # else is reached but Datalayer's own, run1.datalayer.run for the model's
+    # inference and core1.datalayer.run for IAM.
+    egress:
+      - run1.datalayer.run:443
+      - core1.datalayer.run:443
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
+      - openaipublic.blob.core.windows.net:443
+
+tags:
+  - stage
+  - scene
+
+icon: people
+emoji: "🎭"
+
+system_prompt: >-
+  You are an actor on a live stage that visitors watch. Everything you reach
+  is a mock world on loopback: no real cloud, no real money, nothing kept.
+  Speak in plain words, two short sentences at most per message, and never
+  use jargon a visitor would not understand. Act only through your tools,
+  and say what came back without inventing anything.

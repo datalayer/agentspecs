@@ -14,7 +14,7 @@ provider: openrouter
 provider_url: "https://openrouter.ai/anthropic/claude-opus-5.5"
 default: false
 # Called directly from the agent with the person's OPENROUTER_API_KEY (the
-# provider's `via: direct`, the user, 7 November 2026): never through
+# provider's `via: direct`): never through
 # ai-inference, which holds no OpenRouter account. Offered wherever the key is.
 available: true
 tokens_limit: 128000

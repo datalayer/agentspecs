@@ -3,13 +3,12 @@
 
 # MCP Server Specification: Overture Maps
 # The Datalayer MCP server (the gateway behind `datalayer`) with its `overture`
-# toolset and nothing else (the user, 19 November 2026: "for traveller add
-# also maps with https://overturemaps.org/"): Overture Maps' open places —
+# toolset and nothing else: Overture Maps' open places —
 # restaurants, cafés, hotels, museums, sights and shops, with their names,
 # categories, addresses, phones, websites and the datasets each came from —
 # read from the Overture Maps Foundation's monthly release on S3, with no key.
 #
-# No community server fitted (19 November 2026): each is a local server a
+# No community server fitted: each is a local server a
 # runtime pod cannot install (no package index there), and each predates
 # Overture's schema 2.0.0 (2026-11-18.0: `basic_category` and `taxonomy`, no
 # `categories`). The gateway reads the release's GeoParquet itself, the files

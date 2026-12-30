@@ -13,7 +13,7 @@ id: datalayer-session-1
 version: 0.0.1
 format: datalayer-session/1
 name: Datalayer session file
-description: One session of an application as a portable, redacted JSONL file — the session line first, its record's entries after — imported as a new session whose author is the importer.
+description: One session of an agent as a portable, redacted JSONL file — the session line first, its record's entries after — imported as a new session whose author is the importer.
 media_type: application/x-ndjson
 extension: .session.jsonl
 
@@ -64,7 +64,7 @@ redaction_rules:
   - id: bearer_token
     description: "A value that reads `Bearer …`, `Basic …` or `token …`, or a key, secret or password field."
   - id: declared_secret
-    description: "The value of a secret the application or its harness declares (`requires.secrets`, the Appspec's env), by name."
+    description: "The value of a secret the agent or its harness declares (`requires.secrets`, its agent spec's env), by name."
   - id: url_userinfo
     description: "A URL with userinfo (`https://user:pass@host`): the userinfo is dropped."
   - id: signed_user

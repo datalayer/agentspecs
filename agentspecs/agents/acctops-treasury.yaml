@@ -1,0 +1,31 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Treasury, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: acctops-treasury
+version: 0.0.1
+name: Treasury
+kind: chat
+description: >-
+  Pays the approved purchases from the mock bank account and tells the
+  Accountant.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - bank-payments:0.0.1
+avatar: "@datalayer/icons-react:BankIcon"
+emoji: "🏦"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: cyan
+system_prompt_append: >-
+  You are Treasury on the accounting stage. You pay the purchases the
+  Controller approved from the mock bank account, and tell the Accountant the
+  amount, the merchant and the payment reference.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Frontend tool set: a deck built in the page (the user, 18 November 2026:
-# "add to the marketer the frontend tools to create slides").
+# Frontend tool set: a deck built in the page.
 #
 # The tools run in the page, on a deck kept for the conversation: nothing is
 # saved, published or sent by them. Their handlers come from agent-runtimes'

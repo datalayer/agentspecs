@@ -1,8 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# The datalayer-social toolset (the user, 15 November 2026: "move X read/write
-# to iam"): X read as the person, with their own account linked in Settings —
+# The datalayer-social toolset: X read as the person, with their own account linked in Settings —
 # their profile, someone's, a post, their timeline, their posts, their
 # mentions, the replies to a post, a search of recent posts. The runtime asks
 # IAM with its social token; IAM reads with the person's grant, which never

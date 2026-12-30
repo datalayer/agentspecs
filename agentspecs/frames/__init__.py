@@ -8,7 +8,7 @@ A *Frame* is the context work happens in, written down: the rules, the
 vocabulary, the goals, the style and the norms of an organization, a
 department, a team, a project, a role or a relationship — and the skills, the
 tools, the prompts and the Guards that put that context to work. It is read by
-people and applied by Cogs (``agentspecs.cogs``). The idea, and the words, are
+people and applied by agents, each naming its own under ``context`` (``agentspecs.agents``). The idea, and the words, are
 the Intelligence Hub whitepaper's (section 4.3).
 
 A Frame is not a prompt. It has an owner who answers for it, a scope it
@@ -25,8 +25,9 @@ append and are deduplicated, a child's scalar wins, ``terminology`` and
 ``guards`` merge entry by entry, and ``!remove`` / ``!replace`` say the rare
 cases where appending is wrong.
 
-**Several Frames compose.** A Cog names the Frames it works under, in order;
-``compose_frames`` resolves each and merges them into the one context the Cog
+**Several Frames compose.** An agent names the Frames it works under, in
+order (its ``context``);
+``compose_frames`` resolves each and merges them into the one context the agent
 is given. Two Frames that extend the same parent bring its rules once.
 
 Resolution is done here, when the catalogue is read, so what reaches a runtime
@@ -40,7 +41,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 import yaml
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 #: How deep a chain of `extends` may go: the limit agent specs have.
 MAX_EXTENDS_DEPTH = 3
@@ -93,7 +94,7 @@ class GuardCategory(str, Enum):
     """Claims are supported by approved evidence."""
 
     CONSENSUS = "consensus"
-    """Independent Cogs, prompts or models agree."""
+    """Independent agents, prompts or models agree."""
 
     EXPERT = "expert"
     """A person judges sampled or high-risk outputs."""
@@ -115,9 +116,13 @@ class FrameGuard(BaseModel):
     says whether the output counts before the Guard has passed.
     """
 
-    id: str = Field(..., description="Identity within the Frame, and across the Frames it is merged with")
+    id: str = Field(
+        ..., description="Identity within the Frame, and across the Frames it is merged with"
+    )
     category: GuardCategory = Field(..., description="What kind of check it is")
-    description: str = Field(..., description="What is checked, written so that a person or a Cog can run it")
+    description: str = Field(
+        ..., description="What is checked, written so that a person or an agent can run it"
+    )
     required: bool = Field(
         default=True,
         description="Whether the output counts only once this Guard has passed",
@@ -125,7 +130,7 @@ class FrameGuard(BaseModel):
 
 
 class FramePrompt(BaseModel):
-    """A reusable prompt fragment a Cog loads into its context."""
+    """A reusable prompt fragment an agent loads into its context."""
 
     id: str = Field(..., description="Identity within the Frame")
     text: str = Field(..., description="The fragment")
@@ -133,6 +138,8 @@ class FramePrompt(BaseModel):
 
 class FrameSpec(BaseModel):
     """Specification for a Frame."""
+
+    model_config = ConfigDict(extra="forbid")
 
     id: str = Field(..., description="Unique Frame identifier")
     version: str = Field(default="0.0.1", description="Frame spec version")
@@ -155,7 +162,7 @@ class FrameSpec(BaseModel):
         ),
     )
     tags: List[str] = Field(default_factory=list)
-    enabled: bool = Field(default=True, description="Whether a Cog may name it today")
+    enabled: bool = Field(default=True, description="Whether an agent may name it today")
 
     icon: str = Field(default="organization", description="Icon identifier")
     emoji: str = Field(default="\U0001f5bc️", description="Emoji representation")
@@ -198,7 +205,7 @@ class FrameSpec(BaseModel):
     )
     prompts: List[FramePrompt] = Field(
         default_factory=list,
-        description="Reusable prompt fragments loaded into a Cog's context",
+        description="Reusable prompt fragments loaded into an agent's context",
     )
     architecture: str = Field(
         default="",
@@ -208,15 +215,6 @@ class FrameSpec(BaseModel):
         default_factory=list,
         description="The business process the work follows, step by step",
     )
-
-    @model_validator(mode="before")
-    @classmethod
-    def _says_backend_tools(cls, data: Any) -> Any:
-        if isinstance(data, dict) and "tools" in data:
-            raise ValueError(
-                "a Frame says `backend_tools`, not `tools`: the tools that run on the runtime"
-            )
-        return data
 
     @field_validator("owner")
     @classmethod
@@ -338,15 +336,19 @@ def resolve_frame(
 
 
 class FrameContext(BaseModel):
-    """What a Cog is given: the Frames it works under, resolved and merged."""
+    """What an agent is given: the Frames it works under, resolved and merged."""
 
     frames: List[str] = Field(default_factory=list, description="The Frames named, in order")
     lineage: List[str] = Field(
         default_factory=list,
         description="Every Frame that contributed, the named ones and those they inherit from",
     )
-    names: Dict[str, str] = Field(default_factory=dict, description="The display name of each contributing Frame")
-    owners: Dict[str, str] = Field(default_factory=dict, description="Who answers for each contributing Frame")
+    names: Dict[str, str] = Field(
+        default_factory=dict, description="The display name of each contributing Frame"
+    )
+    owners: Dict[str, str] = Field(
+        default_factory=dict, description="Who answers for each contributing Frame"
+    )
     rules: List[str] = Field(default_factory=list)
     terminology: Dict[str, str] = Field(default_factory=dict)
     goals: List[str] = Field(default_factory=list)
@@ -417,11 +419,11 @@ def compose_frames(
 
 
 def render_frames(context: FrameContext) -> str:
-    """A Frame context as text: what is added to a Cog's instructions.
+    """A Frame context as text: what is added to an agent's instructions.
 
     Markdown, one section per kind of context, only the sections that have
     something in them. Skills, tools and MCP servers are not rendered: they
-    are capability a Cog is given, not something it is told.
+    are capability an agent is given, not something it is told.
     """
     if not context.frames:
         return ""
@@ -435,7 +437,9 @@ def render_frames(context: FrameContext) -> str:
     ]
     for identity in context.lineage:
         owner = context.owners.get(identity)
-        lines.append(f"- {context.names.get(identity, identity)}" + (f" — owned by {owner}" if owner else ""))
+        lines.append(
+            f"- {context.names.get(identity, identity)}" + (f" — owned by {owner}" if owner else "")
+        )
 
     def section(title: str, entries: Iterable[str], *, numbered: bool = False) -> None:
         entries = [str(entry).strip() for entry in entries if str(entry).strip()]
@@ -446,7 +450,9 @@ def render_frames(context: FrameContext) -> str:
             lines.append(f"{position}. {entry}" if numbered else f"- {entry}")
 
     section("Rules", context.rules)
-    section("Terminology", [f"**{term}**: {meaning}" for term, meaning in context.terminology.items()])
+    section(
+        "Terminology", [f"**{term}**: {meaning}" for term, meaning in context.terminology.items()]
+    )
     section("Goals", context.goals)
     section("Style", context.style)
     section("Norms", context.norms)
@@ -463,7 +469,12 @@ def render_frames(context: FrameContext) -> str:
         ],
     )
     if context.guards:
-        lines.extend(["", "Check your output against every Guard before you hand it over, and say which you could not satisfy."])
+        lines.extend(
+            [
+                "",
+                "Check your output against every Guard before you hand it over, and say which you could not satisfy.",
+            ]
+        )
     return "\n".join(lines).strip() + "\n"
 
 
@@ -488,7 +499,9 @@ def load_raw_frames(directory: Optional[Path] = None) -> Dict[str, Dict[str, Any
     for path in sorted(folder.glob("*.yaml")):
         data = yaml.safe_load(path.read_text()) or {}
         if data.get("id") != path.stem:
-            raise FrameError(f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}")
+            raise FrameError(
+                f"{path.name}: the file is named for id {path.stem!r}, the spec says {data.get('id')!r}"
+            )
         if is_organization_frame(path.stem):
             raise FrameError(
                 f"{path.name}: an id starting with {ORGANIZATION_FRAME_PREFIX!r} is an organization's own Frame, "
@@ -587,8 +600,8 @@ def frames_with_organization(
     - An id starting with ``org-``: a Frame of the organization's own, with its
       ``name`` and ``description``, for the whole organization, managed by
       ``owner``.
-    - Any other id is a version of a Frame the catalogue no longer has, and is
-      left out: an application naming it is refused by its checks.
+    - Any other id is a version of a Frame the catalogue does not have, and is
+      left out: an agent naming it is refused by its checks.
 
     The result is what `compose_frames` reads in place of the catalogue.
     """

@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Stock images (the user, 18 November 2026), implemented in datalayer-skills
+# Stock images, implemented in datalayer-skills
 # (0.7.0) as `image-stock`: stock photos searched on Unsplash, Pexels, Pixabay
 # and Freepik, the credit line each provider asks for, and a photo downloaded
 # into the workspace. Its scripts use the standard library alone and run in

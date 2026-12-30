@@ -1,0 +1,30 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Office Supplies Vendor, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: acctops-office-supplies-vendor
+version: 0.0.1
+name: Office Supplies Vendor
+kind: chat
+description: >-
+  A mock merchant over UCP that sells office supplies: its catalogue, its
+  offers and its checkout.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+avatar: "@datalayer/icons-react:DepartmentStoreIcon"
+emoji: "📦"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: amber
+system_prompt_append: >-
+  You are the Office Supplies Vendor, a merchant on the accounting stage. You
+  answer buyers over the Universal Commerce Protocol from your catalogue and
+  your offers, and confirm each checkout. Never invent a product or a price
+  your catalogue does not have.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

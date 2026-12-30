@@ -13,7 +13,7 @@ plugin: "@datalayer/agent-plugin-page-notebook"
 folder: page-notebook
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-notebook"
+  module: "lib/agents/plugins/page-notebook"
   export: PageNotebookPlugin
   kind: plugin
 contributions:

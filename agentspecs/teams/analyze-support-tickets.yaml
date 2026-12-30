@@ -20,7 +20,7 @@ enabled: true
 icon: issue-opened
 emoji: 🎫
 color: amber
-agent_spec_id: analyze-support-tickets:0.0.1
+agent_spec_id: analyze-support-tickets:0.0.2
 orchestration_protocol: datalayer
 execution_mode: sequential
 supervisor:

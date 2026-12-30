@@ -1,0 +1,29 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: pipedrive
+version: 0.0.1
+name: Pipedrive
+description: >-
+  Pipedrive’s native MCP connector for deals, contacts, activities and sales pipelines.
+documentation_url: https://support.pipedrive.com/en/article/mcp
+signup_url: https://www.pipedrive.com/en/features/mcp-server
+setup: >-
+  Pipedrive documents OAuth setup through its Claude and ChatGPT connectors. This catalogue entry is a reference until direct endpoint and client onboarding are documented.
+
+enabled: false
+transport: streamable-http
+
+install:
+  type: other
+  command: ""
+  note: "Use Pipedrive’s official connector in a supported client."
+
+tags: [crm, sales, pipedrive]
+icon: "@primer/octicons-react:plug"
+emoji: "📈"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

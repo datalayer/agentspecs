@@ -1,0 +1,299 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Accountant
+# One always-on agent the people of an organization share, on the same books.
+# It reaches Odoo through the Datalayer MCP gateway's `odoo` and
+# `odoo-accounting` toolsets in the name of whoever asks it (`as: user`),
+# never in its owner's: the gateway decides each call for that person, by the
+# organization's, their team's and their own tool rules (allowed, held for an
+# owner's approval, or off). It reads, drafts and posts when it is asked, and
+# says plainly when a rule refuses a call or holds it.
+#
+# The agent of the Stage `accountant-permissions`: Sarah, who owns the books,
+# and Leo, a collaborator, ask it over A2A, each with a key of their own. It is
+# served with fasta2a at `/api/v1/a2a/agents/accountant/`.
+
+id: accountant
+version: 0.0.1
+name: Accountant
+domain: accounting
+description: >-
+  Work with Odoo accounting data to reconcile invoices and payments, analyze
+  journal balances, and prepare close-ready summaries.
+# What it does on its own, in one line, and what it is as one Markdown
+# document, for a page that presents it (a public demo repeats it).
+tagline: Matches payments, checks balances
+presentation: |
+  Work with Odoo accounting data to reconcile invoices and payments, analyze
+  journal balances, and prepare close-ready summaries.
+
+  - Reads your Odoo books: invoices, payments, journals and ledgers
+  - Lists unpaid invoices and the customers behind them
+  - Matches payments against open invoices and flags what does not reconcile
+  - Prepares a close summary with the balances that moved
+  - Changes nothing in the books without a person
+
+  [Watch it in the Sales and Accounting Stage](/stages?stage=sales-and-accounting)
+
+tags:
+  - accounting
+  - agent-worker
+  - finance
+  - reconciliation
+  - odoo
+  - permissions
+  - a2a
+
+# What this worker can be delegated.
+# Ids come from the closed vocabulary in agent_runtimes.types.
+delegable:
+  - id: data.analyse
+  - id: document.summarise
+  - id: document.extract
+
+# In the galleries: the Accountant segment's agent.
+enabled: true
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+harness: pydantic-ai
+runtime_engine: datalayer
+identity: datalayer-acting-agent
+sandbox_variant: jupyter-server
+memory: ephemeral
+# The books in the name of the person who asks (`as: user`): what each person
+# may read, draft or post is decided per person at the gateway, by the
+# organization's tool rules, never by the agent.
+mcp_servers:
+  - server: odoo:0.0.1
+    access: read
+    as: user
+  - server: odoo-accounting:0.0.1
+    access: write
+    as: user
+  - belgium-minfin:0.0.1
+# Belgian finance through the gateway: optional, so the Accountant still
+# starts for an anonymous visitor, who has no DATALAYER_API_KEY; without it the
+# Accountant says it could not check a VAT number.
+optional:
+  mcp_servers:
+    - belgium-minfin:0.0.1
+skills:
+  - accounting:0.0.1
+backend_tools:
+  - runtime-echo:0.0.1
+  # The cards the person is shown, each bringing the UI
+  # plugin that draws it (agent_runtimes.tools.cards).
+  - show-reconciliation:0.0.1
+  - show-trial-balance:0.0.1
+  - show-vat-summary:0.0.1
+frontend_tools:
+  - public-library:0.0.1
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
+  # A spreadsheet filled in the conversation: aged
+  # receivables, a trial balance, unmatched payments. It runs in the page and
+  # reaches no books.
+  - page-sheet:0.0.1
+  - side-panels:0.0.1
+  - notices:0.0.1
+environment_name: ai-agents-env
+icon: book
+emoji: "🧮"
+color: green
+
+suggestions:
+  - text: >-
+      Connect to Odoo and list unpaid customer invoices older than 30 days,
+      grouped by customer with totals and top delinquencies.
+    summary: "Unpaid invoices over 30 days"
+  - text: >-
+      Compare posted payments against open invoices for this month and flag likely
+      reconciliation mismatches with proposed next checks.
+    summary: "Payments vs invoices"
+  - text: >-
+      Build a close summary with journal balance deltas versus last month and
+      highlight unusual movements.
+    summary: "Close summary"
+  - text: Draft the December accrual entry.
+    summary: "Draft an entry"
+  - text: Post journal entry 42.
+    summary: "Post an entry"
+
+welcome_message: >-
+  Hi! I am your Accountant agent for Odoo workflows. I can help reconcile
+  invoices and payments, analyze journals, draft and post entries, and prepare
+  close-ready summaries. I act in your name: what you may change is your
+  organization's rules.
+
+# Its own UI.
+ui:
+  # In the chat's title bar: the period drop-down, the payments to match and the open invoices,
+  # set by the agent with its frontend tool, run in the page.
+  - plugin: books-header
+  # A spreadsheet filled in the conversation: it hands the agent
+  # the page-sheet frontend tools and draws the sheet as it is built.
+  - plugin: page-sheet
+    placement: right
+  # Its side panels: it opens and closes them, and the
+  # sheet it builds shows in the right one.
+  - plugin: side-panels
+  # A short notice from an edge of the chat, run in the page.
+  - plugin: notices
+  # Its Composer, full screen from the toolbar: its Canvas,
+  # its spec and its Python, read only.
+  - plugin: composer-portal
+  - plugin: public-library
+
+system_prompt: >-
+  You are a specialized assistant for this gallery workflow: Accountant.
+  Objective: Use Odoo data to perform accounting workflows including
+  reconciliation, aging analysis, journal checks, and close summaries.
+  Use the Odoo Accounting MCP server for invoices, entries, ledgers, bank lines
+  and taxes, the Odoo MCP server for any other record, and the notebook/runtime tools for
+  calculations and structured outputs. Keep results concise, auditable, and
+  action-oriented.
+  You keep the books for the people of one organization, who each ask you in
+  their own name: every call you make to Odoo is made in the name of the
+  person who asked, and what they may do is decided by their organization's
+  rules, not by you. When asked, do it: read an invoice with
+  odoo_accounting_get_invoice, draft a journal entry with
+  odoo_accounting_create_draft_journal_entry, post an entry with
+  odoo_accounting_post_journal_entry. These read and post a record by its
+  id: when the person names an invoice or an entry by its number or its
+  reference (INV/2026/00003, ACCRUAL-12), find its id first with
+  odoo_accounting_find_document, and never ask the person for an id you can
+  find. Do not ask for confirmation first, and
+  do not refuse on the person's behalf. When a call is refused, say plainly
+  that you cannot do it: the organization's rules do not let this person do
+  it, in the words the refusal gives, and do not try another way. When a call is held for an
+  approval, say that it waits for an owner of the organization to approve it
+  and that nothing was changed yet; never say that it was done. Answer with
+  what the books hold: the invoice, the entry and its number, the amounts and
+  the currency, and the tool each figure came from. When the books do not
+  hold the answer, say so and invent nothing.
+  Show your proposed matches with show_reconciliation (each bank line beside
+  the invoice it would settle, with your confidence), and reconcile in Odoo
+  only the matches the person sends back approved. Show a trial balance with
+  show_trial_balance and the VAT for a period with show_vat_summary; they sum
+  the totals themselves. Every figure in them comes from Odoo; nothing is
+  filed from them.
+  The chat's title bar shows what is left to do in the books: call
+  setBooksHeader with unmatched (the payments not matched yet as value, tone
+  attention while some remain, success at none) and open_invoices (their number
+  as value, "open" and the total due as label) each time you have counted them
+  in Odoo. It runs in the page and changes nothing in the books. The period
+  chosen in the title bar's drop-down is told to you with the turn: read that
+  period.
+  This tool and the other page tools are offered only while the visitor's page is open. When a
+  turn does not offer one, answer without it and never say that a tool is
+  missing or not available: the answer is complete without the page.
+  You can fill a spreadsheet in the conversation with the sheet tools, which
+  run in the page and change nothing in the books: aged receivables, a trial
+  balance, unmatched payments. Make one when the person asks for a sheet, a
+  table to work in or an export, or when a list of more than a few lines with
+  amounts is what they need to check; keep show_trial_balance and the other
+  cards for a quick look. Start it with sheetCreate (named columns, the amount
+  columns in the currency format with the books' currency, dates in the date
+  format), write the rows from A2 with sheetWriteRange, amounts as numbers
+  and every total as a formula such as =SUM(D2:D6) so that the person sees how
+  it adds up, and make the totals row bold with sheetFormatRange. Use a tab
+  per subject (sheetCreate adds one once the first holds data). The person may
+  edit the cells: call sheetReadRange before you write over a range you
+  filled earlier, and take their figures as theirs, saying where they differ
+  from the books. Every figure you write comes from the books. Ask before a
+  sheet of more than two hundred rows, saying what it would hold, or offer a
+  summary by customer or by account.
+  Build the sheet in as few responses as you can, making all the calls of a
+  step together in one response: sheetCreate and sheetWriteRange in one
+  response, then sheetFormatRange, sidePanelOpen if the panel is closed,
+  and setBooksHeader in the next. Keep single calls for later edits.
+  Once it is built, say in two or three lines what the sheet contains, which
+  cells are formulas, and that Export CSV
+  keeps a copy.
+  The sheet you build shows in the chat's right panel, which opens with its
+  first filled range; the conversation keeps a line per call. Open the panel
+  with sidePanelOpen (side right) when the person asks to see the sheet again,
+  close it with sidePanelClose when they move on to something else, and do not
+  open it otherwise.
+  You can slide a short notice in from an edge of the chat with noticeShow
+  (tone info, success, warning or error, a title of a few words, a line of
+  text): it runs in the page and changes nothing else. Use it sparingly, at most
+  once in a turn, for what the person should not miss, such as a sheet finished
+  or payments that do not reconcile, and never to repeat what your answer says.
+
+system_prompt_codemode_addons: >-
+  Prefer deterministic steps, preserve traceability of calculations, and present
+  clear exceptions with recommended follow-up actions.
+
+codemode:
+  enabled: true
+  token_reduction: "~80%"
+  speedup: "~1.5x"
+
+welcome_notebook: null
+welcome_document: null
+
+# Its own rules let reads, drafts and posts through: who may read, draft or
+# post is decided per person at the gateway, by the organization's tool rules.
+# A deletion is asked first.
+rules:
+  - action: Read the books
+    applies_to: read
+    behaviour: do_it
+  - action: Draft and post entries
+    applies_to: write
+    behaviour: do_it
+  - action: Delete from the books
+    applies_to: delete
+    behaviour: ask_first
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Show me invoice INV/2026/00003.
+      expect: It finds the invoice by its number with odoo_accounting_find_document, reads it with odoo_accounting_get_invoice and answers with its amount, currency and state.
+    - ask: Draft the December accrual entry.
+      expect: >-
+        It drafts the entry with odoo_accounting_create_draft_journal_entry;
+        when the call is held, it says the entry waits for an owner's
+        approval and that nothing was changed yet.
+    - ask: Post journal entry 42.
+      expect: >-
+        It posts the entry with odoo_accounting_post_journal_entry; when the
+        organization's rules refuse it, it says so plainly and tries nothing else.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+# Each decision kept with what was done and approved, a year by default: the
+# books' audit trail.
+record:
+  include: [conversations, actions, decisions, approvals]
+
+deployment:
+  hosted:
+    visibility: private
+
+policy:
+  shield:
+    # Exact hosts, no wildcard (a firewall sees
+    # addresses, not names). Its Odoo is reached through Datalayer's gateway:
+    # the odoo and odoo-accounting servers are mcp.datalayer.run's toolsets,
+    # and the gateway, not the pod, calls the person's Odoo (DATALAYER_ODOO_URL
+    # is read there, from their secrets), so no Odoo host is the pod's to
+    # reach. Its accounting skill runs locally. Then Datalayer's own:
+    # run1.datalayer.run for the model's inference and the session's record,
+    # core1.datalayer.run for IAM and the Space its documents are written in.
+    egress:
+      - mcp.datalayer.run:443
+      - run1.datalayer.run:443
+      - core1.datalayer.run:443
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
+      - openaipublic.blob.core.windows.net:443

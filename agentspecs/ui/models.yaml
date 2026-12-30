@@ -16,11 +16,11 @@ emoji: "🧠"
 octicon: cpu
 plugin: "@datalayer/agent-plugin-models"
 folder: "models"
-# Its implementation: `import { ModelsPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/models"`
+# Its implementation: `import { ModelsPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/models"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/models"
+  module: "lib/agents/plugins/models"
   export: "ModelsPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

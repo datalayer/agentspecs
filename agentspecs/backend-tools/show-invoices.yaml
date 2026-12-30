@@ -1,0 +1,29 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# A card the person is shown: the data the agent passes, checked and answered
+# normalized; it reads and writes nothing (agent_runtimes.tools.cards).
+
+id: show-invoices
+version: 0.0.1
+name: Show Invoices
+description: >-
+  Show the person the invoices of the session's company, as odoo_accounting_list_invoices read them, with Approve on each draft; an approval comes back as the person's turn and is posted with odoo_accounting_post_invoice. Drawn by the invoice-approval UI plugin.
+tags:
+  - accounting
+  - card
+  - invoices
+enabled: true
+action: read
+approval: auto
+runtime:
+  language: python
+  package: agent_runtimes.tools.cards
+  method: show_invoices
+icon: "@primer/octicons-react:file"
+emoji: "🧾"
+
+# The UI plugins it brings to the chat that uses it:
+# injected after the agent's own while it is in use.
+ui:
+  - plugin: invoice-approval

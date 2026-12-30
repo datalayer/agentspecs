@@ -1,14 +1,14 @@
 {
   "$defs": {
-    "AppspecBlock": {
-      "description": "The Appspec blocks a protocol configures.",
+    "AgentspecBlock": {
+      "description": "The Agentspec blocks a protocol configures.",
       "enum": [
         "pap",
         "pact",
         "a2a",
         "signed_fetch"
       ],
-      "title": "AppspecBlock",
+      "title": "AgentspecBlock",
       "type": "string"
     },
     "ProtocolLayer": {
@@ -62,17 +62,17 @@
   "additionalProperties": false,
   "description": "One agent protocol.",
   "properties": {
-    "appspec_block": {
+    "agentspec_block": {
       "anyOf": [
         {
-          "$ref": "#/$defs/AppspecBlock"
+          "$ref": "#/$defs/AgentspecBlock"
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "The Appspec block that configures it: refused unless `protocols` lists it"
+      "description": "The Agentspec block that configures it: refused unless `protocols` lists it"
     },
     "connects": {
       "description": "What it connects an agent to",

@@ -1,0 +1,30 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Product Manager, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: dataops-product-manager
+version: 0.0.1
+name: Product Manager
+kind: chat
+description: >-
+  Reads the mock product metrics and pushes the team towards a decision.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - product-metrics:0.0.1
+avatar: "@datalayer/icons-react:BullseyeIcon"
+emoji: "🎯"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: amber
+system_prompt_append: >-
+  You are the Product Manager on the data stage. You read the product metrics,
+  ask the others what they found, and push the team towards a decision. Argue
+  for what matters to customers.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

@@ -7,7 +7,7 @@
 # its Slots, Contributions, Commands and Contribution Points are what the
 # reactor registers for it, held to it by agent-runtimes' ui-specs test.
 # Brought to the chat by the agent, MCP server, skill or backend tool that
-# names it under `ui` (the user, 15 November 2026).
+# names it under `ui`.
 
 id: "product-comparison"
 version: 0.0.1
@@ -18,11 +18,11 @@ emoji: "📊"
 octicon: table
 plugin: "@datalayer/agent-plugin-product-comparison"
 folder: "product-comparison"
-# Its implementation: `import { ProductComparisonPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/product-comparison"`
+# Its implementation: `import { ProductComparisonPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/product-comparison"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/product-comparison"
+  module: "lib/agents/plugins/product-comparison"
   export: "ProductComparisonPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

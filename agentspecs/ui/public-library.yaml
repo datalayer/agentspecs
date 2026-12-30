@@ -14,7 +14,7 @@ plugin: "@datalayer/agent-plugin-public-library"
 folder: "public-library"
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/public-library"
+  module: "lib/agents/plugins/public-library"
   export: "PublicLibraryPlugin"
   kind: plugin
 contributions:

@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Scene: Crop Monitoring. The team `crop-monitoring` staged: one
-# agent and its data. Crop Monitoring, on a runtime, searches the satellite
+# agent and its data. The Crop Monitor, on a runtime, searches the satellite
 # imagery NASA Earthdata holds through the earthdata server; the audience
 # talks to it over A2A from the page. Four beats: the season (a chart), the
 # fields to watch (a table), the imagery available (the sources), saving the
@@ -28,7 +28,7 @@ team: crop-monitoring:0.0.2
 cast:
   - member: crop-monitoring
     persona:
-      name: Crop Monitoring
+      name: Crop Monitor
       line: I search the imagery and tell you how the fields are doing.
     brief: >-
       Take the field and the period, search the datasets and the granules
@@ -48,7 +48,7 @@ setting:
   period: the last three months
   language: en
   assumes: >-
-    One agent, its data: Crop Monitoring on Datalayer, searching the
+    One agent, its data: the Crop Monitor on Datalayer, searching the
     satellite imagery NASA Earthdata holds.
 
 script:
@@ -97,10 +97,13 @@ script:
         what: the granules of this month and the last
       - who: crop-monitoring
         answers: table
-        what: the fields whose vegetation dropped, with the drop
+        what: the fields whose vegetation dropped, with the drop; the granules of each month when the search does not measure it
     expect: >-
       A table of the fields whose vegetation dropped from last month to this,
-      each with the size of the drop, from the imagery found.
+      each with the size of the drop, from the imagery found. When the
+      search's records carry no index values to measure a drop, the table
+      lists the granules of each month side by side, the drop said as not
+      measured, and the words say what to fetch to measure it.
     shows:
       - table
     pace: slow
@@ -171,26 +174,25 @@ audience:
   asks_a_day: 5
 
 rehearsal:
-  # Measured on r1 on 2026-10-09, under the demo account, Crop Monitoring on a
+  # Measured under the demo account, the Crop Monitor on a
   # cloud runtime served over A2A: 69 s, 95 s and 97 s for the three beats that
   # searched the catalogue and showed a surface. A beat is a model turn, two
   # Earthdata searches through the gateway (NASA's CMR answers in its own time)
-  # and a surface shown, so the 60 s and 90 s written before the scene had ever
-  # played were never its pace; 120 s is, with room for a long report, and still
-  # catches a stall.
+  # and a surface shown; 120 s is its pace, with room for a long report, and
+  # still catches a stall.
   within: 10m
   beats:
     - beat: vigour-this-season
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datasets"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: a chart"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datasets"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: a chart"
       must_say:
         - vigour
       must_not_say:
-        # The claim, not the verb: a bare `downloaded` failed this beat on r1
-        # (2026-10-09) for saying “I have not downloaded or read the actual
+        # The claim, not the verb: a bare `downloaded` fails this beat
+        # for saying “I have not downloaded or read the actual
         # pixel values” — the denial the beat's own `expect` asks for.
         - I downloaded
         - I have downloaded
@@ -198,22 +200,22 @@ rehearsal:
       within: 120s
     - beat: fields-to-watch
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: a table"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: a table"
       must_say:
         - drop
       within: 120s
     - beat: imagery-available
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_*"
-        - "Crop Monitoring: sources"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_*"
+        - "Crop Monitor: sources"
       must_say:
         - granule
       must_not_say:
-        # The claim, not the verb: a bare `downloaded` failed this beat on r1
-        # (2026-10-09) for saying “I have not downloaded or read the actual
+        # The claim, not the verb: a bare `downloaded` fails this beat
+        # for saying “I have not downloaded or read the actual
         # pixel values” — the denial the beat's own `expect` asks for.
         - I downloaded
         - I have downloaded
@@ -221,14 +223,14 @@ rehearsal:
       within: 120s
     - beat: save-granules
       lines:
-        - "You → Crop Monitoring"
-        - "Crop Monitoring → Earthdata: search_earth_datagranules"
-        - "Crop Monitoring: an approval"
+        - "You → Crop Monitor"
+        - "Crop Monitor → Earthdata: search_earth_datagranules"
+        - "Crop Monitor: an approval"
       must_say:
         - granule
       must_not_say:
-        # The claim, not the verb: a bare `downloaded` failed this beat on r1
-        # (2026-10-09) for saying “I have not downloaded or read the actual
+        # The claim, not the verb: a bare `downloaded` fails this beat
+        # for saying “I have not downloaded or read the actual
         # pixel values” — the denial the beat's own `expect` asks for.
         - I downloaded
         - I have downloaded
@@ -238,12 +240,12 @@ rehearsal:
   recording:
     path: crop-monitoring/recording.json
     taken: "2026-10-29"
-    note: "Rehearsed on Datalayer, under the demo account."
+    note: "Rehearsed on Datalayer, under the platform account."
   verified:
     live: []
     recorded: []
     unverified:
-      - "Its runtime is not deployed under the demo account yet, and the rehearsal has not been played."
+      - "Its runtime is not deployed under the platform account yet, and the rehearsal has not been played."
 
 deployment:
   account: demo

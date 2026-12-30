@@ -23,7 +23,7 @@ from agentspecs.identities import (
     list_identities,
 )
 
-DISCOVERY = "https://prod1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration"
+DISCOVERY = "https://core1.datalayer.run/api/iam/v1/oauth/.well-known/openid-configuration"
 AGENTS = Path(__file__).resolve().parents[1] / "agentspecs" / "agents"
 
 
@@ -33,7 +33,12 @@ def _agentcore(**changes):
         "name": "An AgentCore agent",
         "subject": "agent",
         "provider": "aws-agentcore",
-        "inbound": {"kind": "jwt", "discovery_url": DISCOVERY, "algorithms": ["RS256"], "clients": ["datalayer-platform"]},
+        "inbound": {
+            "kind": "jwt",
+            "discovery_url": DISCOVERY,
+            "algorithms": ["RS256"],
+            "clients": ["datalayer-demo"],
+        },
         "workload": {"token": "agentcore-runtime"},
         "credentials": {"vault": "agentcore"},
     }
@@ -52,16 +57,18 @@ class TestCatalogue:
             "datalayer-service-agent",
             "datalayer-visitor",
             "organization-oidc",
-            "pap-company",
-            "pap-person",
-            "pap-personal-agent",
+            "poppy-company",
+            "poppy-person",
+            "poppy-personal-agent",
             "web-bot-auth-agent",
         ]
-        assert {identity.provider for identity in IDENTITY_CATALOGUE.values()} == set(IdentityProvider)
+        assert {identity.provider for identity in IDENTITY_CATALOGUE.values()} == set(
+            IdentityProvider
+        )
 
     def test_found_by_id_and_by_version(self):
-        assert get_identity("pap-company").name == "PAP company"
-        assert get_identity("pap-company:0.0.1").id == "pap-company"
+        assert get_identity("poppy-company").name == "Poppy company"
+        assert get_identity("poppy-company:0.0.1").id == "poppy-company"
         assert get_identity("nobody") is None
 
     def test_listed_by_provider_and_subject(self):
@@ -71,7 +78,9 @@ class TestCatalogue:
             "aws-agentcore-runtime",
             "aws-agentcore-vault",
         }
-        assert [identity.id for identity in list_identities(subject=IdentitySubject.VISITOR)] == ["datalayer-visitor"]
+        assert [identity.id for identity in list_identities(subject=IdentitySubject.VISITOR)] == [
+            "datalayer-visitor"
+        ]
 
     def test_agentcore_trusts_datalayer_iam_asymmetrically(self):
         runtime = get_identity("aws-agentcore-runtime")
@@ -82,18 +91,23 @@ class TestCatalogue:
         assert runtime.consent.binding and runtime.consent.hosted_by.value == "datalayer"
 
     def test_pap_binds_pairwise_dpop_and_a_client_per_application(self):
-        agent = get_identity("pap-personal-agent")
+        agent = get_identity("poppy-personal-agent")
         assert agent.pap.pairwise and agent.pap.dpop and agent.pap.client_id_per_application
         assert agent.custody.keys.value == "vault-transit" and agent.custody.algorithm == "ES256"
-        assert get_identity("pap-person").pap.client_id_per_application is False
+        assert get_identity("poppy-person").pap.client_id_per_application is False
 
     def test_every_agent_says_who_it_acts_as_and_names_an_identity_of_the_catalogue(self):
-        # Every agent has an identity (the user, 9 November 2026: "we need identity for all agents").
+        # Every agent has an identity.
+        # One that extends another acts as the one it extends, unless it says otherwise.
+        from agentspecs.agents import AGENT_CATALOGUE, resolve_agent
+
         for path in AGENTS.glob("*.yaml"):
             spec = yaml.safe_load(path.read_text()) or {}
-            identity = spec.get("identity")
+            identity = spec.get("identity") or resolve_agent(AGENT_CATALOGUE[spec["id"]]).identity
             assert identity, f"{spec.get('id')} says who it acts as: identity is required"
-            assert get_identity(identity) is not None, f"{spec['id']} acts as {identity}, not in the catalogue"
+            assert get_identity(identity) is not None, (
+                f"{spec['id']} acts as {identity}, not in the catalogue"
+            )
 
     def test_an_agent_on_a_trigger_acts_as_a_service_agent(self):
         for path in AGENTS.glob("*.yaml"):
@@ -110,17 +124,25 @@ class TestRefusals:
 
     def test_a_pap_identity_says_its_roles_and_speaks_pap(self):
         with pytest.raises(ValidationError, match="says its `pap` roles"):
-            IdentitySpec(id="p", name="P", subject="application", provider="pap", protocols=["pap"])
-        with pytest.raises(ValidationError, match="speaks the `pap` protocol"):
-            IdentitySpec(id="p", name="P", subject="application", provider="pap", pap={"roles": ["company"]})
+            IdentitySpec(id="p", name="P", subject="agent", provider="poppy", protocols=["poppy"])
+        with pytest.raises(ValidationError, match="speaks the `poppy` protocol"):
+            IdentitySpec(
+                id="p", name="P", subject="agent", provider="poppy", pap={"roles": ["company"]}
+            )
 
     def test_a_pap_block_belongs_to_a_pap_identity(self):
         with pytest.raises(ValidationError, match="no `pap` block"):
-            IdentitySpec(id="p", name="P", subject="person", provider="datalayer", pap={"roles": ["company"]})
+            IdentitySpec(
+                id="p", name="P", subject="person", provider="datalayer", pap={"roles": ["company"]}
+            )
 
     def test_agentcore_takes_a_discovery_url_of_its_form(self):
         with pytest.raises(ValidationError, match="openid-configuration"):
-            IdentitySpec(**_agentcore(inbound={"kind": "jwt", "discovery_url": "https://x/jwks", "clients": ["c"]}))
+            IdentitySpec(
+                **_agentcore(
+                    inbound={"kind": "jwt", "discovery_url": "https://x/jwks", "clients": ["c"]}
+                )
+            )
 
     def test_agentcore_checks_at_least_one_claim(self):
         with pytest.raises(ValidationError, match="at least one of"):
@@ -129,7 +151,14 @@ class TestRefusals:
     def test_no_shared_secret_outside_datalayer(self):
         with pytest.raises(ValidationError, match="shared-secret"):
             IdentitySpec(
-                **_agentcore(inbound={"kind": "jwt", "discovery_url": DISCOVERY, "clients": ["c"], "algorithms": ["HS256"]})
+                **_agentcore(
+                    inbound={
+                        "kind": "jwt",
+                        "discovery_url": DISCOVERY,
+                        "clients": ["c"],
+                        "algorithms": ["HS256"],
+                    }
+                )
             )
         with pytest.raises(ValidationError, match="shared-secret"):
             IdentitySpec(**_agentcore(custody={"keys": "shared-secret"}))
@@ -144,24 +173,43 @@ class TestRefusals:
 
     def test_nothing_kept_for_a_visitor(self):
         with pytest.raises(ValidationError, match="nothing is kept for a visitor"):
-            IdentitySpec(id="v", name="V", subject="visitor", provider="datalayer", credentials={"vault": "datalayer"})
+            IdentitySpec(
+                id="v",
+                name="V",
+                subject="visitor",
+                provider="datalayer",
+                credentials={"vault": "datalayer"},
+            )
 
     def test_an_oauth_provider_says_its_flow_and_api_keys_have_none(self):
         with pytest.raises(ValidationError, match="says its flow"):
-            IdentitySpec(**_agentcore(credentials={"vault": "agentcore", "providers": [{"name": "github"}]}))
+            IdentitySpec(
+                **_agentcore(credentials={"vault": "agentcore", "providers": [{"name": "github"}]})
+            )
         with pytest.raises(ValidationError, match="no flow and no scopes"):
             IdentitySpec(
                 **_agentcore(
-                    credentials={"vault": "agentcore", "providers": [{"name": "k", "kind": "api-key", "flow": "m2m"}]}
+                    credentials={
+                        "vault": "agentcore",
+                        "providers": [{"name": "k", "kind": "api-key", "flow": "m2m"}],
+                    }
                 )
             )
 
     def test_providers_are_kept_somewhere_once_each(self):
         oauth = {"name": "github", "flow": "user-federation"}
         with pytest.raises(ValidationError, match="say the `vault`"):
-            IdentitySpec(id="x", name="X", subject="person", provider="datalayer", credentials={"providers": [oauth]})
+            IdentitySpec(
+                id="x",
+                name="X",
+                subject="person",
+                provider="datalayer",
+                credentials={"providers": [oauth]},
+            )
         with pytest.raises(ValidationError, match="named once"):
-            IdentitySpec(**_agentcore(credentials={"vault": "agentcore", "providers": [oauth, oauth]}))
+            IdentitySpec(
+                **_agentcore(credentials={"vault": "agentcore", "providers": [oauth, oauth]})
+            )
 
     def test_a_bound_consent_says_who_hosts_it(self):
         with pytest.raises(ValidationError, match="who hosts it"):

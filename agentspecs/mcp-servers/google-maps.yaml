@@ -2,13 +2,13 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Google Maps
-# Google's Maps Experience agent tools (formerly Maps Grounding Lite), hosted
-# by Google as an MCP server (the user, 15 November 2026, for the Traveller):
+# Google's Maps Experience agent tools (Maps Grounding Lite), hosted
+# by Google as an MCP server (for the Traveller):
 # places, routes and their travel times, places along a route, and weather.
 #
 # What Google offers agents today (read off
 # https://developers.google.com/maps/ai/grounding-lite and the running server
-# on 15 November 2026):
+#):
 # - `https://mapstools.googleapis.com/mcp`, Streamable HTTP, fully managed by
 #   Google. Six tools: search_places, search_along_route, compute_routes,
 #   lookup_weather (weather, air quality, pollen; forecasts up to ten days),
@@ -47,8 +47,7 @@ url: "https://mapstools.googleapis.com/mcp"
 headers:
   X-Goog-Api-Key: "${GOOGLE_MAPS_API_KEY}"
 
-# On: usable with the person's key; tools/list read on 15 November 2026, a
-# call without a key refused.
+# On: usable with the person's key; a call without a key is refused.
 enabled: true
 
 envvars:
@@ -87,7 +86,7 @@ actions:
     resolve_names: read
     resolve_maps_urls: read
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: trip-itinerary

@@ -1,0 +1,28 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# The account's IAM, read with the account's read role: the account summary,
+# the roles with their trust policies, the policies attached to one role.
+# It calls GetAccountSummary, ListRoles, ListAttachedRolePolicies and
+# ListRolePolicies and nothing else: a reader.
+
+id: aws-iam
+version: 0.0.1
+name: AWS IAM
+description: >-
+  Read the AWS account's IAM — its summary (root MFA and access keys, the
+  counts of users, roles and policies), its roles with their trust
+  policies, and the policies attached to one role — with the read role,
+  answered as evidence.
+tags:
+  - aws
+  - security
+enabled: true
+action: read
+approval: auto
+runtime:
+  language: python
+  package: agent_runtimes.tools.aws_security
+  method: aws_iam
+icon: "@primer/octicons-react:key"
+emoji: "🔑"

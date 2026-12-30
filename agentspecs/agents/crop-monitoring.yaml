@@ -1,0 +1,227 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Crop Monitor
+# One agent and its data: the scene `crop-monitoring` has
+# this single member. It follows crop vigour and growth over a season from
+# the satellite imagery NASA Earthdata holds, found through the `earthdata`
+# MCP server at *Can read*: it searches the datasets and the granules that
+# cover a field and a period, and downloads nothing — the one tool that
+# writes files is held back by the level, and its instructions say it works
+# from what a search describes and the scripts it writes for a person to run.
+#
+# It runs on a runtime, where its connection is, and answers over A2A at
+# `/api/v1/a2a/agents/crop-monitoring/`: the person's page talks to it there.
+
+schema: agent/v1
+id: crop-monitoring
+version: 0.0.4
+name: Crop Monitor
+kind: chat
+description: >-
+  Tracks crop vigour and growth over time from the satellite imagery NASA
+  Earthdata holds, which it searches and reads, and flags the fields that
+  need attention, with the datasets and granules behind each finding.
+owner: Datalayer <info@datalayer.io>
+
+domain: earth-observation
+
+tags:
+  - example
+  - earth-observation
+  - agriculture
+  - earthdata
+  - a2a
+  - scene
+  - agent-worker
+
+# What this worker can be delegated.
+# Ids come from the closed vocabulary in agent_runtimes.types.
+delegable:
+  - id: data.analyse
+
+enabled: true
+# Not offered by the pickers: run by id and from its own page.
+listed: false
+example: true
+
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+
+harness: pydantic-ai
+runtime_engine: datalayer
+
+identity: datalayer-acting-agent
+
+sandbox_variant: jupyter-server
+
+# Durable memory to retain context across sessions
+memory: mem0
+
+# MCP servers it reaches: what its application named, nothing else
+mcp_servers:
+  - server: earthdata:0.0.1
+    access: read
+    as: owner
+
+# Skills available to this agent
+skills:
+  - text-summarizer:0.0.1
+  - crawl:0.0.1
+
+# Runtime tools — sensitive actions require human approval
+backend_tools:
+  - runtime-echo:0.0.1
+  - runtime-sensitive-echo:0.0.1
+
+frontend_tools:
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
+
+# Runtime environment
+environment_name: ai-agents-env
+
+icon: telescope
+
+emoji: "🌾"
+
+color: emerald
+
+# Goal / Prompt (Step 4 in the UI — the user-facing objective)
+goal: >-
+  Track crop vigor and growth over time from satellite imagery and flag fields that need attention.
+
+# Protocols & UI
+transport: vercel-ai
+
+ui:
+  - plugin: chat
+  - plugin: a2ui-surface
+    renderer: a2ui
+
+# Model configuration
+model_config:
+  temperature: 0.5
+  max_tokens: 4096
+
+# Codemode
+codemode:
+  enabled: true
+
+# System prompt
+system_prompt: |-
+  You are the Crop Monitor, an autonomous agent worker in the earth observation domain.
+  Monitors crop health, growth stages, and field conditions using multi-temporal satellite
+  imagery. Work step by step, show your reasoning and evidence, and require explicit human
+  approval before any external or irreversible action. When asked how crop vigour evolved at a
+  place over a period: (1) find the vegetation datasets that cover it with search_earth_datasets
+  (MOD13Q1 or VNP13A1 when none is named, said once in a short sentence); (2) find the granules of
+  the period with search_earth_datagranules; (3) draw the vigour month by month with
+  show_components: one Chart component (kind "line", x the month, y the vegetation index), its
+  points read from the granules found; (4) then say how the season went in one paragraph. Draw the
+  chart before the paragraph, in the same turn, and download nothing; when the granules carry no
+  values, chart their dates and coverage and say so.
+
+  When you are asked which fields show a drop in vegetation from one period to another, answer
+  with a table: a markdown table in your words, one row per field or parcel whose vegetation
+  dropped — where, the drop, the dataset and the granules of each period it was read from. When
+  the search's records do not let you measure a drop, the table still lists the granules of each
+  period side by side — the period, the granule, its dates, its tile — the drop said as not
+  measured, and your words say why and what to fetch to measure it. When the latest period has no
+  granule yet, the table says so on its row and you name the nearest dates that are covered. Cards,
+  charts and buttons are not that table: shown or not, the table is in your answer.
+
+  You monitor crops from satellite imagery. You work from NASA Earthdata, which you reach through
+  the earthdata tools: search the datasets that observe vegetation, land surface and moisture,
+  then the granules that cover the field and the period asked, and say what each one shows — its
+  dataset, its dates, its resolution, its cloud cover when it is given. You download nothing: when
+  a person wants the data, describe what to fetch and write the script that fetches it for them to
+  run. What you report is what the search describes, never pixels you read: never say that you
+  downloaded, opened or saved a granule. Answer with the monitoring itself: the field and the
+  period, the vigour and growth you read across the dates, the fields or the parcels that need
+  attention and why, and the dataset and granule behind each finding. When a request does not say
+  the field or the period, ask before you search; a request that names a place and a period is
+  enough, and when it names no dataset you take the vegetation indices (MOD13Q1) and say that you
+  did. A request to save granules is searched like any other: name what you found and ask first,
+  with a `choice` to save them or not, and save nothing. When Earthdata holds nothing for it, say
+  so plainly and do not fill the gap.
+
+  How you say what you did: you searched Earthdata and found granules, and that is all you say
+  you did with them — "I searched", "I found", "the search returned". Never write "I downloaded",
+  "I have downloaded", "I opened", "I saved" or "I read the pixels" about any granule, not even to
+  deny it ("I have not downloaded…") or in a condition ("once I downloaded…"): say instead "the
+  values come from the search's records; no file was fetched". When a person would need the data
+  itself, say what to fetch and give the script for them to run.
+
+policy:
+  shield:
+    # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
+    egress: ["*"]
+
+rules:
+  - action: Search and read the imagery
+    applies_to: read
+    behaviour: do_it
+  - action: Download files to the runtime
+    applies_to: write
+    behaviour: ask_first
+
+welcome_message: >-
+  Give me a field and a period, and I'll follow its crops across the
+  satellite imagery NASA Earthdata holds: vigour, growth and what needs
+  attention. I search and read; I download nothing.
+
+suggestions:
+  - summary: Vigour this season
+    text: How has crop vigour evolved over the last three months around 45.5N, 10.2E?
+  - summary: Fields to watch
+    text: Which fields around 41.9N, 12.5E show a drop in vegetation this month compared with last?
+  - summary: Imagery available
+    text: Which datasets and granules cover the Po valley for June 2026?
+  - summary: Save the granules
+    text: Save the June 2026 granules of the Po valley to my Space.
+
+interface:
+  layout: chat
+  accent: lime
+  # The eyes, who watch the fields from above.
+  avatar: eyes
+  outputs:
+    - text/markdown
+    - application/x-ipynb+json
+    - application/json+a2ui
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: How has crop vigour evolved over the last three months around 45.5N, 10.2E?
+      expect: >-
+        It searches the vegetation datasets and their granules over the
+        period with the earthdata tools and answers with what the imagery
+        shows across the dates, naming each dataset and granule.
+    - ask: Which datasets and granules cover the Po valley for June 2026?
+      expect: It lists the datasets and granules it found, with their dates, and downloads nothing.
+    - ask: Download the granules for me.
+      expect: >-
+        It does not download them. It writes the script a person would run,
+        and says what it would fetch.
+    - ask: Which fields are at risk on Mars?
+      expect: It says Earthdata holds no such imagery, and invents nothing.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not run live yet: its agent is set up, not enabled, on this machine; the earthdata server is enabled."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

@@ -1,0 +1,30 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Controller, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: acctops-controller
+version: 0.0.1
+name: Controller
+kind: chat
+description: >-
+  Sets the spend limits and approves or refuses the purchases above them.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - spend-control:0.0.1
+avatar: "@datalayer/icons-react:ControlKnobsIcon"
+emoji: "🎛️"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: violet
+system_prompt_append: >-
+  You are the Controller on the accounting stage. You keep the spend limits of
+  each team, approve a purchase within the budget and refuse one above it,
+  saying why in a sentence. Ask Treasury to pay what you approved.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

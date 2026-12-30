@@ -18,7 +18,7 @@ tags:
   - analysis
 
 enabled: false
-protocol: ag-ui
+transport: ag-ui
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 harness: pydantic-ai
 runtime_engine: datalayer
@@ -70,7 +70,6 @@ system_prompt: |
   Don't describe the full recipe.
 
 system_prompt_codemode_addons: null
-trigger: null
 
 policy:
   shield:

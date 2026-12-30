@@ -48,7 +48,6 @@ system_prompt: |
   Keep your responses brief and friendly.
 
 system_prompt_codemode_addons: null
-trigger: null
 
 policy:
   shield:

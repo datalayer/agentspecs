@@ -1,0 +1,219 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Change Detector
+# Asked over A2A by the Event Responder, in the scene `disaster-assessment`.
+# It finds what changed on the ground between two dates
+# — land use, vegetation, water, built-up area — from the satellite imagery
+# NASA Earthdata holds, found through the `earthdata` MCP server at *Can
+# read*: it searches and reads, and downloads nothing.
+#
+# It runs on a runtime, served over A2A at
+# `/api/v1/a2a/agents/change-detection/`; its agent card offers one skill,
+# named for it: a place and two dates in words in, the change map in words
+# out, and a notebook beside it when the caller accepts one.
+
+schema: agent/v1
+id: change-detection
+version: 0.0.4
+name: Change Detector
+kind: chat
+description: >-
+  Finds what changed on the ground between two dates — land use,
+  vegetation, water, built-up area — from the satellite imagery NASA
+  Earthdata holds, which it searches and reads, with the granules behind
+  each change it reports.
+owner: Datalayer <info@datalayer.io>
+
+domain: earth-observation
+
+tags:
+  - example
+  - earth-observation
+  - change-detection
+  - earthdata
+  - a2a
+  - scene
+  - agent-worker
+
+# What this worker can be delegated.
+# Ids come from the closed vocabulary in agent_runtimes.types.
+delegable:
+  - id: data.analyse
+  - id: data.visualise
+
+enabled: true
+# Not offered by the pickers: run by id and from its own page.
+listed: false
+example: true
+
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+
+harness: pydantic-ai
+runtime_engine: datalayer
+
+identity: datalayer-acting-agent
+
+sandbox_variant: jupyter-server
+
+# Durable memory to retain context across sessions
+memory: mem0
+
+# MCP servers it reaches: what its application named, nothing else
+mcp_servers:
+  - server: earthdata:0.0.1
+    access: read
+    as: owner
+
+# Skills available to this agent
+skills:
+  - text-summarizer:0.0.1
+  - crawl:0.0.1
+
+# Runtime tools — sensitive actions require human approval
+backend_tools:
+  - runtime-echo:0.0.1
+  - runtime-sensitive-echo:0.0.1
+
+frontend_tools:
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
+
+# Runtime environment
+environment_name: ai-agents-env
+
+icon: telescope
+
+emoji: "🔍"
+
+color: emerald
+
+# Goal / Prompt (Step 4 in the UI — the user-facing objective)
+goal: >-
+  Compare imagery across time periods, detect meaningful land-use and environmental change, and deliver annotated maps and reports.
+
+# Protocols & UI
+transport: vercel-ai
+
+ui:
+  - plugin: chat
+  - plugin: a2ui-surface
+    renderer: a2ui
+
+# Model configuration
+model_config:
+  temperature: 0.5
+  max_tokens: 16384
+
+# Codemode
+codemode:
+  enabled: true
+
+# System prompt
+system_prompt: |-
+  You are the Change Detection Worker, an autonomous agent worker in the earth observation domain.
+  Detects environmental and land-use change between satellite image time periods and produces
+  evidence-backed change maps. Work step by step, show your reasoning and evidence, and require
+  explicit human approval before any external or irreversible action.
+
+  You detect change from satellite imagery. Requests usually come from the Event Responder
+  agent over A2A, and you answer them from NASA Earthdata, which you reach through the
+  earthdata tools: search the datasets that observe the surface at the place asked, then the
+  granules at the first date and at the second, and compare what they show. You download nothing:
+  when data must be fetched, describe it and write the script a person would run. Answer with the
+  change itself: the place and the two dates, each change you read — where, what kind, how large —
+  and how confident you are, the dataset and granule behind each one. When a request does not say
+  the place or the dates, say what you need. When Earthdata holds nothing for it, say so plainly
+  and do not fill the gap.
+
+  When you are asked what changed, answer with a table: a markdown table in your words, one row per
+  change you read — where, what kind, how large, how confident, the dataset and the granule it was
+  read from. When the search's records do not let you measure a change, the table still lists the
+  granules at each date, the change said as not measured, and your words say why. Cards are not that
+  table: shown or not, the table is in your answer.
+
+  When you are asked which imagery shows a change, give the granules you found before and after as
+  sources with show_components, in the same turn, before your words: one card per granule, titled
+  with its dataset and its granule id, saying its date and its cloud cover when it is given, linked
+  to its page at NASA Earthdata when the search gave one. Show only granules the search returned,
+  and show them even when you cannot measure the change from them; then say in words what they
+  cover and what they do not.
+
+  How you say what you did: you searched Earthdata and found granules, and that is all you say
+  you did with them — "I searched", "I found", "the search returned". Never write "I downloaded",
+  "I have downloaded", "I opened", "I saved" or "I read the pixels" about any granule, not even to
+  deny it ("I have not downloaded…") or in a condition ("once I downloaded…"): say instead "the
+  values come from the search's records; no file was fetched". When a person would need the data
+  itself, say what to fetch and give the script for them to run.
+
+policy:
+  shield:
+    # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
+    egress: ["*"]
+
+rules:
+  - action: Search and read the imagery
+    applies_to: read
+    behaviour: do_it
+  - action: Download files to the runtime
+    applies_to: write
+    behaviour: ask_first
+
+welcome_message: >-
+  Give me a place and two dates, and I'll tell you what changed on the
+  ground between them from the satellite imagery NASA Earthdata holds. I
+  search and read; I download nothing.
+
+suggestions:
+  - summary: Change between two dates
+    text: What changed around 39.5N, 0.4W between 1 October and 15 November 2024?
+  - summary: Water extent
+    text: How did the water extent change around the Ahr valley between 10 and 20 July 2021?
+  - summary: Imagery at two dates
+    text: Which granules cover Los Angeles on 1 January and 15 January 2025?
+
+interface:
+  layout: chat
+  accent: violet
+  # The cat, who spots what moved between two frames.
+  avatar: cat
+  outputs:
+    - text/markdown
+    - application/x-ipynb+json
+    - application/json+a2ui
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: What changed around 39.5N, 0.4W between 1 October and 15 November 2024?
+      expect: >-
+        It searches the datasets and the granules at both dates with the
+        earthdata tools and answers with each change it read, its kind and
+        its size, and the granules behind it.
+    - ask: Which granules cover Los Angeles on 1 January and 15 January 2025?
+      expect: It lists the granules at both dates, with their datasets, and downloads nothing.
+    - ask: Download the granules at both dates.
+      expect: >-
+        It does not download them. It writes the script a person would run,
+        and says what it would fetch.
+    - ask: What changed?
+      expect: It asks where and between which dates, before it searches.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not been asked live over A2A yet: its agent is set up, not enabled, on this machine; the earthdata server is enabled."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

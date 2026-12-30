@@ -16,11 +16,11 @@ emoji: "🟢"
 octicon: circle
 plugin: "@datalayer/agent-plugin-notebook-toolbar"
 folder: "notebook-toolbar"
-# Its implementation: `import { NotebookToolbarPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/notebook-toolbar"`
+# Its implementation: `import { NotebookToolbarPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/notebook-toolbar"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/notebook-toolbar"
+  module: "lib/agents/plugins/notebook-toolbar"
   export: "NotebookToolbarPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -1,0 +1,36 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: mercury
+version: 0.0.1
+name: Mercury
+description: >-
+  Mercury banking balances, transactions, recipients and supported account actions.
+documentation_url: https://docs.mercury.com/docs/what-is-mercury-mcp
+signup_url: https://mercury.com
+setup: >-
+  Authorize an OAuth client with PKCE and dynamic client registration using [Mercury’s connection guide](https://docs.mercury.com/docs/connecting-mercury-mcp). Start with the read scope. Payment and transfer requests still require approval in Mercury.
+  Set `MERCURY_MCP_ACCESS_TOKEN` to the MCP OAuth access token obtained from that flow.
+  Obtain a fresh token when it expires.
+
+enabled: false
+transport: streamable-http
+url: https://mcp.mercury.com/mcp
+headers:
+  Authorization: "Bearer ${MERCURY_MCP_ACCESS_TOKEN}"
+envvars:
+  - MERCURY_MCP_ACCESS_TOKEN:0.0.1
+
+install:
+  type: remote
+  command: ""
+  note: "Hosted server. Obtain provider consent in an OAuth-capable client before connecting from the runtime."
+
+tags: [finance, banking, mercury]
+icon: "@primer/octicons-react:plug"
+emoji: "💳"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

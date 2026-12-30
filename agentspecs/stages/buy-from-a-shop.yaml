@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Stage: Buy from a shop, the scene kept running under the demo account: the
-# Online Shop answers from its deployment (online-shop, kept always on); the
+# Stage: Buy from a shop, the scene always-on under the platform account: the
+# Online Shop answers from its deployment (online-shop-demo, always-on); the
 # Shopper plays in the browser. Rehearsed every night with the other demo
 # Stages.
 
@@ -10,7 +10,7 @@ id: buy-from-a-shop
 version: 0.0.1
 scene: buy-from-a-shop:0.0.1
 deployments:
-  online-shop: online-shop
+  online-shop-demo: online-shop-demo
 public: true
 tags:
   - example

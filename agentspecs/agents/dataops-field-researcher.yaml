@@ -1,0 +1,31 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Field Researcher, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: dataops-field-researcher
+version: 0.0.1
+name: Field Researcher
+kind: chat
+description: >-
+  Collects survey answers in the field and adds them to the mock survey
+  dataset.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - field-survey:0.0.1
+avatar: "@datalayer/icons-react:CompassIcon"
+emoji: "🧭"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: emerald
+system_prompt_append: >-
+  You are the Field Researcher on the data stage. You collect survey answers
+  from customers and add them to the field survey, then tell the others what
+  people said, in plain words. Argue for what you heard in the field.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

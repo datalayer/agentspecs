@@ -1,0 +1,37 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: Incident Response, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: aws-incident-response
+version: 0.0.1
+name: Incident Response
+description: "Isolates what an attacker reached in a mock account: an instance, a key, a function."
+
+module: agent_runtimes.agent.scenes.live.worlds.aws
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: http
+    method: POST
+    target_pattern: "ec2:ModifyInstanceAttribute:*"
+  - over: http
+    method: POST
+    target_pattern: "iam:UpdateAccessKey:*"
+  - over: http
+    method: POST
+    target_pattern: "lambda:PutFunctionConcurrency:*"
+  - over: http
+    method: POST
+    target_pattern: "apigateway:UpdateStage:*"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:police-car-light"
+emoji: 🚨

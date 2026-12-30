@@ -1,10 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Frontend tool set: notices (the user, 18 November 2026: "the N/E/S/W
-# sliding panels are only for notices ... triggered by the agent through one
-# frontend tool (e.g. `noticeShow` with tone, title, text, edge, optional
-# duration). They hold no controls or plugins").
+# Frontend tool set: notices.
 #
 # `noticeShow` runs in the page: a notice — info, success, warning or error,
 # a title and a line — slides in from an edge of the chat (north, east,

@@ -1,0 +1,488 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Scene: AI Accounting Operations, a market stage of the home page. Two
+# buyers shop at three mock merchants over UCP, the Controller holds them to
+# their spend limits, Treasury pays, and the Accountant books it all and
+# writes the invoices, the journal, the VAT summary and the P&L. Real UCP and
+# HTTP calls on loopback, against mock storefronts, a mock bank and an
+# in-memory ledger: no money moves and nothing is kept. Played continuously
+# on one always-on runtime that hosts the whole cast.
+
+schema: agent.scene/v1
+id: ai-accounting-operations
+version: 0.0.1
+name: AI Accounting Operations
+description: >-
+  Two buyers shop at three merchants over UCP within the Controller's limits,
+  Treasury pays, and the Accountant books every purchase and writes the
+  invoices, the journal, the VAT summary and the P&L.
+tags:
+  - example
+  - scene
+  - accounting
+  - commerce
+  - a2a
+  - live
+icon: book
+emoji: "💶"
+
+entry: accountant
+cast:
+  - member: accountant
+    agent: acctops-accountant:0.0.1
+    role: initiator
+    runs_in: runtime
+    talks_to:
+      - member: controller
+      - member: treasury
+      - member: procurement
+      - member: marketing
+    persona:
+      name: Accountant
+      line: I book every purchase and keep the books in balance.
+      group: Accountant
+    brief: >-
+      Book each purchase and payment in the ledger, and keep the invoices, the
+      journal entries, the VAT summary and the P&L up to date.
+    memory:
+      kinds: [document, spreadsheet, deck]
+  - member: controller
+    agent: acctops-controller:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: procurement
+      - member: marketing
+      - member: treasury
+      - member: accountant
+    persona:
+      name: Controller
+      line: I set the spend limits and approve what fits.
+      group: Finance
+    brief: Approve a purchase within its team's limit, refuse one above it, and ask Treasury to pay.
+  - member: treasury
+    agent: acctops-treasury:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: accountant
+    persona:
+      name: Treasury
+      line: I pay what the Controller approved.
+      group: Finance
+    brief: Pay each approved purchase from the bank account, and tell the Accountant.
+  - member: procurement
+    agent: acctops-procurement:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: cloud-credits-vendor
+      - member: office-supplies-vendor
+      - member: controller
+      - member: accountant
+    persona:
+      name: Procurement
+      line: I buy what the team needs at the best offer.
+      group: Buyers
+    brief: Compare the offers, ask for approval above the limit, buy, and tell the Accountant.
+  - member: marketing
+    agent: acctops-marketing:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: coffee-roaster
+      - member: controller
+      - member: accountant
+    persona:
+      name: Marketing
+      line: I buy for the next customer event.
+      group: Buyers
+    brief: Buy for the event, ask for approval above the limit, and tell the Accountant.
+  - member: cloud-credits-vendor
+    agent: acctops-cloud-credits-vendor:0.0.1
+    runs_in: runtime
+    persona:
+      name: Cloud Credits Vendor
+      line: I sell cloud credits over UCP.
+      group: Sellers
+    brief: Answer from your catalogue and your offers, and confirm each checkout.
+  - member: office-supplies-vendor
+    agent: acctops-office-supplies-vendor:0.0.1
+    runs_in: runtime
+    persona:
+      name: Office Supplies Vendor
+      line: I sell office supplies over UCP.
+      group: Sellers
+    brief: Answer from your catalogue and your offers, and confirm each checkout.
+  - member: coffee-roaster
+    agent: acctops-coffee-roaster:0.0.1
+    runs_in: runtime
+    persona:
+      name: Coffee Roaster
+      line: I roast and sell coffee over UCP.
+      group: Sellers
+    brief: Answer from your catalogue and your offers, and confirm each checkout.
+
+setting:
+  props:
+    - id: cloud-credits-store
+      kind: endpoint
+      icon: CloudUploadIcon
+      label: "Cloud credits store"
+      attached_to: cloud-credits-vendor
+      details:
+        100 credits: 90 EUR
+        1,000 credits: 800 EUR
+        offer: 10% off 1,000 credits this month
+      matches:
+        - "https://cloud-credits.ucp.mock/*"
+    - id: office-supplies-store
+      kind: endpoint
+      icon: PackageIcon
+      label: "Office supplies store"
+      attached_to: office-supplies-vendor
+      details:
+        paper, 5 reams: 24 EUR
+        standing desk: 420 EUR
+        offer: free delivery over 100 EUR
+      matches:
+        - "https://office-supplies.ucp.mock/*"
+    - id: coffee-store
+      kind: endpoint
+      icon: WrappedGiftIcon
+      label: "Coffee shop"
+      attached_to: coffee-roaster
+      details:
+        espresso beans, 1 kg: 28 EUR
+        event pack, 5 kg: 120 EUR
+        offer: event pack at 96 EUR this week
+      matches:
+        - "https://coffee-roaster.ucp.mock/*"
+    - id: spend-policy
+      kind: document
+      icon: ScrollIcon
+      label: "Spend limits"
+      attached_to: controller
+      details:
+        procurement: 1,000 EUR a purchase
+        marketing: 100 EUR a purchase
+      matches:
+        - "https://spend-policy.mock/*"
+    - id: bank-account
+      kind: resource
+      icon: CreditCardIcon
+      label: "Bank account"
+      attached_to: treasury
+      details:
+        currency: EUR
+        balance: 25,000 EUR
+      matches:
+        - "https://bank.mock/*"
+    - id: general-ledger
+      kind: ledger
+      icon: BooksIcon
+      label: "General ledger"
+      attached_to: accountant
+      details:
+        chart: Belgian chart of accounts
+        VAT: 21%
+      matches:
+        - "https://ledger.mock/*"
+  period: one episode, played again and again
+  language: en
+  assumes: >-
+    Mock merchants, a mock bank and an in-memory ledger on loopback: no money
+    moves and nothing is kept.
+
+script:
+  - id: shopping
+    cue:
+      event: the episode starts
+    narration: The buyers ask the merchants for their catalogues and offers.
+    moves:
+      - who: procurement
+        asks: cloud-credits-vendor
+        over: ucp
+        request: { method: POST, target: "https://cloud-credits.ucp.mock/catalog/search" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: the cloud credits on offer
+      - who: procurement
+        asks: office-supplies-vendor
+        over: ucp
+        request: { method: POST, target: "https://office-supplies.ucp.mock/catalog/search" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: printer paper
+      - who: marketing
+        asks: coffee-roaster
+        over: ucp
+        request: { method: POST, target: "https://coffee-roaster.ucp.mock/catalog/search" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: coffee for the customer event
+      - who: accountant
+        answers: table
+        what: the journal entries, opened for the episode
+    expect: >-
+      Each merchant answers from its catalogue with its offer, and the
+      Accountant opens the journal.
+    pace: quick
+  - id: approvals
+    cue:
+      event: the shopping beat ends
+    narration: The Controller holds each buyer to its limit.
+    moves:
+      - who: procurement
+        asks: controller
+        over: a2a
+        what: approval for 1,000 cloud credits at 720 EUR with the offer
+      - who: controller
+        asks: spend-policy
+        over: http
+        request: { method: GET, target: "https://spend-policy.mock/limits/procurement" }
+        skill: spend-control
+        expect_outcome: ok
+        what: the limit of procurement
+      - who: controller
+        asks: procurement
+        over: a2a
+        what: approved, within the 1,000 EUR limit
+      - who: marketing
+        asks: controller
+        over: a2a
+        what: approval for the 5 kg event pack at 120 EUR
+      - who: controller
+        asks: spend-policy
+        over: http
+        request: { method: GET, target: "https://spend-policy.mock/limits/marketing" }
+        skill: spend-control
+        expect_outcome: ok
+        what: the limit of marketing
+      - who: controller
+        asks: marketing
+        over: a2a
+        what: refused at 120 EUR, above the 100 EUR limit; approved at the 96 EUR offer
+      - who: accountant
+        answers: words
+        what: the approved purchases, waiting for their invoices
+    expect: >-
+      The cloud credits are approved, the coffee is refused at full price and
+      approved at the offer.
+  - id: checkout
+    cue:
+      event: the approvals beat ends
+    narration: The buyers check out over UCP and tell the Accountant.
+    moves:
+      - who: procurement
+        asks: cloud-credits-store
+        over: ucp
+        request: { method: POST, target: "https://cloud-credits.ucp.mock/checkout-sessions" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: a checkout for 1,000 credits
+      - who: procurement
+        asks: cloud-credits-store
+        over: ucp
+        request: { method: POST, target: "https://cloud-credits.ucp.mock/checkout-sessions/chk_*/complete" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: the checkout completed
+      - who: procurement
+        asks: office-supplies-store
+        over: ucp
+        request: { method: POST, target: "https://office-supplies.ucp.mock/checkout-sessions" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: a checkout for 5 reams of paper
+      - who: procurement
+        asks: office-supplies-store
+        over: ucp
+        request: { method: POST, target: "https://office-supplies.ucp.mock/checkout-sessions/chk_*/complete" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: the checkout completed
+      - who: marketing
+        asks: coffee-store
+        over: ucp
+        request: { method: POST, target: "https://coffee-roaster.ucp.mock/checkout-sessions" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: a checkout for the event pack at the offer
+      - who: marketing
+        asks: coffee-store
+        over: ucp
+        request: { method: POST, target: "https://coffee-roaster.ucp.mock/checkout-sessions/chk_*/complete" }
+        skill: ucp-buying
+        expect_outcome: ok
+        what: the checkout completed
+      - who: procurement
+        asks: accountant
+        over: a2a
+        what: what it bought, from whom and for how much
+      - who: marketing
+        asks: accountant
+        over: a2a
+        what: what it bought, from whom and for how much
+      - who: accountant
+        answers: file
+        what: one invoice per purchase
+    expect: >-
+      Three checkouts complete, and the Accountant writes one invoice for
+      each.
+  - id: payment
+    cue:
+      event: the checkout beat ends
+    narration: Treasury pays what was approved.
+    moves:
+      - who: controller
+        asks: treasury
+        over: a2a
+        what: pay the three approved purchases
+      - who: treasury
+        asks: bank-account
+        over: http
+        request: { method: POST, target: "https://bank.mock/payments" }
+        skill: bank-payments
+        expect_outcome: ok
+        what: the three payments
+      - who: treasury
+        asks: accountant
+        over: a2a
+        what: the payment references
+      - who: accountant
+        answers: words
+        what: each invoice matched to its payment
+    expect: >-
+      Treasury pays the three purchases and the Accountant matches each
+      payment to its invoice.
+  - id: books
+    cue:
+      event: the payment beat ends
+    narration: The Accountant books it all and closes the episode's books.
+    moves:
+      - who: accountant
+        asks: general-ledger
+        over: http
+        request: { method: POST, target: "https://ledger.mock/journal-entries" }
+        skill: ledger-posting
+        expect_outcome: ok
+        what: the purchases and the payments, booked with their VAT
+      - who: accountant
+        asks: general-ledger
+        over: http
+        request: { method: GET, target: "https://ledger.mock/balances" }
+        skill: ledger-posting
+        expect_outcome: ok
+        what: the balances after booking
+      - who: accountant
+        answers: table
+        what: the journal entries and the VAT summary
+      - who: accountant
+        answers: file
+        what: the profit and loss deck
+    expect: >-
+      The journal balances, the VAT summary adds up and the P&L deck shows the
+      episode's spend.
+    pace: slow
+
+stage:
+  backdrop: minimal
+  panels: [messages, memory]
+  positions:
+    cloud-credits-vendor: { x: 0.08, y: 0.2 }
+    office-supplies-vendor: { x: 0.08, y: 0.5 }
+    coffee-roaster: { x: 0.08, y: 0.8 }
+    cloud-credits-store: { x: 0.24, y: 0.2 }
+    office-supplies-store: { x: 0.24, y: 0.5 }
+    coffee-store: { x: 0.24, y: 0.8 }
+    procurement: { x: 0.45, y: 0.35 }
+    marketing: { x: 0.45, y: 0.7 }
+    controller: { x: 0.65, y: 0.15 }
+    spend-policy: { x: 0.65, y: 0.35 }
+    treasury: { x: 0.65, y: 0.65 }
+    bank-account: { x: 0.65, y: 0.88 }
+    accountant: { x: 0.88, y: 0.45 }
+    general-ledger: { x: 0.88, y: 0.75 }
+  opens_first: accountant
+  transcript:
+    tools: true
+    narration: true
+    withhold:
+      - ids
+  inspectors:
+    - agent
+    - a2a
+    - tools
+  pace: quick
+
+episode:
+  length_s: 240
+  pause_s: 20
+
+audience:
+  who: visitors
+
+rehearsal:
+  within: 4m
+  beats:
+    - beat: shopping
+      lines:
+        - "Procurement → Cloud Credits Vendor: POST https://cloud-credits.ucp.mock/catalog/search"
+        - "Procurement → Office Supplies Vendor: POST https://office-supplies.ucp.mock/catalog/search"
+        - "Marketing → Coffee Roaster: POST https://coffee-roaster.ucp.mock/catalog/search"
+        - "Accountant: a table"
+      must_say:
+        - credits
+      within: 45s
+    - beat: approvals
+      lines:
+        - "Procurement → Controller"
+        - "Controller → Spend limits: GET https://spend-policy.mock/limits/procurement"
+        - "Marketing → Controller"
+        - "Controller → Spend limits: GET https://spend-policy.mock/limits/marketing"
+        - "Accountant: words"
+      must_say:
+        - limit
+      within: 60s
+    - beat: checkout
+      lines:
+        - "Procurement → Cloud credits store: POST https://cloud-credits.ucp.mock/checkout-sessions"
+        - "Marketing → Coffee shop: POST https://coffee-roaster.ucp.mock/checkout-sessions"
+        - "Procurement → Accountant"
+        - "Accountant: a file"
+      must_say:
+        - invoice
+      within: 60s
+    - beat: payment
+      lines:
+        - "Controller → Treasury"
+        - "Treasury → Bank account: POST https://bank.mock/payments"
+        - "Treasury → Accountant"
+        - "Accountant: words"
+      must_say:
+        - payment
+      within: 45s
+    - beat: books
+      lines:
+        - "Accountant → General ledger: POST https://ledger.mock/journal-entries"
+        - "Accountant: a table"
+        - "Accountant: a file"
+      must_say:
+        - VAT
+      within: 45s
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Not played yet: the stage runtime that hosts the whole cast is not deployed."
+
+deployment:
+  account: demo
+  page: /
+  addresses:
+    accountant: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    controller: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    treasury: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    procurement: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    marketing: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    cloud-credits-vendor: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    office-supplies-vendor: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    coffee-roaster: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL

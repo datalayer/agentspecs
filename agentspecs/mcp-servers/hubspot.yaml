@@ -1,0 +1,36 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: hubspot
+version: 0.0.1
+name: HubSpot
+description: >-
+  HubSpot’s hosted CRM MCP server for authorized records and actions.
+documentation_url: https://developers.hubspot.com/ai-tools/mcp
+signup_url: https://www.hubspot.com
+setup: >-
+  Create a HubSpot MCP connector under Development, then authorize your account with an OAuth client that supports PKCE and uses that connector’s credentials.
+  Set `HUBSPOT_MCP_ACCESS_TOKEN` to the MCP OAuth access token obtained from that flow.
+  Obtain a fresh token when it expires.
+
+enabled: false
+transport: streamable-http
+url: https://mcp.hubspot.com
+headers:
+  Authorization: "Bearer ${HUBSPOT_MCP_ACCESS_TOKEN}"
+envvars:
+  - HUBSPOT_MCP_ACCESS_TOKEN:0.0.1
+
+install:
+  type: remote
+  command: ""
+  note: "Hosted server. Obtain provider consent in an OAuth-capable client before connecting from the runtime."
+
+tags: [crm, sales, hubspot]
+icon: "@primer/octicons-react:plug"
+emoji: "🤝"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

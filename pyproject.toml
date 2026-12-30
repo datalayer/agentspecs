@@ -21,7 +21,7 @@ classifiers = [
   "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "agent_skills",
+    "agent_skills>=1.6.0",
     "code_sandboxes",
     "mcp[cli]>=2.0",
     "pydantic>=2.0",
@@ -57,7 +57,7 @@ allow-direct-references = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-# pytest-asyncio 1.4.1 (28 October 2026) warns when this is unset, and `filterwarnings = error` made the warning an INTERNALERROR.
+# pytest-asyncio warns when this is unset, and `filterwarnings = error` makes the warning an INTERNALERROR.
 asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
   "error",

@@ -1,0 +1,27 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# AWS Security Hub's active findings still to work on, read with the
+# account's read role (the same role and external id as Clouder's readers).
+# It calls Security Hub's GetFindings and nothing else: a reader.
+
+id: aws-security-hub
+version: 0.0.1
+name: AWS Security Hub
+description: >-
+  Read AWS Security Hub's active findings still to work on in a region —
+  GuardDuty, Inspector, Config, IAM Access Analyzer and the security best
+  practices — by severity, each with the resources it is about and AWS's
+  remediation; with the read role, answered as evidence.
+tags:
+  - aws
+  - security
+enabled: true
+action: read
+approval: auto
+runtime:
+  language: python
+  package: agent_runtimes.tools.aws_security
+  method: aws_security_hub_findings
+icon: "@primer/octicons-react:shield"
+emoji: "🛡️"

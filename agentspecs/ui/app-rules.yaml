@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# UI Specification: Rules and approvals — the Reactor plugin `@datalayer/agent-plugin-app-rules`, one per application.
+# UI Specification: Rules and approvals — the Reactor plugin `@datalayer/agent-plugin-app-rules`, one per agent.
 #
 # Read from the plugin's registration in agent-runtimes (src/apps/plugins/app-rules):
 # its Slots, Contributions, Commands and Contribution Points are what the
@@ -11,19 +11,19 @@ id: "app-rules"
 version: 0.0.1
 name: Rules and approvals
 description: >-
-  When your application acts alone, when it asks you, and the approvals waiting for your yes.
+  When your agent acts alone, when it asks you, and the approvals waiting for your yes.
 emoji: "🛡️"
 octicon: shield-check
 plugin: "@datalayer/agent-plugin-app-rules"
 folder: "app-rules"
-# Its implementation: `import { defineAppRulesPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/app-rules"`
+# Its implementation: `import { defineAgentRulesPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/app-rules"`
 # is what makes the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/app-rules"
-  export: "defineAppRulesPlugin"
+  module: "lib/agents/plugins/app-rules"
+  export: "defineAgentRulesPlugin"
   kind: factory
-per: application
+per: agent
 # Its Contributions: the Slots it fills, the Contribution Points it
 # contributes to, the Commands it adds (the composer's `/` commands by name).
 contributions:

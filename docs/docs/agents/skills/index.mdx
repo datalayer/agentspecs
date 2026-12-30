@@ -54,7 +54,7 @@ optional_env_vars:
 ```
 
 ### `any_of_env_vars` (list of strings)
-The skill's activation rule (0.0.218): of these variables, each also listed under `optional_env_vars`,
+The skill's activation rule: of these variables, each also listed under `optional_env_vars`,
 one at least must be set. With none, the skill is not activated: the agent starts without it, is not
 offered its tools, and is told in its instructions which variables would set it up, as for an entry
 of its `optional` list. With some, the skill offers what those give.

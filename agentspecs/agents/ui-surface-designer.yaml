@@ -24,7 +24,7 @@ tags:
   - agent
 
 enabled: false
-protocol: vercel-ai
+transport: vercel-ai
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
 # The loop turns in the page by default, like the Agent Shell's agent; on a
 # server target the location decides the harness, whatever is said here.
@@ -108,7 +108,6 @@ system_prompt: |
   helpers or skills in the sandbox; write the Python yourself.
 
 system_prompt_codemode_addons: null
-trigger: null
 
 policy:
   shield:

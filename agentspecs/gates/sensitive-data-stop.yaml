@@ -9,7 +9,7 @@ version: 0.0.1
 name: Sensitive Data Stop
 description: >-
   Stops the Op and tells the data protection officer when sensitive data is
-  detected in what a Cog is about to send out, or in the output.
+  detected in what an agent is about to send out, or in the output.
 
 stage: in_flight
 guards:

@@ -2,12 +2,11 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Shopify
-# Shopify's Global Catalog (the user, 14 November 2026): products from every
+# Shopify's Global Catalog: products from every
 # Shopify store, searched, looked up and read from one hosted endpoint over
 # the Universal Commerce Protocol (UCP 2026-08-25), served as MCP.
 #
-# What Shopify offers agents today (read off shopify.dev/docs/agents on
-# 14 November 2026):
+# What Shopify offers agents today (read off shopify.dev/docs/agents):
 # - Global Catalog, `https://catalog.shopify.com/api/ucp/mcp`: search_catalog,
 #   lookup_catalog and get_product across all Shopify merchants. Each variant
 #   it returns names its seller and a `checkout_url` at the merchant.
@@ -58,8 +57,8 @@ url: "https://catalog.shopify.com/api/ucp/mcp"
 # None: the anonymous tier sends no credential.
 headers: {}
 
-# On: no credential, read-only tools; answered on 14 November 2026
-# (initialize, tools/list and search_catalog, anonymously).
+# On: no credential, read-only tools; initialize, tools/list and
+# search_catalog answer anonymously.
 enabled: true
 
 envvars: []
@@ -95,7 +94,7 @@ actions:
     # Read one product, with the options the buyer selected.
     get_product: read
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: product-comparison

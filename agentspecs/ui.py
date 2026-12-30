@@ -4,8 +4,8 @@
 
 """The UI plugins, as specs (R8), and their components page.
 
-The interface of an application is made of Reactor plugins: the chat, the
-notebook and its toolbar, the page an application draws, its rules and
+The interface of an agent is made of Reactor plugins: the chat, the
+notebook and its toolbar, the page an agent draws, its rules and
 approvals… — those of agent-runtimes (``src/apps/plugins/``) the Agent editor
 assembles. **A UI spec is one of them**, one YAML per plugin under ``ui/``,
 named for the plugin's folder: the name the plugin registers under, its
@@ -14,11 +14,10 @@ the Commands it adds), the Contribution Points it offers, the components it
 renders, its settings, and the UI renderers (``ui-renderers/``,
 :mod:`agentspecs.ui_renderers`) it may be exposed through.
 
-A renderer is not a UI: a spec of the old shape — a renderer listed under
-``ui`` — is refused, and so is a renderer a UI plugin names that the
-``ui-renderers`` catalogue does not have.
+A renderer is not a UI: a renderer a UI plugin names that the
+``ui-renderers`` catalogue does not have is refused.
 
-An agent spec and an application name their UI plugins in ``ui``, each with
+An agent name their UI plugins in ``ui``, each with
 the renderer it is exposed through, when it is: :func:`ui_choices_problems`.
 
 ``python -m agentspecs.ui`` writes the components page: each plugin and the
@@ -39,13 +38,16 @@ from typing import Any, Dict, List, Optional
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .compose import REMOVE_PREFIX, REPLACE_MARKER
 from .ui_renderers import UI_RENDERER_CATALOGUE
 
 #: The UI specs of the catalogue.
 PLUGINS_DIR = Path(__file__).resolve().parent / "ui"
 
 #: Where the components page is kept in the documentation site, when the checkout has one.
-CATALOGUE_PATH = Path(__file__).resolve().parents[1] / "docs" / "docs" / "agents" / "ui" / "components.md"
+CATALOGUE_PATH = (
+    Path(__file__).resolve().parents[1] / "docs" / "docs" / "agents" / "ui" / "components.md"
+)
 
 _ID = re.compile(r"^[a-z][a-z0-9-]{0,40}$")
 
@@ -53,20 +55,18 @@ _ID = re.compile(r"^[a-z][a-z0-9-]{0,40}$")
 class UiInstances(str, Enum):
     """A plugin registered once per something, named ``<plugin>-<its id>``."""
 
-    APPLICATION = "application"
+    AGENT = "agent"
     SOURCE = "source"
     UI = "ui"
 
 
 class UiPlacement(str, Enum):
-    """Where a UI goes in the chat (the user, 15 November 2026: "make sure ui can be used to be
-    injected in the chat itself (toolbar, header...) or as chat message (a2ui)").
+    """Where a UI goes in the chat.
 
     The chat's own chrome — ``header`` (beside its title), ``toolbar`` (the input toolbar's
     controls), ``footer`` (under the prompt), ``banner`` (above the messages) — its two side
-    panels, ``left`` and ``right`` (beside the conversation, closed until opened; the user,
-    18 November 2026: "left and right side panels ... real panels that receive controls and
-    visuals: an agent's UI plugins placed there") — or ``message``: a card in the conversation,
+    panels, ``left`` and ``right`` (beside the conversation, closed until opened: real panels that receive controls and
+    visuals, an agent's UI plugins placed there) — or ``message``: a card in the conversation,
     drawn by a tool renderer or the A2UI renderer.
     """
 
@@ -92,7 +92,9 @@ class UiContributions(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     slots: List[str] = Field(default_factory=list, description="The Slots it fills")
-    points: List[str] = Field(default_factory=list, description="The Contribution Points it contributes to")
+    points: List[str] = Field(
+        default_factory=list, description="The Contribution Points it contributes to"
+    )
     commands: List[str] = Field(
         default_factory=list,
         description="The Commands it adds: Reactor Commands by id, the composer's `/` commands by name",
@@ -106,8 +108,8 @@ class UiImplementationKind(str, Enum):
     PLUGIN = "plugin"
     #: A list of Reactor plugins, one per instance (``per: source``, ``per: ui``).
     PLUGINS = "plugins"
-    #: A function returning the plugin: called with the application for a plugin
-    #: ``per: application``, with its placement for one whose first placement is in
+    #: A function returning the plugin: called with the agent for a plugin
+    #: ``per: agent``, with its placement for one whose first placement is in
     #: the chat's chrome or a side panel, and with nothing otherwise.
     FACTORY = "factory"
 
@@ -129,7 +131,9 @@ class UiBackendImplementation(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    package: str = Field(min_length=1, description="The PyPI distribution that ships it, e.g. `agent-runtimes`")
+    package: str = Field(
+        min_length=1, description="The PyPI distribution that ships it, e.g. `agent-runtimes`"
+    )
     entry_point: str = Field(
         description="Its entry point, as `module.path:attribute`, the object the reactor registers"
     )
@@ -152,10 +156,12 @@ class UiImplementation(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    package: str = Field(description="The npm package that ships the plugin, e.g. `@datalayer/agent-runtimes`")
+    package: str = Field(
+        description="The npm package that ships the plugin, e.g. `@datalayer/agent-runtimes`"
+    )
     module: str = Field(
         min_length=1,
-        description="The module of the package that exports it, from the package's root (`lib/apps/plugins/chat`)",
+        description="The module of the package that exports it, from the package's root (`lib/agents/plugins/chat`)",
     )
     export: str = Field(description="The name it is exported under, e.g. `ChatPlugin`")
     kind: UiImplementationKind = Field(
@@ -177,7 +183,9 @@ class UiImplementation(BaseModel):
     @classmethod
     def _a_module(cls, value: str) -> str:
         if value.startswith(("/", ".")) or value.endswith((".ts", ".tsx", ".js")) or "\\" in value:
-            raise ValueError(f"{value!r} is not a module path from the package's root, without extension")
+            raise ValueError(
+                f"{value!r} is not a module path from the package's root, without extension"
+            )
         return value
 
     @field_validator("export")
@@ -199,7 +207,7 @@ HEADER_OPTIONS_AT_MOST = 8
 
 
 class UiHeaderItemKind(str, Enum):
-    """What a header item is (the user, 18 November 2026: "a drop-down choice, or visual indicators").
+    """What a header item is.
 
     ``action``: a button that says something to the agent. ``choice``: a drop-down the person
     picks one option of, told to the agent with the next turn. ``indicator``: something the agent
@@ -258,33 +266,49 @@ class UiHeaderItem(BaseModel):
 
     id: str = Field(description="Its name: the argument of the plugin's frontend tool that sets it")
     kind: UiHeaderItemKind
-    label: str = Field(min_length=1, max_length=32, description="Its name, as the person reads and hears it")
+    label: str = Field(
+        min_length=1, max_length=32, description="Its name, as the person reads and hears it"
+    )
     description: str = Field(
-        min_length=1, max_length=240, description="What it means: the person's tooltip, and what the model reads"
+        min_length=1,
+        max_length=240,
+        description="What it means: the person's tooltip, and what the model reads",
     )
     octicon: Optional[str] = Field(default=None, description="Its Octicon")
     # An action.
     message: Optional[str] = Field(
-        default=None, max_length=400, description="An action's: what pressing it says to the agent, as the person"
+        default=None,
+        max_length=400,
+        description="An action's: what pressing it says to the agent, as the person",
     )
     # A choice.
-    options: List[UiHeaderOption] = Field(default_factory=list, description="A choice's options, in order")
-    default: Optional[str] = Field(default=None, description="A choice's option to start with; its first unsaid")
+    options: List[UiHeaderOption] = Field(
+        default_factory=list, description="A choice's options, in order"
+    )
+    default: Optional[str] = Field(
+        default=None, description="A choice's option to start with; its first unsaid"
+    )
     says: Optional[str] = Field(
         default=None,
         max_length=240,
         description="A choice's: what the agent is told with every turn, `{label}` the option chosen",
     )
     # An indicator.
-    display: Optional[UiHeaderDisplay] = Field(default=None, description="An indicator's: how it is drawn")
-    unit: Optional[str] = Field(default=None, max_length=8, description="A meter's unit, after its value: `%`")
+    display: Optional[UiHeaderDisplay] = Field(
+        default=None, description="An indicator's: how it is drawn"
+    )
+    unit: Optional[str] = Field(
+        default=None, max_length=8, description="A meter's unit, after its value: `%`"
+    )
     max: Optional[float] = Field(default=None, gt=0, description="A meter's full value; 100 unsaid")
 
     @field_validator("id")
     @classmethod
     def _an_item_id(cls, value: str) -> str:
         if not _ITEM_ID.fullmatch(value):
-            raise ValueError(f"{value!r} is not a header item id: lower-case letters, digits and `_`")
+            raise ValueError(
+                f"{value!r} is not a header item id: lower-case letters, digits and `_`"
+            )
         return value
 
     @model_validator(mode="after")
@@ -300,28 +324,38 @@ class UiHeaderItem(BaseModel):
                 continue
             for name in sorted(fields):
                 if getattr(self, name):
-                    raise ValueError(f"the {kind.value} {self.id!r} takes no `{name}`: it is {_a(other.value)}'s")
+                    raise ValueError(
+                        f"the {kind.value} {self.id!r} takes no `{name}`: it is {_a(other.value)}'s"
+                    )
         if kind is UiHeaderItemKind.ACTION and not (self.message or "").strip():
             raise ValueError(f"the action {self.id!r} says nothing: give it a `message`")
         if kind is UiHeaderItemKind.CHOICE:
             if len(self.options) < 2:
                 raise ValueError(f"the choice {self.id!r} needs two options at least")
             if len(self.options) > HEADER_OPTIONS_AT_MOST:
-                raise ValueError(f"the choice {self.id!r} has more than {HEADER_OPTIONS_AT_MOST} options")
+                raise ValueError(
+                    f"the choice {self.id!r} has more than {HEADER_OPTIONS_AT_MOST} options"
+                )
             ids = [option.id for option in self.options]
             if len(set(ids)) != len(ids):
                 raise ValueError(f"the choice {self.id!r} lists an option twice")
             if self.default is not None and self.default not in ids:
-                raise ValueError(f"the choice {self.id!r} starts with {self.default!r}, which is not one of its options")
+                raise ValueError(
+                    f"the choice {self.id!r} starts with {self.default!r}, which is not one of its options"
+                )
             if self.says is None and any(option.says is None for option in self.options):
                 raise ValueError(
                     f"the choice {self.id!r} tells the agent nothing: give it `says`, or each option its own"
                 )
         if kind is UiHeaderItemKind.INDICATOR:
             if self.display is None:
-                raise ValueError(f"the indicator {self.id!r} does not say how it is drawn: give it a `display`")
+                raise ValueError(
+                    f"the indicator {self.id!r} does not say how it is drawn: give it a `display`"
+                )
             if self.display is not UiHeaderDisplay.METER and (self.unit or self.max):
-                raise ValueError(f"the indicator {self.id!r} is no meter: it takes no `unit` and no `max`")
+                raise ValueError(
+                    f"the indicator {self.id!r} is no meter: it takes no `unit` and no `max`"
+                )
         return self
 
 
@@ -342,7 +376,9 @@ class UiHeader(BaseModel):
         ),
     )
     when: Optional[str] = Field(
-        default=None, max_length=400, description="When the agent calls the tool, as the model reads it"
+        default=None,
+        max_length=400,
+        description="When the agent calls the tool, as the model reads it",
     )
     items: List[UiHeaderItem] = Field(min_length=1, max_length=HEADER_ITEMS_AT_MOST)
 
@@ -353,7 +389,9 @@ class UiHeader(BaseModel):
             raise ValueError("a header item is listed twice")
         indicators = [item for item in self.items if item.kind is UiHeaderItemKind.INDICATOR]
         if indicators and not self.tool:
-            raise ValueError("a header with an indicator names the frontend tool that sets it: `tool`")
+            raise ValueError(
+                "a header with an indicator names the frontend tool that sets it: `tool`"
+            )
         if self.tool and not self.settable():
             raise ValueError("a header of buttons alone takes no `tool`: nothing of it is set")
         if self.when and not self.tool:
@@ -391,7 +429,10 @@ def header_tool_parameters(header: UiHeader) -> Dict[str, Any]:
         if item.display in (UiHeaderDisplay.COUNTER, UiHeaderDisplay.METER):
             fields["value"] = {"type": "number", "description": "The number shown."}
         if item.display is UiHeaderDisplay.METER:
-            fields["max"] = {"type": "number", "description": f"The full value; {_number(item.max or 100)} unsaid."}
+            fields["max"] = {
+                "type": "number",
+                "description": f"The full value; {_number(item.max or 100)} unsaid.",
+            }
         fields["label"] = {"type": "string", "maxLength": 48, "description": "Its words, a few."}
         fields["tone"] = {
             "type": "string",
@@ -432,7 +473,11 @@ def header_says(header: UiHeader, chosen: Mapping[str, Any]) -> List[str]:
         option = next((each for each in item.options if each.id == option_id), None)
         if option is None:
             raise ValueError(f"{item.label} has no option {option_id!r}.")
-        words = option.says if option.says is not None else (item.says or "").replace("{label}", option.label)
+        words = (
+            option.says
+            if option.says is not None
+            else (item.says or "").replace("{label}", option.label)
+        )
         if words.strip():
             said.append(words.strip())
     return said
@@ -450,23 +495,33 @@ class UiSpec(BaseModel):
     emoji: str = Field(min_length=1, description="Its face")
     octicon: Optional[str] = Field(default=None, description="Its Octicon")
     plugin: str = Field(description="The name the Reactor plugin registers under")
-    folder: str = Field(min_length=1, description="The plugin's folder in agent-runtimes, under `src/apps/plugins/`")
+    folder: str = Field(
+        min_length=1, description="The plugin's folder in agent-runtimes, under `src/apps/plugins/`"
+    )
     implementation: UiImplementation = Field(
         description="Where its plugin is: the npm package, the module and the export, and its backend part if any"
     )
     per: Optional[UiInstances] = Field(
         default=None,
-        description="Registered once per application, per source or per UI spec, as `<plugin>-<its id>`",
+        description="Registered once per agent, per source or per UI spec, as `<plugin>-<its id>`",
     )
     contributions: UiContributions = Field(default_factory=UiContributions)
-    contribution_points: List[str] = Field(default_factory=list, description="The Contribution Points it offers")
-    catalog: Optional[str] = Field(default=None, description="The catalog its components are written in")
-    components: List[Dict[str, Any]] = Field(default_factory=list, description="The visual components it renders")
+    contribution_points: List[str] = Field(
+        default_factory=list, description="The Contribution Points it offers"
+    )
+    catalog: Optional[str] = Field(
+        default=None, description="The catalog its components are written in"
+    )
+    components: List[Dict[str, Any]] = Field(
+        default_factory=list, description="The visual components it renders"
+    )
     settings: Dict[str, Any] = Field(
-        default_factory=dict, description="Its settings, as the JSON Schema of an object; its defaults the plugin's"
+        default_factory=dict,
+        description="Its settings, as the JSON Schema of an object; its defaults the plugin's",
     )
     renderers: List[str] = Field(
-        default_factory=list, description="The UI renderers it may be exposed through, ids of `ui-renderers`"
+        default_factory=list,
+        description="The UI renderers it may be exposed through, ids of `ui-renderers`",
     )
     placements: List[UiPlacement] = Field(
         default_factory=list,
@@ -487,24 +542,15 @@ class UiSpec(BaseModel):
         description="The UI plugins it stands in for: a chat that has it leaves them out",
     )
 
-    @model_validator(mode="before")
-    @classmethod
-    def _not_a_renderer(cls, data: Any) -> Any:
-        """The old shape — a renderer listed as a UI — is refused, not read."""
-        if isinstance(data, Mapping) and "plugin" not in data and ("docs_url" in data or "enabled" in data):
-            raise ValueError(
-                f"{data.get('id')!r} is a UI renderer, not a UI: a UI spec is a Reactor plugin, "
-                "and renderers are specs of `ui-renderers`"
-            )
-        return data
-
     @field_validator("id")
     @classmethod
     def _an_id(cls, value: str) -> str:
         if not _ID.fullmatch(value):
             raise ValueError(f"{value!r} is not a UI id: lower-case letters, digits and hyphens")
         if value in UI_RENDERER_CATALOGUE:
-            raise ValueError(f"{value!r} is a UI renderer, not a UI: it is a spec of `ui-renderers`")
+            raise ValueError(
+                f"{value!r} is a UI renderer, not a UI: it is a spec of `ui-renderers`"
+            )
         return value
 
     @field_validator("plugin")
@@ -529,7 +575,9 @@ class UiSpec(BaseModel):
     @field_validator("settings")
     @classmethod
     def _settings_are_an_object(cls, value: Dict[str, Any]) -> Dict[str, Any]:
-        if value and (value.get("type") != "object" or not isinstance(value.get("properties"), Mapping)):
+        if value and (
+            value.get("type") != "object" or not isinstance(value.get("properties"), Mapping)
+        ):
             raise ValueError("its settings are the JSON Schema of an object, with properties")
         return value
 
@@ -537,10 +585,14 @@ class UiSpec(BaseModel):
     def _a_header_goes_in_the_header(self) -> "UiSpec":
         if self.header is not None:
             if not self.placements or self.placements[0] is not UiPlacement.HEADER:
-                raise ValueError(f"{self.id!r} declares a `header`: its first placement is `header`")
+                raise ValueError(
+                    f"{self.id!r} declares a `header`: its first placement is `header`"
+                )
             expected = header_tool_name(self.id)
             if self.header.tool is not None and self.header.tool != expected:
-                raise ValueError(f"the frontend tool of {self.id!r} is named {expected!r}, not {self.header.tool!r}")
+                raise ValueError(
+                    f"the frontend tool of {self.id!r} is named {expected!r}, not {self.header.tool!r}"
+                )
         if self.id in self.supersedes:
             raise ValueError(f"{self.id!r} supersedes itself")
         if len(set(self.supersedes)) != len(self.supersedes):
@@ -550,10 +602,15 @@ class UiSpec(BaseModel):
     @model_validator(mode="after")
     def _a_factory_for_instances(self) -> "UiSpec":
         kind = self.implementation.kind
-        if self.per is UiInstances.APPLICATION and kind is not UiImplementationKind.FACTORY:
-            raise ValueError(f"{self.id!r} is registered per application: its export is a factory")
-        if self.per in (UiInstances.SOURCE, UiInstances.UI) and kind is not UiImplementationKind.PLUGINS:
-            raise ValueError(f"{self.id!r} is registered per {self.per.value}: its export is a list of plugins")
+        if self.per is UiInstances.AGENT and kind is not UiImplementationKind.FACTORY:
+            raise ValueError(f"{self.id!r} is registered per agent: its export is a factory")
+        if (
+            self.per in (UiInstances.SOURCE, UiInstances.UI)
+            and kind is not UiImplementationKind.PLUGINS
+        ):
+            raise ValueError(
+                f"{self.id!r} is registered per {self.per.value}: its export is a list of plugins"
+            )
         return self
 
     @model_validator(mode="after")
@@ -564,16 +621,18 @@ class UiSpec(BaseModel):
 
 
 class UiChoice(BaseModel):
-    """A UI plugin an agent or an application names, and the renderer it is exposed through, when it is."""
+    """A UI plugin an agent names, and the renderer it is exposed through, when it is."""
 
     model_config = ConfigDict(extra="forbid")
 
     plugin: str = Field(min_length=1, description="A UI plugin of `agentspecs/ui`, by id")
     renderer: Optional[str] = Field(
-        default=None, description="The UI renderer of `agentspecs/ui-renderers` it is exposed through, by id"
+        default=None,
+        description="The UI renderer of `agentspecs/ui-renderers` it is exposed through, by id",
     )
     placement: Optional[UiPlacement] = Field(
-        default=None, description="Where in the chat it goes, one of its spec's `placements`; its default unsaid"
+        default=None,
+        description="Where in the chat it goes, one of its spec's `placements`; its default unsaid",
     )
     tab: Optional[str] = Field(
         default=None,
@@ -581,19 +640,6 @@ class UiChoice(BaseModel):
         max_length=40,
         description="Its visible name in a left or right panel tab; the UI spec's name unsaid",
     )
-
-    @model_validator(mode="before")
-    @classmethod
-    def _not_a_bare_id(cls, data: Any) -> Any:
-        """The old shape — a renderer's id under `ui` — is refused, not read."""
-        if isinstance(data, str):
-            hint = (
-                " it is a UI renderer: name the plugin it renders, and say it as its `renderer`"
-                if data in UI_RENDERER_CATALOGUE
-                else ""
-            )
-            raise ValueError(f"`ui` lists UI plugins, each as `{{plugin, renderer}}`, not {data!r}:{hint or ' a bare id'}")
-        return data
 
 
 #: Where the frontend tool sets are (agentspecs/frontend-tools).
@@ -617,9 +663,13 @@ def load_ui(directory: Path = PLUGINS_DIR) -> Dict[str, UiSpec]:
     for path in sorted(directory.glob("*.yaml")):
         spec = UiSpec.model_validate(yaml.safe_load(path.read_text()) or {})
         if spec.id != path.stem:
-            raise ValueError(f"{path.name}: the file is named for {path.stem!r}, the spec says {spec.id!r}")
+            raise ValueError(
+                f"{path.name}: the file is named for {path.stem!r}, the spec says {spec.id!r}"
+            )
         if spec.plugin in plugins:
-            raise ValueError(f"{path.name}: the plugin {spec.plugin!r} is already {plugins[spec.plugin]!r}'s")
+            raise ValueError(
+                f"{path.name}: the plugin {spec.plugin!r} is already {plugins[spec.plugin]!r}'s"
+            )
         plugins[spec.plugin] = spec.id
         found[spec.id] = spec
     tools: Dict[str, str] = {}
@@ -629,7 +679,9 @@ def load_ui(directory: Path = PLUGINS_DIR) -> Dict[str, UiSpec]:
                 raise ValueError(f"{spec.id}.yaml: it supersedes {other!r}, which is no UI spec")
         if spec.header is not None and spec.header.tool:
             if spec.header.tool in tools:
-                raise ValueError(f"{spec.id}.yaml: the tool {spec.header.tool!r} is already {tools[spec.header.tool]!r}'s")
+                raise ValueError(
+                    f"{spec.id}.yaml: the tool {spec.header.tool!r} is already {tools[spec.header.tool]!r}'s"
+                )
             tools[spec.header.tool] = spec.id
     return found
 
@@ -644,24 +696,25 @@ def get_ui(ui_id: str) -> Optional[UiSpec]:
 
 
 def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
-    """What is wrong with the UI plugins an agent or an application names, in sentences.
+    """What is wrong with the UI plugins an agent names, in sentences.
 
     Each choice is ``{plugin, renderer}``: a UI plugin of the catalogue, once,
     and the renderer it is exposed through when it is one — one of those the
-    plugin may be exposed through, and an enabled one for an application that
-    is offered. A bare id (the old shape, a renderer named as a UI) is refused.
+    plugin may be exposed through, and an enabled one for an agent that
+    is offered. An agent that extends another may open its list with
+    `!replace` (its own UI in place of the other's) or `!remove <plugin>`:
+    directives of composition, not choices (`agentspecs.compose`).
     """
     problems: List[str] = []
     seen: List[str] = []
     for choice in choices:
+        if isinstance(choice, str) and (
+            choice == REPLACE_MARKER or choice.startswith(REMOVE_PREFIX)
+        ):
+            continue
         if not isinstance(choice, Mapping):
             problems.append(
-                f"`ui` lists UI plugins, each as `{{plugin, renderer}}`: {choice!r} is not one"
-                + (
-                    f" ({choice!r} is a UI renderer: name the plugin it renders, and say it as its `renderer`)."
-                    if isinstance(choice, str) and choice in UI_RENDERER_CATALOGUE
-                    else "."
-                )
+                f"`ui` lists UI plugins, each as `{{plugin, renderer}}`: {choice!r} is not one."
             )
             continue
         plugin_id = str(choice.get("plugin") or "")
@@ -688,14 +741,18 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
         if placement is not None:
             allowed = [p.value for p in spec.placements]
             if not allowed:
-                problems.append(f"The UI plugin {spec.name} ({plugin_id!r}) has no place in the chat: it takes no `placement`.")
+                problems.append(
+                    f"The UI plugin {spec.name} ({plugin_id!r}) has no place in the chat: it takes no `placement`."
+                )
             elif str(placement) not in allowed:
                 problems.append(
                     f"The UI plugin {spec.name} ({plugin_id!r}) does not go in the chat's {placement}: "
                     f"in its {', '.join(allowed)} only."
                 )
-        resolved_placement = str(placement) if placement is not None else (
-            spec.placements[0].value if spec.placements else UiPlacement.MESSAGE.value
+        resolved_placement = (
+            str(placement)
+            if placement is not None
+            else (spec.placements[0].value if spec.placements else UiPlacement.MESSAGE.value)
         )
         if choice.get("tab") is not None and resolved_placement not in SIDE_PLACEMENTS:
             problems.append(
@@ -712,11 +769,15 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
         elif renderer.id not in spec.renderers:
             problems.append(
                 f"The UI plugin {spec.name} ({plugin_id!r}) is not exposed through {renderer.name}: "
-                + (f"through {', '.join(spec.renderers)} only." if spec.renderers else "through no renderer.")
+                + (
+                    f"through {', '.join(spec.renderers)} only."
+                    if spec.renderers
+                    else "through no renderer."
+                )
             )
         elif to_ship and not renderer.enabled:
             problems.append(
-                f"The UI renderer {renderer.name} ({renderer.id!r}) is not enabled: an application cannot be exposed through it yet."
+                f"The UI renderer {renderer.name} ({renderer.id!r}) is not enabled: an agent cannot be exposed through it yet."
             )
     return problems
 
@@ -724,7 +785,7 @@ def ui_choices_problems(choices: Sequence[Any], *, to_ship: bool) -> List[str]:
 def brought_ui_problems(spec: Mapping[str, Any], what: str) -> List[str]:
     """What is wrong with the UI plugins an MCP server, a skill or a backend tool brings, in sentences.
 
-    Such a spec says ``ui`` as an agent does (agentspecs 0.0.196): a list of
+    Such a spec says ``ui`` as an agent does: a list of
     ``{plugin, renderer}``, each a UI plugin of ``ui/``, each once, the renderer
     one it may be exposed through. The chat that uses it injects them after the
     agent's own. No ``ui``, nothing wrong.
@@ -754,9 +815,23 @@ def _type(prop: Mapping[str, Any]) -> str:
     if "enum" in prop:
         return " | ".join(f"`{value}`" for value in prop["enum"])
     kind = prop.get("type", "any")
-    words = {"string": "text", "integer": "integer", "number": "number", "boolean": "true or false", "object": "mapping"}
-    text = f"list of {_type(prop.get('items') or {})}" if kind == "array" else words.get(str(kind), str(kind))
-    bounds = [f"{key} {prop[key]}" for key in ("minimum", "maximum", "minItems", "maxItems") if key in prop]
+    words = {
+        "string": "text",
+        "integer": "integer",
+        "number": "number",
+        "boolean": "true or false",
+        "object": "mapping",
+    }
+    text = (
+        f"list of {_type(prop.get('items') or {})}"
+        if kind == "array"
+        else words.get(str(kind), str(kind))
+    )
+    bounds = [
+        f"{key} {prop[key]}"
+        for key in ("minimum", "maximum", "minItems", "maxItems")
+        if key in prop
+    ]
     return f"{text} ({', '.join(bounds)})" if bounds else text
 
 
@@ -786,7 +861,11 @@ def _component(component: Mapping[str, Any]) -> List[str]:
     for name, prop in (schema.get("properties") or {}).items():
         field = f"`{name}`" + (" (required)" if name in required else "")
         title = prop.get("title", "")
-        meaning = f"**{_cell(title)}**. {_cell(prop.get('description', ''))}" if title else _cell(prop.get("description"))
+        meaning = (
+            f"**{_cell(title)}**. {_cell(prop.get('description', ''))}"
+            if title
+            else _cell(prop.get("description"))
+        )
         lines.append(f"| {field} | {_cell(_type(prop))} | {meaning} | {_cell(_default(prop))} |")
     lines.append("")
     if not component.get("standard"):
@@ -830,7 +909,7 @@ def catalogue_markdown() -> str:
         "# The catalog of visual components",
         "",
         "Every UI plugin, and the visual components each renders, by the name a surface gives them. "
-        "A component no UI plugin renders is not in the catalog: an Appspec that names one is refused "
+        "A component no UI plugin renders is not in the catalog: an Agentspec that names one is refused "
         "(see [UI](./index.mdx)).",
         "",
         "| UI plugin | Registered as | Renderers | Catalog | Components |",
@@ -872,7 +951,10 @@ def catalogue_markdown() -> str:
                 f"{_cell(component['description'])} |"
             )
         lines.append("")
-        for title, group in (("standard components", standard), ("Datalayer's own components", own)):
+        for title, group in (
+            ("standard components", standard),
+            ("Datalayer's own components", own),
+        ):
             if group:
                 lines += [f"## {_cell(plugin['name'])}: {title}", ""]
                 for component in group:

@@ -7,12 +7,12 @@
 # its Slots, Contributions, Commands and Contribution Points are what the
 # reactor registers for it, held to it by agent-runtimes' ui-specs test.
 #
-# A page UI (the user, 19 November 2026: the Functional Analyst's Excalidraw and Mermaid
+# A page UI (the Functional Analyst's Excalidraw and Mermaid
 # frontend tools): it hands the chat's agent the frontend tools of the
 # `page-excalidraw` set (agentspecs/frontend-tools/page-excalidraw.yaml), which are
 # `@datalayer/reactor-excalidraw`'s, run in the page, and draws their calls. Named
 # under `ui` by the agent that names the set under `frontend_tools`, and by
-# its applications.
+# its agents.
 
 id: "page-excalidraw"
 version: 0.0.1
@@ -23,11 +23,11 @@ emoji: "🖌️"
 octicon: paintbrush
 plugin: "@datalayer/agent-plugin-page-excalidraw"
 folder: "page-excalidraw"
-# Its implementation: `import { PageExcalidrawPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/page-excalidraw"`
+# Its implementation: `import { PageExcalidrawPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/page-excalidraw"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/page-excalidraw"
+  module: "lib/agents/plugins/page-excalidraw"
   export: "PageExcalidrawPlugin"
   kind: plugin
 contributions:

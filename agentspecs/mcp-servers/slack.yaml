@@ -5,7 +5,7 @@ id: slack
 version: 0.0.1
 name: Slack
 description: Slack messaging and channel operations
-# Where to read about it, sign up and make the key it needs (the user, 7 November 2026).
+# Where to read about it, sign up and make the key it needs.
 documentation_url: https://api.slack.com/docs
 signup_url: https://slack.com/get-started
 api_key_url: https://api.slack.com/apps

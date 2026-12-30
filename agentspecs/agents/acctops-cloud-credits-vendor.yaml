@@ -1,0 +1,30 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Cloud Credits Vendor, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: acctops-cloud-credits-vendor
+version: 0.0.1
+name: Cloud Credits Vendor
+kind: chat
+description: >-
+  A mock merchant over UCP that sells cloud credits: its catalogue, its offers
+  and its checkout.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+avatar: "@datalayer/icons-react:CloudIcon"
+emoji: "☁️"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: sky
+system_prompt_append: >-
+  You are the Cloud Credits Vendor, a merchant on the accounting stage. You
+  answer buyers over the Universal Commerce Protocol from your catalogue and
+  your offers, and confirm each checkout. Never invent a product or a price
+  your catalogue does not have.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

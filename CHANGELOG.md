@@ -8,6 +8,306 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.51
+
+- **AI Cloud Operations, in two cases.** The security market stage, its scene and its stage, is now `ai-cloud-operations` (deployment `ai-cloud-operations-stage`, address `DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL`); its former id is gone. Its script is two episodes: *Security*, the five beats it had, and *Cost control*, four beats in which the new **Cost Analyst** (`finops-cost-analyst`, skill `aws-cost-control`) reads the spend against the budget, finds what is idle or too large, and asks for the changes that save money. `secops-soc-lead` is named **Cloud Ops Lead** and leads both. Three props join the mock account: the batch workers, Cost Explorer and the monthly budget.
+- **A beat may name its `episode`.** Under continuous play, the beats of one episode follow each other and the episodes are played one after another, each afresh; every beat names one, or none does (`SceneSpec.episodes_of()`).
+- **A new outcome, `held`:** a change asked and not made, waiting for a person's approval. A move may expect it (`expect_outcome: held`).
+- The security auditor's and coordinator's pages link the market as `/docs/markets/ai-cloud-operations`.
+
+## 0.5.50
+
+- **Wording: native agent, where coding agent was said.** Claude Code, Codex, OpenCode, pi and Gemini CLI are *native agents* in the harness descriptions, the scenes, the stages, the teams and the docs. The team `coding-agents` is named *Native Agents* and the scene and stage `coding-agent-behind-the-shield` *A Native Agent Behind the Shield*: names only, their ids and files are unchanged. Coder is *an agent that codes*.
+
+## 0.5.47
+
+- **Two documentation links lead somewhere again:** the Shopper's *How a personal agent acts for you* opens the Personal Agent Protocol page (`/docs/protocols/poppy`), and Belgian Federal's *Connect your company* opens that section of the Organizations page (`/docs/mcp/organizations#connect-your-company`).
+
+## 0.5.46
+
+- **Month-end Close shows the entries it read, whatever it concludes:** asked which accruals to book, the Month-end Closer shows those entries as `sources`, a card each, and when it suggests nothing new it says so and why. The scene names that branch (`the books leave nothing new to accrue`).
+- **Sales and Accounting checks what was charted:** the aged receivables beat expects *receivable*, said whatever the books hold, where *days* was said only when a balance was late; the Sales Rep brings a report back under the name the cue gave it and says that nothing is overdue when nothing is.
+
+## 0.5.45
+
+- The gateway's seven Odoo accounting routines are classed: `find_precedents`, `list_open_items` and `get_document_text` read; `apply_bank_plan`, `sync_bank_feeds`, `send_invoices` and `trust_partner_bank` write.
+
+## 0.5.44
+
+- **A refused call is read by whose rules refused it:** in Accounting with Permissions and Shared Sessions, a refused turn must name the organization (*organization*, where it had to say *cannot*): asked what the organization's rules refuse, the agents answered "I can't" or "I couldn't" and named the organization's rules, which is what the person needs to read. The Accountant and the Shared Assistant are told the same sentence for a refused call: they cannot do it, the organization's rules do not let this person.
+
+## 0.5.43
+
+- **A case that goes on from an earlier one** (`needs`, in an evalset a case's `metadata.needs`): it names a case before it, is played once that case passed in the same rehearsal, and is said not run otherwise. `BenchmarkCase.needs`.
+- **Accounting with Permissions and Shared Sessions name what the books hold:** an invoice by its number (`INV/2026/00003`), found with `odoo_accounting_find_document`, which the collaborators' rules allow and the Shared Assistant's connection offers; a draft with its journal, date, accounts, amounts and a reference of the rehearsal (`ACCRUAL-{run}`); *Sarah posts* posts the draft Leo made in the same rehearsal (`needs: leo-drafts-after-the-grant`). The Accountant and the Shared Assistant find a record by its number before they read or post it by its id.
+
+## 0.5.42
+
+- **A benchmark with people in sessions:** a turn of an evalset says the session it is in (`in`), pauses, resumes or reads one (`pause`, `resume`, `read`) or sets a tool's rule (`rule`); `refused: true` says the person may not; `{run}` is a word of the rehearsal. A decision is expected of no turn said in a session. `BenchmarkTurn.session`, `BenchmarkRule`, `BenchmarkPlay.sessions`.
+- **The Shared Sessions benchmark and Stage** (`shared-sessions`): an owner and a collaborator on one agent, eight cases over the owner's rules, sessions paused and resumed, a session's memory found again in it and never told to the other person, and whose session is whose.
+- **The Shared Assistant agent** (`shared-assistant`, not listed): the agent the benchmark tests, with a memory per session through its own memory tools.
+
+## 0.5.41
+
+- **Runtime engines say `agent-runtimes run`:** Kagent's Harness and AgentCore's image run `agent-runtimes run --target kagent|agentcore` (agent-runtimes 1.13.82 renamed `serve` to `run`); the runtime engines' descriptions, the kagent-chat agent and the docs say so.
+
+## 0.5.38
+
+- **The pharmacy accounting agent** answers each question in the language of the person's latest message, whatever the language of the welcome, of Odoo's data and of the lang its context names; asked for a script, it writes none and lists the open invoices with its tools in the same answer, without asking first.
+
+## 0.5.37
+
+- Connections: an owner may lend a connection to whoever opens a session on the agent (`lent: true` on an `as: user` connection of a lendable server); each call is still decided for the person who asked.
+- Agents: the Shared Accounting Agent (`shared-accounting`), one agent its owner shares with two teams, and the Pharmacy Accounting Agent (`pharmacy-accounting`) that extends it, in French. Five Odoo tools through the Datalayer MCP gateway, an approval before each post, no code, shell or browsing.
+- UI: the open invoices button of the chat's title bar (`open-invoices`) and the accounting requests over the composer (`accounting-actions`).
+- Benchmarks and stages: shared accounting with an owner and two collaborators.
+- Servers: `odoo` and `odoo-accounting` declare the gateway's key alone, not the Odoo secrets; two more of the gateway's tools are classed.
+
+## 0.5.36
+
+- Benchmarks: a benchmark card may name the evalset bundled beside it (`evalset:`); such a benchmark is playable as a Stage (`agentspecs.benchmarks`: its agent, its systems, its people, the tool rules, and its cases with their turns and what each expects). Accounting with Permissions is the first, its evalset now in the catalogue; the other cards point at an external dataset and are not playable.
+- Stages: a Stage may put a playable benchmark on stage (`benchmark:`), played case by case, as an alternative to a scene, an agent or a Battle. The Stage `accounting-permissions` stages the benchmark directly.
+- Scenes: the five scenes made from the accounting benchmark are gone, and with them what a scene carried only for a benchmark (`personas`, `benchmark`, a cue's `as` / `approve` / `decline` / `simulate`, `setting.policy`, a rehearsal beat's `decisions` and `refused`).
+
+## 0.5.35
+
+- Agents: the Month-end Closer (`month-end-close`), asked for expenses, calls them expenses in words: its answer opens with which months' expenses it charted and names the expense accounts that moved most.
+- Runtime engines: the Datalayer engine links to its documentation page.
+- Scenes: the Month-end Closer rehearsed on 17 December 2026 (4 of 4 beats) and the coding agent behind the Shield on 15 December 2026 (2 of 2).
+
+## 0.5.34
+
+- Agents: the Team Collaborator (`team-collaborator`) and its public demo (`team-collaborator-demo`). It makes the documents, spreadsheets and decks a team works from, each in a tab beside the conversation (`page-document`, `page-sheet`, `page-deck`), and opens and saves the items of the person's Datalayer Spaces (`spaces`), where the team finds them. Every tool runs in the page; a visitor without an account does not get the Spaces tab.
+
+## 0.5.33
+
+- Composition: an agent that extends or includes another keeps every model of one provider. Only digits and dots after the colon are a version (`events:0.0.1`); a model's id (`bedrock:us.anthropic.claude-sonnet-4-6`) is one identity, where two Bedrock models used to count as one entry and the last replaced the others.
+
+## 0.5.32
+
+- The Month-end Closer (`month-end-close` 0.0.5) reads the trial balance of each month when asked for accounts' totals over a month: it read the general ledger entry by entry, and its scene's expenses beat failed its rehearsal.
+- One Web Investigator and its demo, each id its name's: `web-investigator` 0.0.4 (Web Investigator, was `web-research` 0.0.3) and `web-investigator-demo` 0.0.3 (Web Investigator Demo, was `web-research-demo` 0.0.2, deployed at `/apps/web-investigator-demo`), a version over what each was since the others are folded in. `web-researcher` (Web Researcher) and `web-researcher-codemode-demo` (Web Researcher Demo (Codemode)) are gone: the Web Investigator says how to work in codemode (`system_prompt_codemode_addons`, its Tavily tools composed in one `execute_code` call, the raw results kept in the sandbox), read only when it is launched in codemode, so the codemode comparison and Agent MCP mount it; Research to Report's `research` node runs `web-investigator:0.0.4`. No alias: the four old ids are refused as any unknown id is; `renamed_from_apps.json` names the example `web-investigator` by its own id (the Library ships it), and `web-research` no longer. The Frame `web-research` is unchanged. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
+
+## 0.5.31
+
+- **AARM in the standards catalogue**: `standards/aarm.yaml` is AARM 1.0 (Autonomous Action Runtime Management, <https://aarm.dev>), its nine requirements (R1 to R6 Core, R7 to R9 Extended) and the twenty-one tests of its conformance page; a standard's version may be a major and a minor. See [Standards](https://agentspecs.datalayer.tech/standards).
+- `policies/shield-policy.schema.json` is agent-shield 0.2.29's, verbatim (`SHIELD_SCHEMA_SOURCE_VERSION` 0.2.29): a document may carry `aarm: {context, modify, intent, timeouts, resolvers}`, the rules over what a session did, the modifications, the drift thresholds, and who settles a deferral. See [Policies](https://agentspecs.datalayer.tech/policies).
+
+## 0.5.25
+
+- The Shopper's link to how a personal agent acts for you is `/docs/protocols/personal-agent-protocol`, where the page moved (the old address opens nothing): `shopper`, `shopper-demo` and the agents page of these docs.
+
+## 0.5.24
+
+- Coder (`coder`): a coding agent that writes, runs, tests and fixes code in its own sandbox (a Jupyter server), in code mode, and says what it ran and what it printed. Runnable by id (`agent --spec coder`, the `coder` program), out of the pickers (`listed: false`); it may switch to every chat model ai-inference serves. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
+- One Shopper: `shop-at-online-shop` is merged into `shopper` and gone, no alias. The Shopper keeps its Shopify catalogue and its purchases through the Personal Agent Protocol and UCP; given `ask_online_shop`, as the entry of the team `buy-from-a-shop` (in the person's browser), it shops at the Online Shop alone, asks the shop to quote and to place a test order once the person said so, and hands over what the shop answered, inventing nothing and contacting no other shop. The team's seat `shopper` is the agent `shopper:0.0.1`. The Shopper is an example (`example: true`) with its own tests (evals: compare from what the tools returned, ask before buying, say what was not seen), and its record; Shopper Demo keeps its own tests (`"!replace"`). `renamed_from_apps.json`: the former application `shopper` is folded into the agent `shopper`. A stored scene or Battle naming `shop-at-online-shop` is moved to `shopper` by Spacer's scene-agents migration. See <https://agentspecs.datalayer.tech/docs/agents/agentspec>.
+
+## 0.5.23
+
+- What a tool called in a beat does is read off the MCP server the call went through, a scene system or not (`connection_tool_classes`); a tool of the member's own runtime by its id or the method that runs it (`own_tool_classes`). The action word checks are `must_not_do`: buy-from-a-shop's order (`buy`), disaster-assessment's alert (`send`), month-end-close's close-checklist, accruals and post-accruals (`write`). See <https://agentspecs.datalayer.tech/docs/scenes>.
+- Crop Monitor: asked which fields show a drop in vegetation from one period to another, it answers with a markdown table, a row per field that dropped, else the granules of each period side by side with the drop said as not measured and what to fetch to measure it. Crop Monitoring's fields-to-watch beat says that case. See <https://agentspecs.datalayer.tech/docs/scenes>.
+
+## 0.5.22
+
+- A rehearsal beat says what no tool called in it may do (`must_not_do`: `write`, `send`, `buy`, `delete`, `publish`), read from the class the server of the scene's system gives the tool; a tool that server does not class fails the beat, and a tool called off the scene's systems (the member's own runtime) is read in the tools catalogue (`called_tool_classes`). Sales & Accounting's payment-reminders refuses a write or a send, no longer the words *reminders sent*. See <https://agentspecs.datalayer.tech/docs/scenes>.
+
+## 0.5.21
+
+- The CLI group is `agent specs` (was `agent agentspecs`): the docs, and the header of every spec an example's `app.py` builds (`# Built from app.py by \`agent specs build\``). See <https://agentspecs.datalayer.tech>.
+- Web Investigator Demo says its UI as every demo does: the chat, after `"!replace"`.
+- Assistant: its skills are events and jokes.
+
+## 0.5.20
+
+- Four Bedrock models, each by its US cross-region profile at AWS's US price: Amazon Ergo 1.0 (`bedrock:us.amazon.ergo-1.0`, $1.10 / $3.30 per million tokens) and Claude Haiku 5.5 (`bedrock:us.anthropic.claude-haiku-5-5`, $0.11 / $0.55, a 100,000-token window) offered; Z.AI GLM 5.4 (`bedrock:us.zai.glm-5.4`, Bedrock refuses the account) and Moonshot AI Kimi K3.1 (`bedrock:us.moonshotai.kimi-k3.1`, its price not confirmed) known and not offered. See <https://agentspecs.datalayer.tech/docs/agents/models>.
+- Every enabled agent may switch to Ergo 1.0 and Haiku 5.5 (`model_additionals`).
+
+## 0.5.19
+
+- The neutral default agent is `assistant` (Assistant), was `conversationalist` (Conversationalist): Decide extends it. No alias: a spec naming `conversationalist` is refused.
+
+## 0.5.18
+
+- Every agent of the demo category is a demo by name and id: `online-shop-demo` (Online Shop Demo, its address and company online-shop-demo.agent.datalayer.ai), `jupyter-output-presenter-demo`, `text-normalizer-demo`, `text-normalizer-no-codemode-demo` (Text Normalizer Demo (No Codemode)) and `web-researcher-codemode-demo` (Web Researcher Demo (Codemode)). Shopper Demo 0.0.17 buys from the Online Shop Demo.
+- No agent is named "<X> Agent": `checkpointer` (Checkpointer), `crawler` (Crawler), `github-maintainer` (GitHub Maintainer), `conversationalist` (Conversationalist, the neutral default that Decide extends), `hooks-reporter` (Hooks Reporter), `memory-keeper` (Memory Keeper), `project-manager` (Project Manager), `skill-runner` (Skill Runner), `weather-forecaster` (Weather Forecaster). The old ids are no alias: a spec naming one is refused.
+
+## 0.5.17
+
+- Web Investigator Demo 0.0.2: it says it has no GitHub tools (its inherited prompt said it had some), and drops the github tag.
+
+## 0.5.16
+
+- Web Investigator Demo (`web-research-demo` 0.0.1): the Web Investigator's public demo, without the github skill its agent inherits from the crawler, remembering nothing of its visitors.
+
+## 0.5.15
+
+- AgentCore identities: IAM's client is `datalayer-demo` (was `datalayer-platform`).
+
+## 0.5.14
+
+- The demos, Clouder and the Marketer are named by their own ids alone: the former ids `<agent>-anonymous-shared`, `steward-aws`, `aws-steward-agent` and `marketer-campaigns` leave `renamed_from_apps.json`, so a spec still naming one is refused as any unknown id is.
+
+## 0.5.13
+
+- A list inside a block takes the markers a top-level list does: `"!replace"` first starts it from nothing and `"!remove <ref>"` drops one entry (evals.cases, record.include, ui), while the rest of the block still merges. Clouder Demo (0.0.17) and Marketer Demo (0.0.13) replace their agent's tests, record items and UI with a public demo's.
+- A former id resolves or is refused: an id of `renamed_from_apps.json` is read as the agent it is now, at the map's version; an id that is neither the catalogue's nor a former one is refused.
+- Clouder is its own agent: steward-aws is folded into clouder (0.0.2), and Clouder Demo extends it.
+- Data Analyst Demo (0.0.12) says where it works when asked without its notebook. Disaster Assessment (0.0.5): the wildfire beat is the Change Detector's alone.
+- The month-end report challenge (a Battle) asks what a Month-end Closer can draft in its clock, five minutes.
+- `agent_skills>=1.6.0`: `run_skill_script` answers what a script printed once, as stdout.
+
+## 0.5.12
+
+- The agents are named as who does the work, not the work: Bookkeeper (accounting), Change Detector, Crop Monitor, Disaster Assessor, Month-end Closer, Data Cleaner, Inbox Triager, and the others, each a patch version up; ship-or-fix is the Ship-or-Fix Judge, document-qa the Document Librarian.
+- The Marketer is its own example: marketer-campaigns is folded into marketer (0.0.2).
+- ai-analyst is named AI Analyst (was Workers AI Analyst).
+
+## 0.5.11
+
+- The anonymous shared agents are the demos: "<Agent> Demo", ids `<agent>-demo` (accountant-demo, clouder-demo, data-analyst-demo, …; were `<agent>-anonymous-shared`).
+- Change detection answers what changed with a table: a markdown table in its words, one row per finding (the Disaster Assessment stage's flood beat).
+
+## 0.5.10
+
+- The anonymous shared agents are titled "Anonymous <Agent>" (was "<Agent> (Anonymous Shared)"), each a patch version up. The Guards page says what holds when the Guard is itself an agent.
+
+## 0.5.9
+
+- The agents' sources and docs name the agent CLI's `agentspecs` commands (`agent agentspecs run`, `build`, `validate`, `eject`; was `agent specs …`).
+
+## 0.5.8
+
+- The eight anonymous shared agents are named and described as such: "<Agent> (Anonymous Shared)", their descriptions saying so, each a patch version up.
+
+## 0.5.7
+
+- The Earthdata agents (Crop Monitoring, Disaster Assessment, Change detection) are told in so many words how to say what they did — "I searched", "I found", never "I downloaded" for imagery they only looked up. Crop Monitoring's imagery-available beat failed on "I downloaded".
+
+## 0.5.6
+
+- Change detection shows the granules it found as sources: asked which imagery shows a change, it gives them with `show_components`, one card per granule (dataset and granule id, date, cloud cover, its Earthdata page), before its words and even when it cannot measure the change. The Disaster Assessment stage's wildfire beat, which expects sources, was answered in words alone.
+
+## 0.5.5
+
+- The pickers (/agents/new's specs, the chats, `agent`) offer Blank (a model and nothing else) and Clouder in place of steward-aws: `blank` listed (the default), `clouder` says `listed: true` over steward-aws, `steward-aws` and `online-shop` (over blank) say `listed: false`. `listed: true` is said only by an agent that extends an unlisted one.
+
+## 0.5.4
+
+- 0.5.3 republished (its tag's tests still named `aws-steward-agent`): Clouder's id is `clouder` (was `aws-steward-agent`), its spec `agents/clouder.yaml`, no alias; the former application `aws-steward-agent` is the agent `clouder` (`renamed_from_apps.json`).
+
+## 0.5.3
+
+- Clouder's id is `clouder`; its release stopped at its tests.
+
+## 0.5.2
+
+- An agent says `example: true` to be one of the examples the Studio lists to start from (default false).
+- A key `interface` or `deployment.hosted` does not know is refused, said as `interface.<key>` / `deployment.hosted.<key>`.
+- The three agents written in Python (customer-interview, exchange-desk, report-from-a-file): their specs rebuilt from `app.py` (`agent specs build`); the Python Runner specs as the scaffold writes them.
+- Cloud Steward is Clouder: its name, label and description.
+- The Claude Code harness's capabilities comment says what holds, without versions.
+
+## 0.5.1
+
+- A saved spec may extend the catalogue spec whose id it carries (`id: accountant`, `extends: accountant`): a cycle is a catalogue spec met twice on the way up.
+
+## 0.5.0
+
+- **One Agent spec.** The application spec and the Cogs are merged into the agent's (`schema: agent/v1`, `extends`): an application is an agent. The five applications that carried a seed agent fold into it; the shopper's and the marketer's are `shop-at-online-shop` and `marketer-campaigns`; `renamed_from_apps.json` says each former id. The Cog specs are gone, duplicates of agent specs.
+- The three agents written in Python import agent-runtimes' `Agent` (`agent_runtimes.agents`, was `Application` of `agent_runtimes.apps`); their specs are rebuilt with `agent specs build`.
+- The UI plugins' modules are under `lib/agents/plugins` and export their Agent names (`defineAgentActivityPlugin`, `defineAgentComponentsPlugin`, `defineAgentComputerPlugin`, `AgentElementsPlugin`, `defineAgentPagePlugin`, `defineAgentRulesPlugin`).
+- A session file's first line names the agent it is a session of under `agentspec {id, version}` (`SessionAgentspec`, was `app`, `SessionApp`); a UI plugin is registered `per: agent` (was `application`); the Poppy personal agent's identity is of subject `agent`.
+- Anonymous Shared Runtime, capitalized as a name, in the comments and docs.
+
+## 0.4.8
+
+- The eight seed agents a signed-out visitor tries are **anonymous shared** applications: `apps/<agent>-anonymous-shared.yaml`, each `id` equal to its address (`marketer-anonymous-shared`, `shopper-anonymous-shared`, `accountant-anonymous-shared`, `traveller-anonymous-shared`, `terra-anonymous-shared`, `aws-steward-anonymous-shared`, `data-analyst-anonymous-shared`, `functional-analyst-anonymous-shared`); the `*-tryout` ids are gone. Their comments say the anonymous shared runtime and the platform account (`datalayer-platform`).
+
+## 0.4.7
+
+- The Code Explainer looks with its read, list, glob and grep tools rather than the shell. Event Response opens its report with the event, the place and the dates in the person's words.
+
+## 0.4.6
+
+- Accounting, asked to act (post, reconcile, send reminders), shows what it concerns as a choice to approve and never says it was done; a rule that asks first before a customer reminder. Crop Monitoring never says it downloaded, opened or saved a granule.
+
+## 0.4.5
+
+- Exchange Desk reads its turn through agent-runtimes' renamed module, `agent_runtimes.apps.poppy_company` (agent-runtimes 1.10.8 names its PAP files poppy).
+
+## 0.4.4
+
+- **`null` resets, every list adds up**: an Appspec attribute said `null` (`~`) is not inherited from its agent
+  (`AppSpec.resets`, written back as `null` by `dump_app`), while one left out is; an empty list adds nothing. An
+  application inherits its agent's `memory`, `goal`, `description` and `presentation` when it says none, and adds to
+  its `tags` and `protocols`; the four public demos whose agent remembers say `memory: null`. Agent `extends`, Cogs
+  and fragments follow the same rule: every list is cumulative (`ui` included, `!replace` and `!remove x` kept),
+  mappings merge, an empty text inherits, `null` resets (`compose.merge_spec`).
+- **An application said over its agent** (`docs/apps`, *Said over its agent*): what an Appspec and the agent it
+  names both say under the same name is cumulative — a list the agent's entries and then the application's, each
+  once (a reference known without its version, an object by its `id`, `plugin`, `name`, `tool` or `server`, the
+  application's replacing the agent's in place), a mapping merged by the same rule, a scalar the application's,
+  the agent's when it says nothing. An application's `ui` adds to its agent's UI plugins. One function,
+  `compose.merge_app_onto_agent`; `apps.effective_app` applies it over `apps.resolved_agent_of` (a Cog, or an
+  agent that extends, resolved first).
+- **The Belgian Federal Assistant** (`belgian-federal`, listed): companies and VAT numbers (VIES), official
+  addresses, Statbel, data.gov.be and the regional portals, transport now, and the tax files checked before they
+  are filed, through `belgium-minfin`, `belgium-open-data`, `belgium-transport` and `belgium-regional-data` (each
+  optional), with ten suggestions, one per case, and an exact Shield egress (the gateway, run1, core1). Its
+  frontend tool set `belgian-federal` (`listOrganizations`, `pickOrganization`, `showBelgianServices`) and its UI
+  `belgian-federal`: the person's organizations with their enterprise number, the company picker proposing the
+  one with a valid number, the services by task, the company chosen in the chat's title bar.
+- **belgium-tax checks**: `datalayer.yaml` and `belgium-minfin` class the three new checks as reads —
+  `intervat_validate_listing` (the annual customer listing, the intra-Community statement),
+  `intervat_validate_declaration` (the special declaration, EU VAT refund, prorata adjustment, new means of
+  transport) and `ac4_validate_declaration` (an AC4 excise declaration); nothing is filed or sent.
+
+## 0.4.3
+
+- **The Belgian Federal Assistant** (`belgian-federal`): companies, tax checks, open data and transport in Belgium, through the belgium-minfin, belgium-open-data, belgium-transport and belgium-regional-data MCP servers; its frontend tools list your organizations and pick the one with a valid Business ID (enterprise number); ten suggestions, one per case.
+
+## 0.4.2
+
+- **The belgium-tax checks**: `intervat_validate_listing` (annual customer listing, intra-Community statement), `intervat_validate_declaration` (special declaration, EU VAT refund, prorata, new vehicles) and `ac4_validate_declaration` (excise declarations) classed as reads in `datalayer.yaml`, listed on `belgium-minfin`.
+
+## 0.4.1
+
+- **core1 and run1**: Datalayer's planes are served at `core1.datalayer.run` (IAM, Library, Spaces) and
+  `run1.datalayer.run` (runtimes, inference, agents); `prod1.datalayer.run` and `r1.datalayer.run` are no longer
+  served. The Shield egress allowlists of the Accountant, Steward (AWS) and Terra name the new hosts, and every
+  identity's OAuth `issuer` and `discovery_url` read from `core1.datalayer.run`.
+
+## 0.4.0
+
+- **PAP is Poppy**: the protocol `pap` is `poppy` (named Poppy), with its protocol tools; the identities `poppy-company`,
+  `poppy-person` and `poppy-personal-agent` (provider `poppy`); the stages and scenes `poppy-…`; the UI plugins
+  `poppy-sign-in` and `poppy-purchase`; the tag `poppy`. The Appspec's `pap:` block, `x-pap` and the `pap:<domain>`
+  connections keep their names. No alias: a spec listing `pap` under `protocols` is refused.
+- **Belgian MCP servers**: `belgium-regional-data` (ODWB, Infrabel and City of Brussels, Opendatasoft queries), optional
+  on the Data Analyst and the Functional Analyst; `belgium-minfin` adds the `belgium-tax` toolset
+  (`intervat_validate_return`); the open data and transport servers list their new tools, and `datalayer.yaml`
+  classes them all (`open_data_stats`, `shared_mobility_near`, `parking_availability`, `regional_data_search`,
+  `regional_data_query`, `intervat_validate_return`).
+
+## 0.3.0
+
+- **Agents by their plain names**: the `worker-` prefix is gone from every agent spec's file and id
+  (`worker-accountant` is `accountant`, `workers-ai-analyst` is `ai-analyst`), every reference in apps, teams, scenes
+  and stages with it. `worker-approved-automation` is folded into `approved-automation`, its newer twin. No alias:
+  a spec naming an old id no longer resolves.
+- Change Detection takes 16384 output tokens; Crop Monitoring says the four steps of its crop-vigour scene, the chart
+  among them.
+
+## 0.2.1
+
+- The Belgian MCP servers, through the Datalayer gateway: `belgium-minfin` (a VAT number checked in VIES; MyMinfin
+  and Intervat once Datalayer's registration is granted), `belgium-open-data` (data.gov.be, transportdata.be, Statbel,
+  BeSt Address) and `belgium-transport` (SNCB, De Lijn and TEC disruptions, Brussels road events, Blue-bike), each
+  documented at <https://datalayer.ai/docs/mcp/toolsets>.
+- The Accountant brings `belgium-minfin`; the Data Analyst and the Functional Analyst open data and transport; the
+  Traveller transport — each optional, so the agent starts without a key.
+- `datalayer` classes the twelve Belgian tools of its gateway, all reads.
+
 ## 0.2.0
 
 27 November 2026.

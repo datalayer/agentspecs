@@ -19,7 +19,7 @@
  * the site in it. A plain element carries the colour-mode attributes Primer's
  * components read (what `BaseStyles` would set), without `BaseStyles` itself:
  * its global rules painted every link of the site Primer's blue, over
- * Docusaurus' own colours (21 November 2026). The primitives give the
+ * Docusaurus' own colours. The primitives give the
  * components their CSS variables.
  */
 

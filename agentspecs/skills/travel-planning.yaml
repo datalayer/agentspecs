@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# One of the Traveller's skills (the user, 15 November 2026), implemented in
+# One of the Traveller's skills, implemented in
 # datalayer-skills (0.5.0) as `travel-planning`: its SKILL.md holds the instructions.
 
 id: travel-planning
@@ -31,7 +31,7 @@ tags:
 icon: "@primer/octicons-react:milestone"
 emoji: "🧭"
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: trip-itinerary

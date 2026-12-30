@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Code Sandbox
-# Runtime agent used by AgentCodeSandboxExample: Python run in a sandbox the
+# Agent used by AgentCodeSandboxExample: Python run in a sandbox the
 # server manages, whose variant (eval, jupyter-server) can be switched live.
 
 id: python-runner
@@ -78,7 +78,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

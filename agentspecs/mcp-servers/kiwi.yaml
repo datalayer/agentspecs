@@ -2,12 +2,12 @@
 # Distributed under the terms of the Modified BSD License.
 
 # MCP Server Specification: Kiwi.com
-# Kiwi.com's own flight search server (the user, 15 November 2026, for the
+# Kiwi.com's own flight search server (for the
 # Traveller): flights between two places for given dates and travellers, each
 # itinerary with its fare, baggage, connections and a booking link at Kiwi.com.
 #
 # What Kiwi.com offers agents today (read off https://www.kiwi.com/ag/pages/mcp/
-# and the running server on 15 November 2026):
+# and the running server):
 # - `https://mcp.kiwi.com`, Streamable HTTP, built with Alpic, anonymous: no
 #   key, no sign-in. initialize answers `kiwicom-flight-search`.
 # - Two tools: `search-flight` (one-way or return; origin and destination as a
@@ -41,8 +41,8 @@ url: "https://mcp.kiwi.com"
 # None: the server asks for no credential.
 headers: {}
 
-# On: no credential; answered on 15 November 2026 (initialize, tools/list and
-# search-flight, anonymously).
+# On: no credential; initialize, tools/list and search-flight answer
+# anonymously.
 enabled: true
 
 envvars: []
@@ -75,7 +75,7 @@ actions:
     # Send feedback about the search tools to Kiwi.com's developers.
     feedback-to-devs: send
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: trip-options

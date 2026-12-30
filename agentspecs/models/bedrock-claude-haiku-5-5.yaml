@@ -1,0 +1,45 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# AI Model Specification: Bedrock Claude Haiku 5.5
+#
+# The latest Claude Haiku Bedrock lists (`aws bedrock list-inference-profiles`:
+# `us.anthropic.claude-haiku-5-5`, ACTIVE): the account answers it
+# (`converse`, with a tool through LiteLLM as well).
+
+id: "bedrock:us.anthropic.claude-haiku-5-5"
+version: 0.0.1
+name: Bedrock Claude Haiku 5.5
+description: Claude Haiku 5.5 via AWS Bedrock - fastest and most efficient, for high-volume agentic work and fast subagents
+provider: bedrock
+provider_url: "https://aws.amazon.com/bedrock/anthropic/"
+default: false
+available: true
+# Bedrock takes up to 128,000 output tokens for it (its own refusal of a
+# larger request); a run asks for half of that at most, as for Sonnet 5.5.
+tokens_limit: 64000
+# The price below holds for a prompt of up to 100,000 tokens: past that AWS
+# charges Long Context rates ($0.55 and $2.75 per million), which the
+# catalogue's one price cannot say. A request carries 100,000 at most so that
+# a call is metered at the price it is charged.
+context_window: 100000
+
+# AWS's on-demand price for the US cross-region (geo) inference profile this
+# `us.` id names, US East (N. Virginia): "Claude Haiku 5.5", Input Tokens -
+# Standard $0.11 and Output Tokens - Standard $0.55 per million, in AWS's
+# public price list for AmazonBedrockFoundationModels (published 2026-12-04,
+# read 2026-12-05); the global profile is $0.10 and $0.50, Anthropic's own
+# price. Cache writes and reads are priced apart there; the catalogue has no
+# field for them.
+pricing:
+  input_usd_per_million: 0.11
+  output_usd_per_million: 0.55
+
+required_env_vars:
+  - AWS_ACCESS_KEY_ID
+  - AWS_SECRET_ACCESS_KEY
+  - AWS_DEFAULT_REGION
+
+capabilities:
+  - chat
+  - tools

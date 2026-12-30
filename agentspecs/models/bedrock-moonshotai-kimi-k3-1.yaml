@@ -1,0 +1,43 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# AI Model Specification: Bedrock Moonshot AI Kimi K3.1
+#
+# Bedrock serves it through inference profiles only (`list-foundation-models`:
+# `moonshotai.kimi-k3.1`, ACTIVE, INFERENCE_PROFILE, text and image in), so the
+# id names the US cross-region profile (`us.moonshotai.kimi-k3.1`, ACTIVE). The
+# account answers it (`converse`, with a tool through LiteLLM as well).
+
+id: "bedrock:us.moonshotai.kimi-k3.1"
+version: 0.0.1
+name: Bedrock Moonshot AI Kimi K3.1
+description: Kimi K3.1 via AWS Bedrock - Moonshot AI's open-weight multimodal reasoning model for long-horizon coding, knowledge work and agentic workflows
+provider: bedrock
+provider_url: "https://aws.amazon.com/bedrock/model-choice/"
+default: false
+# Not offered: its price is not confirmed (below). Flip to `true` once it is.
+available: false
+# Bedrock refuses more than 1,048,576 tokens for it (its own refusal of a
+# larger request); a run asks for 64,000 at most, as for Sonnet 5.5.
+tokens_limit: 64000
+
+# Not confirmed. https://aws.amazon.com/bedrock/pricing/ (read 2026-12-05) has
+# no "Kimi K3.1" row: its one K3.1 table is "Kimi K3.1 Pro - Highspeed", US
+# CRIS $4.40 per million input tokens and $22.00 per million output tokens
+# (global $4.00 and $20.00), and Bedrock lists no model of that name. AWS's
+# public price list for AmazonBedrock (published 2026-12-04) has Kimi K3
+# (US $3.30 and $16.50) and no K3.1; pydantic/genai-prices (main 196a8bf) has
+# no K3.1 either. The Highspeed figures stand here, the higher of the two
+# readings, so a call is never metered below what AWS can charge for it.
+pricing:
+  input_usd_per_million: 4.4
+  output_usd_per_million: 22.0
+
+required_env_vars:
+  - AWS_ACCESS_KEY_ID
+  - AWS_SECRET_ACCESS_KEY
+  - AWS_DEFAULT_REGION
+
+capabilities:
+  - chat
+  - tools

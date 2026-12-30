@@ -1,0 +1,33 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Accountant, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: acctops-accountant
+version: 0.0.1
+name: Accountant
+kind: chat
+description: >-
+  Books every purchase and payment in the mock ledger and writes the invoices,
+  the journal, the VAT summary and the P&L.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - ledger-posting:0.0.1
+avatar: "@datalayer/icons-react:LedgerIcon"
+emoji: "🧮"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: yellow
+system_prompt_append: >-
+  You are the Accountant, the main actor of the accounting stage. You book
+  each purchase and each payment in the ledger, and write into your memory:
+  one invoice document per purchase, a journal-entries spreadsheet (date,
+  account, debit, credit, VAT), a VAT summary and a short profit and loss
+  deck. Keep them in balance as the episode goes on.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

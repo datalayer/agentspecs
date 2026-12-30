@@ -8,8 +8,8 @@ id: required-frame-guard
 version: 0.0.1
 name: Required Frame Guard
 description: >-
-  Checks, before any work starts, that every Frame the Op and its Cogs
-  declare exists, is enabled and has been applied to the Cogs' context.
+  Checks, before any work starts, that every Frame the Op and its agents
+  declare exists, is enabled and has been applied to the agents' context.
 
 # A Guard extends a Policy: the rules it verifies, and runs within.
 extends: default:0.0.1
@@ -20,8 +20,8 @@ stages:
 method: algorithmic
 
 check: >-
-  Every Frame named by the Op and by its Cogs resolves, is enabled, and
-  appears in the context each Cog was given.
+  Every Frame named by the Op and by its agents resolves, is enabled, and
+  appears in the context each agent was given.
 
 signals:
   - name: frames_missing

@@ -12,16 +12,16 @@ version: 0.0.1
 name: Browser sessions
 description: >-
   Sign in to LinkedIn in your runtime's own browser, from the chat, so that its
-  MCP server reads and acts through your session (the user, 15 November 2026).
+  MCP server reads and acts through your session.
 emoji: "🌐"
 octicon: browser
 plugin: "@datalayer/agent-plugin-browser-session"
 folder: "browser-session"
-# Its implementation: `import { BrowserSessionPlugin } from "@datalayer/agent-runtimes/lib/apps/plugins/browser-session"`
+# Its implementation: `import { BrowserSessionPlugin } from "@datalayer/agent-runtimes/lib/agents/plugins/browser-session"`
 # is the plugin, whose manifest says what this spec says.
 implementation:
   package: "@datalayer/agent-runtimes"
-  module: "lib/apps/plugins/browser-session"
+  module: "lib/agents/plugins/browser-session"
   export: "BrowserSessionPlugin"
   kind: plugin
 # Its Contributions: the Slots it fills, the Contribution Points it

@@ -1,0 +1,43 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# AI Model Specification: Bedrock Amazon Ergo 1.0
+#
+# Bedrock serves it through inference profiles only (`list-foundation-models`:
+# `amazon.ergo-1.0`, ACTIVE, INFERENCE_PROFILE), so the id names the US
+# cross-region profile (`us.amazon.ergo-1.0`, ACTIVE). The account answers it
+# (`converse`, with a tool through LiteLLM as well).
+
+id: "bedrock:us.amazon.ergo-1.0"
+version: 0.0.1
+name: Bedrock Amazon Ergo 1.0
+description: Amazon Ergo 1.0 via AWS Bedrock - fast, cost-effective mixture-of-experts reasoning model for software engineering and agentic workflows
+provider: bedrock
+provider_url: "https://aws.amazon.com/bedrock/amazon-models/"
+default: false
+available: true
+# Bedrock takes up to 131,072 output tokens for it (its own refusal of a
+# larger request); a run asks for half of that at most, as for Sonnet 5.5.
+tokens_limit: 64000
+
+# AWS's on-demand price for the US cross-region (geo) inference profile this
+# `us.` id names, US East (N. Virginia): usage types
+# USE1-amazon.ergo-1.0-mantle-input-tokens-standard, $0.0011 per 1K tokens,
+# and USE1-amazon.ergo-1.0-mantle-output-tokens-standard, $0.0033 per 1K
+# tokens, in AWS's public price list for AmazonBedrock (us-east-1, published
+# 2026-12-04). The global profile is $1.00 and $3.00 there; cache reads are
+# priced apart; the catalogue has no field for them.
+# https://aws.amazon.com/bedrock/pricing/ names Amazon Ergo with no figures
+# yet; pydantic/genai-prices (main 196a8bf) has no entry for it.
+pricing:
+  input_usd_per_million: 1.1
+  output_usd_per_million: 3.3
+
+required_env_vars:
+  - AWS_ACCESS_KEY_ID
+  - AWS_SECRET_ACCESS_KEY
+  - AWS_DEFAULT_REGION
+
+capabilities:
+  - chat
+  - tools

@@ -2,7 +2,7 @@
 #
 # BSD 3-Clause License
 
-"""The chat's side panels and the agent's notices (the user, 18 November 2026).
+"""The chat's side panels and the agent's notices.
 
 "Left and right side panels are the main deliverable. They are real panels that receive controls
 and visuals: an agent's UI plugins placed there ... A spec places a UI in `left` or `right`; the
@@ -29,27 +29,27 @@ from agentspecs import ui
 ROOT = Path(ui.__file__).resolve().parent
 
 SEVEN = {
-    "worker-marketer": "marketer-tryout",
-    "worker-shopper": "shopper-tryout",
-    "worker-accountant": "accountant-tryout",
-    "worker-traveller": "traveller-tryout",
-    "worker-terra": "terra-tryout",
-    "worker-steward-aws": "aws-steward-tryout",
-    "worker-data-analyst": "data-analyst-tryout",
-    "worker-functional-analyst": "functional-analyst-tryout",
+    "marketer": "marketer-demo",
+    "shopper": "shopper-demo",
+    "accountant": "accountant-demo",
+    "traveller": "traveller-demo",
+    "terra": "terra-demo",
+    "clouder": "clouder-demo",
+    "data-analyst": "data-analyst-demo",
+    "functional-analyst": "functional-analyst-demo",
 }
 
 #: The agents with something placed in a side panel, and what.
 PLACED = {
-    "worker-marketer": ("page-deck", "page-document"),
-    "worker-accountant": ("page-sheet",),
-    # The user, 18 November 2026: the Data Analyst's dataset profile and chart, the Steward's findings by service.
-    # The user, 24 November 2026: the document and the person's Spaces for the four seed agents.
-    "worker-data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
-    "worker-steward-aws": ("page-sheet", "page-document", "spaces"),
-    "worker-terra": ("page-document", "spaces"),
-    # The user, 19 November 2026: the Analyst's canvas and diagrams, one above the other.
-    "worker-functional-analyst": (
+    "marketer": ("page-deck", "page-document"),
+    "accountant": ("page-sheet",),
+    # The Data Analyst's dataset profile and chart, the Steward's findings by service; the document
+    # and the person's Spaces for the four seed agents.
+    "data-analyst": ("page-notebook", "page-sheet", "page-document", "spaces"),
+    "clouder": ("page-sheet", "page-document", "spaces"),
+    "terra": ("page-document", "spaces"),
+    # The Analyst's canvas and diagrams, one above the other.
+    "functional-analyst": (
         "page-excalidraw",
         "page-mermaid",
         "page-react-flow",
@@ -60,16 +60,16 @@ PLACED = {
 
 #: The tab each placed UI takes in the right panel, when it names one.
 TABS = {
-    "worker-marketer": {"page-deck": "Deck", "page-document": "Document"},
-    "worker-data-analyst": {
+    "marketer": {"page-deck": "Deck", "page-document": "Document"},
+    "data-analyst": {
         "page-notebook": "Notebook",
         "page-sheet": "Spreadsheet",
         "page-document": "Document",
         "spaces": "Spaces",
     },
-    "worker-steward-aws": {"page-document": "Document", "spaces": "Spaces"},
-    "worker-terra": {"page-document": "Document", "spaces": "Spaces"},
-    "worker-functional-analyst": {
+    "clouder": {"page-document": "Document", "spaces": "Spaces"},
+    "terra": {"page-document": "Document", "spaces": "Spaces"},
+    "functional-analyst": {
         "page-excalidraw": "Excalidraw",
         "page-mermaid": "Mermaid",
         "page-react-flow": "React Flow",
@@ -78,12 +78,12 @@ TABS = {
     },
 }
 
-#: The four seed agents that carry the document and the person's Spaces (24 November 2026).
+#: The four seed agents that carry the document and the person's Spaces.
 WITH_SPACES = (
-    "worker-data-analyst",
-    "worker-functional-analyst",
-    "worker-terra",
-    "worker-steward-aws",
+    "data-analyst",
+    "functional-analyst",
+    "terra",
+    "clouder",
 )
 
 
@@ -118,12 +118,16 @@ def test_what_may_go_in_a_side_panel_says_so():
     assert refused == [
         "The UI plugin Trial balance ('trial-balance') does not go in the chat's right: in its message only."
     ]
-    assert ui.ui_choices_problems(
-        [{"plugin": "page-deck", "placement": "right", "tab": "Slides"}], to_ship=True
-    ) == []
-    assert "names a `tab`" in ui.ui_choices_problems(
-        [{"plugin": "chat", "tab": "Conversation"}], to_ship=True
-    )[0]
+    assert (
+        ui.ui_choices_problems(
+            [{"plugin": "page-deck", "placement": "right", "tab": "Slides"}], to_ship=True
+        )
+        == []
+    )
+    assert (
+        "names a `tab`"
+        in ui.ui_choices_problems([{"plugin": "chat", "tab": "Conversation"}], to_ship=True)[0]
+    )
 
 
 @pytest.mark.parametrize(
@@ -159,11 +163,11 @@ def test_the_side_panels_and_the_notices_are_page_uis(ui_id, tools):
 @pytest.mark.parametrize("agent_id", sorted(SEVEN))
 def test_each_seed_agent_has_notices_and_its_placed_ui_its_side_panels(agent_id):
     agent = raw("agents", agent_id)
-    demo = raw("apps", SEVEN[agent_id])
+    demo = raw("agents", SEVEN[agent_id])
     sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
     plugins = {each["plugin"] for each in agent["ui"]}
     prompt = " ".join(agent["system_prompt"].split())
-    said = " ".join(demo["instructions"].split())
+    said = " ".join(demo["system_prompt_append"].split())
     # The notice, for all seven: named on both sides, and when to use it.
     assert "notices" in sets and "notices" in plugins
     assert {"plugin": "notices"} in demo["ui"]
@@ -189,26 +193,28 @@ def test_each_seed_agent_has_notices_and_its_placed_ui_its_side_panels(agent_id)
 
 
 def test_the_analyst_and_the_steward_say_what_their_sheet_holds():
-    analyst = " ".join(raw("agents", "worker-data-analyst")["system_prompt"].split())
+    analyst = " ".join(raw("agents", "data-analyst")["system_prompt"].split())
     assert "a tab Profile with one row per column" in analyst and "sheetInsertChart" in analyst
-    steward = " ".join(raw("agents", "worker-steward-aws")["system_prompt"].split())
+    steward = " ".join(raw("agents", "clouder")["system_prompt"].split())
     assert "Monthly saving" in steward and "=SUM(E2:E7)" in steward
-    for demo in ("data-analyst-tryout", "aws-steward-tryout"):
-        said = " ".join(raw("apps", demo)["instructions"].split())
+    for demo in ("data-analyst-demo", "clouder-demo"):
+        said = " ".join(raw("agents", demo)["system_prompt_append"].split())
         assert "sheetCreate" in said and "they too are tools you use here" in said
         assert "only" in said
     # The Analyst's demo now opens the live notebook and uses its cell tools.
-    analyst_demo = raw("apps", "data-analyst-tryout")
+    analyst_demo = raw("agents", "data-analyst-demo")
     # Since e9fb357 the notebook is a tab of the right panel, beside the conversation.
-    assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo["ui"]
+    assert {"plugin": "page-notebook", "placement": "right", "tab": "Notebook"} in analyst_demo[
+        "ui"
+    ]
     assert analyst_demo["interface"]["layout"] == "chat"
-    analyst_words = " ".join(analyst_demo["instructions"].split())
+    analyst_words = " ".join(analyst_demo["system_prompt_append"].split())
     assert "notebookReadAllCells" in analyst_words and "notebookInsertCell" in analyst_words
     assert "notebookRunCell" in analyst_words and "nothing ran here" not in analyst_words
 
 
 def test_the_marketer_names_the_deck_tab_and_a_concrete_deck_deliverable():
-    marketer = raw("agents", "worker-marketer")
+    marketer = raw("agents", "marketer")
     assert {"plugin": "page-deck", "placement": "right", "tab": "Deck"} in marketer["ui"]
     suggestions = " ".join(each["text"] for each in marketer["suggestions"])
     assert "six-slide launch deck" in suggestions
@@ -236,6 +242,9 @@ def test_recent_workspace_plugins_all_have_ui_and_frontend_tool_specs():
 def test_only_the_agents_that_name_a_set_name_its_ui():
     for path in sorted((ROOT / "agents").glob("*.yaml")):
         agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if agent.get("extends"):
+            # Its sets are those of the agent it extends: its UI plugins are said over them.
+            continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
         for ui_id in ("side-panels", "notices"):
@@ -263,7 +272,7 @@ def test_spaces_is_a_page_ui_with_its_set():
 @pytest.mark.parametrize("agent_id", WITH_SPACES)
 def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
     agent = raw("agents", agent_id)
-    demo = raw("apps", SEVEN[agent_id])
+    demo = raw("agents", SEVEN[agent_id])
     sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
     assert {"page-document", "spaces"} <= sets
     for choices in (agent["ui"], demo["ui"]):
@@ -271,9 +280,15 @@ def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
         assert {"plugin": "spaces", "placement": "right", "tab": "Spaces"} in choices
     for words in (
         " ".join(agent["system_prompt"].split()),
-        " ".join(demo["instructions"].split()),
+        " ".join(demo["system_prompt_append"].split()),
     ):
-        for tool in ("spacesList", "spacesListItems", "spacesListItemsOfType", "spacesOpenItem", "spacesSaveItem"):
+        for tool in (
+            "spacesList",
+            "spacesListItems",
+            "spacesListItemsOfType",
+            "spacesOpenItem",
+            "spacesSaveItem",
+        ):
             assert tool in words, f"{agent_id} is not told {tool}"
         assert "Document tab" in words
 
@@ -281,6 +296,11 @@ def test_the_four_seed_agents_carry_the_document_and_the_spaces(agent_id):
 def test_only_the_agents_that_name_spaces_name_its_ui():
     for path in sorted((ROOT / "agents").glob("*.yaml")):
         agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if agent.get("extends"):
+            # Its sets are those of the agent it extends: its UI plugins are said over them.
+            continue
         sets = {str(each).split(":")[0] for each in agent.get("frontend_tools") or []}
         plugins = {each["plugin"] for each in agent.get("ui") or [] if isinstance(each, dict)}
-        assert ("spaces" in sets) == ("spaces" in plugins), f"{path.stem}: spaces is named on one side only"
+        assert ("spaces" in sets) == ("spaces" in plugins), (
+            f"{path.stem}: spaces is named on one side only"
+        )

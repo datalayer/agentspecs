@@ -36,9 +36,9 @@ delegable:
   - id: notebook.run
   - id: data.transform
 
-# Enabled, out of the pickers (the user, 14 November 2026): /agents/new, the chats, the
+# Enabled, out of the pickers: /agents/new, the chats, the
 # assign menu and `agent` offer the five agents of the home page alone (`listed: false` here).
-# Runnable by id, and an application naming it runs with nothing to set up.
+# Runnable by id, and an agent naming it runs with nothing to set up.
 enabled: true
 listed: false
 model: "bedrock:us.anthropic.claude-sonnet-5-5"
@@ -47,6 +47,8 @@ model: "bedrock:us.anthropic.claude-sonnet-5-5"
 model_additionals:
   - "bedrock:us.anthropic.claude-sonnet-4-6"
   - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
 harness: pydantic-ai
 runtime_engine: datalayer
 identity: datalayer-acting-agent
@@ -134,22 +136,22 @@ codemode:
 # What this agent is judged on. The first is the one that matters: a shorter
 # notebook that computes something different is not a compaction, it is a bug.
 evals:
-  - name: Outputs Unchanged After Compaction
-    category: coding
-    task_count: 120
-  - name: Cells And Lines Actually Reduced
-    category: coding
-    task_count: 120
-  - name: No Dependency Broken
-    category: reasoning
-    task_count: 80
-  - name: Report Names Every Cell Touched
-    category: reasoning
-    task_count: 60
+  suites:
+    - name: Outputs Unchanged After Compaction
+      category: coding
+      task_count: 120
+    - name: Cells And Lines Actually Reduced
+      category: coding
+      task_count: 120
+    - name: No Dependency Broken
+      category: reasoning
+      task_count: 80
+    - name: Report Names Every Cell Touched
+      category: reasoning
+      task_count: 60
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

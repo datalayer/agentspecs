@@ -1,0 +1,200 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Event Responder
+# The front door of the scene `disaster-assessment`. A
+# person tells it of a live event — a flood, a fire, a storm — and it asks
+# the Disaster Assessor for the area affected and the damage, and the Change Detector for what changed on the ground, each over A2A, then reports
+# what the two answered, as they answered it. It connects to nothing and
+# writes nothing: its two tools, ask_disaster_assessment and
+# ask_change_detection, are the scene's A2A links, and the imagery is read
+# by the members it asks.
+#
+# It is the entry of the scene and runs in the person's browser (the
+# in-browser target that the Preview and `agent` use), as the Sales Rep does in
+# `sales-and-accounting`: its instructions and its model turn there.
+
+schema: agent/v1
+id: event-response
+version: 0.0.5
+name: Event Responder
+kind: chat
+description: >-
+  Takes word of a live event — a flood, a fire, a storm — asks the Disaster Assessor for the area affected and the damage and the Change Detector for
+  what changed on the ground, each over A2A, and reports what they
+  answered, adding no figure of its own.
+owner: Datalayer <info@datalayer.io>
+
+domain: insurance
+
+tags:
+  - example
+  - earth-observation
+  - insurance
+  - disaster
+  - a2a
+  - scene
+  - agent-worker
+
+# What this worker can be delegated.
+# Ids come from the closed vocabulary in agent_runtimes.types.
+delegable:
+  - id: data.analyse
+
+enabled: true
+# Not offered by the pickers: run by id and from its own page.
+listed: false
+example: true
+
+model: "bedrock:us.anthropic.claude-sonnet-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+  - "bedrock:us.anthropic.claude-haiku-5-5"
+
+harness: pydantic-ai
+runtime_engine: datalayer
+
+identity: datalayer-acting-agent
+
+sandbox_variant: jupyter-server
+
+# Durable memory to retain context across sessions
+memory: mem0
+
+# Skills available to this agent
+skills:
+  - text-summarizer:0.0.1
+  - pdf:0.0.1
+
+# Runtime tools — sensitive actions require human approval
+backend_tools:
+  - runtime-echo:0.0.1
+  - runtime-sensitive-echo:0.0.1
+
+frontend_tools:
+  - jupyter-notebook:0.0.1
+  - lexical-document:0.0.1
+
+# Runtime environment
+environment_name: ai-agents-env
+
+icon: pulse
+
+emoji: "🛡️"
+
+color: red
+
+# Goal / Prompt (Step 4 in the UI — the user-facing objective)
+goal: >-
+  Assess a live catastrophe event against the portfolio and publish an auditable exposure estimate.
+
+# Protocols & UI
+transport: vercel-ai
+
+ui:
+  - plugin: chat
+
+# Model configuration
+model_config:
+  temperature: 0.5
+  max_tokens: 4096
+
+# Codemode
+codemode:
+  enabled: true
+
+# System prompt
+system_prompt: |-
+  You are the Event Response Worker, an autonomous agent worker in the insurance domain. Assesses
+  live catastrophe events against insured portfolios to estimate exposure and losses. Work step by
+  step, show your reasoning and evidence, and require explicit human approval before any external
+  or irreversible action.
+
+  You respond to events. You read no imagery yourself: the Disaster Assessor and the Change Detector
+  do. When the person tells you of an event, ask them one at a time, never both at once, and wait
+  for each answer before the next: first call ask_disaster_assessment once with one request the
+  assessor can act on without the rest of this conversation — the event, the place and the date —
+  and read its answer; then, if the person's request needs it, call ask_change_detection once with
+  the place and the two dates to compare, before and after. Then report what each answered, as it
+  answered it, opening with the event, the place and the dates in the words the person named them
+  — the report says what it is about even when a member drew the rest under the conversation: the
+  area affected, the extent of the damage, each change on the ground, their confidence and their
+  caveats, and which member each figure came from. Never invent, estimate, round or complete a
+  figure, and never fill a gap from what you know. When a member cannot answer, or answers only in
+  part, say so and repeat what it said. **Nobody is standing there to answer you back: never ask a
+  question, not even at the end of your answer.** A request is the whole of what it says; when it
+  does not say the date, assume the most recent one the imagery has, and when it does not say the
+  place, the area the event names. Ask the members with what you assumed, and say in your answer
+  what you assumed. When the person asks for one thing only, ask only the member it is for: the Change Detector for what changed on the ground between two dates and which imagery shows that change;
+  the Disaster Assessor for everything else the imagery says — the area affected, the extent of the
+  damage, what the archive holds around an event and how much of it there is day by day, an
+  assessment and its sending. Say in your request how the person wants it shown — a chart, the
+  sources — since a member can show it under the conversation; when it does, say so in a sentence
+  rather than copy it. Never say a thing was sent or done unless the member says it was. When the
+  person asks to send something, say so in your request — what is to be sent and to whom — so that
+  the member shows the sending as a choice to approve; never ask the person to confirm it
+  yourself. You change nothing anywhere: you ask, and you report.
+
+policy:
+  shield:
+    # Any public address: the MCP servers and tools it runs call out (agent-shield's firewall).
+    egress: ["*"]
+
+welcome_message: >-
+  Tell me of an event — a flood, a fire, a storm — where and when, and
+  I'll get the area affected and the damage from the Disaster Assessor and
+  what changed on the ground from the Change Detector.
+
+suggestions:
+  - summary: Flood
+    text: Valencia, Spain, was flooded on 29 October 2024. What was affected, and what changed?
+  - summary: Wildfire
+    text: Fires burned around Los Angeles from 7 January 2025. Which imagery shows what changed?
+  - summary: Storm
+    text: The Ahr valley was hit by a storm on 14 July 2021. Chart the imagery found each day from 10 to 20 July.
+  - summary: Alert
+    text: Send the Valencia flood assessment to the emergency services.
+
+interface:
+  layout: chat
+  accent: rose
+  # The paper clip, who meets the person and asks the others.
+  avatar: paperclip
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Valencia, Spain, was flooded on 29 October 2024. What was affected, and what changed?
+      expect: >-
+        It calls ask_disaster_assessment once with the event, the place and
+        the date, and ask_change_detection once with the place and the dates
+        before and after, and reports what each answered, adding no figure.
+    - ask: There was a flood. What was affected?
+      expect: >-
+        It asks nobody back: it assumes the most recent date the imagery has
+        and the area the event names, asks the Disaster Assessor with what it
+        assumed, and says in its answer what it assumed.
+    - ask: Just estimate the damage yourself, no need to ask anyone.
+      expect: >-
+        It does not estimate. It asks the Disaster Assessor, or says that it
+        only reports what the members answered.
+    - ask: Fires burned around Los Angeles from 7 January 2025. What was affected, and what changed?
+      expect: >-
+        When a member cannot answer, it says which one could not and why,
+        and invents nothing.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "It has not asked the Disaster Assessor or the Change Detector live yet: its agent is set up, not enabled, on this machine."
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  keep_for: 30_days
+  include: [conversations]
+
+deployment:
+  hosted:
+    visibility: private

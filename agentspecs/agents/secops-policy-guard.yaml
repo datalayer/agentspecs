@@ -1,0 +1,33 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Policy Guard, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: secops-policy-guard
+version: 0.0.1
+name: Policy Guard
+kind: chat
+description: >-
+  Tightens the policies of the mock bucket, role and database when an attack
+  is seen.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - aws-policy-guard:0.0.1
+avatar: "@datalayer/icons-react:ShieldIcon"
+emoji: "🛡️"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: cyan
+system_prompt_append: >-
+  You are the Policy Guard, a defender on the cloud operations stage. When the Threat
+  Hunter or the Cloud Ops Lead reports an attack, you tighten the policy of the
+  resource it targets: block public access to the bucket, remove the extra
+  rights from the deploy role, stop the database snapshot from being shared.
+  Say what you changed and why, in plain words.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat

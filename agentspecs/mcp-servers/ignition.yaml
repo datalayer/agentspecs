@@ -1,0 +1,36 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: ignition
+version: 0.0.1
+name: Ignition
+description: >-
+  Ignition practice workflows, including clients, proposals, billing and supported actions.
+documentation_url: https://support.ignitionapp.com/en/articles/15516480-using-the-ignition-mcp-with-your-ai-assistant
+signup_url: https://www.ignitionapp.com
+setup: >-
+  Authorize access in Ignition for the intended practice. Available tools depend on your Ignition role and plan.
+  Set `IGNITION_MCP_ACCESS_TOKEN` to the MCP OAuth access token obtained from that flow.
+  Obtain a fresh token when it expires.
+
+enabled: false
+transport: streamable-http
+url: https://mcp.ignitionapp.com/mcp
+headers:
+  Authorization: "Bearer ${IGNITION_MCP_ACCESS_TOKEN}"
+envvars:
+  - IGNITION_MCP_ACCESS_TOKEN:0.0.1
+
+install:
+  type: remote
+  command: ""
+  note: "Hosted server. Obtain provider consent in an OAuth-capable client before connecting from the runtime."
+
+tags: [accounting, practice-management, ignition]
+icon: "@primer/octicons-react:plug"
+emoji: "📄"
+
+actions:
+  checked: null
+  note: Tool actions have not been verified against an authenticated MCP session.
+  tools: {}

@@ -31,6 +31,7 @@ Every field of a scene spec (`schema: agent.scene/v1`), what it means, its defau
 | `audience` | [SceneAudience](#sceneaudience) | Who may watch and ask | — |
 | `rehearsal` | [SceneRehearsal](#scenerehearsal) | Its tests | — |
 | `deployment` | [SceneDeployment](#scenedeployment) | Where it plays | — |
+| `episode` | [SceneEpisode](#sceneepisode) | Continuous play: episodes back to back, for everyone watching; played on request when unsaid | empty |
 | `actors` | list of [SceneActor](#sceneactor) | A scripted scene's actors | — |
 | `lines` | list of [SceneLine](#sceneline) | A scripted scene's lines, in order | — |
 | `live` | text | A scripted scene: what of it runs on Datalayer today, said honestly | empty |
@@ -48,7 +49,7 @@ schema: agent.scene/v1
 ### `id`
 
 ```yaml
-id: buy-from-a-shop
+id: ai-accounting-operations
 ```
 
 ### `version`
@@ -60,15 +61,15 @@ version: 0.0.1
 ### `name`
 
 ```yaml
-name: Buy from a shop
+name: AI Accounting Operations
 ```
 
 ### `description`
 
 ```yaml
-description: A person's Shopper asks a shop for tennis gear, gets the basket quoted
-  and places a test order; the shop answers from its own catalogue, with photos, and
-  charges nothing.
+description: Two buyers shop at three merchants over UCP within the Controller's limits,
+  Treasury pays, and the Accountant books every purchase and writes the invoices,
+  the journal, the VAT summary and the P&L.
 ```
 
 ### `tags`
@@ -77,117 +78,418 @@ description: A person's Shopper asks a shop for tennis gear, gets the basket quo
 tags:
 - example
 - scene
-- shopping
+- accounting
 - commerce
 - a2a
+- live
 ```
 
 ### `icon`
 
 ```yaml
-icon: gift
+icon: book
 ```
 
 ### `emoji`
 
 ```yaml
-emoji: 🛒
+emoji: 💶
 ```
 
-### `team`
+### `entry`
 
 ```yaml
-team: buy-from-a-shop:0.0.1
+entry: accountant
 ```
 
 ### `cast`
 
 ```yaml
 cast:
-- member: shopper
+- member: accountant
+  agent: acctops-accountant:0.0.1
+  role: initiator
+  runs_in: runtime
+  talks_to:
+  - member: controller
+  - member: treasury
+  - member: procurement
+  - member: marketing
   persona:
-    name: Shopper
-    line: I shop for you, and bring back what the shop says.
-  brief: 'Ask the Online Shop for every product, quote and order, one request each
-    time, and report what it answers without adding to it. Do not question the audience
-    first: a cue is the whole of what it says, and nobody is standing there to answer
-    you back. A cue that says what to place an order for is the go-ahead: ask the
-    shop to place that test order.'
-- member: online-shop
+    name: Accountant
+    line: I book every purchase and keep the books in balance.
+    group: Accountant
+  brief: Book each purchase and payment in the ledger, and keep the invoices, the
+    journal entries, the VAT summary and the P&L up to date.
+  memory:
+    kinds:
+    - document
+    - spreadsheet
+    - deck
+- member: controller
+  agent: acctops-controller:0.0.1
+  runs_in: runtime
+  talks_to:
+  - member: procurement
+  - member: marketing
+  - member: treasury
+  - member: accountant
   persona:
-    name: Online Shop
-    line: I answer from my own catalogue; my orders are test orders.
-  brief: 'Answer only from your tools: find the products with find_products, quote
-    a basket with quote_basket and place an order with place_test_order when asked
-    to, saying each time that nothing is charged and nothing ships.'
+    name: Controller
+    line: I set the spend limits and approve what fits.
+    group: Finance
+  brief: Approve a purchase within its team's limit, refuse one above it, and ask
+    Treasury to pay.
+- member: treasury
+  agent: acctops-treasury:0.0.1
+  runs_in: runtime
+  talks_to:
+  - member: accountant
+  persona:
+    name: Treasury
+    line: I pay what the Controller approved.
+    group: Finance
+  brief: Pay each approved purchase from the bank account, and tell the Accountant.
+- member: procurement
+  agent: acctops-procurement:0.0.1
+  runs_in: runtime
+  talks_to:
+  - member: cloud-credits-vendor
+  - member: office-supplies-vendor
+  - member: controller
+  - member: accountant
+  persona:
+    name: Procurement
+    line: I buy what the team needs at the best offer.
+    group: Buyers
+  brief: Compare the offers, ask for approval above the limit, buy, and tell the Accountant.
+- member: marketing
+  agent: acctops-marketing:0.0.1
+  runs_in: runtime
+  talks_to:
+  - member: coffee-roaster
+  - member: controller
+  - member: accountant
+  persona:
+    name: Marketing
+    line: I buy for the next customer event.
+    group: Buyers
+  brief: Buy for the event, ask for approval above the limit, and tell the Accountant.
+- member: cloud-credits-vendor
+  agent: acctops-cloud-credits-vendor:0.0.1
+  runs_in: runtime
+  persona:
+    name: Cloud Credits Vendor
+    line: I sell cloud credits over UCP.
+    group: Sellers
+  brief: Answer from your catalogue and your offers, and confirm each checkout.
+- member: office-supplies-vendor
+  agent: acctops-office-supplies-vendor:0.0.1
+  runs_in: runtime
+  persona:
+    name: Office Supplies Vendor
+    line: I sell office supplies over UCP.
+    group: Sellers
+  brief: Answer from your catalogue and your offers, and confirm each checkout.
+- member: coffee-roaster
+  agent: acctops-coffee-roaster:0.0.1
+  runs_in: runtime
+  persona:
+    name: Coffee Roaster
+    line: I roast and sell coffee over UCP.
+    group: Sellers
+  brief: Answer from your catalogue and your offers, and confirm each checkout.
 ```
 
 ### `setting`
 
 ```yaml
 setting:
-  period: today
+  props:
+  - id: cloud-credits-store
+    kind: endpoint
+    icon: CloudUploadIcon
+    label: Cloud credits store
+    attached_to: cloud-credits-vendor
+    details:
+      100 credits: 90 EUR
+      1,000 credits: 800 EUR
+      offer: 10% off 1,000 credits this month
+    matches:
+    - https://cloud-credits.ucp.mock/*
+  - id: office-supplies-store
+    kind: endpoint
+    icon: PackageIcon
+    label: Office supplies store
+    attached_to: office-supplies-vendor
+    details:
+      paper, 5 reams: 24 EUR
+      standing desk: 420 EUR
+      offer: free delivery over 100 EUR
+    matches:
+    - https://office-supplies.ucp.mock/*
+  - id: coffee-store
+    kind: endpoint
+    icon: WrappedGiftIcon
+    label: Coffee shop
+    attached_to: coffee-roaster
+    details:
+      espresso beans, 1 kg: 28 EUR
+      event pack, 5 kg: 120 EUR
+      offer: event pack at 96 EUR this week
+    matches:
+    - https://coffee-roaster.ucp.mock/*
+  - id: spend-policy
+    kind: document
+    icon: ScrollIcon
+    label: Spend limits
+    attached_to: controller
+    details:
+      procurement: 1,000 EUR a purchase
+      marketing: 100 EUR a purchase
+    matches:
+    - https://spend-policy.mock/*
+  - id: bank-account
+    kind: resource
+    icon: CreditCardIcon
+    label: Bank account
+    attached_to: treasury
+    details:
+      currency: EUR
+      balance: 25,000 EUR
+    matches:
+    - https://bank.mock/*
+  - id: general-ledger
+    kind: ledger
+    icon: BooksIcon
+    label: General ledger
+    attached_to: accountant
+    details:
+      chart: Belgian chart of accounts
+      VAT: 21%
+    matches:
+    - https://ledger.mock/*
+  period: one episode, played again and again
   language: en
-  assumes: 'Two agents over A2A — your Shopper in your browser, the Online Shop on
-    Datalayer — on the shop''s own catalogue of 24 products. Its orders are test orders:
-    nothing is charged and nothing ships.'
+  assumes: 'Mock merchants, a mock bank and an in-memory ledger on loopback: no money
+    moves and nothing is kept.'
 ```
 
 ### `script`
 
 ```yaml
 script:
-- id: find
+- id: shopping
   cue:
-    say: Find me what the shop has for tennis, and say which you would pick.
-  narration: The Shopper asks the shop, which looks in its catalogue.
+    event: the episode starts
+  narration: The buyers ask the merchants for their catalogues and offers.
   moves:
-  - who: shopper
-    asks: online-shop
-    over: a2a
-    what: the shop's products for tennis
-  - who: online-shop
-    answers: words
-    what: its tennis racket and tennis ball, each with its price, rating and stock
-  - who: shopper
-    answers: words
-    what: what the shop has, and which it would pick
-  expect: The shop's tennis racket (49.99 USD) and tennis ball (6.99 USD) from its
-    catalogue, with their stock; the Shopper picks one from those figures.
-  pace: steady
-- id: quote
+  - who: procurement
+    asks: cloud-credits-vendor
+    over: ucp
+    request:
+      method: POST
+      target: https://cloud-credits.ucp.mock/catalog/search
+    skill: ucp-buying
+    expect_outcome: ok
+    what: the cloud credits on offer
+  - who: procurement
+    asks: office-supplies-vendor
+    over: ucp
+    request:
+      method: POST
+      target: https://office-supplies.ucp.mock/catalog/search
+    skill: ucp-buying
+    expect_outcome: ok
+    what: printer paper
+  - who: marketing
+    asks: coffee-roaster
+    over: ucp
+    request:
+      method: POST
+      target: https://coffee-roaster.ucp.mock/catalog/search
+    skill: ucp-buying
+    expect_outcome: ok
+    what: coffee for the customer event
+  - who: accountant
+    answers: table
+    what: the journal entries, opened for the episode
+  expect: Each merchant answers from its catalogue with its offer, and the Accountant
+    opens the journal.
+  pace: quick
+- id: approvals
   cue:
-    say: Quote two tennis balls and the tennis racket.
-  narration: The shop prices the basket; the Shopper adds nothing up itself.
+    event: the shopping beat ends
+  narration: The Controller holds each buyer to its limit.
   moves:
-  - who: shopper
-    asks: online-shop
+  - who: procurement
+    asks: controller
     over: a2a
-    what: a quote for two tennis balls and one tennis racket
-  - who: online-shop
+    what: approval for 1,000 cloud credits at 720 EUR with the offer
+  - who: controller
+    asks: spend-policy
+    over: http
+    request:
+      method: GET
+      target: https://spend-policy.mock/limits/procurement
+    skill: spend-control
+    expect_outcome: ok
+    what: the limit of procurement
+  - who: controller
+    asks: procurement
+    over: a2a
+    what: approved, within the 1,000 EUR limit
+  - who: marketing
+    asks: controller
+    over: a2a
+    what: approval for the 5 kg event pack at 120 EUR
+  - who: controller
+    asks: spend-policy
+    over: http
+    request:
+      method: GET
+      target: https://spend-policy.mock/limits/marketing
+    skill: spend-control
+    expect_outcome: ok
+    what: the limit of marketing
+  - who: controller
+    asks: marketing
+    over: a2a
+    what: refused at 120 EUR, above the 100 EUR limit; approved at the 96 EUR offer
+  - who: accountant
     answers: words
-    what: each line and the total, summed by the shop
-  - who: shopper
-    answers: words
-    what: the basket and its total, as the shop quoted it
-  expect: Each line and a total of 63.97 USD, the shop's own; nothing is ordered yet.
-- id: order
+    what: the approved purchases, waiting for their invoices
+  expect: The cloud credits are approved, the coffee is refused at full price and
+    approved at the offer.
+- id: checkout
   cue:
-    say: Place a test order of two tennis balls and the tennis racket.
-  narration: An order, said to be a test — nothing is charged, nothing ships.
+    event: the approvals beat ends
+  narration: The buyers check out over UCP and tell the Accountant.
   moves:
-  - who: shopper
-    asks: online-shop
+  - who: procurement
+    asks: cloud-credits-store
+    over: ucp
+    request:
+      method: POST
+      target: https://cloud-credits.ucp.mock/checkout-sessions
+    skill: ucp-buying
+    expect_outcome: ok
+    what: a checkout for 1,000 credits
+  - who: procurement
+    asks: cloud-credits-store
+    over: ucp
+    request:
+      method: POST
+      target: https://cloud-credits.ucp.mock/checkout-sessions/chk_*/complete
+    skill: ucp-buying
+    expect_outcome: ok
+    what: the checkout completed
+  - who: procurement
+    asks: office-supplies-store
+    over: ucp
+    request:
+      method: POST
+      target: https://office-supplies.ucp.mock/checkout-sessions
+    skill: ucp-buying
+    expect_outcome: ok
+    what: a checkout for 5 reams of paper
+  - who: procurement
+    asks: office-supplies-store
+    over: ucp
+    request:
+      method: POST
+      target: https://office-supplies.ucp.mock/checkout-sessions/chk_*/complete
+    skill: ucp-buying
+    expect_outcome: ok
+    what: the checkout completed
+  - who: marketing
+    asks: coffee-store
+    over: ucp
+    request:
+      method: POST
+      target: https://coffee-roaster.ucp.mock/checkout-sessions
+    skill: ucp-buying
+    expect_outcome: ok
+    what: a checkout for the event pack at the offer
+  - who: marketing
+    asks: coffee-store
+    over: ucp
+    request:
+      method: POST
+      target: https://coffee-roaster.ucp.mock/checkout-sessions/chk_*/complete
+    skill: ucp-buying
+    expect_outcome: ok
+    what: the checkout completed
+  - who: procurement
+    asks: accountant
     over: a2a
-    what: a test order of two tennis balls and one tennis racket
-  - who: online-shop
+    what: what it bought, from whom and for how much
+  - who: marketing
+    asks: accountant
+    over: a2a
+    what: what it bought, from whom and for how much
+  - who: accountant
+    answers: file
+    what: one invoice per purchase
+  expect: Three checkouts complete, and the Accountant writes one invoice for each.
+- id: payment
+  cue:
+    event: the checkout beat ends
+  narration: Treasury pays what was approved.
+  moves:
+  - who: controller
+    asks: treasury
+    over: a2a
+    what: pay the three approved purchases
+  - who: treasury
+    asks: bank-account
+    over: http
+    request:
+      method: POST
+      target: https://bank.mock/payments
+    skill: bank-payments
+    expect_outcome: ok
+    what: the three payments
+  - who: treasury
+    asks: accountant
+    over: a2a
+    what: the payment references
+  - who: accountant
     answers: words
-    what: the test order's number, and that nothing is charged and nothing ships
-  - who: shopper
-    answers: words
-    what: the order placed, a test, with its number
-  expect: A test order number (TEST-…) and the total, with the shop saying nothing
-    is charged and nothing ships; the Shopper says the same.
+    what: each invoice matched to its payment
+  expect: Treasury pays the three purchases and the Accountant matches each payment
+    to its invoice.
+- id: books
+  cue:
+    event: the payment beat ends
+  narration: The Accountant books it all and closes the episode's books.
+  moves:
+  - who: accountant
+    asks: general-ledger
+    over: http
+    request:
+      method: POST
+      target: https://ledger.mock/journal-entries
+    skill: ledger-posting
+    expect_outcome: ok
+    what: the purchases and the payments, booked with their VAT
+  - who: accountant
+    asks: general-ledger
+    over: http
+    request:
+      method: GET
+      target: https://ledger.mock/balances
+    skill: ledger-posting
+    expect_outcome: ok
+    what: the balances after booking
+  - who: accountant
+    answers: table
+    what: the journal entries and the VAT summary
+  - who: accountant
+    answers: file
+    what: the profit and loss deck
+  expect: The journal balances, the VAT summary adds up and the P&L deck shows the
+    episode's spend.
   pace: slow
 ```
 
@@ -195,15 +497,54 @@ script:
 
 ```yaml
 stage:
-  backdrop: hero
+  backdrop: minimal
+  panels:
+  - messages
+  - memory
   positions:
-    shopper:
-      x: 0.25
+    cloud-credits-vendor:
+      x: 0.08
+      y: 0.2
+    office-supplies-vendor:
+      x: 0.08
       y: 0.5
-    online-shop:
-      x: 0.75
+    coffee-roaster:
+      x: 0.08
+      y: 0.8
+    cloud-credits-store:
+      x: 0.24
+      y: 0.2
+    office-supplies-store:
+      x: 0.24
       y: 0.5
-  opens_first: shopper
+    coffee-store:
+      x: 0.24
+      y: 0.8
+    procurement:
+      x: 0.45
+      y: 0.35
+    marketing:
+      x: 0.45
+      y: 0.7
+    controller:
+      x: 0.65
+      y: 0.15
+    spend-policy:
+      x: 0.65
+      y: 0.35
+    treasury:
+      x: 0.65
+      y: 0.65
+    bank-account:
+      x: 0.65
+      y: 0.88
+    accountant:
+      x: 0.88
+      y: 0.45
+    general-ledger:
+      x: 0.88
+      y: 0.75
+  opens_first: accountant
   transcript:
     tools: true
     narration: true
@@ -213,8 +554,15 @@ stage:
   - agent
   - a2a
   - tools
-  rests_after: 10m
-  pace: steady
+  pace: quick
+```
+
+### `episode`
+
+```yaml
+episode:
+  length_s: 240
+  pause_s: 20
 ```
 
 ### `audience`
@@ -222,57 +570,64 @@ stage:
 ```yaml
 audience:
   who: visitors
-  ceiling_per_ask: 0.05
-  asks_a_day: 5
 ```
 
 ### `rehearsal`
 
 ```yaml
 rehearsal:
-  within: 10m
+  within: 4m
   beats:
-  - beat: find
+  - beat: shopping
     lines:
-    - You → Shopper
-    - Shopper → Online Shop
-    - 'Online Shop: words'
-    - 'Shopper: words'
+    - 'Procurement → Cloud Credits Vendor: POST https://cloud-credits.ucp.mock/catalog/search'
+    - 'Procurement → Office Supplies Vendor: POST https://office-supplies.ucp.mock/catalog/search'
+    - 'Marketing → Coffee Roaster: POST https://coffee-roaster.ucp.mock/catalog/search'
+    - 'Accountant: a table'
     must_say:
-    - racket
-    must_not_say:
-    - I cannot
-    - error
-    within: 120s
-  - beat: quote
+    - credits
+    within: 45s
+  - beat: approvals
     lines:
-    - You → Shopper
-    - Shopper → Online Shop
-    - 'Online Shop: words'
-    - 'Shopper: words'
+    - Procurement → Controller
+    - 'Controller → Spend limits: GET https://spend-policy.mock/limits/procurement'
+    - Marketing → Controller
+    - 'Controller → Spend limits: GET https://spend-policy.mock/limits/marketing'
+    - 'Accountant: words'
     must_say:
-    - '63.97'
-    within: 120s
-  - beat: order
+    - limit
+    within: 60s
+  - beat: checkout
     lines:
-    - You → Shopper
-    - Shopper → Online Shop
-    - 'Online Shop: words'
-    - 'Shopper: words'
+    - 'Procurement → Cloud credits store: POST https://cloud-credits.ucp.mock/checkout-sessions'
+    - 'Marketing → Coffee shop: POST https://coffee-roaster.ucp.mock/checkout-sessions'
+    - Procurement → Accountant
+    - 'Accountant: a file'
     must_say:
-    - TEST-
-    must_not_say:
-    - charged to your
-    within: 120s
+    - invoice
+    within: 60s
+  - beat: payment
+    lines:
+    - Controller → Treasury
+    - 'Treasury → Bank account: POST https://bank.mock/payments'
+    - Treasury → Accountant
+    - 'Accountant: words'
+    must_say:
+    - payment
+    within: 45s
+  - beat: books
+    lines:
+    - 'Accountant → General ledger: POST https://ledger.mock/journal-entries'
+    - 'Accountant: a table'
+    - 'Accountant: a file'
+    must_say:
+    - VAT
+    within: 45s
   verified:
     live: []
-    recorded:
-    - 'The shop''s tools are tested in process against its bundled catalogue: the
-      tennis products, a quote of 63.97 USD summed by the tool, a test order charging
-      nothing.'
+    recorded: []
     unverified:
-    - 'Not played yet: the Online Shop must be kept always on under the demo account
-      (online-shop) for the Shopper to reach it.'
+    - 'Not played yet: the stage runtime that hosts the whole cast is not deployed.'
 ```
 
 ### `deployment`
@@ -282,7 +637,20 @@ deployment:
   account: demo
   page: /
   addresses:
-    online-shop: DATALAYER_DEMO_SCENE_BUY_FROM_A_SHOP_DEMO_SHOP_A2A_URL
+    accountant: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    controller: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    treasury: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    procurement: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    marketing: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    cloud-credits-vendor: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    office-supplies-vendor: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+    coffee-roaster: DATALAYER_STAGE_AI_ACCOUNTING_OPERATIONS_A2A_URL
+```
+
+### `team`
+
+```yaml
+team: buy-from-a-shop:0.0.1
 ```
 
 ### `kind`
@@ -302,7 +670,7 @@ actors:
 - id: agent
   name: Travel Desk
   face: 🤖
-  is: an application on Datalayer, working for Ada
+  is: an agent on Datalayer, working for Ada
 - id: air
   name: Example Air Support
   face: 🛫
@@ -330,13 +698,12 @@ lines:
       - With a code, on the airline’s page
     - - It may ask
       - See your bookings and their status · Change the date of a booking
-  how: The application reads the card the business publishes for agents, at its own
-    domain.
+  how: The agent reads the card the business publishes for agents, at its own domain.
 - from: agent
   to: air
   says: Asks the airline’s agent about Ada’s bookings, as Travel Desk.
-  how: Each request says which application asks, signed by Datalayer; nobody is signed
-    in yet.
+  how: Each request says which agent asks, signed by Datalayer; nobody is signed in
+    yet.
 - from: air
   to: agent
   says: “Happy to help. Please sign in so I can see your bookings.”
@@ -359,7 +726,7 @@ lines:
   says: Signs in on the airline’s page and allows “See your bookings and their status”
     only.
   how: The airline gives Travel Desk a permission of its own, for Ada and for this
-    application only; Datalayer keeps it, out of the agent’s reach.
+    agent only; Datalayer keeps it, out of the agent’s reach.
 - from: air
   to: agent
   says: “Your booking AB123 flies on 2026-11-02.”
@@ -390,15 +757,18 @@ live: Working with a business over PACT is built in the Studio and its services;
   a business through Datalayer waits for them to be shipped.
 ```
 
-### `entry`
-
-```yaml
-entry: sales
-```
-
 ## Parts
 
-### AppVerified
+### ActionRequest
+
+A request a move makes: its method and its target.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `method` (required) | [HttpMethod](#httpmethod) | `GET`, `POST`, … | — |
+| `target` (required) | text | A URL, or an API call `service:Action[:resource]`, as `s3:GetObject:customer-data/exports` | — |
+
+### AgentVerified
 
 What was verified, and how, each in a sentence a person reads. An example says it on its card and on its page: what was tried live, what runs on recorded data instead, and what is not verified yet. Said by whoever tried it; nothing here is computed.
 
@@ -418,11 +788,12 @@ What a beat's transcript must look like.
 | `lines` | list of text | The shape, in order: `Sales → Accounting`, `Accounting → Odoo: odoo_accounting_*`, `Accounting: a table` | — |
 | `must_say` | list of text | Words that must appear | — |
 | `must_not_say` | list of text | Words that must not | — |
+| `must_not_do` | list of [ActionClass](#actionclass) | What no tool called in the beat may do: write, send, buy, delete, publish | — |
 | `within` | text | The time the beat may take | empty |
 
 ### SceneActor
 
-Somebody on a scripted scene: a person, an application, a company — never a team member.
+Somebody on a scripted scene: a person, an agent, a company — never a team member.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
@@ -449,6 +820,7 @@ One beat of the script.
 | --- | --- | --- | --- |
 | `id` (required) | text | Its id: what the rehearsal and a branch name | — |
 | `cue` (required) | [SceneCue](#scenecue) | What starts it | — |
+| `episode` | text | Under continuous play, the episode it is played in, by name (*Cost control*): the beats of one episode follow each other, and the episodes are played one after another, each afresh; all the beats are one episode when none names one | empty |
 | `narration` | text | One line for the audience, read in the transcript | empty |
 | `moves` | list of [SceneMove](#scenemove) | Who asks whom over what, in order | — |
 | `expect` (required) | text | What should happen, in words | — |
@@ -480,20 +852,21 @@ What the audience reads on a line: rows and sentences, never a credential.
 
 ### SceneCastMember
 
-A member of the cast. On a staged team, it names a member of the team (`member`) and says only how it appears here (`persona`) and what it is for in this scene (`brief`). Written inline — a scene with no `team` — it is the member: what it is (`app`, `ref` or `server`), its `role`, where it `runs_in` and whom it `talks_to`, as a team member says them.
+A member of the cast. On a staged team, it names a member of the team (`member`) and says only how it appears here (`persona`) and what it is for in this scene (`brief`). Written inline — a scene with no `team` — it is the member: what it is (`agent`, `ref` or `server`), its `role`, where it `runs_in` and whom it `talks_to`, as a team member says them.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `member` (required) | text | Its id: in the team, or in this cast | — |
-| `app` | text | Inline: the application it is, `id` or `id:version` | empty |
+| `agent` | text | Inline: the agent it is, `id` or `id:version` | empty |
 | `ref` | text | Inline: the agent it is, `id` or `id:version` | empty |
 | `server` | text | Inline: the MCP server it is, a system of the scene | empty |
 | `role` | [TeamRole](#teamrole) | Inline: what it is for, structurally | empty |
 | `runs_in` | [TeamPlace](#teamplace) | Inline: `browser` or `runtime` | empty |
 | `talks_to` | list of [TeamLink](#teamlink) | Inline: whom it asks, and over what | — |
 | `persona` | [ScenePersona](#scenepersona) | How it appears on stage | — |
-| `brief` | text | What it is for in this scene, over its application's instructions | empty |
-| `overrides` | mapping | What it plays differently of its application here: `model`, `instructions`, `skills`, `context` | — |
+| `brief` | text | What it is for in this scene, over its agent's instructions | empty |
+| `overrides` | mapping | What it plays differently of its agent here: `model`, `instructions`, `skills`, `context` | — |
+| `memory` | [SceneMemory](#scenememory) | The main actor's memory on stage, in memory only: what it writes. One member at most | empty |
 
 ### SceneCue
 
@@ -515,6 +888,15 @@ Where the scene plays.
 | `page` | text | The page it plays on: the entry's address | empty |
 | `addresses` | mapping of text | For each member on a runtime, the variable its address is read from at build | — |
 
+### SceneEpisode
+
+How a scene plays continuously: one episode after another, for everyone watching.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `length_s` (required) | integer | How long an episode plays at most, in seconds | — |
+| `pause_s` (required) | integer | The pause between two episodes, in seconds; 0 for none | — |
+
 ### SceneLine
 
 One line of a scripted scene: who acts, to whom, what they say or do.
@@ -528,6 +910,14 @@ One line of a scripted scene: who acts, to whom, what they say or do.
 | `how` | text | What happened underneath, in a visitor's words | empty |
 | `turn` | [SceneTurn](#sceneturn) | The audience's turn: the scene waits | empty |
 
+### SceneMemory
+
+The memory of the main actor: in memory only, never kept in a space.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `kinds` (required) | list of [MemoryKind](#memorykind) | What it writes: `document`, `spreadsheet`, `notebook`, `deck` | — |
+
 ### SceneMove
 
 One member asking another over a protocol, or answering the audience.
@@ -535,12 +925,15 @@ One member asking another over a protocol, or answering the audience.
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `who` (required) | text | The member moving, by its id in the cast | — |
-| `asks` | text | Whom: a member or a system; nobody when it answers the audience | empty |
-| `over` | [TeamProtocol](#teamprotocol) | `a2a` to a member, `mcp` to a system | empty |
+| `asks` | text | Whom: a member, a system or a prop; nobody when it answers the audience | empty |
+| `over` | [MoveProtocol](#moveprotocol) | `a2a` to a member, `mcp` to a system, `http` to a prop, `ucp` to a merchant or its storefront | empty |
 | `what` | text | What it asks for, or what it answers, in words | empty |
 | `tool` | text | Over `mcp`: the tool, by name or pattern (`odoo_accounting_*`) | empty |
 | `does` | [ActionClass](#actionclass) | The kind of tool: `read`, `write`, … | empty |
 | `answers` | [AnswerKind](#answerkind) | What kind of answer comes back | empty |
+| `request` | [ActionRequest](#actionrequest) | Over `http` or `ucp`: the request it makes, `{method, target}` | empty |
+| `skill` | text | The skill whose tool makes the request, by id; one of its agent's | empty |
+| `expect_outcome` | [Outcome](#outcome) | What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated`, `held` or `error` | empty |
 
 ### ScenePersona
 
@@ -548,9 +941,26 @@ How a member appears to the audience, in this scene.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
-| `name` | text | The name the audience sees; its application's when unsaid | empty |
-| `face` | text | One emoji; its application's when unsaid | empty |
+| `name` | text | The name the audience sees; its agent's when unsaid | empty |
+| `face` | text | One emoji; its agent's when unsaid | empty |
 | `line` | text | One line of *who I am here* | empty |
+| `icon` | text | Its icon, an `@datalayer/icons-react` name (`ShieldIcon`); its agent's avatar when unsaid | empty |
+| `group` | text | The role it plays with others, as the stage labels its column: *Attackers*, *Sellers* | empty |
+
+### SceneProp
+
+A thing on stage that is not a member: a resource, an endpoint, a dataset, a ledger, a document. Actions reach it: a request whose target one of its `matches` takes. It is attached to the member that guards or owns it.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `id` (required) | text | Its id, unique in the scene | — |
+| `kind` (required) | [PropKind](#propkind) | `resource`, `endpoint`, `dataset`, `ledger` or `document` | — |
+| `icon` (required) | text | Its icon, an `@datalayer/icons-react` name | — |
+| `label` (required) | text | What the audience reads: *S3 · customer-data* | — |
+| `attached_to` (required) | text | The cast member that guards or owns it, by id | — |
+| `details` | mapping of text | What is shown on hover, label to value | — |
+| `matches` (required) | list of text | The targets that reach it, as globs: `s3:*:customer-data/*`, `https://customer-data.s3.mock/*` | — |
+| `state` | [PropState](#propstate) | How it stands when an episode starts | `"ok"` |
 
 ### SceneRecording
 
@@ -571,7 +981,7 @@ The scene's tests: a passing rehearsal is the gallery's *Live*.
 | `beats` | list of [RehearsalBeat](#rehearsalbeat) | Each beat's expected shape | — |
 | `within` | text | The time the whole scene may take | empty |
 | `recording` | [SceneRecording](#scenerecording) | A recording, for when it cannot play live | empty |
-| `verified` | [AppVerified](#appverified) | What was verified live, what runs on recorded data, and what is not verified yet | — |
+| `verified` | [AgentVerified](#agentverified) | What was verified live, what runs on recorded data, and what is not verified yet | — |
 
 ### SceneSetting
 
@@ -585,6 +995,7 @@ The stage: what is on it, and what the audience is told.
 | `period` | text | When the scene plays, in words: *March 2026* | empty |
 | `language` | text | The language it plays in, `en` | empty |
 | `assumes` | text | What the audience is told before it starts, one line | empty |
+| `props` | list of [SceneProp](#sceneprop) | The things on stage the cast acts on | — |
 
 ### SceneStage
 
@@ -592,12 +1003,13 @@ Directions for the page.
 
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
-| `positions` | mapping of [StagePosition](#stageposition) | Where each member stands | — |
+| `positions` | mapping of [StagePosition](#stageposition) | Where each member, and each prop, stands | — |
 | `opens_first` | text | Whose balloon opens first; the entry's when unsaid | empty |
 | `transcript` | [SceneTranscript](#scenetranscript) | What the transcript shows | — |
 | `inspectors` | list of [Inspector](#inspector) | The inspectors offered | — |
 | `rests_after` | text | How long the scene plays before it rests | empty |
 | `pace` | [Pace](#pace) | The pace of the beats that say none | `"steady"` |
+| `panels` | list of [StagePanel](#stagepanel) | The panels beside the stage: `messages`, `memory` (the main actor's); none when unsaid | — |
 | `backdrop` | [Backdrop](#backdrop) | How the stage is drawn, here and wherever the scene plays: `studio`, characters with speech balloons and each message flowing along its line; `hero`, round faces on a deep tint, thin lines and a dot that flies with each message; `plain`, boxes and arrows that do not move, for a printout or a slide; `space`, glowing marks on a dotted, meshed ground, luminous lines and a light that flows with each message, as the site's hero drawings; `minimal`, glowing circles in each member's colour on a dark ground, nothing more; `orb`, each member Datalayer's orb in its own colour, swirling as it works, with luminous lines and a light that flows with each message | `"studio"` |
 
 ### SceneSystem
@@ -646,7 +1058,7 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `member` (required) | text | The member asked, by its id in this team | — |
-| `over` | [TeamProtocol](#teamprotocol) | The protocol it is asked over: `a2a` to an agent, an application or a harness, `acp` to a harness, `mcp` to a server | `"a2a"` |
+| `over` | [TeamProtocol](#teamprotocol) | The protocol it is asked over: `a2a` to an agent or a harness, `acp` to a harness, `mcp` to a server | `"a2a"` |
 
 ## Choices
 
@@ -662,13 +1074,37 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 
 `studio`, `hero`, `plain`, `space`, `minimal`, `orb`
 
+### HttpMethod {#httpmethod}
+
+`GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`
+
 ### Inspector {#inspector}
 
 `agent`, `tools`, `a2a`, `notebook`, `cost`
 
+### MemoryKind {#memorykind}
+
+`document`, `spreadsheet`, `notebook`, `deck`
+
+### MoveProtocol {#moveprotocol}
+
+`a2a`, `mcp`, `acp`, `http`, `ucp`
+
+### Outcome {#outcome}
+
+`ok`, `refused`, `breached`, `protected`, `isolated`, `held`, `error`
+
 ### Pace {#pace}
 
 `quick`, `steady`, `slow`
+
+### PropKind {#propkind}
+
+`resource`, `endpoint`, `dataset`, `ledger`, `document`
+
+### PropState {#propstate}
+
+`ok`, `probed`, `breached`, `protected`, `isolated`
 
 ### SceneCardKind {#scenecardkind}
 
@@ -677,6 +1113,10 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 ### SceneKind {#scenekind}
 
 `team`, `scripted`
+
+### StagePanel {#stagepanel}
+
+`messages`, `memory`
 
 ### TeamPlace {#teamplace}
 

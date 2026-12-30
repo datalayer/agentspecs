@@ -2,10 +2,10 @@
 #
 # BSD 3-Clause License
 
-"""An application's ``openapi``: the one source of what it does when called.
+"""An agent's ``openapi``: the one source of what it does when called.
 
-An Appspec's top-level ``openapi`` is an OpenAPI 3.1 document. Each of its
-operations is something the application answers when called — as an MCP tool,
+An Agentspec's top-level ``openapi`` is an OpenAPI 3.1 document. Each of its
+operations is something the agent answers when called — as an MCP tool,
 as a REST endpoint, and, when it carries ``x-pap``, as a Personal Agent
 Protocol operation — and nothing else lists them:
 
@@ -15,10 +15,10 @@ Protocol operation — and nothing else lists them:
 - its ``200`` response's JSON schema is the JSON the agent must answer.
 
 One operation may carry ``x-datalayer-gallery``: the one whose answer the
-application's web page shows as a gallery of product cards (photo, title,
+agent's web page shows as a gallery of product cards (photo, title,
 price, rating), read by calling it (:func:`gallery_operation`).
 
-An application without ``openapi`` answers one operation, ``ask``: a question
+An agent without ``openapi`` answers one operation, ``ask``: a question
 in, the agent's answer out (:func:`ask_document`).
 """
 
@@ -38,7 +38,7 @@ OPERATION_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
 #: The one media type an operation takes and answers.
 JSON = "application/json"
 
-#: The operation an application without ``openapi`` answers.
+#: The operation an agent without ``openapi`` answers.
 ASK = "ask"
 
 #: The extension that names the operation whose answer the web page shows as a gallery.
@@ -51,7 +51,7 @@ GALLERY_FIELDS: Tuple[str, ...] = ("title", "image")
 
 @dataclass(frozen=True)
 class OpenApiOperation:
-    """One operation of an application's ``openapi``."""
+    """One operation of an agent's ``openapi``."""
 
     operation_id: str
     method: str
@@ -81,7 +81,7 @@ class OpenApiOperation:
 
 
 def ask_document(name: str, description: str = "") -> Dict[str, Any]:
-    """The ``openapi`` of an application that declares none: one ``ask`` operation."""
+    """The ``openapi`` of an agent that declares none: one ``ask`` operation."""
     return {
         "openapi": "3.1.0",
         "info": {"title": name, "version": "1", **({"description": description} if description else {})},
@@ -267,7 +267,7 @@ def openapi_operations(document: Mapping[str, Any]) -> List[OpenApiOperation]:
     Raises
     ------
     ValueError
-        When an operation is not one an application answers (see
+        When an operation is not one an agent answers (see
         :func:`openapi_problems`).
     """
     found: List[OpenApiOperation] = []
@@ -298,7 +298,7 @@ def gallery_operation(operations: Sequence[OpenApiOperation]) -> Optional[OpenAp
 
 
 def openapi_problems(document: Any) -> List[str]:
-    """Why ``document`` is not an application's ``openapi``, or nothing.
+    """Why ``document`` is not an agent's ``openapi``, or nothing.
 
     It is an OpenAPI 3.1 document (checked by ``openapi-spec-validator``),
     with at least one operation, each named by its ``operationId``, said in its

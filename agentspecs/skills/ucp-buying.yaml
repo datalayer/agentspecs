@@ -1,0 +1,34 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Skill: UCP Buying, for the actors of a market stage. Its tools reach only
+# the stage's mock world on loopback; a call outside `emits` is refused.
+
+id: ucp-buying
+version: 0.0.1
+name: Shopping over UCP
+description: "Searches mock merchants' catalogues over UCP (POST /catalog/search), opens a checkout and completes it, no real money."
+
+module: agent_runtimes.agent.scenes.live.worlds.ucp
+
+envvars: []
+dependencies: []
+enabled: true
+
+emits:
+  - over: ucp
+    method: POST
+    target_pattern: "https://*.ucp.mock/catalog/search"
+  - over: ucp
+    method: POST
+    target_pattern: "https://*.ucp.mock/checkout-sessions"
+  - over: ucp
+    method: POST
+    target_pattern: "https://*.ucp.mock/checkout-sessions/chk_*/complete"
+
+tags:
+  - stage
+  - scene
+
+icon: "@datalayer/icons-react:department-store"
+emoji: 🛒

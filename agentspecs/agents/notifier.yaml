@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Example Notifications
-# Runtime agent used by the notifications example for local and cloud execution.
+# Agent used by the notifications example for local and cloud execution.
 
 id: notifier
 version: 0.0.1
@@ -36,7 +36,7 @@ backend_tools: []
 
 # The channels the agent notifies through; the example's panel turns email
 # and Slack on and gives them their targets.
-notifications:
+notification_addresses:
   in-app:
     enabled: true
   email:
@@ -86,7 +86,6 @@ system_prompt_codemode_addons: null
 welcome_notebook: null
 welcome_document: null
 
-trigger: null
 
 policy:
   shield:

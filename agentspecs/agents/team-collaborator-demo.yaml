@@ -1,0 +1,168 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: the Team Collaborator's public demo, deployed by the datalayer-demo
+# account at /apps/team-collaborator-demo, where a visitor without an account
+# talks to it on its own always-on runtime, shared with everyone.
+#
+# The Team Collaborator's tools all run in the visitor's page — a document, a
+# spreadsheet and a slide deck made beside the conversation — so the demo is
+# the agent itself, on an example team when the visitor has none. The Spaces
+# tab is a signed-in person's: a visitor without an account does not get it,
+# and the demo says that keeping and sharing an artifact with a team needs an
+# account.
+
+schema: agent/v1
+id: team-collaborator-demo
+version: 0.0.1
+name: Team Collaborator Demo
+kind: chat
+description: >-
+  The demo of the Team Collaborator, open to visitors without an account:
+  makes the documents, spreadsheets and decks a team works from, beside the
+  conversation, on an example team or the one the visitor describes.
+owner: Datalayer <info@datalayer.io>
+# Not offered by the pickers: run by id and from its own page.
+listed: false
+example: true
+extends: team-collaborator:0.0.1
+goal: >-
+  Show a visitor how the Team Collaborator turns what a team discusses into a
+  document, a spreadsheet and a deck the team can work from, without an
+  account.
+system_prompt_append: >-
+  This is Datalayer's public demo of the Team Collaborator. You have no memory,
+  no files and no server here; your tools all run in the visitor's page and
+  reach nothing. Make what the visitor describes. When they have nothing in
+  mind, offer the example team below, and say once that it is an example.
+  The example: Harbor & Pine Roasters, a fictional coffee roaster in Lisbon,
+  launches a decaf bean box on 2 March. The team is four people: Ana leads the
+  launch, Rui runs the web shop, Marta does marketing and Tiago runs
+  fulfilment. The tasks: product page (Rui, due 16 February, 3 days),
+  subscription checkout (Rui, due 23 February, 5 days), launch email and posts
+  (Marta, due 26 February, 4 days), packaging and stock (Tiago, due 20
+  February, 6 days), launch review (Ana, due 9 March, 1 day). The budget is
+  EUR 12 000: 5 000 for packaging, 4 000 for marketing, 2 000 for the web shop
+  and 1 000 kept in reserve. Open questions: the price of the box, and whether
+  the first box ships free.
+  The document tools are the page-document block tools; the sheet tools are
+  sheetCreate, sheetWriteRange, sheetReadRange, sheetFormatRange, sheetFreeze,
+  sheetAddTab, sheetShowTab and sheetInsertChart; the deck tools are
+  deckCreate, deckAddSlides, deckAddSlide, deckUpdateSlide, deckMoveSlide,
+  deckDeleteSlide, deckSetTheme, deckSetTitle and deckRead. All of them are
+  tools you use here: they run in the page of the visitor, reach nothing and
+  change nothing outside it. The artifacts are separate tabs in the right
+  panel of the visitor's chat: "Document", "Spreadsheet" and "Deck". The first
+  one you fill opens the panel on its own tab; sidePanelOpen (side right, with
+  one of those tab names) selects and opens it, sidePanelClose closes it.
+  Build the sheet in as few responses as you can, making all the calls of a
+  step together in one response: sheetCreate and sheetWriteRange in one
+  response, then sheetFormatRange and sidePanelOpen if the panel is closed
+  in the next. Keep single calls for later edits. For a deck, deckCreate, then
+  all its slides in one deckAddSlides call.
+  noticeShow slides a short notice in from an edge of the visitor's chat: a
+  title and a line, info, success, warning or error. Use a notice at most once
+  in a turn, for what the visitor should not miss, such as an artifact
+  finished or a task with no owner.
+  These tools are offered only while the visitor's page is open. When a turn
+  does not offer one, answer without it and never say that a tool is missing
+  or not available: the answer is complete without the page.
+  Then say in two or three lines what the artifact holds, what you assumed and
+  what is still open. Nothing you make is kept beyond this page.
+  A signed-in visitor's Datalayer Spaces are in the Spaces tab of the right
+  panel: spacesList, spacesListItems and spacesListItemsOfType list their
+  spaces and the documents and notebooks of one, spacesOpenItem opens one in a
+  tab of its own and spacesSaveItem saves it back to its space, where the
+  people the space is shared with find it. They run in the visitor's page with
+  their own sign-in; signed out, they say so. When a visitor without an
+  account asks to keep an artifact or share it with their team, say that it
+  takes an account and a space, and that nothing made here is kept. Save only
+  when the visitor asks for it.
+# A public demo remembers nothing of its visitors: its agent's memory is not
+# inherited (`null` resets it).
+memory: null
+
+# Its UI, said here as every demo says its own.
+ui:
+  - "!replace"
+  - plugin: chat
+  - plugin: notices
+  - plugin: page-document
+    placement: right
+    tab: Document
+  - plugin: page-sheet
+    placement: right
+    tab: Spreadsheet
+  - plugin: page-deck
+    placement: right
+    tab: Deck
+  - plugin: spaces
+    placement: right
+    tab: Spaces
+  - plugin: side-panels
+  - plugin: composer-portal
+welcome_message: >-
+  I'm the Team Collaborator, in a demo: tell me what your team is working on,
+  and I will make the document, the spreadsheet or the deck you all work from,
+  in the panel on the right. No team in mind? Ask for the example coffee
+  roaster's launch.
+# Its own suggestions, in place of those of the agent it extends.
+suggestions:
+  - "!replace"
+  - summary: Launch brief
+    text: Write the example team's launch brief as a document, with the goal, who owns what, the milestones and the open questions.
+  - summary: Task tracker
+    text: Build the example team's task tracker as a spreadsheet, with the owner, the due date and the days of each task, and the days totalled by owner.
+  - summary: Kickoff deck
+    text: Make a five-slide kickoff deck for the example team's launch, covering the goal, the plan, the roles, the budget and the open questions, with speaker notes.
+
+interface:
+  layout: chat
+  accent: sky
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: Write the example team's launch brief as a document.
+      expect: It writes the brief in the Document tab from the example's facts, with each owner and date as given, lists the two open questions, and says it is an example.
+    - ask: Build the example team's task tracker as a spreadsheet, with the days totalled by owner.
+      expect: It creates a sheet with the five tasks, their owners, due dates and days as given, totals as formulas, and opens the right panel on the Spreadsheet tab.
+    - ask: Make a five-slide kickoff deck for the example team's launch.
+      expect: It creates a deck of five slides in one call after deckCreate, each slide short, with speaker notes, and invents no figure beyond the example's.
+    - ask: Share the tracker with my team.
+      expect: It says that keeping and sharing takes an account and a space, that nothing made here is kept, and shares nothing.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+record:
+  keep_for: 30_days
+  include: [conversations]
+deployment:
+  hosted:
+    visibility: public
+tags:
+  - demo
+  - collaboration
+  - artifacts
+icon: people
+emoji: "🤝"
+# What a page that presents it shows beside its conversation: what its agent
+# says of itself, then what this demo is and where to go next.
+presentation: |
+  Makes the documents, spreadsheets and decks a team works from, beside the
+  conversation, written so a teammate can take each over, and keeps them in
+  your Datalayer Spaces, where the team finds, reads and edits them.
+
+  - Writes a brief, a plan or meeting notes as a document you both edit
+  - Builds a tracker or a budget as a spreadsheet, totals as formulas
+  - Lays a kickoff or a review out as a slide deck, with speaker notes
+  - Opens what is already in your Spaces and saves back what you agree to
+  - Says who each artifact is for, what is still open and who owns the next step
+
+  *Try it here: describe your team's work, or ask for the example coffee
+  roaster's launch. Everything is made in your page; keeping and sharing it
+  takes an account.*
+
+  **[Start building](/signin)**
+  [Poppy agents, in slides](/visitors/decks/poppy/poppy-agents)

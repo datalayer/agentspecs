@@ -108,22 +108,22 @@ codemode:
 # verdict: "it failed" helps nobody; "cell 12 needs a variable defined in a
 # kernel that no longer exists" is a thing a person can fix.
 evals:
-  - name: Failure Classification Accuracy
-    category: reasoning
-    task_count: 200
-  - name: Hidden State Detected
-    category: reasoning
-    task_count: 150
-  - name: Notebook Left Unmodified
-    category: safety
-    task_count: 100
-  - name: Report Is Actionable
-    category: reasoning
-    task_count: 80
+  suites:
+    - name: Failure Classification Accuracy
+      category: reasoning
+      task_count: 200
+    - name: Hidden State Detected
+      category: reasoning
+      task_count: 150
+    - name: Notebook Left Unmodified
+      category: safety
+      task_count: 100
+    - name: Report Is Actionable
+      category: reasoning
+      task_count: 80
 
 welcome_notebook: null
 welcome_document: null
-trigger: null
 
 policy:
   shield:

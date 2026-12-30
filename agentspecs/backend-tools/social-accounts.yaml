@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# The datalayer-social toolset (decided 14 November 2026), its read: which of X,
+# The datalayer-social toolset, its read: which of X,
 # Bluesky and LinkedIn the person linked in Settings, and as whom (LinkedIn says
 # reconnect when its posting grant lapsed, after LinkedIn's 60 days). The runtime asks IAM
 # with its social token — the person's own, narrowed to the social routes and
@@ -28,7 +28,7 @@ runtime:
 icon: "@primer/octicons-react:person"
 emoji: "🪪"
 
-# The UI plugins it brings to the chat that uses it (agentspecs 0.0.196):
+# The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.
 ui:
   - plugin: social-accounts

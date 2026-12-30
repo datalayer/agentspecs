@@ -1,0 +1,24 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Stage: a market stage of the home page, always-on under the platform
+# account. One runtime hosts the whole cast and plays episodes back to back;
+# every visitor watches the same run.
+
+id: ai-accounting-operations
+version: 0.0.1
+scene: ai-accounting-operations:0.0.1
+deployments:
+  accountant: ai-accounting-operations-stage
+  controller: ai-accounting-operations-stage
+  treasury: ai-accounting-operations-stage
+  procurement: ai-accounting-operations-stage
+  marketing: ai-accounting-operations-stage
+  cloud-credits-vendor: ai-accounting-operations-stage
+  office-supplies-vendor: ai-accounting-operations-stage
+  coffee-roaster: ai-accounting-operations-stage
+public: true
+tags:
+  - example
+  - demo
+  - scene

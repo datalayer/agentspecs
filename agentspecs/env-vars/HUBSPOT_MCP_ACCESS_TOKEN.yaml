@@ -1,0 +1,13 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+id: HUBSPOT_MCP_ACCESS_TOKEN
+version: 0.0.1
+name: HubSpot MCP access token
+description: >-
+  OAuth access token issued for the HubSpot MCP server. Keep it in Secrets and
+  obtain a fresh access token from the provider when it expires.
+registrationUrl: https://developers.hubspot.com/ai-tools/mcp
+tags: [authentication, oauth, hubspot]
+icon: key
+emoji: 🔑

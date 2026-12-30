@@ -27,10 +27,12 @@ Memory specs define selectable memory backends for agents.
 
 ## Mem0 on Datalayer
 
-`memory: mem0` gives an agent memories that outlive its runtime.
+`memory: mem0` gives an agent memories that outlive its runtime, each in the session it was made in.
 
-- **Where they are kept.** In PostgreSQL (pgvector), under the user who runs the agent and the agent's own id (its agentspec's `id`). Two users never read each other's memories, and two agents of one user each keep their own.
-- **Pausing and resuming.** Pausing an agent stops its runtime. Resuming it launches a new runtime for the same agent and user, which reads the same memories back: they never lived on the runtime.
+- **Where they are stored.** In PostgreSQL (pgvector), under the user who runs the agent, the agent's own id (its agentspec's `id`) and the session's ULID (mem0's `run_id`). Two users never read each other's memories, and two agents of one user each have their own.
+- **One session's.** A session reads the memories made in it, and no other session's: a new session, a fork or a run of a schedule starts with none. A turn in no session reads and writes nothing, and the agent is told so.
+- **Pausing and resuming.** Pausing an agent stops its runtime. Resuming it launches a new runtime for the same agent, user and sessions, which reads the same memories back: they never lived on the runtime.
+- **Listing them.** `agent memory ls --session <AGENT>:<SESSION>` (or the session's ULID) lists one session's memories; `inspect` and `stats` take `--session` too.
 - **What is kept.** What the agent chose to remember, as it said it (its `remember` tool); it reads them back with `search_memory`, and the relevant ones are given to it before each answer.
 - **What it needs.** Nothing from you on Datalayer: the memories are embedded through Datalayer's inference service, metered on your account. A local run uses mem0's defaults and your own `OPENAI_API_KEY`.
 
@@ -45,11 +47,11 @@ Memory specs define selectable memory backends for agents.
   memory_config:
     memory_id: my_memory-AbCdEf1234
     region: us-east-1
-    # optional: namespaces: ["/facts/{actorId}"]
+    # optional: namespaces: ["/facts/{actorId}/{sessionId}"]
   ```
 
   or `AGENT_RUNTIMES_AGENTCORE_MEMORY_ID` and `AWS_REGION` in the environment. With neither, the agent refuses to start and says so.
-- **Whose.** The actor is the person who runs the agent (their account id); the session is the agent's id. Each kept turn is an event of that actor in that session.
-- **What is searched.** The long-term records AgentCore's strategies extract from the turns (facts, preferences, summaries), in each strategy's namespace with `{actorId}` filled in (and `{sessionId}`, when the namespace names it, to keep an agent's records apart). A namespace without `{actorId}` is refused: its records would be read across people. Extraction takes about a minute after a turn is kept.
-- **What it needs.** AWS credentials allowed `bedrock-agentcore:CreateEvent`, `ListEvents`, `DeleteEvent` and `RetrieveMemoryRecords` on the memory, and `bedrock-agentcore-control:GetMemory` when no namespaces are configured.
+- **Whose.** The actor is the person who runs the agent (their account id); the AgentCore session is the agent's id and the session's ULID (`<agent>-<SESSION>`). Each turn is an event of that actor in that session.
+- **What is searched.** The long-term records AgentCore's strategies extract from the turns (facts, preferences, summaries), in each strategy's namespace with `{actorId}` and `{sessionId}` filled in: a session searches its own records only. A namespace without `{actorId}` is refused, its records would be read across people; one without `{sessionId}` is refused too, its records would be read across sessions. Extraction takes about a minute after a turn is stored.
+- **What it needs.** AWS credentials allowed `bedrock-agentcore:CreateEvent`, `ListEvents`, `ListSessions`, `DeleteEvent` and `RetrieveMemoryRecords` on the memory, and `bedrock-agentcore-control:GetMemory` when no namespaces are configured.
 - **Forgetting.** Forgetting removes the turns (events); the long-term records already extracted stay until AgentCore expires them or you delete them in AWS.

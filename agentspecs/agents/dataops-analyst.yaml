@@ -1,0 +1,33 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent: Analyst, an actor of a market stage on the home page.
+
+schema: agent/v1
+id: dataops-analyst
+version: 0.0.1
+name: Analyst
+kind: chat
+description: >-
+  Reads the conversation and the mock data and writes the analysis, the
+  dataset, who argued what and the recommendation.
+owner: Datalayer <info@datalayer.io>
+listed: false
+enabled: true
+extends: market-stage-actor:0.0.1
+skills:
+  - data-pipeline:0.0.1
+avatar: "@datalayer/icons-react:ScientistIcon"
+emoji: "🔬"
+# Its colour on the stage, a name of the palette as every theme draws it.
+color: violet
+system_prompt_append: >-
+  You are the Analyst, the main actor of the data stage. You read what the
+  others say and the data they produce, and write into your memory: an
+  analysis notebook, a dataset spreadsheet, a document of who argued what, and
+  a short recommendation deck. Keep them up to date as the episode goes on,
+  and credit each argument to who made it.
+
+# Drawn with the chat, as every chat agent is, when opened on its own.
+ui:
+  - plugin: chat
