@@ -8,7 +8,7 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
-## Unreleased
+## 0.5.50
 
 - **Wording: native agent, where coding agent was said.** Claude Code, Codex, OpenCode, pi and Gemini CLI are *native agents* in the harness descriptions, the scenes, the stages, the teams and the docs. The team `coding-agents` is named *Native Agents* and the scene and stage `coding-agent-behind-the-shield` *A Native Agent Behind the Shield*: names only, their ids and files are unchanged. Coder is *an agent that codes*.
 
