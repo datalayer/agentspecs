@@ -1288,6 +1288,97 @@ def test_one_member_remembers_and_the_memory_panel_needs_it() -> None:
         parse_scene(document)
 
 
+def test_each_market_stage_opens_its_four_tabs_on_an_item() -> None:
+    """One small item of each kind in the main actor's memory before an episode writes."""
+    for scene_id in LIVE_STAGES:
+        scene = SCENE_CATALOGUE[scene_id]
+        memory = next(member.memory for member in scene.cast_of() if member.memory is not None)
+        assert sorted(kind.value for kind in memory.kinds) == ["deck", "document", "notebook", "spreadsheet"]
+        assert sorted(item.kind.value for item in memory.initial) == [
+            "deck",
+            "document",
+            "notebook",
+            "spreadsheet",
+        ], scene_id
+        for item in memory.initial:
+            served = item.served()
+            assert set(served) == {"id", "kind", "title", "content"}
+            assert len(json.dumps(served)) < 4096, item.id
+            # The same for the same item, whoever asks: the catalogues carry it.
+            assert served == item.served()
+        notebook = next(item for item in memory.initial if item.kind.value == "notebook").served()["content"]
+        assert notebook["nbformat"] == 4
+        assert any(cell.get("outputs") for cell in notebook["cells"]), scene_id
+
+
+def test_an_initial_item_is_small_and_of_the_memory_s_kinds() -> None:
+    def with_initial(*items: dict, kinds: tuple = ("document", "spreadsheet", "notebook", "deck")) -> dict:
+        document = _live()
+        document["cast"][0]["memory"] = {"kinds": list(kinds), "initial": list(items)}
+        return document
+
+    note = {"id": "note", "kind": "document", "title": "Note", "content": "# Note"}
+    scene = parse_scene(with_initial(note))
+    assert [item.id for item in scene.cast_of()[0].memory.initial] == ["note"]
+    # None when unsaid: a tab then says what it will hold.
+    assert parse_scene(with_initial()).cast_of()[0].memory.initial == []
+    with pytest.raises(SceneError, match="`id` is said once"):
+        parse_scene(with_initial(note, note))
+    with pytest.raises(SceneError, match="not one of the memory's `kinds`"):
+        parse_scene(with_initial(note, kinds=("deck",)))
+    refused = [
+        ({**note, "content": ""}, "markdown text"),
+        ({**note, "content": "x" * 2401}, "at most 2400 characters"),
+        ({**note, "kind": "spreadsheet", "content": {"columns": ["A", "B"], "rows": [[1]]}}, "one per column"),
+        (
+            {**note, "kind": "spreadsheet", "content": {"columns": ["A"], "rows": [[n] for n in range(13)]}},
+            "1 to 12 rows",
+        ),
+        ({**note, "kind": "deck", "content": {"slides": [{"title": "", "body": ""}]}}, "a `title` and a `body`"),
+        (
+            {**note, "kind": "notebook", "content": {"cells": [{"cell_type": "raw", "source": "x"}]}},
+            "`markdown` or `code`",
+        ),
+        (
+            {
+                **note,
+                "kind": "notebook",
+                "content": {"cells": [{"cell_type": "markdown", "source": "x", "output": "y"}]},
+            },
+            "a code cell printed",
+        ),
+    ]
+    for item, why in refused:
+        with pytest.raises(SceneError, match=why):
+            parse_scene(with_initial(item))
+    served = parse_scene(
+        with_initial(
+            {
+                "id": "check",
+                "kind": "notebook",
+                "title": "Check",
+                "content": {
+                    "cells": [
+                        {"cell_type": "markdown", "source": "# Check"},
+                        {"cell_type": "code", "source": "1 + 1", "output": "2"},
+                    ]
+                },
+            }
+        )
+    ).cast_of()[0].memory.initial[0].served()
+    assert served["content"]["cells"] == [
+        {"cell_type": "markdown", "id": "check-1", "metadata": {}, "source": "# Check"},
+        {
+            "cell_type": "code",
+            "id": "check-2",
+            "metadata": {},
+            "source": "1 + 1",
+            "execution_count": 1,
+            "outputs": [{"output_type": "stream", "name": "stdout", "text": "2"}],
+        },
+    ]
+
+
 def test_an_episode_does_not_rest() -> None:
     document = _live()
     document["stage"]["rests_after"] = "10m"

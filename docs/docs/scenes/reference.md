@@ -125,7 +125,117 @@ cast:
     kinds:
     - document
     - spreadsheet
+    - notebook
     - deck
+    initial:
+    - id: purchase-policy
+      kind: document
+      title: Purchase policy
+      content: '# Purchase policy
+
+
+        A mock company: mock merchants, a mock bank and an in-memory ledger. No money
+        moves.
+
+
+        ## How a purchase goes
+
+
+        1. A buyer compares the merchants'' offers.
+
+        2. The **Controller** approves what fits the buyer''s limit, and refuses what
+        does not.
+
+        3. **Treasury** pays what was approved, from the bank account.
+
+        4. The **Accountant** writes the invoice, matches it to its payment and books
+        both.
+
+
+        ## The limits
+
+
+        - **Procurement**: 1,000 EUR a purchase.
+
+        - **Marketing**: 100 EUR a purchase.
+
+
+        ## The books
+
+
+        One bank account in EUR, opening at **25,000 EUR**. Each purchase is booked
+        net, with its VAT at **21%** apart.
+
+        '
+    - id: offers
+      kind: spreadsheet
+      title: Offers this month
+      content:
+        columns:
+        - Merchant
+        - Item
+        - Price (EUR)
+        - Offer
+        rows:
+        - - Cloud Credits Vendor
+          - 100 credits
+          - 90
+          - ''
+        - - Cloud Credits Vendor
+          - 1,000 credits
+          - 800
+          - 10% off this month
+        - - Office Supplies Vendor
+          - paper, 5 reams
+          - 24
+          - free delivery over 100 EUR
+        - - Office Supplies Vendor
+          - standing desk
+          - 420
+          - free delivery over 100 EUR
+        - - Coffee Roaster
+          - espresso beans, 1 kg
+          - 28
+          - ''
+        - - Coffee Roaster
+          - event pack, 5 kg
+          - 120
+          - 96 EUR this week
+    - id: month-opening
+      kind: deck
+      title: Month opening
+      content:
+        slides:
+        - title: 25,000 EUR in the bank
+          body: One account, in EUR. Nothing bought yet this month.
+        - title: Two buyers, two limits
+          body: Procurement buys up to 1,000 EUR a purchase, Marketing up to 100 EUR.
+            The Controller refuses what is above.
+        - title: Every purchase leaves a trail
+          body: An approval, an invoice, a payment and a journal entry with its VAT
+            at 21%.
+    - id: vat-check
+      kind: notebook
+      title: VAT check
+      content:
+        cells:
+        - cell_type: markdown
+          source: '# VAT check
+
+            A purchase is booked net, with its VAT at 21% apart. The check, on an
+            invoice of 121.00 EUR.'
+        - cell_type: code
+          source: 'gross = 121.00
+
+            net = round(gross / 1.21, 2)
+
+            vat = round(gross - net, 2)
+
+            print("net", net, "VAT", vat)'
+          output: net 100.0 VAT 21.0
+        - cell_type: code
+          source: print("balanced:", net + vat == gross)
+          output: 'balanced: True'
 - member: controller
   agent: acctops-controller:0.0.1
   runs_in: runtime
@@ -917,6 +1027,18 @@ The memory of the main actor: in memory only, never kept in a space.
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `kinds` (required) | list of [MemoryKind](#memorykind) | What it writes: `document`, `spreadsheet`, `notebook`, `deck` | — |
+| `initial` | list of [SceneMemoryItem](#scenememoryitem) | What it holds when an episode starts, before the main actor writes: each tab of the stage opens on its item at once. Small items of the memory's `kinds`; none when unsaid, and a tab then says what it will hold | — |
+
+### SceneMemoryItem
+
+An item the memory holds when an episode starts: small, and the scene's own.
+
+| Field | Type | Meaning | Default |
+| --- | --- | --- | --- |
+| `id` (required) | text | Its id in the memory, lowercase with hyphens: the address its content is read at | — |
+| `kind` (required) | [MemoryKind](#memorykind) | What it is, one of the memory's `kinds` | — |
+| `title` (required) | text | Its title, as its tab shows it | — |
+| `content` (required) | any | Its content, by kind. A `document`: markdown text. A `spreadsheet`: `{columns, rows}`, one cell per column in each row. A `notebook`: `{cells: [{cell_type, source, output}]}`, `cell_type` being `markdown` or `code` and `output` the text a code cell printed. A `deck`: `{slides: [{title, body}]}` | — |
 
 ### SceneMove
 

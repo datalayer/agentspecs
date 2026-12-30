@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.53
+
+- **A scene's memory may start with items.** `memory.initial` names what the main actor's memory holds when an episode starts, before it writes: each item has an `id`, a `kind` (one of the memory's `kinds`), a `title` and a `content` in the shape of its kind (a document's markdown, a spreadsheet's `{columns, rows}`, a notebook's `{cells: [{cell_type, source, output}]}`, a deck's `{slides: [{title, body}]}`). They are small by rule: eight items, twelve rows, five slides, six cells, 2,400 characters. `SceneMemoryItem.served()` is the item as a stage serves it, a notebook as nbformat 4. None when unsaid: a tab then says what it will hold.
+- **The three market stages open their four tabs on an item of their market.** AI Cloud Operations: the runbook, the spend by service, the weekly review, a notebook of the spend against the budget. AI Accounting Operations: the purchase policy, the month's offers, the month opening, a VAT check; its Accountant now writes notebooks too. Collaborative Data Analysis: the analysis plan, the data sources, the kick-off, the baseline notebook. All on the stages' mock worlds, with the figures the episodes use.
+
 ## 0.5.52
 
 - `policies/shield-policy.schema.json` and `policies/dogwood.py` are agent-shield 0.2.43's, verbatim (`SHIELD_SCHEMA_SOURCE_VERSION` 0.2.43). 0.5.51 was tagged and not published: its tests held the carried copies to a newer agent-shield.
