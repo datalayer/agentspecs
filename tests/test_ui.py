@@ -278,21 +278,24 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
 
 
 def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow():
-    """Each catalogue agent lists its UI plugins (R8): each a plugin of `ui`, each renderer one it allows.
+    """Each catalogue agent with an interface lists its UI plugins (R8): each a plugin of `ui`, each renderer one it allows.
 
-    The loader refuses any other (`AgentSpec`'s check runs `ui_choices_problems`); this reads the files as written.
+    The agents are read as loaded, so a UI an agent takes from the one it extends is checked too.
     """
-    for path in sorted((ROOT / "apps").glob("*.yaml")):
-        spec = yaml.safe_load(path.read_text()) or {}
-        assert spec.get("ui"), f"{path.name} lists no UI plugin"
-        assert ui.ui_choices_problems(spec["ui"], to_ship=spec.get("enabled", True)) == [], (
-            path.name
-        )
-        for choice in spec["ui"]:
+    from agentspecs.agents import load_agents
+
+    apps = {i: a for i, a in load_agents().items() if i in WITH_INTERFACE}
+    # Every agent said to have an interface is in the catalogue: none checked would be none refused.
+    assert set(apps) == WITH_INTERFACE
+    for identity, agent in apps.items():
+        choices = [c.model_dump(exclude_none=True) for c in agent.ui]
+        assert choices, f"{identity} lists no UI plugin"
+        assert ui.ui_choices_problems(choices, to_ship=agent.enabled) == [], identity
+        for choice in choices:
             plugin = ui.get_ui(choice["plugin"])
-            assert plugin is not None, path.name
+            assert plugin is not None, identity
             if "renderer" in choice:
-                assert choice["renderer"] in plugin.renderers, path.name
+                assert choice["renderer"] in plugin.renderers, identity
 
 
 def test_an_application_of_the_catalogue_lists_the_ui_plugins_it_is_drawn_with():
