@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Security Coordinator
-# The Datalayer side of AI Security Operations. It runs on Datalayer and
+# The Datalayer side of the security case of AI Cloud Operations. It runs on Datalayer and
 # coordinates the security agents that run in the customer's own AWS account:
 # in the team `security-operations` it supervises the Security Auditor, a
 # seat placed on the organization's Amazon Bedrock AgentCore and asked over
@@ -37,7 +37,7 @@ presentation: |
   - Records each remediation for a person to approve or dismiss
   - Writes the security report in the Space you grant it
 
-  [AI Security Operations](/docs/markets/ai-security-operations)
+  [AI Cloud Operations](/docs/markets/ai-cloud-operations)
 
 tags:
   - security

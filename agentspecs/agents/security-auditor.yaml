@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Security Auditor
-# The customer-side agent of AI Security Operations. It runs in the
+# The customer-side agent of the security case of AI Cloud Operations. It runs in the
 # organization's own Amazon Bedrock AgentCore, launched from Datalayer as a
 # team seat (its agent runtime speaks A2A), and a coordinator on Datalayer
 # asks it over A2A to audit the account: Security Hub's findings, IAM, the
@@ -41,7 +41,7 @@ presentation: |
   - Answers each finding with the evidence it read
   - Changes nothing in the account
 
-  [AI Security Operations](/docs/markets/ai-security-operations)
+  [AI Cloud Operations](/docs/markets/ai-cloud-operations)
 
 tags:
   - aws

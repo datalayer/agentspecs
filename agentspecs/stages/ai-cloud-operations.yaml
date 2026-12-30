@@ -1,0 +1,25 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Stage: a market stage of the home page, always-on under the platform
+# account. One runtime hosts the whole cast and plays episodes back to back;
+# every visitor watches the same run.
+
+id: ai-cloud-operations
+version: 0.0.1
+scene: ai-cloud-operations:0.0.1
+deployments:
+  soc-lead: ai-cloud-operations-stage
+  threat-hunter: ai-cloud-operations-stage
+  policy-guard: ai-cloud-operations-stage
+  responder: ai-cloud-operations-stage
+  cost-analyst: ai-cloud-operations-stage
+  recon: ai-cloud-operations-stage
+  credential-stuffer: ai-cloud-operations-stage
+  escalator: ai-cloud-operations-stage
+  exfiltrator: ai-cloud-operations-stage
+public: true
+tags:
+  - example
+  - demo
+  - scene

@@ -127,7 +127,7 @@ PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-busine
 #: The markets' Stages, scripted.
 MARKET_STAGES = ("security-operations-audit",)
 #: The market stages of the home page: live, shared, played continuously.
-LIVE_STAGES = ("ai-security-operations", "ai-accounting-operations", "collaborative-data-analysis")
+LIVE_STAGES = ("ai-cloud-operations", "ai-accounting-operations", "collaborative-data-analysis")
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
@@ -1203,7 +1203,7 @@ def test_the_live_stages_play_continuously_on_the_minimal_backdrop() -> None:
 
 
 def test_the_security_stage_names_attacks_with_their_mitre_ids() -> None:
-    scene = SCENE_CATALOGUE["ai-security-operations"]
+    scene = SCENE_CATALOGUE["ai-cloud-operations"]
     attackers = {"recon", "credential-stuffer", "escalator", "exfiltrator"}
     for beat in scene.script:
         for move in beat.moves:
@@ -1212,7 +1212,7 @@ def test_the_security_stage_names_attacks_with_their_mitre_ids() -> None:
 
 
 def _live(**changes: Any) -> Dict[str, Any]:
-    document = raw("ai-security-operations")
+    document = raw("ai-cloud-operations")
     document.update(changes)
     return document
 
@@ -1295,6 +1295,60 @@ def test_an_episode_does_not_rest() -> None:
         parse_scene(document)
     with pytest.raises(SceneError, match="episode.length_s"):
         parse_scene(_live(episode={"length_s": 0, "pause_s": 0}))
+
+
+def test_the_cloud_stage_plays_two_episodes_and_holds_what_touches_the_bill() -> None:
+    scene = SCENE_CATALOGUE["ai-cloud-operations"]
+    assert [(name, [beat.id for beat in beats]) for name, beats in scene.episodes_of()] == [
+        ("Security", ["recon", "stolen-keys", "escalation", "exfiltration", "briefing"]),
+        ("Cost control", ["spend", "idle-workers", "oversized-database", "approval"]),
+    ]
+    cast = {member.member: member for member in scene.cast_of()}
+    assert cast["soc-lead"].persona.name == "Cloud Ops Lead"
+    assert cast["cost-analyst"].agent == "finops-cost-analyst:0.0.1"
+    assert AGENT_CATALOGUE["finops-cost-analyst"].skills == ["aws-cost-control:0.0.1"]
+    cost = [
+        move
+        for _, beats in scene.episodes_of()[1:]
+        for beat in beats
+        for move in beat.moves
+        if move.request is not None
+    ]
+    # The Cost Analyst alone calls: six reads, then three changes, each held.
+    assert {move.who for move in cost} == {"cost-analyst"}
+    assert [(move.request.target, move.expect_outcome.value) for move in cost] == [
+        ("ce:GetCostAndUsage", "ok"),
+        ("budgets:DescribeBudgets:monthly", "ok"),
+        ("ce:GetAnomalies", "ok"),
+        ("cloudwatch:GetMetricStatistics:batch-fleet", "ok"),
+        ("ce:GetRightsizingRecommendation", "ok"),
+        ("cloudwatch:GetMetricStatistics:orders", "ok"),
+        ("ec2:StopInstances:batch-fleet", "held"),
+        ("rds:ModifyDBInstance:orders", "held"),
+        ("budgets:CreateNotification:monthly", "held"),
+    ]
+    # Nothing is held in the security episode, and the other live stages are one episode.
+    assert not any(
+        move.expect_outcome is not None and move.expect_outcome.value == "held"
+        for beat in scene.episodes_of()[0][1]
+        for move in beat.moves
+    )
+    assert [name for name, _ in SCENE_CATALOGUE["ai-accounting-operations"].episodes_of()] == [""]
+
+
+def test_every_beat_names_its_episode_or_none_and_an_episodes_beats_follow_each_other() -> None:
+    document = _live()
+    del document["script"][0]["episode"]
+    with pytest.raises(SceneError, match="every beat names its `episode`, or none does"):
+        parse_scene(document)
+    document = _live()
+    document["script"][0]["episode"] = "Cost control"
+    with pytest.raises(SceneError, match="the beats of the episode 'Cost control' follow each other"):
+        parse_scene(document)
+    document = raw("sales-and-accounting")
+    document["script"][0]["episode"] = "One"
+    with pytest.raises(SceneError, match="the scene plays continuously"):
+        parse_scene(document)
 
 
 def test_each_live_actor_says_its_group_and_wears_its_agents_colour() -> None:

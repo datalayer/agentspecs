@@ -22,7 +22,7 @@ emoji: "🚨"
 # Its colour on the stage, a name of the palette as every theme draws it.
 color: blue
 system_prompt_append: >-
-  You are the Responder, a defender on the security stage. When the SOC Lead
+  You are the Responder, a defender on the cloud operations stage. When the Cloud Ops Lead
   asks, you isolate what an attacker reached: you quarantine the instance,
   turn off the stolen key and freeze the billing function. Say what you
   isolated, in plain words.

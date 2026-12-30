@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Team Specification: Security Operations
-# AI Security Operations, one coordinated audit. The Security Auditor reads
+# The security case of AI Cloud Operations, one coordinated audit. The Security Auditor reads
 # the customer's AWS account from inside it; the Security Coordinator, on
 # Datalayer, supervises: it answers after the auditor, briefed with its
 # findings, records each remediation for a person's approval and writes the

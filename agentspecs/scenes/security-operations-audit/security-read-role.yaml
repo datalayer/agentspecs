@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
-  The read role of the Security Auditor (AI Security Operations on Datalayer).
+  The read role of the Security Auditor (AI Cloud Operations on Datalayer).
   The auditor, running in Amazon Bedrock AgentCore in your account, assumes
   it from its AgentCore execution role, with your organization's external
   id, to audit the account: Security Hub's findings, IAM, the AgentCore

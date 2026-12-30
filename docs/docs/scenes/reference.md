@@ -820,6 +820,7 @@ One beat of the script.
 | --- | --- | --- | --- |
 | `id` (required) | text | Its id: what the rehearsal and a branch name | — |
 | `cue` (required) | [SceneCue](#scenecue) | What starts it | — |
+| `episode` | text | Under continuous play, the episode it is played in, by name (*Cost control*): the beats of one episode follow each other, and the episodes are played one after another, each afresh; all the beats are one episode when none names one | empty |
 | `narration` | text | One line for the audience, read in the transcript | empty |
 | `moves` | list of [SceneMove](#scenemove) | Who asks whom over what, in order | — |
 | `expect` (required) | text | What should happen, in words | — |
@@ -932,7 +933,7 @@ One member asking another over a protocol, or answering the audience.
 | `answers` | [AnswerKind](#answerkind) | What kind of answer comes back | empty |
 | `request` | [ActionRequest](#actionrequest) | Over `http` or `ucp`: the request it makes, `{method, target}` | empty |
 | `skill` | text | The skill whose tool makes the request, by id; one of its agent's | empty |
-| `expect_outcome` | [Outcome](#outcome) | What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated` or `error` | empty |
+| `expect_outcome` | [Outcome](#outcome) | What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated`, `held` or `error` | empty |
 
 ### ScenePersona
 
@@ -1091,7 +1092,7 @@ One member asking another, directly, over a protocol. Distinct from `depends_on`
 
 ### Outcome {#outcome}
 
-`ok`, `refused`, `breached`, `protected`, `isolated`, `error`
+`ok`, `refused`, `breached`, `protected`, `isolated`, `held`, `error`
 
 ### Pace {#pace}
 

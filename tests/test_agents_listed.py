@@ -30,7 +30,7 @@ LISTED = {
     "marketer",
     "shopper",
     "clouder",
-    # AI Security Operations: the auditor in the customer's AgentCore, its coordinator.
+    # AI Cloud Operations, the security case: the auditor in the customer's AgentCore, its coordinator.
     "security-auditor",
     "security-coordinator",
     "terra",

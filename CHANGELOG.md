@@ -8,6 +8,13 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.51
+
+- **AI Cloud Operations, in two cases.** The security market stage, its scene and its stage, is now `ai-cloud-operations` (deployment `ai-cloud-operations-stage`, address `DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL`); its former id is gone. Its script is two episodes: *Security*, the five beats it had, and *Cost control*, four beats in which the new **Cost Analyst** (`finops-cost-analyst`, skill `aws-cost-control`) reads the spend against the budget, finds what is idle or too large, and asks for the changes that save money. `secops-soc-lead` is named **Cloud Ops Lead** and leads both. Three props join the mock account: the batch workers, Cost Explorer and the monthly budget.
+- **A beat may name its `episode`.** Under continuous play, the beats of one episode follow each other and the episodes are played one after another, each afresh; every beat names one, or none does (`SceneSpec.episodes_of()`).
+- **A new outcome, `held`:** a change asked and not made, waiting for a person's approval. A move may expect it (`expect_outcome: held`).
+- The security auditor's and coordinator's pages link the market as `/docs/markets/ai-cloud-operations`.
+
 ## 0.5.50
 
 - **Wording: native agent, where coding agent was said.** Claude Code, Codex, OpenCode, pi and Gemini CLI are *native agents* in the harness descriptions, the scenes, the stages, the teams and the docs. The team `coding-agents` is named *Native Agents* and the scene and stage `coding-agent-behind-the-shield` *A Native Agent Behind the Shield*: names only, their ids and files are unchanged. Coder is *an agent that codes*.

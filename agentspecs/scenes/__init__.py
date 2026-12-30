@@ -59,7 +59,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -474,6 +474,8 @@ class Outcome(str, Enum):
     BREACHED = "breached"
     PROTECTED = "protected"
     ISOLATED = "isolated"
+    #: A change that waits for a person's approval: asked, and not made.
+    HELD = "held"
     ERROR = "error"
 
 
@@ -507,7 +509,7 @@ class SceneMove(_Strict):
     )
     expect_outcome: Optional[Outcome] = Field(
         default=None,
-        description="What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated` or `error`",
+        description="What should come of the request: `ok`, `refused`, `breached`, `protected`, `isolated`, `held` or `error`",
     )
 
     @model_validator(mode="after")
@@ -555,6 +557,14 @@ class SceneBeat(_Strict):
 
     id: str = Field(..., description="Its id: what the rehearsal and a branch name")
     cue: SceneCue = Field(..., description="What starts it")
+    episode: str = Field(
+        default="",
+        description=(
+            "Under continuous play, the episode it is played in, by name (*Cost control*): the beats of "
+            "one episode follow each other, and the episodes are played one after another, each afresh; "
+            "all the beats are one episode when none names one"
+        ),
+    )
     narration: str = Field(
         default="", description="One line for the audience, read in the transcript"
     )
@@ -1091,7 +1101,33 @@ class SceneSpec(_Strict):
             if beat.id in beats:
                 raise ValueError(f"the script has two beats named '{beat.id}'")
             beats.add(beat.id)
+        named = [beat.episode.strip() for beat in self.script]
+        if any(named):
+            if self.episode is None:
+                raise ValueError(
+                    "a beat names its `episode`: the scene plays continuously (`episode`)"
+                )
+            if not all(named):
+                raise ValueError("every beat names its `episode`, or none does")
+            ended: List[str] = []
+            for name in named:
+                if ended and ended[-1] == name:
+                    continue
+                if name in ended:
+                    raise ValueError(f"the beats of the episode '{name}' follow each other")
+                ended.append(name)
         return self
+
+    def episodes_of(self) -> List[Tuple[str, List[SceneBeat]]]:
+        """The episodes, in order, each with its beats: one, unnamed, when no beat names one."""
+        episodes: List[Tuple[str, List[SceneBeat]]] = []
+        for beat in self.script:
+            name = beat.episode.strip()
+            if episodes and episodes[-1][0] == name:
+                episodes[-1][1].append(beat)
+            else:
+                episodes.append((name, [beat]))
+        return episodes
 
     def _is_written_out(self) -> "SceneSpec":
         """A scripted scene: actors and lines, and nothing of a team."""

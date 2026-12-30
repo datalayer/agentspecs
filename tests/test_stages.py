@@ -33,7 +33,7 @@ class TestCatalogue:
             "accountant-permissions",
             "accounting",
             "ai-accounting-operations",
-            "ai-security-operations",
+            "ai-cloud-operations",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
             "collaborative-data-analysis",
@@ -64,7 +64,7 @@ class TestCatalogue:
         demo = [stage for stage in list_stages(StageKind.SCENE) if "demo" in stage.tags]
         assert sorted(stage.id for stage in demo) == [
             "ai-accounting-operations",
-            "ai-security-operations",
+            "ai-cloud-operations",
             "buy-from-a-shop",
             "coding-agent-behind-the-shield",
             "collaborative-data-analysis",

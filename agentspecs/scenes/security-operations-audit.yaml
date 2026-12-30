@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Scene: A Security Audit, Coordinated, scripted. AI Security Operations:
+# Scene: A Security Audit, Coordinated, scripted. The security case of AI Cloud Operations:
 # a Security Coordinator on Datalayer asks a Security Auditor running in
 # the customer's own Amazon Bedrock AgentCore, over A2A, to audit the
 # account; the auditor reads it with a read-only role and answers its

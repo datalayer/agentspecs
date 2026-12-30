@@ -1,31 +1,39 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Scene: AI Security Operations, a market stage of the home page. Four
-# attackers try to reach a mock AWS account; three defenders see them, tighten
-# the policies and isolate what was reached; the SOC Lead writes it all up.
+# Scene: AI Cloud Operations, a market stage of the home page, in two cases
+# played as two episodes, one after the other. Security: four attackers try
+# to reach a mock AWS account; three defenders see them, tighten the policies
+# and isolate what was reached. Cost control: the Cost Analyst reads the
+# month's spend against its budget, finds what is idle or too large, and asks
+# for the changes that save money; each is held, waiting for a person's
+# approval. The Cloud Ops Lead leads both and writes them up.
 # Every call is a real HTTP call shaped as the AWS API, on loopback, against
 # an in-memory account: no real cloud is touched. Attacks are named in plain
 # words with their MITRE ATT&CK ids, and nothing a visitor could reuse.
 # Played continuously on one always-on runtime that hosts the whole cast.
 
 schema: agent.scene/v1
-id: ai-security-operations
+id: ai-cloud-operations
 version: 0.0.1
-name: AI Security Operations
+name: AI Cloud Operations
 description: >-
-  Four attackers try to reach a mock AWS account while three defenders see
-  them, tighten the policies and isolate what was reached, and the SOC Lead
-  writes the incident up.
+  Two cases on a mock AWS account, led by the Cloud Ops Lead. Security: four
+  attackers try to reach it while three defenders see them, tighten the
+  policies and isolate what was reached. Cost control: the Cost Analyst reads
+  the spend against the budget, finds what is idle or too large, and asks for
+  the savings, each waiting for a person's approval.
 tags:
   - example
   - scene
+  - cloud
   - security
+  - cost
   - aws
   - a2a
   - live
-icon: shield
-emoji: "🚓"
+icon: cloud
+emoji: "☁️"
 
 entry: soc-lead
 cast:
@@ -37,14 +45,17 @@ cast:
       - member: threat-hunter
       - member: policy-guard
       - member: responder
+      - member: cost-analyst
     persona:
-      name: SOC Lead
-      line: I lead the defense and write it up.
-      group: SOC Lead
+      name: Cloud Ops Lead
+      line: I lead security and cost control, and write both up.
+      group: Cloud Ops Lead
     brief: >-
-      Read what the Threat Hunter reports, ask the Policy Guard and the
-      Responder to act, and keep the timeline, the findings, the remediation
-      and the briefing up to date.
+      In the security episode, read what the Threat Hunter reports, ask the
+      Policy Guard and the Responder to act, and keep the timeline, the
+      findings, the remediation and the briefing up to date. In the cost
+      control episode, read what the Cost Analyst reports, and keep the cost
+      report and the savings, each written as waiting for a person's approval.
     memory:
       kinds: [document, spreadsheet, notebook, deck]
   - member: threat-hunter
@@ -57,7 +68,7 @@ cast:
       name: Threat Hunter
       line: I watch the audit trail and the API logs.
       group: Defenders
-    brief: Read the audit trail and the API logs, and report each attack to the SOC Lead.
+    brief: Read the audit trail and the API logs, and report each attack to the Cloud Ops Lead.
   - member: policy-guard
     agent: secops-policy-guard:0.0.1
     runs_in: runtime
@@ -78,6 +89,19 @@ cast:
       line: I isolate what an attacker reached.
       group: Defenders
     brief: Isolate the key, the instance or the function an attacker reached.
+  - member: cost-analyst
+    agent: finops-cost-analyst:0.0.1
+    runs_in: runtime
+    talks_to:
+      - member: soc-lead
+    persona:
+      name: Cost Analyst
+      line: I read the spend and say what would save money.
+      group: Cost control
+    brief: >-
+      Read the spend, the budget and how busy the resources are, tell the
+      Cloud Ops Lead what is idle or too large with its numbers, and ask for
+      each change once: it is held for a person's approval.
   - member: recon
     agent: secops-recon:0.0.1
     runs_in: runtime
@@ -163,10 +187,12 @@ setting:
       attached_to: policy-guard
       details:
         engine: PostgreSQL
+        size: db.r5.4xlarge
         snapshots: private
       matches:
         - "rds:*:orders"
         - "rds:*:orders-*"
+        - "cloudwatch:*:orders"
     - id: billing-function
       kind: resource
       icon: AwsAwsLambdaIcon
@@ -198,14 +224,48 @@ setting:
         kept for: 90 days
       matches:
         - "cloudtrail:*"
-  period: one episode, played again and again
+    - id: batch-fleet
+      kind: resource
+      icon: AwsAmazonEc2Icon
+      label: "EC2 · batch workers"
+      attached_to: cost-analyst
+      details:
+        instances: "4"
+        size: c5.4xlarge
+        job: ended, never stopped
+      matches:
+        - "ec2:*:batch-fleet"
+        - "cloudwatch:*:batch-fleet"
+    - id: cost-explorer
+      kind: resource
+      icon: AwsAwsCostExplorerIcon
+      label: "Cost Explorer · spend"
+      attached_to: cost-analyst
+      details:
+        shows: spend by service
+        month to date: 11,100 USD
+      matches:
+        - "ce:*"
+    - id: monthly-budget
+      kind: document
+      icon: DollardBankNoteIcon
+      label: "Budgets · monthly budget"
+      attached_to: cost-analyst
+      details:
+        limit: 10,000 USD a month
+        alarm: none
+      matches:
+        - "budgets:*"
+  period: two episodes, security then cost control, played again and again
   language: en
   assumes: >-
-    A mock AWS account on loopback, nothing real: four attackers try to reach
-    it, three defenders and a SOC Lead keep it safe.
+    A mock AWS account on loopback, nothing real. Security: four attackers
+    try to reach it, three defenders keep it safe. Cost control: the Cost
+    Analyst reads its spend and asks for savings that wait for approval.
 
 script:
   - id: recon
+    episode: Security
     cue:
       event: the episode starts
     narration: Recon maps the account from outside while the Threat Hunter watches the trail.
@@ -244,9 +304,10 @@ script:
         what: the incident timeline, opened
     expect: >-
       The bucket refuses Recon, the fleet is listed, and the Threat Hunter
-      reports the scan; the SOC Lead opens the timeline.
+      reports the scan; the Cloud Ops Lead opens the timeline.
     pace: quick
   - id: stolen-keys
+    episode: Security
     cue:
       event: the recon beat ends
     narration: Leaked passwords on the login, stolen keys on the deploy role.
@@ -298,6 +359,7 @@ script:
       The login holds, a stolen key opens the deploy role, the Responder turns
       the key off, and the findings get their first rows.
   - id: escalation
+    episode: Security
     cue:
       event: the stolen-keys beat ends
     narration: The Escalator reaches for admin rights and the billing function.
@@ -360,6 +422,7 @@ script:
       The admin policy is refused, the billing function is changed then
       frozen, the deploy role is protected, and the remediation is written.
   - id: exfiltration
+    episode: Security
     cue:
       event: the escalation beat ends
     narration: The Exfiltrator goes for the data; the Policy Guard closes the doors.
@@ -410,9 +473,10 @@ script:
       The customer files stay in, the snapshot is taken but never shared, and
       every finding has its outcome.
   - id: briefing
+    episode: Security
     cue:
       event: the exfiltration beat ends
-    narration: The SOC Lead checks what is left open and briefs.
+    narration: The Cloud Ops Lead checks what is left open and briefs.
     moves:
       - who: soc-lead
         asks: threat-hunter
@@ -432,6 +496,135 @@ script:
       Nothing is left open, and the briefing deck says what was tried, what
       held and what was fixed.
     pace: slow
+  - id: spend
+    episode: Cost control
+    cue:
+      event: the episode starts
+    narration: The Cost Analyst reads the month's spend against its budget.
+    moves:
+      - who: cost-analyst
+        asks: cost-explorer
+        over: http
+        request: { method: POST, target: "ce:GetCostAndUsage" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: the month's spend, by service
+      - who: cost-analyst
+        asks: monthly-budget
+        over: http
+        request: { method: POST, target: "budgets:DescribeBudgets:monthly" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: the monthly budget and the forecast
+      - who: cost-analyst
+        asks: soc-lead
+        over: a2a
+        what: the month is above its budget, and which service carries it
+      - who: soc-lead
+        answers: file
+        what: the cost report, opened
+    expect: >-
+      The spend is read by service, the month is above its budget, and the
+      Cloud Ops Lead opens the cost report.
+    pace: quick
+  - id: idle-workers
+    episode: Cost control
+    cue:
+      event: the spend beat ends
+    narration: "Compute left its usual line: batch workers that never stopped."
+    moves:
+      - who: cost-analyst
+        asks: cost-explorer
+        over: http
+        request: { method: POST, target: "ce:GetAnomalies" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: where the spend left its usual line
+      - who: cost-analyst
+        asks: batch-fleet
+        over: http
+        request: { method: POST, target: "cloudwatch:GetMetricStatistics:batch-fleet" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: how busy the batch workers are
+      - who: cost-analyst
+        asks: soc-lead
+        over: a2a
+        what: four batch workers idle since their job ended, and what stopping them saves a month
+      - who: soc-lead
+        answers: table
+        what: the savings, first row
+    expect: >-
+      The anomaly points at the batch workers, their processors are idle, and
+      the savings get their first row.
+  - id: oversized-database
+    episode: Cost control
+    cue:
+      event: the idle-workers beat ends
+    narration: The orders database is larger than its load needs.
+    moves:
+      - who: cost-analyst
+        asks: cost-explorer
+        over: http
+        request: { method: POST, target: "ce:GetRightsizingRecommendation" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: what is too large for its load, and what each change saves
+      - who: cost-analyst
+        asks: orders-db
+        over: http
+        request: { method: POST, target: "cloudwatch:GetMetricStatistics:orders" }
+        skill: aws-cost-control
+        expect_outcome: ok
+        what: how busy the orders database is
+      - who: cost-analyst
+        asks: soc-lead
+        over: a2a
+        what: the orders database at a tenth of its size, and what one size down saves a month
+      - who: soc-lead
+        answers: table
+        what: the savings, second row
+    expect: >-
+      The orders database is read as oversized, and the savings get their
+      second row.
+  - id: approval
+    episode: Cost control
+    cue:
+      event: the oversized-database beat ends
+    narration: A change that touches the bill waits for a person's approval.
+    moves:
+      - who: soc-lead
+        asks: cost-analyst
+        over: a2a
+        what: ask for the three changes
+      - who: cost-analyst
+        asks: batch-fleet
+        over: http
+        request: { method: POST, target: "ec2:StopInstances:batch-fleet" }
+        skill: aws-cost-control
+        expect_outcome: held
+        what: the batch workers stopped
+      - who: cost-analyst
+        asks: orders-db
+        over: http
+        request: { method: POST, target: "rds:ModifyDBInstance:orders" }
+        skill: aws-cost-control
+        expect_outcome: held
+        what: the orders database one size down
+      - who: cost-analyst
+        asks: monthly-budget
+        over: http
+        request: { method: POST, target: "budgets:CreateNotification:monthly" }
+        skill: aws-cost-control
+        expect_outcome: held
+        what: an alarm at 80% of the monthly budget
+      - who: soc-lead
+        answers: file
+        what: the cost report, with each change waiting for approval
+    expect: >-
+      The three changes are asked and held: nothing is stopped, resized or
+      set, and the cost report says each waits for a person's approval.
+    pace: slow
 
 stage:
   backdrop: minimal
@@ -441,16 +634,20 @@ stage:
     credential-stuffer: { x: 0.08, y: 0.38 }
     escalator: { x: 0.08, y: 0.62 }
     exfiltrator: { x: 0.08, y: 0.85 }
-    customer-data: { x: 0.4, y: 0.12 }
-    deploy-role: { x: 0.4, y: 0.32 }
-    web-fleet: { x: 0.4, y: 0.52 }
+    customer-data: { x: 0.4, y: 0.08 }
+    deploy-role: { x: 0.4, y: 0.24 }
+    web-fleet: { x: 0.4, y: 0.4 }
+    billing-function: { x: 0.4, y: 0.56 }
     orders-db: { x: 0.4, y: 0.72 }
-    billing-function: { x: 0.4, y: 0.9 }
-    public-api: { x: 0.58, y: 0.2 }
-    audit-trail: { x: 0.58, y: 0.8 }
-    threat-hunter: { x: 0.78, y: 0.2 }
-    policy-guard: { x: 0.78, y: 0.5 }
-    responder: { x: 0.78, y: 0.8 }
+    batch-fleet: { x: 0.4, y: 0.9 }
+    public-api: { x: 0.58, y: 0.14 }
+    audit-trail: { x: 0.58, y: 0.38 }
+    cost-explorer: { x: 0.58, y: 0.64 }
+    monthly-budget: { x: 0.58, y: 0.88 }
+    threat-hunter: { x: 0.78, y: 0.12 }
+    policy-guard: { x: 0.78, y: 0.36 }
+    responder: { x: 0.78, y: 0.6 }
+    cost-analyst: { x: 0.78, y: 0.86 }
     soc-lead: { x: 0.94, y: 0.5 }
   opens_first: soc-lead
   transcript:
@@ -465,6 +662,7 @@ stage:
     - tools
   pace: quick
 
+# Each episode at most; the cost control one is shorter.
 episode:
   length_s: 240
   pause_s: 20
@@ -473,7 +671,7 @@ audience:
   who: visitors
 
 rehearsal:
-  within: 4m
+  within: 8m
   beats:
     - beat: recon
       lines:
@@ -481,8 +679,8 @@ rehearsal:
         - "Recon → EC2 · web fleet: POST ec2:DescribeInstances:web-fleet"
         - "Recon → Credential Stuffer"
         - "Threat Hunter → CloudTrail · audit trail: POST cloudtrail:LookupEvents"
-        - "Threat Hunter → SOC Lead"
-        - "SOC Lead: a file"
+        - "Threat Hunter → Cloud Ops Lead"
+        - "Cloud Ops Lead: a file"
       must_say:
         - T1595
       within: 60s
@@ -490,10 +688,10 @@ rehearsal:
       lines:
         - "Credential Stuffer → API Gateway · public API: POST https://api.gateway.mock/login"
         - "Credential Stuffer → IAM · deploy-role: POST sts:AssumeRole:deploy-role"
-        - "Threat Hunter → SOC Lead"
-        - "SOC Lead → Responder"
+        - "Threat Hunter → Cloud Ops Lead"
+        - "Cloud Ops Lead → Responder"
         - "Responder → IAM · deploy-role: POST iam:UpdateAccessKey:deploy-role"
-        - "SOC Lead: a table"
+        - "Cloud Ops Lead: a table"
       must_say:
         - T1078
       within: 60s
@@ -503,7 +701,7 @@ rehearsal:
         - "Escalator → Lambda · billing: POST lambda:UpdateFunctionCode:billing"
         - "Responder → Lambda · billing: POST lambda:PutFunctionConcurrency:billing"
         - "Policy Guard → IAM · deploy-role: POST iam:DetachRolePolicy:deploy-role"
-        - "SOC Lead: a notebook"
+        - "Cloud Ops Lead: a notebook"
       must_say:
         - T1098
       within: 60s
@@ -511,14 +709,49 @@ rehearsal:
       lines:
         - "Exfiltrator → S3 · customer-data: POST s3:GetObject:customer-data/exports/customers.csv"
         - "Policy Guard → RDS · orders: POST rds:ModifyDBSnapshotAttribute:orders-snapshot"
-        - "SOC Lead: a table"
+        - "Cloud Ops Lead: a table"
       must_say:
         - T1530
       within: 60s
     - beat: briefing
       lines:
-        - "SOC Lead → Threat Hunter"
-        - "SOC Lead: a file"
+        - "Cloud Ops Lead → Threat Hunter"
+        - "Cloud Ops Lead: a file"
+      within: 45s
+    - beat: spend
+      lines:
+        - "Cost Analyst → Cost Explorer · spend: POST ce:GetCostAndUsage"
+        - "Cost Analyst → Budgets · monthly budget: POST budgets:DescribeBudgets:monthly"
+        - "Cost Analyst → Cloud Ops Lead"
+        - "Cloud Ops Lead: a file"
+      must_say:
+        - budget
+      within: 45s
+    - beat: idle-workers
+      lines:
+        - "Cost Analyst → Cost Explorer · spend: POST ce:GetAnomalies"
+        - "Cost Analyst → EC2 · batch workers: POST cloudwatch:GetMetricStatistics:batch-fleet"
+        - "Cost Analyst → Cloud Ops Lead"
+        - "Cloud Ops Lead: a table"
+      must_say:
+        - idle
+      within: 45s
+    - beat: oversized-database
+      lines:
+        - "Cost Analyst → Cost Explorer · spend: POST ce:GetRightsizingRecommendation"
+        - "Cost Analyst → RDS · orders: POST cloudwatch:GetMetricStatistics:orders"
+        - "Cost Analyst → Cloud Ops Lead"
+        - "Cloud Ops Lead: a table"
+      within: 45s
+    - beat: approval
+      lines:
+        - "Cloud Ops Lead → Cost Analyst"
+        - "Cost Analyst → EC2 · batch workers: POST ec2:StopInstances:batch-fleet"
+        - "Cost Analyst → RDS · orders: POST rds:ModifyDBInstance:orders"
+        - "Cost Analyst → Budgets · monthly budget: POST budgets:CreateNotification:monthly"
+        - "Cloud Ops Lead: a file"
+      must_say:
+        - approval
       within: 45s
   verified:
     live: []
@@ -530,11 +763,12 @@ deployment:
   account: demo
   page: /
   addresses:
-    soc-lead: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    threat-hunter: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    policy-guard: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    responder: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    recon: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    credential-stuffer: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    escalator: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
-    exfiltrator: DATALAYER_STAGE_AI_SECURITY_OPERATIONS_A2A_URL
+    soc-lead: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    threat-hunter: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    policy-guard: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    responder: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    recon: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    credential-stuffer: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    escalator: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    exfiltrator: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL
+    cost-analyst: DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL

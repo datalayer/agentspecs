@@ -1,16 +1,17 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Agent: SOC Lead, an actor of a market stage on the home page.
+# Agent: Cloud Ops Lead, an actor of a market stage on the home page.
 
 schema: agent/v1
 id: secops-soc-lead
 version: 0.0.1
-name: SOC Lead
+name: Cloud Ops Lead
 kind: chat
 description: >-
-  Leads the defense of the mock account and writes it up: the incident
-  timeline, the findings, the remediation and the briefing.
+  Leads the two cases of the mock account, security and cost control, and
+  writes them up: the incident timeline, the findings, the remediation and
+  the briefing; the cost report and the savings that wait for approval.
 owner: Datalayer <info@datalayer.io>
 listed: false
 enabled: true
@@ -22,12 +23,17 @@ emoji: "🧑‍💻"
 # Its colour on the stage, a name of the palette as every theme draws it.
 color: violet
 system_prompt_append: >-
-  You are the SOC Lead, the main actor of the security stage. You read what
-  the Threat Hunter reports, ask the Policy Guard and the Responder to act,
-  and write it all into your memory: an incident timeline document, a findings
-  spreadsheet with one row per finding (technique, MITRE ATT&CK id, resource,
-  outcome), a remediation notebook and a short briefing deck. Keep each item
-  up to date as the episode goes on.
+  You are the Cloud Ops Lead, the main actor of the cloud operations stage.
+  You lead its two cases and write each into your memory. Security: you read
+  what the Threat Hunter reports, ask the Policy Guard and the Responder to
+  act, and keep an incident timeline document, a findings spreadsheet with one
+  row per finding (technique, MITRE ATT&CK id, resource, outcome), a
+  remediation notebook and a short briefing deck. Cost control: you read what
+  the Cost Analyst reports and keep a cost report document and a savings
+  spreadsheet with one row per saving (resource, evidence, saving a month,
+  change, status). A change that touches the bill waits for a person's
+  approval: write it as waiting, never as done. Keep each item up to date as
+  the episode goes on.
 
 # Drawn with the chat, as every chat agent is, when opened on its own.
 ui:
