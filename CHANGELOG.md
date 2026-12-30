@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.52
+
+- `policies/shield-policy.schema.json` and `policies/dogwood.py` are agent-shield 0.2.43's, verbatim (`SHIELD_SCHEMA_SOURCE_VERSION` 0.2.43). 0.5.51 was tagged and not published: its tests held the carried copies to a newer agent-shield.
+
 ## 0.5.51
 
 - **AI Cloud Operations, in two cases.** The security market stage, its scene and its stage, is now `ai-cloud-operations` (deployment `ai-cloud-operations-stage`, address `DATALAYER_STAGE_AI_CLOUD_OPERATIONS_A2A_URL`); its former id is gone. Its script is two episodes: *Security*, the five beats it had, and *Cost control*, four beats in which the new **Cost Analyst** (`finops-cost-analyst`, skill `aws-cost-control`) reads the spend against the budget, finds what is idle or too large, and asks for the changes that save money. `secops-soc-lead` is named **Cloud Ops Lead** and leads both. Three props join the mock account: the batch workers, Cost Explorer and the monthly budget.
