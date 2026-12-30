@@ -58,6 +58,82 @@ cast:
       report and the savings, each written as waiting for a person's approval.
     memory:
       kinds: [document, spreadsheet, notebook, deck]
+      initial:
+        - id: runbook
+          kind: document
+          title: Cloud operations runbook
+          content: |
+            # Cloud operations runbook
+
+            The mock AWS account **111122223333**, region **eu-west-1**. Nothing here is a real account.
+
+            ## What is watched
+
+            - **Security**: the customer data bucket, the deploy role, the web fleet, the orders database, the billing function, the public API and the audit trail.
+            - **Cost**: the month's spend by service, against a budget of **10,000 USD**.
+
+            ## Who does what
+
+            - The **Threat Hunter** reads the audit trail and names what it sees.
+            - The **Policy Guard** checks each role and each bucket against the rules.
+            - The **Responder** turns off what was breached.
+            - The **Cost Analyst** reads the spend and proposes the savings.
+            - The **Cloud Ops Lead** writes it up: the timeline, the findings, the reports.
+
+            ## Who decides
+
+            The agents read and propose. A change that stops, resizes or spends waits for a person's approval.
+        - id: spend
+          kind: spreadsheet
+          title: Spend by service
+          content:
+            columns: [Service, Month to date (USD), Share]
+            rows:
+              - [EC2, 6200, "56%"]
+              - [RDS, 2900, "26%"]
+              - [S3, 1150, "10%"]
+              - [Lambda, 420, "4%"]
+              - [API Gateway, 310, "3%"]
+              - [CloudTrail, 120, "1%"]
+              - [Total, 11100, "100%"]
+              - [Monthly budget, 10000, ""]
+        - id: weekly-review
+          kind: deck
+          title: Weekly cloud review
+          content:
+            slides:
+              - title: One account, two questions
+                body: "Is it safe, and what does it cost? The mock account 111122223333, in eu-west-1."
+              - title: Security posture
+                body: The customer data bucket is private, the audit trail is on, the public login is rate limited, and the deploy role can deploy and nothing more.
+              - title: Spend
+                body: "11,100 USD month to date against a budget of 10,000 USD. EC2 is more than half of it."
+              - title: Who decides
+                body: The agents read and propose. A change waits for a person's approval.
+        - id: spend-analysis
+          kind: notebook
+          title: Spend against budget
+          content:
+            cells:
+              - cell_type: markdown
+                source: |-
+                  # Spend against budget
+                  The month to date of the mock account, by service, from Cost Explorer.
+              - cell_type: code
+                source: spend.groupby("service")["usd"].sum().sort_values(ascending=False)
+                output: |-
+                  service
+                  EC2            6200
+                  RDS            2900
+                  S3             1150
+                  Lambda          420
+                  API Gateway     310
+                  CloudTrail      120
+              - cell_type: code
+                source: |-
+                  total = spend["usd"].sum()
+                  print(total, "USD spent,", total - budget, "USD above the budget of", budget)
+                output: "11100 USD spent, 1100 USD above the budget of 10000"
   - member: threat-hunter
     agent: secops-threat-hunter:0.0.1
     runs_in: runtime
