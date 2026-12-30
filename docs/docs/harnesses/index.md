@@ -24,7 +24,7 @@ is refused with the sentence below, by the runtime, by `agent --harness` and by 
 
 | Harness | Id | Why not |
 | --- | --- | --- |
-| [fast-agent](https://github.com/evalstate/fast-agent/blob/main/docs/docs/acp/index.md) | `fast-agent` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
+| [fast-agent](https://github.com/evalstate/fast-agent/blob/main/docs/docs/acp/index.md) | `fast-agent` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a native agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md) | `gemini-cli` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there. |
 | [goose](https://block.github.io/goose/docs/gdk/acp/) | `goose` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; goose is a binary of its own release, not an npm adapter, the runtime image does not carry it, and it has not been drilled on Datalayer. |
 | [OpenHands](https://docs.openhands.dev/openhands/usage/run-openhands/acp) | `openhands` | the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; OpenHands' adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer. |
@@ -78,7 +78,7 @@ to the catalogue with a spec.
 
 ### Claude Code (`claude-code`)
 
-Anthropic's coding agent, driven over ACP through the Agent Client Protocol project's adapter on the Claude Agent SDK. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
+Anthropic's native agent, driven over ACP through the Agent Client Protocol project's adapter on the Claude Agent SDK. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
 
 - Credential: Locally, an Anthropic API key (ANTHROPIC_API_KEY), the person's own; on Datalayer none, its calls answered from AWS Bedrock through ai-inference in credits; secrets declared: `ANTHROPIC_API_KEY`
 - Needs: Node 22 (engines.node >=22 on npm), git
@@ -90,7 +90,7 @@ Anthropic's coding agent, driven over ACP through the Agent Client Protocol proj
 
 ### Codex (`codex`)
 
-OpenAI's coding agent, driven over ACP through the Agent Client Protocol project's adapter, which ships the Codex binary it drives. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
+OpenAI's native agent, driven over ACP through the Agent Client Protocol project's adapter, which ships the Codex binary it drives. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
 
 - Credential: Locally, an OpenAI API key (OPENAI_API_KEY or CODEX_API_KEY), the person's own; on Datalayer none, its calls answered from AWS Bedrock through ai-inference in credits; secrets declared: `OPENAI_API_KEY`
 - Needs: Node 22 (as the Agent Client Protocol project's adapters; unstated on npm), git
@@ -115,18 +115,18 @@ An organization's own ACP agent, its command named by the organization's own har
 
 llmindset's agent framework served over ACP; each agent it defines is a session mode, with any model provider it is configured with.
 
-- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a coding agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
+- Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; fast-agent is a framework served over ACP, not a native agent, its adapter is a Python tool the runtime image does not carry, and it has not been drilled on Datalayer.
 - Credential: The provider's key fast-agent is given (ANTHROPIC_API_KEY, OPENAI_API_KEY or HF_TOKEN); ANTHROPIC_API_KEY declared; secrets declared: `ANTHROPIC_API_KEY`
 - Needs: uv (uvx), Python 3.12 to 3.15 (requires_python on PyPI)
 - ACP 1: `session/load` yes; modes none advertised
 - Honours `model:` yes, `subagents:` no
 - Capabilities: resume `load`, fork history `replay`, interrupt yes, steering no, images no, compaction `own`; vendor session id `none`; asks about every command
 - Licence read at https://pypi.org/project/fast-agent-acp/; terms read at https://github.com/evalstate/fast-agent/blob/main/LICENSE
-- A framework, not a coding agent: each agent it defines is an ACP mode; the client's MCP servers are attached; sessions are listed. Launched with uvx fast-agent-acp (docs/docs/acp/index.md); reads skills from .fast-agent/skills, .agents/skills and .claude/skills; its default prompt reads AGENTS.md.
+- A framework, not a native agent: each agent it defines is an ACP mode; the client's MCP servers are attached; sessions are listed. Launched with uvx fast-agent-acp (docs/docs/acp/index.md); reads skills from .fast-agent/skills, .agents/skills and .claude/skills; its default prompt reads AGENTS.md.
 
 ### Gemini CLI (`gemini-cli`)
 
-Google's coding agent, which speaks ACP itself when started with --experimental-acp.
+Google's native agent, which speaks ACP itself when started with --experimental-acp.
 
 - Not offered: the catalogue offers four harnesses today — Claude Code, Codex, OpenCode and pi; Gemini CLI's API host (generativelanguage.googleapis.com) is outside a Datalayer runtime's egress boundary and is not routed through ai-inference, so it is not offered there.
 - Credential: A Gemini API key (GEMINI_API_KEY), the person's own; or a Google login on a Code Assist Standard or Enterprise subscription; secrets declared: `GEMINI_API_KEY`
@@ -153,7 +153,7 @@ Block's open agent, under the Agentic AI Foundation, which speaks ACP itself wit
 
 ### OpenCode (`opencode`)
 
-Anomaly's open coding agent, which speaks ACP itself with opencode acp; any model provider it is configured with. On Datalayer its model calls go through Datalayer's ai-inference, on the platform's models and paid in credits, with no key of the account's.
+Anomaly's open native agent, which speaks ACP itself with opencode acp; any model provider it is configured with. On Datalayer its model calls go through Datalayer's ai-inference, on the platform's models and paid in credits, with no key of the account's.
 
 - Credential: Locally, the provider's key OpenCode is configured with, ANTHROPIC_API_KEY declared; on Datalayer none, its calls go through ai-inference in credits; secrets declared: `ANTHROPIC_API_KEY`
 - Needs: Node (the opencode-ai package), git
@@ -178,7 +178,7 @@ The OpenHands CLI, which speaks ACP itself with openhands acp; any model provide
 
 ### pi (`pi`)
 
-Earendil's pi coding agent, driven over ACP through the pi-acp adapter, which spawns the published pi executable; any model provider pi is configured with. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
+Earendil's pi, a native agent driven over ACP through the pi-acp adapter, which spawns the published pi executable; any model provider pi is configured with. On Datalayer its model calls go through Datalayer's ai-inference, answered from AWS Bedrock on the platform's models and paid in credits, with no key of the account's.
 
 - Credential: Locally, the provider's key pi is configured with, ANTHROPIC_API_KEY declared, the person's own; on Datalayer none, its calls answered from AWS Bedrock through ai-inference in credits; secrets declared: `ANTHROPIC_API_KEY`
 - Needs: Node 22 (pi-coding-agent engines.node >=22.19.0; pi-acp >=20), the pi executable 1.4.0 on the PATH (@earendil-works/pi-coding-agent), git

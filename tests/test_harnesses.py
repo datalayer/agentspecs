@@ -194,7 +194,7 @@ ORG_SPEC = {
     "id": "org-acme-coder",
     "version": "0.0.1",
     "name": "Acme Coder",
-    "description": "Acme's own coding agent over ACP.",
+    "description": "Acme's own agent over ACP.",
     "acp": {"command": "acme-coder", "args": ["acp", "--pinned", "2.4.1"], "mcp": "lend"},
     "requires": {"secrets": ["ANTHROPIC_API_KEY"]},
     "terms": {"served_to_third_parties": "organizations_own", "licence": "Proprietary (Acme)"},

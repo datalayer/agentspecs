@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## Unreleased
+
+- **Wording: native agent, where coding agent was said.** Claude Code, Codex, OpenCode, pi and Gemini CLI are *native agents* in the harness descriptions, the scenes, the stages, the teams and the docs. The team `coding-agents` is named *Native Agents* and the scene and stage `coding-agent-behind-the-shield` *A Native Agent Behind the Shield*: names only, their ids and files are unchanged. Coder is *an agent that codes*.
+
 ## 0.5.47
 
 - **Two documentation links lead somewhere again:** the Shopper's *How a personal agent acts for you* opens the Personal Agent Protocol page (`/docs/protocols/poppy`), and Belgian Federal's *Connect your company* opens that section of the Organizations page (`/docs/mcp/organizations#connect-your-company`).

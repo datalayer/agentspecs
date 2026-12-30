@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Coder
-# A coding agent: it writes, runs, tests and fixes code in its own sandbox
+# An agent that codes: it writes, runs, tests and fixes code in its own sandbox
 # (a Jupyter server), in code mode. What `coder` launches (`agent --spec coder`).
 
 id: coder

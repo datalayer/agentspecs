@@ -111,7 +111,7 @@ def _minimal_cast(**overrides: Any) -> Dict[str, Any]:
 # --- the catalogue ----------------------------------------------------------------------
 
 
-#: The demo stages: the home page's four, a coding agent behind the Shield, and a
+#: The demo stages: the home page's four, a native agent behind the Shield, and a
 #: person's Shopper buying from the Online Shop.
 DEMO_SCENES = (*HOME_SCENES, "coding-agent-behind-the-shield", "buy-from-a-shop")
 
@@ -277,7 +277,7 @@ def test_a_coding_agent_acts_in_its_workspace_behind_the_shield() -> None:
     ]
     assert problems(rehearsal={**sales["rehearsal"], "beats": beats}) == [
         "The rehearsal of 'open-invoices' has 'Bookkeeper' act in its workspace, and it runs no harness: "
-        "only a coding agent's steps are lines there."
+        "only a native agent's steps are lines there."
     ]
 
 

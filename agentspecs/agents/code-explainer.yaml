@@ -2,7 +2,7 @@
 # Distributed under the terms of the Modified BSD License.
 
 # Agent Specification: Code Explainer
-# A coding agent behind the Shield: the scene `coding-agent-behind-the-shield`
+# A native agent behind the Shield: the scene `coding-agent-behind-the-shield`
 # has this single member. Its agent is OpenCode, a harness of the catalogue,
 # driven over the Agent Client Protocol by the runtime's adapter; every file
 # it reads, every command it runs and every edit it tries is decided by the
@@ -31,7 +31,7 @@ version: 0.0.1
 name: Code Explainer
 kind: chat
 description: >-
-  A coding agent lent one repository, read only: it reads the files it is
+  A native agent lent one repository, read only: it reads the files it is
   asked about and explains them, and every edit it tries is refused by the
   Shield, which says the rule.
 owner: Datalayer <info@datalayer.io>

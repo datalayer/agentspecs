@@ -1599,7 +1599,7 @@ def scene_problems(scene: SceneSpec) -> List[str]:
                 if actor is None or not harness_of(actor):
                     problems.append(
                         f"The rehearsal of '{rehearsal.beat}' has '{line.who}' act in its workspace, "
-                        "and it runs no harness: only a coding agent's steps are lines there."
+                        "and it runs no harness: only a native agent's steps are lines there."
                     )
             whom = names.get(line.whom, "")
             if whom in systems and line.detail and names.get(line.who, "") in ids:

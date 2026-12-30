@@ -210,7 +210,7 @@ print(render_frames(context))
 
 ### Harnesses (`agentspecs/harnesses`)
 
-Defines an agent program driven over the Agent Client Protocol — a coding agent such as Claude Code or Codex, or any agent a framework
+Defines an agent program driven over the Agent Client Protocol — a native agent such as Claude Code or Codex, or any agent a framework
 exposes over ACP — and the terms it is served under. An agent spec names one
 with `harness: claude-code` where it says `harness: pydantic-ai`; what the
 harness cannot honour of the spec (`model:` it does not take, `subagents:`
