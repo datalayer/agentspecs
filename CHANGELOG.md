@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## Unreleased
+
+- **The analytics market stage is AI Analytics Operations.** The scene and its stage are `ai-analytics-operations` (they were `collaborative-data-analysis`), named AI Analytics Operations beside AI Cloud Operations and AI Accounting Operations; the stage's deployment is `ai-analytics-operations-stage` and its address is read from `DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL`. The old id is not kept: a catalogue, a deployment or a page that names it follows.
+
 ## 0.5.53
 
 - **A scene's memory may start with items.** `memory.initial` names what the main actor's memory holds when an episode starts, before it writes: each item has an `id`, a `kind` (one of the memory's `kinds`), a `title` and a `content` in the shape of its kind (a document's markdown, a spreadsheet's `{columns, rows}`, a notebook's `{cells: [{cell_type, source, output}]}`, a deck's `{slides: [{title, body}]}`). They are small by rule: eight items, twelve rows, five slides, six cells, 2,400 characters. `SceneMemoryItem.served()` is the item as a stage serves it, a notebook as nbformat 4. None when unsaid: a tab then says what it will hold.
