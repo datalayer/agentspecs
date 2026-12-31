@@ -302,6 +302,7 @@ actions:
     board_rename_column: write
     board_reorder_card: write
     board_set_tags: write
+    board_show: read
     board_update: write
     board_update_card: write
     deck_delete_component: delete
@@ -319,6 +320,7 @@ actions:
     deck_set_component: write
     deck_set_meta_field: write
     deck_set_slide_field: write
+    deck_show: read
     document_delete_block: delete
     document_get_presence: read
     document_insert_block: write
@@ -332,6 +334,7 @@ actions:
     document_read: read
     document_read_block: read
     document_set_block_text: write
+    document_show: read
     notebook_delete_cell: delete
     notebook_edit_cell_source: write
     notebook_get_presence: read
@@ -351,6 +354,7 @@ actions:
     spreadsheet_read_range: read
     spreadsheet_rename_sheet: write
     spreadsheet_set_cells: write
+    spreadsheet_show: read
 
 # The UI plugins it brings to the chat that uses it:
 # injected after the agent's own while it is in use.

@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.57
+
+- **The `datalayer` server classes the tools that show an artifact in the conversation.** `document_show`, `deck_show`, `spreadsheet_show` and `board_show` are reads: each draws a document, a deck, a spreadsheet or a board kept in a Space where the conversation is drawn by a host of MCP Apps, and changes nothing.
+
 ## 0.5.56
 
 - **The `datalayer` server classes the boards' tools and the list of each kind of artifact.** A board kept in a Space is edited with the people who have it open, as a document, a deck and a spreadsheet are: `board_list`, `board_read`, `board_read_card` and `board_get_presence` are a read; `board_update`, `board_create_card`, `board_update_card`, `board_move_card`, `board_move_card_right`, `board_move_card_left`, `board_reorder_card`, `board_set_tags`, `board_add_comment`, `board_add_column`, `board_rename_column` and `board_move_column` are a write; `board_delete_card` and `board_delete_column` are a delete, as a deck's `deck_delete_*` tools are. `document_list`, `deck_list` and `spreadsheet_list` are a read. Every tool the gateway serves is classed again.
