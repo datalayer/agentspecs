@@ -30,9 +30,15 @@ jobs:
         with:
           python-version: '3.12'
 
+      # uv resolves and installs in seconds where pip took half a minute; no
+      # cache is kept, as saving one costs more than the downloads it spares.
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+
       - name: Build the sdist and the wheel
         run: |
-          python -m pip install --upgrade build twine
+          uv pip install --system --upgrade build twine
           python -m build --outdir dist
           twine check --strict dist/*
 
@@ -50,8 +56,8 @@ jobs:
 
       - name: Import the built wheel
         run: |
-          python -m venv /tmp/wheel-env
-          /tmp/wheel-env/bin/pip install dist/*.whl
+          uv venv /tmp/wheel-env
+          uv pip install --python /tmp/wheel-env/bin/python dist/*.whl
           cd /tmp
           /tmp/wheel-env/bin/python -c "import agentspecs; from agentspecs.models import list_models; from agentspecs.teams import list_teams; from agentspecs.frames import list_frames; print(agentspecs.__version__, len(list_models()), 'models,', len(list_teams()), 'teams,', len(list_frames()), 'frames')"
           /tmp/wheel-env/bin/python -c "from agentspecs.ops import list_ops, get_resolved_op; from agentspecs.guards import list_guards; from agentspecs.gates import list_gates; from agentspecs.tracks import list_tracks; assert all(get_resolved_op(op.id)['track'] for op in list_ops()); print(len(list_ops()), 'ops,', len(list_guards()), 'guards,', len(list_gates()), 'gates,', len(list_tracks()), 'tracks')"
@@ -76,11 +82,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install
-        run: python -m pip install ".[test]"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
 
+      - name: Install
+        run: uv pip install --system ".[test]"
+
+      # One worker per core, a test file kept whole on one worker (its module
+      # fixtures are built once); the slowest tests are listed at the end.
       - name: Test
-        run: python -m pytest tests -v
+        run: python -m pytest tests -v -n logical --dist loadfile --durations=40
 
   # The documentation builds on every pull request, as it is published: a page
   # that does not compile, or a link to a page or a heading that does not
