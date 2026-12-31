@@ -8,7 +8,7 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
-## Unreleased
+## 0.5.54
 
 - **The analytics market stage is AI Analytics Operations.** The scene and its stage are `ai-analytics-operations` (they were `collaborative-data-analysis`), named AI Analytics Operations beside AI Cloud Operations and AI Accounting Operations; the stage's deployment is `ai-analytics-operations-stage` and its address is read from `DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL`. The old id is not kept: a catalogue, a deployment or a page that names it follows.
 
