@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.55
+
+- **The `datalayer` server classes the reactive cells' tools.** The gateway's `reactive` toolset is the open-source Jupyter MCP Server's reactive cells on a notebook: `reactive_run_cell`, `reactive_run_code` and `reactive_run_stale` are a write, as running a cell is; `reactive_plan` and `reactive_graph` are a read; `reactive_remove_cell` is a delete. `download_file`, the read of one file of the notebook server, is a read. The five classes of the toolset the gateway no longer serves are removed: a catalogue that named them follows.
+
 ## 0.5.54
 
 - **The analytics market stage is AI Analytics Operations.** The scene and its stage are `ai-analytics-operations` (they were `collaborative-data-analysis`), named AI Analytics Operations beside AI Cloud Operations and AI Accounting Operations; the stage's deployment is `ai-analytics-operations-stage` and its address is read from `DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL`. The old id is not kept: a catalogue, a deployment or a page that names it follows.
