@@ -16,8 +16,7 @@ cannot use it yet.
 | Renderer | Id | Enabled | The UI plugins it can carry |
 | --- | --- | --- | --- |
 | [A2UI](https://a2ui.org/) | `a2ui` | yes | `a2ui-surface`, `a2ui-view`, `app-components`, `app-elements`, `app-page`, `aws-savings`, `bank-reconciliation`, `bluesky-post-preview`, `earth-index`, `earth-scenes`, `linkedin-post-preview`, `product-comparison`, `public-library`, `shopping-basket`, `stripe-checkout`, `trip-options`, `x-post-preview` |
-| [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) | `mcp-apps` | no | `app-page` |
-| [MCP UI](https://mcpui.dev/) | `mcp-ui` | no | `poppy-sign-in` |
+| [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) | `mcp-apps` | yes | `app-page`, `poppy-sign-in` |
 
 ## Each renderer
 
@@ -27,8 +26,4 @@ An agent describes an interface — a form, a table, a card — as a tree of com
 
 ### MCP Apps (`mcp-apps`)
 
-An MCP server ships an interactive app with a tool: the host renders it in a sandboxed frame beside the conversation, and the app calls the server's tools through the host.
-
-### MCP UI (`mcp-ui`)
-
-An MCP tool answers with a UI resource — HTML, a remote page or a component — that the host renders in place of plain text.
+An MCP server ships an interactive app with a tool: the host renders it in a sandboxed frame in the conversation, and the app calls the server's tools through the host.

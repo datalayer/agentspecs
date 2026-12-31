@@ -12,7 +12,7 @@ id: "mcp-apps"
 version: 0.0.1
 name: MCP Apps
 description: >-
-  An MCP server ships an interactive app with a tool: the host renders it in a sandboxed frame beside the conversation, and the app calls the server's tools through the host.
+  An MCP server ships an interactive app with a tool: the host renders it in a sandboxed frame in the conversation, and the app calls the server's tools through the host.
 docs_url: "https://modelcontextprotocol.io/docs/extensions/apps"
 # Whether an application may be exposed through it today.
-enabled: false
+enabled: true

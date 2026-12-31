@@ -5,7 +5,7 @@
 """The UI renderers, as specs (R8).
 
 A UI renderer is how a UI plugin's interface reaches a host that is not
-Datalayer's own page: A2UI, MCP Apps, MCP UI. One YAML per renderer under
+Datalayer's own page: A2UI, MCP Apps. One YAML per renderer under
 ``ui-renderers/``: its id, its name, what it does, its own documentation, and
 whether it is ``enabled`` today.
 

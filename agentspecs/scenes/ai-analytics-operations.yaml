@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Datalayer, Inc.
 # Distributed under the terms of the Modified BSD License.
 
-# Scene: Collaborative Data Analysis, a market stage of the home page. A
+# Scene: AI Analytics Operations, a market stage of the home page. A
 # Field Researcher, a Data Engineer, a Statistician and a Product Manager
 # discuss why activation dropped and produce the data to settle it; the
 # Analyst reads the conversation and the data and writes the analysis, the
@@ -10,9 +10,9 @@
 # on one always-on runtime that hosts the whole cast.
 
 schema: agent.scene/v1
-id: collaborative-data-analysis
+id: ai-analytics-operations
 version: 0.0.1
-name: Collaborative Data Analysis
+name: AI Analytics Operations
 description: >-
   A researcher, an engineer, a statistician and a product manager argue over
   why activation dropped and produce the data; the Analyst writes the
@@ -408,8 +408,8 @@ deployment:
   account: demo
   page: /
   addresses:
-    analyst: DATALAYER_STAGE_COLLABORATIVE_DATA_ANALYSIS_A2A_URL
-    product-manager: DATALAYER_STAGE_COLLABORATIVE_DATA_ANALYSIS_A2A_URL
-    field-researcher: DATALAYER_STAGE_COLLABORATIVE_DATA_ANALYSIS_A2A_URL
-    data-engineer: DATALAYER_STAGE_COLLABORATIVE_DATA_ANALYSIS_A2A_URL
-    statistician: DATALAYER_STAGE_COLLABORATIVE_DATA_ANALYSIS_A2A_URL
+    analyst: DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL
+    product-manager: DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL
+    field-researcher: DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL
+    data-engineer: DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL
+    statistician: DATALAYER_STAGE_AI_ANALYTICS_OPERATIONS_A2A_URL

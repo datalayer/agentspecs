@@ -5,15 +5,15 @@
 # account. One runtime hosts the whole cast and plays episodes back to back;
 # every visitor watches the same run.
 
-id: collaborative-data-analysis
+id: ai-analytics-operations
 version: 0.0.1
-scene: collaborative-data-analysis:0.0.1
+scene: ai-analytics-operations:0.0.1
 deployments:
-  analyst: collaborative-data-analysis-stage
-  product-manager: collaborative-data-analysis-stage
-  field-researcher: collaborative-data-analysis-stage
-  data-engineer: collaborative-data-analysis-stage
-  statistician: collaborative-data-analysis-stage
+  analyst: ai-analytics-operations-stage
+  product-manager: ai-analytics-operations-stage
+  field-researcher: ai-analytics-operations-stage
+  data-engineer: ai-analytics-operations-stage
+  statistician: ai-analytics-operations-stage
 public: true
 tags:
   - example

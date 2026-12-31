@@ -127,7 +127,7 @@ PROTOCOL_STAGES = ("ucp-a-purchase-approved", "pact-a-personal-agent-at-a-busine
 #: The markets' Stages, scripted.
 MARKET_STAGES = ("security-operations-audit",)
 #: The market stages of the home page: live, shared, played continuously.
-LIVE_STAGES = ("ai-cloud-operations", "ai-accounting-operations", "collaborative-data-analysis")
+LIVE_STAGES = ("ai-cloud-operations", "ai-accounting-operations", "ai-analytics-operations")
 
 
 def test_the_catalogue_holds_the_four_scenes_of_the_home_page() -> None:
