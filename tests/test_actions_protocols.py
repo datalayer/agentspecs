@@ -16,7 +16,13 @@ from agentspecs.actions import (
     protocol_tools_problems,
 )
 
-READ, WRITE, BUY, SEND = ActionClass.READ, ActionClass.WRITE, ActionClass.BUY, ActionClass.SEND
+READ, WRITE, BUY, SEND, DELETE = (
+    ActionClass.READ,
+    ActionClass.WRITE,
+    ActionClass.BUY,
+    ActionClass.SEND,
+    ActionClass.DELETE,
+)
 
 
 def test_every_protocol_spec_is_sound_and_its_prefix_its_own():
@@ -51,6 +57,16 @@ def test_every_protocol_spec_is_sound_and_its_prefix_its_own():
         ("signed-fetch:verify.examples.datalayer.run", "signed_fetch", (READ,)),
         # An MCP server of the catalogue, as before.
         ("tavily", "tavily_search", (READ,)),
+        # Reactive cells on a notebook: a run is a write, as running a cell is; the plan and the
+        # graph only read; removing a cell is a delete, as deleting one is.
+        ("datalayer", "reactive_run_cell", (WRITE,)),
+        ("datalayer", "reactive_run_code", (WRITE,)),
+        ("datalayer", "reactive_run_stale", (WRITE,)),
+        ("datalayer", "reactive_plan", (READ,)),
+        ("datalayer", "reactive_graph", (READ,)),
+        ("datalayer", "reactive_remove_cell", (DELETE,)),
+        # One file of the notebook server, read by its path.
+        ("datalayer", "download_file", (READ,)),
     ],
 )
 def test_a_tool_reached_through_a_connection_is_classed(server, tool, classes):
