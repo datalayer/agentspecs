@@ -67,6 +67,17 @@ def test_every_protocol_spec_is_sound_and_its_prefix_its_own():
         ("datalayer", "reactive_remove_cell", (DELETE,)),
         # One file of the notebook server, read by its path.
         ("datalayer", "download_file", (READ,)),
+        # The team tools an agent's runtime holds: a message to a member stays in the team's
+        # session, within one account, so it is a write and never a send; the rest reads.
+        ("datalayer-teams", "team_reply", (WRITE,)),
+        ("datalayer-teams", "team_ask", (WRITE,)),
+        ("datalayer-teams", "team_send", (WRITE,)),
+        ("datalayer-teams", "team_wake", (WRITE,)),
+        ("datalayer-teams", "team_read", (READ,)),
+        ("datalayer-teams", "team_members", (READ,)),
+        ("datalayer-teams", "team_wait", (READ,)),
+        ("datalayer-teams", "team_board_list", (READ,)),
+        ("datalayer-teams", "team_board_take", (WRITE,)),
     ],
 )
 def test_a_tool_reached_through_a_connection_is_classed(server, tool, classes):
