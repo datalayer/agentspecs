@@ -8,6 +8,11 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.56
+
+- **The `datalayer` server classes the boards' tools and the list of each kind of artifact.** A board kept in a Space is edited with the people who have it open, as a document, a deck and a spreadsheet are: `board_list`, `board_read`, `board_read_card` and `board_get_presence` are a read; `board_update`, `board_create_card`, `board_update_card`, `board_move_card`, `board_move_card_right`, `board_move_card_left`, `board_reorder_card`, `board_set_tags`, `board_add_comment`, `board_add_column`, `board_rename_column` and `board_move_column` are a write; `board_delete_card` and `board_delete_column` are a delete, as a deck's `deck_delete_*` tools are. `document_list`, `deck_list` and `spreadsheet_list` are a read. Every tool the gateway serves is classed again.
+- **The team tools of the Datalayer MCP server are classed: `datalayer-teams`.** A reference entry of the MCP servers, with no address and not enabled: an agent's runtime holds the toolset itself, signed in as the agent. `team_members`, `team_read`, `team_status`, `team_wait`, `team_request_status` and `team_board_list` are a read; `team_join`, `team_leave`, `team_ask`, `team_send`, `team_reply`, `team_wake`, `team_stop`, `team_board_add`, `team_board_take`, `team_board_update` and `team_board_finish` are a write, as the gateway's own scopes say. A message to a member stays in the team's session, within one account: a write, never a send. The tools of a team's board are named `team_board_*`: `board_*` names the tools of a board kept in a Space. [MCP servers](https://agentspecs.datalayer.tech/docs/agents/mcp-servers)
+
 ## 0.5.55
 
 - **The `datalayer` server classes the reactive cells' tools.** The gateway's `reactive` toolset is the open-source Jupyter MCP Server's reactive cells on a notebook: `reactive_run_cell`, `reactive_run_code` and `reactive_run_stale` are a write, as running a cell is; `reactive_plan` and `reactive_graph` are a read; `reactive_remove_cell` is a delete. `download_file`, the read of one file of the notebook server, is a read. The five classes of the toolset the gateway no longer serves are removed: a catalogue that named them follows.

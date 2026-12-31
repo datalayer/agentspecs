@@ -1,0 +1,83 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# MCP Server Specification: Datalayer agent teams
+# The Datalayer MCP server (the gateway behind `datalayer`) with its `teams`
+# toolset and nothing else: what an agent does in a session of its agent
+# team. It reads who is there and what was said, answers the message it was
+# given, sends or asks another member, sets a wake-up, and keeps the board.
+#
+# Not a server an agent adds: an agent's runtime holds this toolset itself in
+# every turn of an agent team, signed in as the agent with its own key, and no
+# connection made with a person's key carries it (the gateway serves those
+# `without=teams`). It is in the catalogue so that every team tool has a class:
+# a tool nobody classed is unknown, and a call of it is refused.
+
+id: datalayer-teams
+version: 0.0.1
+name: Datalayer Agent Teams
+description: >-
+  The team tools of the Datalayer MCP server: an agent reads its team's
+  session, answers, messages another member, sets wake-ups and keeps the board
+documentation_url: https://datalayer.ai/docs/orchestration/team-sessions
+signup_url: https://datalayer.ai/signin
+setup: "Nothing to set: an agent's runtime holds the team tools in every turn of an agent team, signed in as the agent itself."
+
+# A reference entry: no url and no header are written here, so nothing starts
+# it as a server of an agent's. The runtime reaches the same hosted server as
+# `datalayer` with the toolset chosen in the address (`…/mcp?only=teams`), and
+# presents the agent's own sign-in, never a person's key.
+transport: streamable-http
+
+# Off: nobody adds it to an agent, a runtime brings it.
+enabled: false
+
+envvars: []
+
+env: {}
+
+install:
+  type: remote
+  command: ""
+  note: "Nothing to install: Datalayer's MCP gateway with its teams toolset, held by the agent's runtime."
+
+tags:
+  - datalayer
+  - agent-teams
+  - sessions
+
+icon: "@primer/octicons-react:people"
+emoji: "👥"
+
+# What each tool does (agentspecs.actions), as the gateway's own table says it
+# (datalayer-mcp-server's teams front): a tool that needs `teams:message`
+# writes, one that needs `teams:read` reads. A team is within one account:
+# what a member says there is put in front of nobody outside it, so nothing
+# here is a `send`.
+actions:
+  checked: "2026-12-31"
+  note: >-
+    Read off the gateway's own code (agent-teams' contract of the team and board
+    tools, and the scope each one needs, which datalayer-mcp-server's tool policy
+    turns into its class): `teams:read` reads, `teams:message` writes. A message
+    to a member stays in the session of the team, within one account: a write,
+    never a send. The gateway bounds what a message starts (hops, turns, the
+    limits of who started the chain).
+  tools:
+    team_members: read
+    team_read: read
+    team_status: read
+    team_wait: read
+    team_request_status: read
+    team_join: write
+    team_leave: write
+    team_ask: write
+    team_send: write
+    team_reply: write
+    team_wake: write
+    team_stop: write
+    team_board_list: read
+    team_board_add: write
+    team_board_take: write
+    team_board_update: write
+    team_board_finish: write
