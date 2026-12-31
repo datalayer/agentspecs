@@ -40,10 +40,10 @@ def _yaml(folder: str, name: str) -> dict:
     return yaml.safe_load((ROOT / folder / f"{name}.yaml").read_text())
 
 
-def test_the_renderers_are_a2ui_mcp_apps_and_mcp_ui_and_nothing_else():
+def test_the_renderers_are_a2ui_and_mcp_apps_and_nothing_else():
     catalogue = ui_renderers.UI_RENDERER_CATALOGUE
-    assert set(catalogue) == {"a2ui", "mcp-apps", "mcp-ui"}
-    assert {r for r, spec in catalogue.items() if spec.enabled} == {"a2ui"}
+    assert set(catalogue) == {"a2ui", "mcp-apps"}
+    assert {r for r, spec in catalogue.items() if spec.enabled} == {"a2ui", "mcp-apps"}
     for spec in catalogue.values():
         assert spec.name and spec.description.strip() and spec.docs_url.startswith("https://")
 
@@ -264,17 +264,12 @@ def test_an_application_names_its_ui_plugins_and_a_renderer_for_each():
         ([{"plugin": "chat"}, {"plugin": "chat"}], "twice"),
         ([{"plugin": "chat", "renderer": "a2ui"}], "is not exposed through A2UI"),
         ([{"plugin": "a2ui-surface", "renderer": "nope"}], "There is no UI renderer named 'nope'"),
-        ([{"plugin": "app-page", "renderer": "mcp-apps"}], "not enabled"),
     ):
         with pytest.raises(ValidationError, match=why):
             AgentSpec.model_validate({**base, "ui": choices})
-    off = {
-        **base,
-        "ui": [{"plugin": "app-page", "renderer": "mcp-apps"}],
-        "enabled": False,
-        "unavailable_because": "Later.",
-    }
-    assert AgentSpec.model_validate(off).ui[0].renderer == "mcp-apps"
+    # MCP Apps is enabled: an agent that is offered names it for a plugin that allows it.
+    apps = {**base, "ui": [{"plugin": "app-page", "renderer": "mcp-apps"}]}
+    assert AgentSpec.model_validate(apps).ui[0].renderer == "mcp-apps"
 
 
 def test_every_application_of_the_catalogue_names_ui_plugins_its_renderers_allow():

@@ -62,7 +62,7 @@ How an agent calls tools and reads resources: clients and servers in both langua
 
 - Roles: `client`, `server`
 - Python: `mcp`
-- TypeScript: `@modelcontextprotocol/sdk`, `@mcp-ui/client`
+- TypeScript: `@modelcontextprotocol/client`, `@modelcontextprotocol/ext-apps`
 
 ### Personal Agent Consent & Trust (`pact`)
 

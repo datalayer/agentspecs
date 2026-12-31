@@ -18,6 +18,6 @@ connects: Tools, resources and prompts served by MCP servers
 roles: [client, server]
 packages:
   python: ["mcp"]
-  typescript: ["@modelcontextprotocol/sdk", "@mcp-ui/client"]
+  typescript: ["@modelcontextprotocol/client", "@modelcontextprotocol/ext-apps"]
 # Its tools' action classes, under protocol-tools/ (agentspecs.actions).
 protocol_tools: []
