@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.59
+
+- **The Mail assistant** (`mail-assistant` 0.0.1): a conversation and one tool, a mail sender that sends nothing, each mail waiting for the person's approval. It is the agent the app stores' reviewers meet in the mobile app; runnable by id, out of the pickers.
+
 ## 0.5.58
 
 - **The `datalayer` server classes the two tools that ask a person's own agents.** `list_agents` is a read; `ask_agent` is a write, as `team_ask` is: the agent asked acts under its own policy and approvals. The gateway answers both to a client its person signed in, and to nobody else.
