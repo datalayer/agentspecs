@@ -74,6 +74,10 @@ actions:
     read_cell: read
     download_notebook: read
     list_notebooks: read
+    # A person's own agents, asked from a client they signed in themselves: the gateway
+    # answers nobody else. The agent asked acts under its own policy, never its asker's.
+    list_agents: read
+    ask_agent: write
     list_spaces: read
     list_space_notebooks: read
     find_notebook: read
