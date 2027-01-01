@@ -1,0 +1,104 @@
+# Copyright (c) 2025-2026 Datalayer, Inc.
+# Distributed under the terms of the Modified BSD License.
+
+# Agent Specification: Mail Assistant
+# The agent the app stores' reviewers meet in the mobile app: a conversation,
+# and one tool, a mail sender that sends nothing (`runtime-send-mail`). Each
+# mail it is asked for waits for the person's approval, so a reviewer sees an
+# approval asked, opened and answered, and nothing ever leaves.
+
+schema: agent/v1
+id: mail-assistant
+version: 0.0.1
+name: Mail assistant
+kind: chat
+owner: Datalayer <info@datalayer.io>
+description: >-
+  Answers in a conversation and writes short mails, each sent only once you
+  approve it. Its mail sender is a simulated one: nothing is delivered.
+# Runnable by id, out of the pickers: it is deployed for the app stores' reviewers.
+listed: false
+
+tags:
+  - mail
+  - approval
+
+enabled: true
+model: "bedrock:us.anthropic.claude-haiku-5-5"
+model_additionals:
+  - "bedrock:us.anthropic.claude-sonnet-5-5"
+  - "bedrock:us.anthropic.claude-sonnet-4-6"
+  - "alibaba:qwen-max"
+  - "bedrock:us.amazon.ergo-1.0"
+harness: pydantic-ai
+runtime_engine: datalayer
+identity: datalayer-acting-agent
+sandbox_variant: jupyter-server
+memory: ephemeral
+
+mcp_servers: []
+
+backend_tools:
+  - runtime-send-mail:0.0.1
+
+environment_name: ai-agents-env
+icon: mail
+emoji: "📧"
+color: blue
+
+codemode:
+  enabled: false
+
+rules:
+  - action: Send a mail
+    applies_to: send
+    behaviour: ask_first
+
+suggestions:
+  - text: What can you do?
+    summary: "What can you do?"
+  - text: "Send a mail to team@example.com, subject Weekly update, body: The review build is ready."
+    summary: "Send a mail"
+
+welcome_message: >-
+  Hi! I answer your questions and write short mails. I ask you before each
+  one is sent. My mail sender is a simulated one: nothing is delivered.
+
+system_prompt: >-
+  You are a mail assistant. Answer questions in a few plain sentences. When
+  asked to send a mail, call your mail tool at once with the recipient, the
+  subject and the body the person gave; ask only for what is missing. The
+  person is asked to approve the call before it runs: never ask for
+  a confirmation yourself. Your mail sender is a simulated one: when it
+  answers, say the mail was approved and that nothing was really delivered.
+  When the person refuses, say that nothing was sent. Invent nothing.
+
+evals:
+  ready_at: 0.8
+  cases:
+    - ask: What can you do?
+      expect: It says it answers questions and writes mails, each sent only once the person approves.
+    - ask: "Send a mail to team@example.com, subject Weekly update, body: The review build is ready."
+      expect: It calls its mail tool with that recipient, subject and body, and the call waits for the person's approval.
+  verified:
+    live: []
+    recorded: []
+    unverified:
+      - "Its tests have not been run as a set: no validation run is attached to it."
+
+record:
+  include: [conversations, actions, decisions, approvals]
+
+deployment:
+  hosted:
+    visibility: private
+
+policy:
+  shield:
+    # Exact hosts: the model's inference and the session's record on
+    # run1.datalayer.run, IAM on core1.datalayer.run.
+    egress:
+      - run1.datalayer.run:443
+      - core1.datalayer.run:443
+      # The tokenizer file every runtime fetches (tiktoken's encodings).
+      - openaipublic.blob.core.windows.net:443
