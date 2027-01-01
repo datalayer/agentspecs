@@ -8,6 +8,10 @@
 
 Each version names the boxes it carries, as its commits say them, and links the pages that document them, at <https://agentspecs.datalayer.tech>.
 
+## 0.5.58
+
+- **The `datalayer` server classes the two tools that ask a person's own agents.** `list_agents` is a read; `ask_agent` is a write, as `team_ask` is: the agent asked acts under its own policy and approvals. The gateway answers both to a client its person signed in, and to nobody else.
+
 ## 0.5.57
 
 - **The `datalayer` server classes the tools that show an artifact in the conversation.** `document_show`, `deck_show`, `spreadsheet_show` and `board_show` are reads: each draws a document, a deck, a spreadsheet or a board kept in a Space where the conversation is drawn by a host of MCP Apps, and changes nothing.
